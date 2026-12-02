@@ -1,0 +1,104 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro'
+---
+
+<DocsLayout
+  title="Installation"
+  description="Install, upgrade, build and remove PhoeniXServ on Linux, plus data directory and helper details."
+  breadcrumbs={[{ name: 'Installation', path: '/docs/installation/' }]}
+>
+  <h2>Requirements</h2>
+  <ul>
+    <li>Linux with <code>dpkg</code> for the packaged build, or Windows / macOS for the platform builds.</li>
+    <li>About 1 GB for the app plus space for each runtime and database you install.</li>
+    <li>No Docker, no external control panel and no account.</li>
+  </ul>
+
+  <h2>Install on Debian / Ubuntu</h2>
+  <pre><code># newest build in release/
+sudo ./scripts/install.sh
+
+# a specific package
+sudo ./scripts/install.sh release/PhoeniXServ-1.1.0-x64.deb</code></pre>
+  <p>
+    The script verifies the package architecture, installs it with <code>dpkg</code>, resolves
+    missing dependencies and refreshes the desktop database. It installs to
+    <code>/opt/PhoeniXServ</code> and registers the <code>phoenixserv</code> command, desktop
+    entry and icon set.
+  </p>
+
+  <h3>Plain dpkg / apt</h3>
+  <pre><code>sudo apt install ./PhoeniXServ-1.1.0-x64.deb
+phoenixserv</code></pre>
+
+  <h3>Inspect before installing</h3>
+  <pre><code>./scripts/install.sh --dry-run</code></pre>
+
+  <h2>Upgrade</h2>
+  <pre><code>sudo ./scripts/install.sh release/PhoeniXServ-&lt;newer&gt;.deb</code></pre>
+  <p>User data and installed runtimes stay in place across upgrades.</p>
+
+  <h2>Uninstall</h2>
+  <pre><code># remove the app, keep data
+sudo ./scripts/install.sh --uninstall
+
+# remove the app and ~/.config/PhoenixServ
+sudo ./scripts/install.sh --purge</code></pre>
+
+  <h2>Data directory</h2>
+  <p>PhoeniXServ uses a per-user configuration directory:</p>
+  <table>
+    <thead>
+      <tr><th>Platform</th><th>Path</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Linux</td><td><code>~/.config/PhoenixServ</code></td></tr>
+      <tr><td>macOS</td><td><code>~/Library/Application Support/PhoenixServ</code></td></tr>
+      <tr><td>Windows</td><td><code>%APPDATA%\PhoenixServ</code></td></tr>
+    </tbody>
+  </table>
+  <p>
+    To move an existing FlyEnv installation, stop both apps and copy the data across:
+  </p>
+  <pre><code>cp -a ~/.config/FlyEnv/. ~/.config/PhoenixServ/</code></pre>
+  <p>
+    Absolute paths inside generated service configs (nginx, redis, vhosts, php.ini) still point at
+    the old directory. Update them to the new path before starting services.
+  </p>
+
+  <h2>Privileged helper</h2>
+  <p>
+    A small helper is installed on first launch and allows the app to edit the hosts file, bind
+    privileged ports and adjust system environment variables. On Linux this is the
+    <code>flyenv-helper</code> binary launched through a polkit/sudo prompt. It is the only
+    elevated component.
+  </p>
+  <p>
+    If the helper is missing, the app still runs; hosts editing and low ports are unavailable
+    until it is installed. Use <strong>Settings → Helper → Fix</strong> to retry.
+  </p>
+
+  <h2>Build from source</h2>
+  <pre><code>corepack yarn install --frozen-lockfile
+cd src/helper-go &amp;&amp; bash build-os.sh &amp;&amp; cd ../..
+
+NODE_OPTIONS=--max-old-space-size=8192 corepack yarn build</code></pre>
+  <p>Artifacts land in <code>release/</code>: the <code>.deb</code> and an unpacked build directory.</p>
+
+  <h2>Troubleshooting</h2>
+  <h3>The window does not appear on a headless display</h3>
+  <p>
+    Electron needs a display server. On a headless session (Xvfb) start the app with
+    <code>--no-sandbox --ozone-platform=x11 --disable-gpu</code>, or use a real desktop session.
+  </p>
+  <h3>Services fail to start</h3>
+  <p>
+    Check that the port is free (<code>ss -ltnp</code>) and that the data directory is writable.
+    Logs for each service are under <code>~/.config/PhoenixServ/logs</code>.
+  </p>
+  <h3>Certificate not trusted</h3>
+  <p>
+    Open <strong>MkCert</strong> and trust the local root CA again. The name of the CA is unchanged
+    from upstream for compatibility.
+  </p>
+</DocsLayout>

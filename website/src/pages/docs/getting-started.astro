@@ -1,0 +1,81 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro'
+import { SITE } from '../../consts'
+---
+
+<DocsLayout
+  title="Getting started"
+  description="Install PhoeniXServ, start your first service, add a site with HTTPS and connect an AI coding tool."
+  breadcrumbs={[{ name: 'Getting started', path: '/docs/getting-started/' }]}
+>
+  <p>
+    This walkthrough takes a clean machine to a running PHP site with HTTPS. The same steps apply
+    to Node.js, Python, Go or any other supported runtime.
+  </p>
+
+  <h2>1. Install the application</h2>
+  <p>Download the latest <code>.deb</code> from the releases page, then run the installer script:</p>
+  <pre><code>sudo ./scripts/install.sh
+phoenixserv</code></pre>
+  <p>
+    On first launch the app offers to install a small privileged helper. It is required for the
+    hosts file, ports below 1024 and system environment variables. Approve it once; the app does
+    not request elevation for anything else.
+  </p>
+
+  <h2>2. Add a runtime</h2>
+  <ol>
+    <li>Open the runtime module on the left (for example <strong>PHP</strong>).</li>
+    <li>Pick a version and install it. PhoeniXServ downloads the exact build into your app data.</li>
+    <li>Enable the version you want. Only one PHP-FPM build runs per port.</li>
+  </ol>
+  <p>
+    Database services work the same way: install a version, start it, and PhoeniXServ manages the
+    data directory and socket for you.
+  </p>
+
+  <h2>3. Create a site</h2>
+  <ol>
+    <li>Go to <strong>Site</strong> → add a host.</li>
+    <li>Enter a name such as <code>myapp.test</code> and choose the project root.</li>
+    <li>Select the web server (Nginx, Apache, Caddy or Tomcat) and the PHP/Node version.</li>
+    <li>Enable <strong>SSL</strong> to generate a certificate from the local root CA.</li>
+  </ol>
+  <p>
+    The hosts entry, vhost config and certificate are written automatically. If HTTPS is not
+    trusted yet, open <strong>MkCert</strong> and trust the root CA once.
+  </p>
+
+  <h2>4. Group services (optional)</h2>
+  <p>
+    <strong>Startup Groups</strong> start and stop a set of exact service versions in order. Use
+    one group per project so every session boots identically.
+  </p>
+
+  <h2>5. Connect an AI coding tool</h2>
+  <p>
+    Open the <strong>AI Coding</strong> section and choose the tool you use. PhoeniXServ writes
+    the client configuration and exposes the local environment through its MCP server, so the
+    agent can see installed runtimes, ports and sites.
+  </p>
+
+  <h2>Where things live</h2>
+  <table>
+    <thead>
+      <tr><th>Path</th><th>Contents</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>~/.config/PhoenixServ/app</code></td><td>Installed runtimes and tools</td></tr>
+      <tr><td><code>~/.config/PhoenixServ/server</code></td><td>Service data, vhosts, certificates</td></tr>
+      <tr><td><code>~/.config/PhoenixServ/env</code></td><td>Shell environment per runtime</td></tr>
+      <tr><td><code>~/.config/PhoenixServ/user.json</code></td><td>UI and service preferences</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Next</h2>
+  <ul>
+    <li><a href="/PhoeniXServ/docs/features/">Feature tour</a> — every module in detail.</li>
+    <li><a href="/PhoeniXServ/docs/installation/">Installation reference</a> — upgrades and removal.</li>
+    <li><a href={SITE.repo} rel="noopener">Source and issues</a>.</li>
+  </ul>
+</DocsLayout>

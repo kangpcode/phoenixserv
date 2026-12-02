@@ -1,0 +1,70 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro'
+import { SITE } from '../../consts'
+---
+
+<DocsLayout
+  title="License & activation"
+  description="PhoeniXServ licensing: BSD 3-Clause terms, upstream attribution, trademarks, and how activation relates to the upstream FlyEnv service."
+  breadcrumbs={[{ name: 'License & activation', path: '/docs/license/' }]}
+>
+  <h2>License</h2>
+  <p>
+    PhoeniXServ is distributed under the <strong>BSD 3-Clause License</strong>. You may use,
+    modify and redistribute the software, including commercially, provided the copyright notice,
+    the list of conditions and the disclaimer are retained, and the names of the copyright holders
+    are not used to endorse derived products without permission.
+  </p>
+  <table>
+    <thead>
+      <tr><th>Part</th><th>Copyright</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>PhoeniXServ modifications, branding, documentation</td><td>© 2026 kangpcode</td></tr>
+      <tr><td>Original FlyEnv</td><td>© 2023 徐鹏飞 (Pengfei Xu)</td></tr>
+    </tbody>
+  </table>
+  <p>
+    The full text ships in <code>LICENSE</code> at the repository root and inside the installed
+    application at <code>resources/LICENSE</code>. Change notes are in <code>NOTICE</code>.
+  </p>
+
+  <h2>Activation and license codes</h2>
+  <p>
+    PhoeniXServ does not issue, sell or validate license codes. Activation, purchase and device
+    binding — if you choose to use them — are handled by the upstream FlyEnv service
+    (<code>api.one-env.com</code>). This fork does not modify, reimplement or bypass that
+    mechanism.
+  </p>
+  <p>
+    Consequently, the License page in the app shows two things in order: the project license for
+    this build, and the activation state reported by the upstream service.
+  </p>
+
+  <h2>Trademarks</h2>
+  <p>
+    “FlyEnv” and the FlyEnv logo belong to the upstream project and its author. “PhoeniXServ” and
+    its logo belong to kangpcode. The BSD 3-Clause license covers the source code, not the names or
+    logos.
+  </p>
+
+  <h2>Third-party components</h2>
+  <p>
+    Bundled components carry their own licenses: Electron and Chromium
+    (<code>LICENSE.electron.txt</code>, <code>LICENSES.chromium.html</code>), npm packages and
+    the runtimes the app installs on demand. The dependency list is visible in the app under
+    <strong>Settings → License</strong>.
+  </p>
+
+  <h2>Updates</h2>
+  <p>
+    The upstream FlyEnv auto-update feed is disabled in this build. Update checks point at the
+    PhoeniXServ repository, so an upstream release can never silently replace your installation.
+  </p>
+
+  <h2>Reporting a licensing issue</h2>
+  <p>
+    Open an issue at <a href={`${SITE.repo}/issues`} rel="noopener">GitHub issues</a> with the
+    version and the file involved.
+  </p>
+</DocsLayout>

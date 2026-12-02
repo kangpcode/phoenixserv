@@ -1,0 +1,84 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro'
+---
+
+<DocsLayout
+  title="Features"
+  description="The complete PhoeniXServ capability matrix: runtimes, databases, web servers, sites, HTTPS, AI tooling and plugins."
+  breadcrumbs={[{ name: 'Features', path: '/docs/features/' }]}
+>
+  <p>
+    Everything below runs natively on the host. PhoeniXServ manages downloads, versions, ports,
+    configuration files and processes; you manage your projects.
+  </p>
+
+  <h2>Language runtimes</h2>
+  <table>
+    <thead>
+      <tr><th>Runtime</th><th>What the app manages</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>PHP</td><td>Multiple versions, php.ini, FPM pools, extensions, per-site selection</td></tr>
+      <tr><td>Node.js</td><td>Versioned installs, npm/yarn/pnpm environment, per-project PATH</td></tr>
+      <tr><td>Python</td><td>Versioned installs, pip environment, shell integration</td></tr>
+      <tr><td>Java</td><td>JDK installs, JAVA_HOME, Gradle</td></tr>
+      <tr><td>Go / Rust</td><td>Toolchains, GOPATH/CARGO paths, shell environment</td></tr>
+      <tr><td>.NET / Flutter / Deno / Bun</td><td>Runtime install, PATH registration, project tooling</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Databases and queues</h2>
+  <p>
+    MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Elasticsearch, Neo4j and RabbitMQ.
+    Each instance has its own data directory, config, port and logs, so several versions can
+    coexist.
+  </p>
+  <ul>
+    <li>Start, stop and restart from the module list.</li>
+    <li>Connection details are shown for copy/paste into your app.</li>
+    <li>Bundled web clients (phpMyAdmin, Redis Commander, pgAdmin hooks) are wired to the local instance.</li>
+  </ul>
+
+  <h2>Web servers and sites</h2>
+  <ul>
+    <li><strong>Nginx, Apache, Caddy, Tomcat</strong> — versioned installs, generated configs.</li>
+    <li><strong>Sites</strong> — domain, root, runtime, SSL, aliases, per-site logs.</li>
+    <li><strong>Hosts</strong> — managed automatically through the privileged helper.</li>
+    <li><strong>Rewrites</strong> — Nginx rewrite templates and Tomcat context/rewrite generation.</li>
+  </ul>
+
+  <h2>Local HTTPS</h2>
+  <p>
+    A local root CA is generated once and used to sign per-site certificates. Trust it in the
+    system store (macOS Keychain, Windows certificate store, Linux CA bundle) and every
+    <code>*.test</code> site is served over a valid certificate.
+  </p>
+
+  <h2>Startup groups</h2>
+  <p>
+    Define an ordered list of exact service versions and start or stop them with one action. Useful
+    when a project needs PHP 8.2 with MySQL 8 while another needs PHP 8.5 with PostgreSQL.
+  </p>
+
+  <h2>AI coding and MCP</h2>
+  <ul>
+    <li>One-click configuration for Claude Code, Codex, GitHub Copilot CLI, Antigravity CLI, Kimi and OpenCode.</li>
+    <li>Built-in MCP server exposing sites, services, versions and lifecycle actions to agents.</li>
+    <li>Audit page showing what an agent did to the local environment.</li>
+  </ul>
+
+  <h2>Tooling</h2>
+  <ul>
+    <li>Cron manager (system and app schedules).</li>
+    <li>Hosts editor, DNS helper and tunnel integrations.</li>
+    <li>Diff viewer, JWT decoder, escape/HTML utilities, code playground, markdown preview.</li>
+    <li>Plugin market for additional modules.</li>
+  </ul>
+
+  <h2>Interface</h2>
+  <ul>
+    <li>Liquid Glass theme layer with light and dark variants.</li>
+    <li>Creator and License pages documenting the build and its provenance.</li>
+    <li>All bundled locales rebranded; translation keys kept stable for compatibility.</li>
+  </ul>
+</DocsLayout>
