@@ -1,30 +1,32 @@
 # PhoeniXServ
 
-> PhoeniXServ is a native local development environment for Windows, macOS and Linux. It runs PHP, Node.js, Python, Java, Go, Rust, .NET, Flutter, Deno and Bun alongside MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Elasticsearch, Neo4j and RabbitMQ, with Nginx, Apache, Caddy or Tomcat, generated virtual hosts and trusted local HTTPS. It is an independently maintained, BSD 3-Clause fork of FlyEnv 4.21.1, rebranded and maintained by kangpcode in Indonesia. Version 1.3.6.
+> PhoeniXServ is a native local development environment for Windows, macOS and Linux. It runs PHP, Node.js, Python, Java, Go, Rust, .NET, Flutter, Deno and Bun alongside MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Elasticsearch, Neo4j and RabbitMQ, with Nginx, Apache, Caddy or Tomcat, generated virtual hosts and trusted local HTTPS. It is an independently maintained, BSD 3-Clause fork of FlyEnv 4.21.1, rebranded and maintained by kangpcode in Indonesia. Current version: 1.3.6.
 
 Key facts:
-- License: BSD 3-Clause (app and source). Upstream FlyEnv copyright (Pengfei Xu, 2023) is retained; fork modifications © 2026 kangpcode.
-- No license codes, accounts or telemetry are added by the fork. Upstream FlyEnv device activation, if used, remains served by FlyEnv (api.one-env.com) and is not modified or bypassed.
+- License: BSD 3-Clause (application and source). Upstream FlyEnv copyright (Pengfei Xu, 2023) is retained; fork modifications © 2026 kangpcode.
+- No license keys, accounts or telemetry are added by the fork. Upstream FlyEnv device activation, if used, remains served by FlyEnv (api.one-env.com) and is not modified or bypassed.
 - The upstream auto-update feed is disabled; releases are published on GitHub.
-- Data directory: ~/.config/PhoenixServ (Linux), ~/Library/Application Support/PhoeniXServ (macOS), %APPDATA%\PhoeniXServ (Windows).
-- Main entry point: the `phoenixserv` binary; Linux package name `phoenixserv`; appId `com.phoenixserv.app`.
+- Data directory: ~/.config/PhoenixServ (Linux), ~/Library/Application Support/PhoenixServ (macOS), %APPDATA%\PhoenixServ (Windows).
+- Entry point: `phoenixserv`; Linux package `phoenixserv`; appId `com.phoenixserv.app`.
 - Install: `sudo ./scripts/install.sh` from the repository, or install the .deb with apt/dpkg.
+- Release history: 1.1.0, 1.2.0, 1.2.1, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.3.6.
 
 ## Docs
 
-- [Overview](https://kangpcode.github.io/phoenixserv/docs/): what the app includes and how the fork relates to FlyEnv.
-- [Getting started](https://kangpcode.github.io/phoenixserv/docs/getting-started/): install, add a runtime, create a site with HTTPS, connect an AI coding tool.
-- [Installation](https://kangpcode.github.io/phoenixserv/docs/installation/): packages, installer script, upgrades, uninstall, data directory, helper, build from source, troubleshooting.
-- [Features](https://kangpcode.github.io/phoenixserv/docs/features/): runtime, database, web server, HTTPS, startup group, MCP and tooling matrix.
-- [License & activation](https://kangpcode.github.io/phoenixserv/docs/license/): BSD 3-Clause terms, attribution, trademarks, third-party components, activation scope.
-- [FAQ](https://kangpcode.github.io/phoenixserv/docs/faq/): short answers about licensing, data, migration and updates.
+- [Overview](https://kangpcode.github.io/PhoeniXServ/docs/): what the app includes and how the fork relates to FlyEnv.
+- [Getting started](https://kangpcode.github.io/PhoeniXServ/docs/getting-started/): install, add a runtime, create a site with HTTPS, connect an AI coding tool.
+- [Installation](https://kangpcode.github.io/PhoeniXServ/docs/installation/): packages, installer script, upgrades, uninstall, data directory, helper, build from source, troubleshooting.
+- [Features](https://kangpcode.github.io/PhoeniXServ/docs/features/): runtime, database, web server, HTTPS, startup group, MCP and tooling matrix.
+- [License & activation](https://kangpcode.github.io/PhoeniXServ/docs/license/): BSD 3-Clause terms, attribution, trademarks, third-party components, activation scope.
+- [FAQ](https://kangpcode.github.io/PhoeniXServ/docs/faq/): short answers about licensing, data, migration and updates.
 
 ## Project
 
-- [Landing page](https://kangpcode.github.io/phoenixserv/): overview, interface screenshots, license summary, creator.
-- [Changelog](https://kangpcode.github.io/phoenixserv/changelog/): release notes.
-- [RSS](https://kangpcode.github.io/phoenixserv/rss.xml): changelog feed.
-- [Sitemap](https://kangpcode.github.io/phoenixserv/sitemap-index.xml): all pages.
+- [Landing page](https://kangpcode.github.io/PhoeniXServ/): overview, interface screenshots, license summary, creator.
+- [Dashboard](https://kangpcode.github.io/PhoeniXServ/dashboard/): current version, download targets and feed status.
+- [Changelog](https://kangpcode.github.io/PhoeniXServ/changelog/): full release history from 1.1.0 to 1.3.6.
+- [RSS](https://kangpcode.github.io/PhoeniXServ/rss.xml): changelog feed.
+- [Sitemap](https://kangpcode.github.io/PhoeniXServ/sitemap.xml): all pages.
 - [Source code](https://github.com/kangpcode/PhoeniXServ): application source.
 - [Releases](https://github.com/kangpcode/PhoeniXServ/releases): downloadable builds.
 - [Creator](https://github.com/kangpcode): kangpcode.
