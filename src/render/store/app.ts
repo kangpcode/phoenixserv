@@ -353,6 +353,19 @@ export const AppStore = defineStore('app', {
           showTour: config?.showTour ?? true
         })
         this.INIT_HTTP_SERVE(config.httpServe ?? [])
+        app
+          .getVersion()
+          .then((ver: string) => {
+            if (ver) {
+              if (window.Server) {
+                window.Server.APPVersion = ver
+              }
+              if (!this.appVersion.app) {
+                this.appVersion.app = ver
+              }
+            }
+          })
+          .catch(() => {})
         if (this.config.setup?.autoCheck) {
           this.checkUpdate(true)
         }
@@ -418,9 +431,10 @@ export const AppStore = defineStore('app', {
           }
           this.openUpdateDialog('app')
         } else {
+          const installed = window.Server?.APPVersion || this.appVersion?.app || ''
           const errMsg = res?.msg || I18nT('base.fail')
           this.appVersion = {
-            app: window.Server?.APPVersion || this.appVersion?.app || '',
+            app: installed,
             online: this.appVersion?.online || '',
             check: 0,
             url: PHOENIXSERV_RELEASES_PAGE,

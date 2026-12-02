@@ -25,6 +25,7 @@ import { WINDOWS_ELEVATION_CHOICE_VERSION } from '@shared/WindowsHelperState'
 import ScreenManager from './core/ScreenManager'
 import AppLog from './core/AppLog'
 import { join, resolve } from 'node:path'
+import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import AppNodeFnManager from './core/AppNodeFn'
 import ServiceProcessManager from './core/ServiceProcess'
@@ -258,7 +259,7 @@ export default class Application extends EventEmitter {
     }
 
     if (!is.dev()) {
-      this.ipcHandler.handleCommand('app-fork:app', 'App-Start', 'start', app.getVersion())
+      this.ipcHandler.handleCommand('app-fork:app', 'App-Start', 'start', this.resolveAppVersion())
     }
 
     console.log('Application inited !!!')
@@ -279,13 +280,34 @@ export default class Application extends EventEmitter {
     }
   }
 
+  private resolveAppVersion(): string {
+    const electronVer = app.getVersion()
+    if (electronVer && electronVer !== process.versions.electron) {
+      return electronVer
+    }
+    const candidates = [
+      join(app.getAppPath(), 'package.json'),
+      join(process.cwd(), 'package.json')
+    ]
+    for (const file of candidates) {
+      try {
+        if (!existsSync(file)) continue
+        const pkg = JSON.parse(readFileSync(file, 'utf8'))
+        if (pkg?.version && typeof pkg.version === 'string') {
+          return pkg.version
+        }
+      } catch {}
+    }
+    return electronVer || '0.0.0'
+  }
+
   /**
    * 设置初始全局配置
    */
   private setupInitialConfig() {
     global.Server = reactive({
       Local: getLocale(),
-      APPVersion: app.getVersion()
+      APPVersion: this.resolveAppVersion()
     }) as any
     watch(global.Server, debounce(this.sendGlobalServerUpdate, 350).bind(this))
     this.isReady = false

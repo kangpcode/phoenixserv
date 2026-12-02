@@ -426,7 +426,7 @@ X-GNOME-Autostart-enabled=true`
   }
 
   app_getVersion(command: string, key: string) {
-    const version = app.getVersion()
+    const version = global.Server?.APPVersion || app.getVersion()
     this?.mainWindow?.webContents.send('command', command, key, version)
   }
 
