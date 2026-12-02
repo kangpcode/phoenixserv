@@ -9,7 +9,14 @@ import { HostStore } from '@/components/Host/store'
 import type { AppServiceAliasItem } from '@shared/app'
 import { shell, app } from '@/util/NodeFn'
 import { AsyncComponentShow } from '@/util/AsyncComponent'
-import { PHOENIXSERV_CHANGELOG_URL, PHOENIXSERV_RELEASES_PAGE } from '@shared/AppUpdate'
+import {
+  CLOUD_CHANGELOG_URL,
+  CLOUD_DEFAULT_DIR,
+  CLOUD_INSTALL_CMD,
+  CLOUD_UPDATE_CMD,
+  PHOENIXSERV_CHANGELOG_URL,
+  PHOENIXSERV_RELEASES_PAGE
+} from '@shared/AppUpdate'
 import {
   DEFAULT_WINDOWS_ELEVATION_METHOD,
   type WindowsElevationMethod
@@ -157,6 +164,7 @@ interface State {
   updateDownloadedFile: string
   updateDownloadError: string
   updatePopupOpen: boolean
+  updateDialogMode: 'app' | 'cloud'
   appVersion: {
     app: string
     online: string
@@ -164,6 +172,25 @@ interface State {
     url: string
     releaseUrl?: string
     changelogUrl?: string
+    notes?: string
+    source?: string
+    error?: string
+  }
+  checkingCloudUpdate: boolean
+  updatingCloudPanel: boolean
+  cloudUpdateLogs: string
+  cloudUpdateError: string
+  cloudVersion: {
+    current: string
+    online: string
+    check: number
+    installed: boolean
+    dir: string
+    url: string
+    releaseUrl?: string
+    changelogUrl?: string
+    installCmd: string
+    updateCmd: string
     notes?: string
     source?: string
     error?: string
@@ -214,6 +241,7 @@ const state: State = {
   updateDownloadedFile: '',
   updateDownloadError: '',
   updatePopupOpen: false,
+  updateDialogMode: 'app',
   appVersion: {
     app: '',
     online: '',
@@ -221,6 +249,25 @@ const state: State = {
     url: '',
     releaseUrl: PHOENIXSERV_RELEASES_PAGE,
     changelogUrl: PHOENIXSERV_CHANGELOG_URL,
+    notes: '',
+    source: 'none',
+    error: ''
+  },
+  checkingCloudUpdate: false,
+  updatingCloudPanel: false,
+  cloudUpdateLogs: '',
+  cloudUpdateError: '',
+  cloudVersion: {
+    current: '1.1.2',
+    online: '1.1.2',
+    check: 0,
+    installed: false,
+    dir: CLOUD_DEFAULT_DIR,
+    url: CLOUD_CHANGELOG_URL,
+    releaseUrl: PHOENIXSERV_RELEASES_PAGE,
+    changelogUrl: CLOUD_CHANGELOG_URL,
+    installCmd: CLOUD_INSTALL_CMD,
+    updateCmd: CLOUD_UPDATE_CMD,
     notes: '',
     source: 'none',
     error: ''
@@ -369,7 +416,7 @@ export const AppStore = defineStore('app', {
             }
             return
           }
-          this.openUpdateDialog()
+          this.openUpdateDialog('app')
         } else {
           const errMsg = res?.msg || I18nT('base.fail')
           this.appVersion = {
@@ -384,12 +431,95 @@ export const AppStore = defineStore('app', {
             error: errMsg
           }
           if (!isAutoCheck) {
-            this.openUpdateDialog()
+            this.openUpdateDialog('app')
           }
         }
       })
     },
-    openUpdateDialog() {
+    checkCloudUpdate(isAutoCheck?: boolean, cloudDir?: string) {
+      if (this.checkingCloudUpdate) {
+        return
+      }
+      this.checkingCloudUpdate = true
+      const currentCloud =
+        localStorage.getItem('phoenixserv-cloud-version') || this.cloudVersion?.current || '1.1.2'
+      const targetDir =
+        (cloudDir ?? localStorage.getItem('phoenixserv-cloud-dir') ?? '').trim() ||
+        CLOUD_DEFAULT_DIR
+      if (cloudDir !== undefined) {
+        localStorage.setItem('phoenixserv-cloud-dir', targetDir)
+      }
+      IPC.send('app-fork:app', 'checkCloudVersionUpdate', currentCloud, targetDir).then(
+        (key: string, res?: any) => {
+          IPC.off(key)
+          this.checkingCloudUpdate = false
+          if (res?.code === 0 && res?.data) {
+            this.cloudVersion = {
+              ...res.data,
+              error: ''
+            }
+            if (res.data.installed && res.data.current) {
+              localStorage.setItem('phoenixserv-cloud-version', res.data.current)
+            }
+            if (!isAutoCheck) {
+              this.openUpdateDialog('cloud')
+            }
+          } else {
+            const errMsg = res?.msg || I18nT('base.fail')
+            this.cloudVersion = {
+              ...this.cloudVersion,
+              current: currentCloud,
+              check: 0,
+              dir: targetDir,
+              source: 'none',
+              error: errMsg
+            }
+            if (!isAutoCheck) {
+              this.openUpdateDialog('cloud')
+            }
+          }
+        }
+      )
+    },
+    runCloudPanelUpdate(cloudDir?: string) {
+      if (this.updatingCloudPanel) {
+        return
+      }
+      this.updatingCloudPanel = true
+      this.cloudUpdateLogs = ''
+      this.cloudUpdateError = ''
+      const targetDir =
+        (cloudDir ?? this.cloudVersion?.dir ?? '').trim() || CLOUD_DEFAULT_DIR
+      IPC.send('app-fork:app', 'updateCloudPanel', targetDir).then((key: string, res?: any) => {
+        if (res?.code === 200) {
+          const line = String(res?.msg?.log || '')
+          if (line) {
+            this.cloudUpdateLogs += line
+          }
+          return
+        }
+        IPC.off(key)
+        this.updatingCloudPanel = false
+        if (res?.code === 0 && res?.data?.updated) {
+          const nextVer = res.data.version || this.cloudVersion.online || this.cloudVersion.current
+          localStorage.setItem('phoenixserv-cloud-version', nextVer)
+          this.cloudVersion = {
+            ...this.cloudVersion,
+            current: nextVer,
+            check: 0,
+            installed: true,
+            dir: res.data.dir || targetDir,
+            error: ''
+          }
+        } else {
+          const errMsg = res?.msg || I18nT('base.fail')
+          this.cloudUpdateError = errMsg
+          MessageError(errMsg)
+        }
+      })
+    },
+    openUpdateDialog(mode: 'app' | 'cloud' = 'app') {
+      this.updateDialogMode = mode
       if (this.updatePopupOpen) return
       this.updatePopupOpen = true
       import('@/components/About/update.vue')

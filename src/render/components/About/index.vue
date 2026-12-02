@@ -23,8 +23,17 @@
         Repository
       </el-button>
       <el-button size="small" @click.stop="toCreator">Creator</el-button>
-      <el-button size="small" :loading="checkingUpdate" @click.stop="checkUpdate">
-        {{ $t('update.checkForUpdates') }}
+      <el-button size="small" type="primary" plain :loading="checkingUpdate" @click.stop="checkUpdate">
+        Cek Update Aplikasi
+      </el-button>
+      <el-button
+        size="small"
+        type="warning"
+        plain
+        :loading="checkingCloudUpdate"
+        @click.stop="checkCloudUpdate"
+      >
+        Cek Update Cloud Panel
       </el-button>
     </div>
 
@@ -90,8 +99,12 @@
   }
 
   const checkingUpdate = computed(() => appStore.checkingUpdate)
+  const checkingCloudUpdate = computed(() => appStore.checkingCloudUpdate)
   const checkUpdate = () => {
     appStore.checkUpdate(false)
+  }
+  const checkCloudUpdate = () => {
+    appStore.checkCloudUpdate(false)
   }
 
   const toFeedback = () => {
