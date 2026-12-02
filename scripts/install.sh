@@ -10,7 +10,7 @@
 #        ./scripts/install.sh --dry-run       # only print what would happen
 #
 # One command from the internet:
-#   curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/main/scripts/install.sh | sudo bash
+#   curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/phoenixserv/scripts/install.sh | sudo bash
 #
 set -euo pipefail
 
@@ -52,10 +52,10 @@ PhoeniXServ installer (Debian / Ubuntu based distributions)
        ./scripts/install.sh --dry-run        # only print what would happen
 
 One command from the internet:
-  curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/main/scripts/install.sh | sudo bash
+  curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/phoenixserv/scripts/install.sh | sudo bash
 
   # a specific version
-  curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/main/scripts/install.sh | sudo bash -s -- --version 1.3.6
+  curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/phoenixserv/scripts/install.sh | sudo bash -s -- --version 1.3.6
 EOF
   exit 0
 }

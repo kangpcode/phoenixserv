@@ -73,7 +73,7 @@ jobs:
             Linux package: `.deb` (x64), install with
 
             ```bash
-            curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/main/scripts/install.sh | sudo bash
+            curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/phoenixserv/scripts/install.sh | sudo bash
             ```
 
             Full notes: https://kangpcode.github.io/phoenixserv/changelog/

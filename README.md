@@ -55,7 +55,7 @@ controls, and full light/dark support.
 ### Debian / Ubuntu — one command
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/main/scripts/install.sh \
+curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/phoenixserv/scripts/install.sh \
   | sudo bash
 ```
 
