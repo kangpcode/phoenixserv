@@ -1,0 +1,72 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro'
+import { withBase } from '../../consts'
+---
+
+<DocsLayout
+  title="Overview"
+  description="What PhoeniXServ is, what it includes, how it differs from FlyEnv, and where to start."
+>
+  <p>
+    PhoeniXServ is a native desktop application that runs a complete local development stack:
+    language runtimes, databases, web servers, DNS and HTTPS, project sites, startup groups and
+    AI coding integrations. It is a rebranded, independently maintained build of
+    <a href="https://github.com/xpf0000/FlyEnv" rel="noopener">FlyEnv</a> 4.21.1, distributed
+    under the BSD 3-Clause license.
+  </p>
+
+  <blockquote>
+    <strong>Version 1.1.0</strong> — maintained by kangpcode (Indonesia). The upstream copyright
+    is retained and the fork's changes are listed in NOTICE.
+  </blockquote>
+
+  <h2>What it includes</h2>
+  <h3>Runtimes</h3>
+  <ul>
+    <li>PHP (multiple versions, FPM), Node.js, Python, Java/JDK, Go, Rust, .NET, Flutter, Deno, Bun.</li>
+    <li>Per-version install directories, switching per site or per shell.</li>
+  </ul>
+
+  <h3>Data services</h3>
+  <ul>
+    <li>MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Elasticsearch, Neo4j, RabbitMQ.</li>
+    <li>Each service gets its own data directory, port and lifecycle controls.</li>
+  </ul>
+
+  <h3>Web layer</h3>
+  <ul>
+    <li>Nginx, Apache, Caddy and Tomcat with generated vhosts.</li>
+    <li>Local DNS helper, hosts-file management and a trusted local root CA for HTTPS.</li>
+  </ul>
+
+  <h3>Workflow features</h3>
+  <ul>
+    <li><strong>Startup Groups</strong> — boot exact service versions in a defined order.</li>
+    <li><strong>Sites</strong> — host names, aliases, SSL, per-project runtime selection.</li>
+    <li><strong>AI Coding</strong> — one-click setup for Claude Code, Codex, GitHub Copilot CLI and others.</li>
+    <li><strong>MCP server</strong> — exposes your local environment to AI agents.</li>
+    <li><strong>Plugin market</strong> — extend the app with community modules.</li>
+  </ul>
+
+  <h2>How the fork relates to FlyEnv</h2>
+  <p>
+    The application is the same codebase, rebranded at the product layer. Branding, icons,
+    translations, packaging, the Liquid Glass theme, the Creator page and the documentation are
+    maintained by kangpcode. Internal identifiers (environment variables, IPC channel names,
+    configuration directories handed to plugins) are intentionally unchanged so existing data,
+    plugins and tooling keep working.
+  </p>
+  <p>
+    The upstream auto-update feed is disabled: a FlyEnv release can never replace this build.
+    License activation is <em>not</em> modified — see
+    <a href={withBase('/docs/license/')}>License &amp; activation</a>.
+  </p>
+
+  <h2>Where to start</h2>
+  <ul>
+    <li><a href={withBase('/docs/getting-started/')}>Getting started</a> — first run in five minutes.</li>
+    <li><a href={withBase('/docs/installation/')}>Installation</a> — packages, script, data directory.</li>
+    <li><a href={withBase('/docs/features/')}>Features</a> — the full capability matrix.</li>
+    <li><a href={withBase('/docs/faq/')}>FAQ</a> — short answers to the usual questions.</li>
+  </ul>
+</DocsLayout>

@@ -1,0 +1,236 @@
+---
+import BaseLayout from './BaseLayout.astro'
+import { DOCS_NAV, withBase } from '../consts'
+
+interface Props {
+  title: string
+  description: string
+  updated?: string
+  breadcrumbs?: { name: string; path: string }[]
+}
+
+const { title, description, updated = '2026-12-02', breadcrumbs = [] } = Astro.props
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL, '/')
+const currentIndex = DOCS_NAV.findIndex((item) => item.href === path)
+const prev = currentIndex > 0 ? DOCS_NAV[currentIndex - 1] : null
+const next = currentIndex >= 0 && currentIndex < DOCS_NAV.length - 1 ? DOCS_NAV[currentIndex + 1] : null
+
+const crumbs = [{ name: 'Home', path: withBase('/') }, { name: 'Docs', path: withBase('/docs/') }, ...breadcrumbs]
+---
+
+<BaseLayout title={title} description={description} type="article" breadcrumbs={crumbs}>
+  <div class="container docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <p class="docs-sidebar-title">Documentation</p>
+      <nav>
+        {
+          DOCS_NAV.map((item) => (
+            <a href={withBase(item.href)} aria-current={path === item.href ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+      <div class="docs-sidebar-cta">
+        <p>Need the source or a build?</p>
+        <a class="btn btn-ghost" href="https://github.com/kangpcode/PhoeniXServ" rel="noopener">
+          Repository
+        </a>
+      </div>
+    </aside>
+
+    <article class="docs-article">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        {
+          crumbs.map((crumb, index) => (
+            <>
+              {index > 0 && <span aria-hidden="true">/</span>}
+              {index === crumbs.length - 1 ? (
+                <span aria-current="page">{crumb.name}</span>
+              ) : (
+                <a href={crumb.path}>{crumb.name}</a>
+              )}
+            </>
+          ))
+        }
+      </nav>
+
+      <h1>{title}</h1>
+      <p class="docs-meta">Updated {updated} · PhoeniXServ 1.1.0</p>
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      <nav class="docs-pager" aria-label="Previous and next">
+        {
+          prev ? (
+            <a class="pager-link" href={withBase(prev.href)}>
+              <span>Previous</span>
+              <strong>{prev.label}</strong>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next ? (
+            <a class="pager-link pager-next" href={withBase(next.href)}>
+              <span>Next</span>
+              <strong>{next.label}</strong>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+      </nav>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .docs-shell {
+    display: grid;
+    grid-template-columns: 232px minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 64px);
+    padding: clamp(32px, 5vw, 56px) 0 40px;
+  }
+
+  .docs-sidebar {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    font-size: 14px;
+  }
+
+  .docs-sidebar-title {
+    margin: 0 0 10px;
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .docs-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .docs-sidebar nav a {
+    padding: 8px 10px;
+    border-radius: 9px;
+    color: var(--text-soft);
+    border-left: 2px solid transparent;
+  }
+
+  .docs-sidebar nav a:hover {
+    color: var(--text);
+    background: rgb(255 255 255 / 4%);
+  }
+
+  .docs-sidebar nav a[aria-current='page'] {
+    color: var(--text);
+    background: rgb(255 138 61 / 10%);
+    border-left-color: var(--amber);
+  }
+
+  .docs-sidebar-cta {
+    margin-top: 24px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgb(255 255 255 / 3%);
+  }
+
+  .docs-sidebar-cta p {
+    font-size: 12.5px;
+    margin-bottom: 10px;
+    color: var(--text-dim);
+  }
+
+  .docs-sidebar-cta .btn {
+    width: 100%;
+    height: 38px;
+    font-size: 13px;
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+  }
+
+  .crumbs a {
+    color: var(--text-dim);
+  }
+
+  .crumbs a:hover {
+    color: var(--text);
+  }
+
+  .docs-article h1 {
+    font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+    margin-bottom: 6px;
+  }
+
+  .docs-meta {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    margin-bottom: 28px;
+  }
+
+  .docs-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    min-width: 180px;
+  }
+
+  .pager-link span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+  }
+
+  .pager-link strong {
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .pager-next {
+    text-align: right;
+    margin-left: auto;
+  }
+
+  @media (max-width: 900px) {
+    .docs-shell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .docs-sidebar {
+      position: static;
+    }
+
+    .docs-sidebar nav {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+</style>
