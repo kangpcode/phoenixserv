@@ -4,7 +4,7 @@
 
 Key facts:
 - License: BSD 3-Clause (application and source). Upstream FlyEnv copyright (Pengfei Xu, 2023) is retained; fork modifications © 2026 kangpcode.
-- Central API Portal (`https://api.phxserv.pcode.my.id`): PhoeniXServ replaces `api.one-env.com` with its own centralized API and login-gated admin dashboard for API keys, software versions (Caddy, Apache, PHP, Nginx, databases, etc.), AI prompts, telemetry and internal device licenses.
+- Central API Portal (`https://api-phxserv.pcode.my.id`): PhoeniXServ replaces `api.one-env.com` with its own centralized API and login-gated admin dashboard for API keys, software versions (Caddy, Apache, PHP, Nginx, databases, etc.), AI prompts, telemetry and internal device licenses.
 - The upstream auto-update feed is disabled; releases are published on GitHub.
 - Data directory: ~/.config/PhoenixServ (Linux), ~/Library/Application Support/PhoenixServ (macOS), %APPDATA%\PhoenixServ (Windows).
 - Entry point: `phoenixserv`; Linux package `phoenixserv`; appId `com.phoenixserv.app`.

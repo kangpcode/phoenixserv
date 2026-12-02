@@ -12,9 +12,27 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-ALL_VERSIONS=(1.2.0 1.2.1 1.3.0 1.3.1 1.3.2 1.3.3 1.3.4 1.3.5)
+ALL_VERSIONS=(1.1.0 1.2.0 1.2.1 1.3.0 1.3.1 1.3.2 1.3.3 1.3.4 1.3.5)
 VERSIONS=("$@")
 [[ ${#VERSIONS[@]} -eq 0 ]] && VERSIONS=("${ALL_VERSIONS[@]}")
+
+UNAME_S="$(uname -s)"
+UNAME_M="$(uname -m)"
+ARCH_LABEL="${FLYENV_MAC_BUILD_ARCH:-}"
+if [[ -z "$ARCH_LABEL" ]]; then
+  if [[ "$UNAME_M" == "arm64" || "$UNAME_M" == "aarch64" ]]; then
+    ARCH_LABEL="arm64"
+  else
+    ARCH_LABEL="x64"
+  fi
+fi
+
+PLATFORM_TAG="linux-${ARCH_LABEL}"
+if [[ "$UNAME_S" == "Darwin" ]]; then
+  PLATFORM_TAG="macos-${ARCH_LABEL}"
+elif [[ "$UNAME_S" == MINGW* || "$UNAME_S" == MSYS* || "$UNAME_S" == CYGWIN* || "${OS:-}" == "Windows_NT" ]]; then
+  PLATFORM_TAG="windows-${ARCH_LABEL}"
+fi
 
 OUT_DIR="release/retro"
 mkdir -p "$OUT_DIR"
@@ -30,16 +48,17 @@ restore_package() {
 }
 trap restore_package EXIT
 
+NOTES_FILE="$OUT_DIR/RETRO-NOTES-${PLATFORM_TAG}.txt"
 {
-  echo "Retro reconstruction build"
+  echo "Retro reconstruction build (${PLATFORM_TAG})"
   echo "Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   echo "Base source: PhoeniXServ 1.3.6 (commit $(git rev-parse --short HEAD))"
   echo "These packages differ from 1.3.6 only in package metadata (version string)."
   echo
-} > "$OUT_DIR/RETRO-NOTES.txt"
+} > "$NOTES_FILE"
 
 for version in "${VERSIONS[@]}"; do
-  echo "==> Building ${version} (retro)"
+  echo "==> Building ${version} (retro, ${PLATFORM_TAG})"
   node -e '
     const fs = require("fs")
     const version = process.argv[1]
@@ -52,11 +71,42 @@ for version in "${VERSIONS[@]}"; do
   corepack yarn build
   cp "$PKG_BACKUP" package.json
 
-  src="$(ls -1t release/PhoeniXServ-${version}-*.deb 2>/dev/null | head -n1)"
-  [[ -n "$src" && -f "$src" ]] || { echo "Package for ${version} not found" >&2; exit 1; }
-  pkg="$OUT_DIR/PhoeniXServ-${version}-retro-amd64.deb"
-  mv "$src" "$pkg"
-  echo "${version}: $(du -h "$pkg" | cut -f1) $(sha256sum "$pkg" | cut -d' ' -f1)" >> "$OUT_DIR/RETRO-NOTES.txt"
+  shopt -s nullglob
+  matched=(
+    release/PhoeniXServ-"${version}"-*.deb
+    release/PhoeniXServ-"${version}"-*.rpm
+    release/PhoeniXServ-"${version}"-*.AppImage
+    release/PhoeniXServ-Setup-"${version}".exe
+    release/PhoeniXServ-Portable-"${version}".exe
+    release/PhoeniXServ-"${version}"-mac-*.dmg
+    release/PhoeniXServ-"${version}"-mac-*.zip
+  )
+  shopt -u nullglob
+
+  if [[ ${#matched[@]} -eq 0 ]]; then
+    echo "Package for ${version} (${PLATFORM_TAG}) not found" >&2
+    exit 1
+  fi
+
+  for src in "${matched[@]}"; do
+    base="$(basename "$src")"
+    retro_name="${base/${version}/${version}-retro}"
+    if [[ "$retro_name" == *"-x64.deb" ]]; then
+      retro_name="${retro_name/-x64.deb/-amd64.deb}"
+    fi
+    dest="$OUT_DIR/$retro_name"
+    mv "$src" "$dest"
+    if command -v sha256sum >/dev/null 2>&1; then
+      hash="$(sha256sum "$dest" | cut -d' ' -f1)"
+    else
+      hash="$(shasum -a 256 "$dest" | cut -d' ' -f1)"
+    fi
+    echo "${version} (${retro_name}): $(du -h "$dest" | cut -f1) ${hash}" >> "$NOTES_FILE"
+  done
 done
+
+if [[ "$PLATFORM_TAG" == "linux-x64" ]]; then
+  cp "$NOTES_FILE" "$OUT_DIR/RETRO-NOTES.txt"
+fi
 
 echo "==> Done. Packages in ${OUT_DIR}/"

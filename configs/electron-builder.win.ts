@@ -1,10 +1,13 @@
 import type { Configuration } from 'electron-builder'
+import { readFileSync } from 'node:fs'
 import AfterSign from '../build/afterSign'
+
+const pkgVersion = JSON.parse(readFileSync('package.json', 'utf8')).version || '1.3.6'
 
 const conf: Configuration = {
   productName: 'PhoeniXServ',
   executableName: 'PhoeniXServ',
-  buildVersion: '1.3.6',
+  buildVersion: pkgVersion,
   electronVersion: '39.8.10',
   appId: 'com.phoenixserv.app',
   asar: true,
@@ -53,8 +56,8 @@ const conf: Configuration = {
     allowElevation: true
   },
   portable: {
-    artifactName: 'FlyEnv-Portable-${version}.${ext}',
-    unpackDirName: 'FlyEnv-Portable-${version}'
+    artifactName: 'PhoeniXServ-Portable-${version}.${ext}',
+    unpackDirName: 'PhoeniXServ-Portable-${version}'
   },
   publish: [],
   // Move the helper into its final path before the workflow collects unsigned PE files.

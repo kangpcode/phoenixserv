@@ -166,10 +166,10 @@ docs/screenshots/   screenshots used by this README
 
 ## Internal API Portal & Dashboard
 
-PhoeniXServ replaces `api.one-env.com` with its own centralized API and login-gated admin dashboard at `https://api.phxserv.pcode.my.id`:
+PhoeniXServ replaces `api.one-env.com` with its own centralized API and login-gated admin dashboard at `https://api-phxserv.pcode.my.id`:
 
-- **Login-protected Dashboard** (`https://api.phxserv.pcode.my.id/login` → `/dashboard`) for managing internal API keys, software version catalogs (Caddy, Apache, PHP, Nginx, MySQL, PostgreSQL, Redis, Ollama, etc.), AI languages/prompts, device licenses, activation requests, and telemetry.
-- **Desktop Configuration**: defaults to `https://api.phxserv.pcode.my.id`; override with `PHOENIXSERV_API_URL` / `PHOENIXSERV_API_KEY` or inside **Settings → License**.
+- **Login-protected Dashboard** (`https://api-phxserv.pcode.my.id/login` → `/dashboard`) for managing internal API keys, software version catalogs (Caddy, Apache, PHP, Nginx, MySQL, PostgreSQL, Redis, Ollama, etc.), AI languages/prompts, device licenses, activation requests, and telemetry.
+- **Desktop Configuration**: defaults to `https://api-phxserv.pcode.my.id`; override with `PHOENIXSERV_API_URL` / `PHOENIXSERV_API_KEY` or inside **Settings → License**.
 
 ## Differences from upstream FlyEnv
 
@@ -183,7 +183,7 @@ PhoeniXServ replaces `api.one-env.com` with its own centralized API and login-ga
   internal identifiers are unchanged for compatibility.
 - The upstream auto-update feed is disabled: a FlyEnv release must never replace this
   build. Update checks point at the PhoeniXServ repository instead.
-- Internal API portal (`https://api.phxserv.pcode.my.id`) replaces
+- Internal API portal (`https://api-phxserv.pcode.my.id`) replaces
   upstream `api.one-env.com` for software versions, AI prompts, telemetry and internal
   device licenses (while retaining compatibility with existing FlyEnv RSA license codes).
 - Internal identifiers (`FLYENV_*`, IPC channel names, config paths passed to plugins)

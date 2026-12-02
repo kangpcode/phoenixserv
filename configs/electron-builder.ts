@@ -1,7 +1,10 @@
 import type { Configuration } from 'electron-builder'
+import { readFileSync } from 'node:fs'
 import PublishConfig from './publish'
 import AfterPack from '../build/afterPack'
 import Notarize from '../build/notarize'
+
+const pkgVersion = JSON.parse(readFileSync('package.json', 'utf8')).version || '1.3.6'
 
 // Use the requested macOS target architecture when cross-building; otherwise use the host arch.
 const configuredArch = process.env.FLYENV_MAC_BUILD_ARCH
@@ -37,7 +40,7 @@ const ptyPrebuildExcludes = [
 const conf: Configuration = {
   productName: 'PhoeniXServ',
   executableName: 'PhoeniXServ',
-  buildVersion: '1.3.6',
+  buildVersion: pkgVersion,
   electronVersion: '39.8.10',
   appId: 'com.phoenixserv.app',
   asar: true,
@@ -79,6 +82,7 @@ const conf: Configuration = {
   },
   mac: {
     icon: 'build/Icon.icns',
+    artifactName: `\${productName}-\${version}-mac-${currentArch}.\${ext}`,
     target: {
       target: 'default',
       // target: 'pkg',

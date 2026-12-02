@@ -1,5 +1,13 @@
 import type { Configuration } from 'electron-builder'
+import { readFileSync } from 'node:fs'
 import AfterPack from '../build/afterPack'
+
+const pkgVersion = JSON.parse(readFileSync('package.json', 'utf8')).version || '1.3.6'
+const linuxTargets = (process.env.PHOENIXSERV_LINUX_TARGETS || 'deb')
+  .split(',')
+  .map((t) => t.trim())
+  .filter(Boolean)
+  .map((target) => ({ target }))
 
 // electron-builder 的 ${arch} 宏对 deb/rpm 会转成各包格式的原生架构名
 // (deb: x64→amd64, rpm: x64→x86_64 / arm64→aarch64)，无法得到统一的 x64/arm64。
@@ -37,7 +45,7 @@ const desktop: any = {
 const conf: Configuration = {
   productName: 'PhoeniXServ',
   executableName: 'phoenixserv',
-  buildVersion: '1.3.6',
+  buildVersion: pkgVersion,
   electronVersion: '39.8.10',
   appId: 'com.phoenixserv.app',
   asar: true,
@@ -82,12 +90,8 @@ const conf: Configuration = {
       entry: desktop
     },
     // rpm target requires `rpmbuild` (package `rpm`) on the build host;
-    // enable it again once that is available.
-    target: [
-      {
-        target: 'deb'
-      }
-    ]
+    // enable via PHOENIXSERV_LINUX_TARGETS=deb,rpm,AppImage in CI.
+    target: linuxTargets as any
   },
   afterPack: (...args) => {
     return AfterPack(...args) as any

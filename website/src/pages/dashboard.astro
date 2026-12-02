@@ -3,9 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import { SITE, withBase } from '../consts'
 
 const targets = [
-  { name: 'Linux · .deb', detail: 'Debian, Ubuntu, Mint', asset: 'PhoeniXServ-1.3.6-x64.deb' },
-  { name: 'Windows · .exe', detail: 'Windows 10 and newer', asset: 'PhoeniXServ-Setup-1.3.6.exe' },
-  { name: 'macOS · .dmg', detail: 'Apple silicon and Intel', asset: 'PhoeniXServ-1.3.6.dmg' }
+  { name: 'Linux · .deb / .rpm / AppImage', detail: 'x64 & arm64', asset: 'PhoeniXServ-1.3.6-x64.deb' },
+  { name: 'Windows · .exe', detail: 'Setup & Portable (x64)', asset: 'PhoeniXServ-Setup-1.3.6.exe' },
+  { name: 'macOS · .dmg / .zip', detail: 'Apple silicon (arm64) & Intel (x64)', asset: 'PhoeniXServ-1.3.6-mac-arm64.dmg' }
 ]
 
 const channels = [

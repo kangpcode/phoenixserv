@@ -6,40 +6,56 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version to build (must match package.json)'
+        description: 'Version to build (must match package.json, e.g. 1.3.6)'
         required: true
+      prerelease:
+        description: 'Mark release as prerelease'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 jobs:
-  linux-deb:
-    runs-on: ubuntu-latest
+  build-linux:
+    name: Linux (${{ matrix.arch }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            os: ubuntu-22.04
+          - arch: arm64
+            os: ubuntu-22.04-arm
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - name: Install Linux packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ make python3 pkg-config fakeroot rpm
+
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Setup Go
-        uses: actions/setup-go@v5
+      - uses: actions/setup-go@v5
         with:
           go-version: '1.21'
 
       - name: Enable Corepack
         run: corepack enable
 
-      - name: Verify version matches the tag
+      - name: Verify version matches target
         run: |
           PKG_VERSION="$(node -p "require('./package.json').version")"
           TAG_VERSION="${GITHUB_REF_NAME#v}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             TAG_VERSION="${{ github.event.inputs.version }}"
           fi
-          echo "package=$PKG_VERSION tag=$TAG_VERSION"
+          echo "package=$PKG_VERSION target=$TAG_VERSION"
           test "$PKG_VERSION" = "$TAG_VERSION" || { echo "Version mismatch"; exit 1; }
 
       - name: Install dependencies
@@ -54,24 +70,195 @@ jobs:
       - name: Build application
         env:
           NODE_OPTIONS: --max-old-space-size=8192
+          PHOENIXSERV_LINUX_TARGETS: deb,rpm,AppImage
         run: |
           export PATH="$PWD/.bin:$PATH"
           corepack yarn build
 
-      - name: List artifacts
-        run: ls -lh release/*.deb
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-linux-${{ matrix.arch }}
+          path: |
+            release/*.deb
+            release/*.rpm
+            release/*.AppImage
+          if-no-files-found: error
+
+  build-windows:
+    name: Windows (x64)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Verify version matches target
+        shell: bash
+        run: |
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG_VERSION="${{ github.event.inputs.version }}"
+          fi
+          echo "package=$PKG_VERSION target=$TAG_VERSION"
+          test "$PKG_VERSION" = "$TAG_VERSION" || { echo "Version mismatch"; exit 1; }
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          $env:LINK = "runtimeobject.lib"
+          corepack yarn install --frozen-lockfile `
+            --registry https://registry.npmjs.org `
+            --network-timeout 600000 --network-concurrency 8
+
+      - name: Build privileged helper
+        shell: pwsh
+        run: |
+          go install github.com/tc-hib/go-winres@latest
+          $GOBIN = $(go env GOPATH) + "\bin"
+          $env:PATH = "$GOBIN;$env:PATH"
+          Set-Location src/helper-go
+          go mod download
+          go-winres make
+          .\build-win.ps1
+
+      - name: Build application
+        shell: pwsh
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          corepack yarn build
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows-x64
+          path: |
+            release/PhoeniXServ-Setup-*.exe
+            release/PhoeniXServ-Portable-*.exe
+          if-no-files-found: error
+
+  build-macos:
+    name: macOS (${{ matrix.arch }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            os: macos-latest
+          - arch: x64
+            os: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Verify version matches target
+        run: |
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG_VERSION="${{ github.event.inputs.version }}"
+          fi
+          echo "package=$PKG_VERSION target=$TAG_VERSION"
+          test "$PKG_VERSION" = "$TAG_VERSION" || { echo "Version mismatch"; exit 1; }
+
+      - name: Install dependencies
+        run: |
+          corepack yarn install --frozen-lockfile \
+            --registry https://registry.npmjs.org \
+            --network-timeout 600000 --network-concurrency 8
+
+      - name: Build privileged helper
+        run: cd src/helper-go && bash build.sh
+
+      - name: Build application
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+          FLYENV_MAC_BUILD_ARCH: ${{ matrix.arch }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          export PATH="$PWD/.bin:$PATH"
+          corepack yarn build
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-macos-${{ matrix.arch }}
+          path: |
+            release/*.dmg
+            release/*.zip
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub Release
+    needs: [build-linux, build-windows, build-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS
+        run: |
+          cd release-assets
+          sha256sum * > SHA256SUMS.txt
+          ls -lh
+          cat SHA256SUMS.txt
+
+      - name: Resolve release tag
+        id: meta
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="v${{ github.event.inputs.version }}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: release/*.deb
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: PhoeniXServ ${{ steps.meta.outputs.tag }}
+          prerelease: ${{ github.event.inputs.prerelease == 'true' }}
+          files: release-assets/*
           generate_release_notes: true
           fail_on_unmatched_files: true
           body: |
-            PhoeniXServ ${{ github.ref_name }}
+            PhoeniXServ ${{ steps.meta.outputs.tag }}
 
-            Linux package: `.deb` (x64), install with
+            ### Downloads
+            - **Linux (x64 / arm64)**: `.deb`, `.rpm`, `.AppImage`
+            - **Windows (x64)**: `PhoeniXServ-Setup-*.exe` (Installer) & `PhoeniXServ-Portable-*.exe` (Portable)
+            - **macOS (Apple Silicon arm64 / Intel x64)**: `PhoeniXServ-*-mac-*.dmg` & `.zip`
 
+            ### Debian / Ubuntu one-line install
             ```bash
             curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/phoenixserv/scripts/install.sh | sudo bash
             ```

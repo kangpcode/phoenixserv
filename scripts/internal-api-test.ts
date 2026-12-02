@@ -12,8 +12,8 @@ function main() {
   delete process.env.PHOENIXSERV_API_KEY
   ;(globalThis as any).Server = {}
 
-  assert.equal(DEFAULT_INTERNAL_API_URL, 'https://api.phxserv.pcode.my.id')
-  assert.equal(resolveInternalApiUrl(), 'https://api.phxserv.pcode.my.id')
+  assert.equal(DEFAULT_INTERNAL_API_URL, 'https://api-phxserv.pcode.my.id')
+  assert.equal(resolveInternalApiUrl(), 'https://api-phxserv.pcode.my.id')
   assert.equal(resolveInternalApiKey(), '')
   assert.deepEqual(buildInternalApiHeaders(), {})
 

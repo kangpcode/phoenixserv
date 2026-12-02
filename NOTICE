@@ -51,7 +51,7 @@ Trademarks and services:
     "PhoeniXServ" and its logo belong to kangpcode. Neither name is granted under
     the source license (BSD 3-Clause, clause 3).
   * PhoeniXServ uses its own centralized internal API & admin portal
-    (https://api.phxserv.pcode.my.id) with API-key authentication and a
+    (https://api-phxserv.pcode.my.id) with API-key authentication and a
     login-protected dashboard for software version catalogs, AI prompts,
     telemetry and internal device licenses.
 

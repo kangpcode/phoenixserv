@@ -57,17 +57,21 @@ export default async function after(pack: PackContext) {
   if (isWindows()) {
     console.log('Windows pack: ', pack)
     if (pack.arch === 1) {
-      let fromBinDir = resolve(pack.appOutDir, '../../src/helper-go/dist/flyenv-helper-windows-amd64-v1.exe')
+      const fromBinDir = resolve(pack.appOutDir, '../../src/helper-go/dist/flyenv-helper-windows-amd64-v1.exe')
       const toBinDir = join(pack.appOutDir, 'resources/helper/flyenv-helper.exe')
+      const backupBinDir = join(pack.appOutDir, 'resources/helper/flyenv-helper-backup.exe')
       await mkdirp(dirname(toBinDir))
       await copyFile(fromBinDir, toBinDir)
+      await copyFile(fromBinDir, backupBinDir)
     }
     // arm64
     else if (pack.arch === 3) {
-      let fromBinDir = resolve(pack.appOutDir, '../../src/helper-go/dist/flyenv-helper-windows-arm64.exe')
+      const fromBinDir = resolve(pack.appOutDir, '../../src/helper-go/dist/flyenv-helper-windows-arm64.exe')
       const toBinDir = join(pack.appOutDir, 'resources/helper/flyenv-helper.exe')
+      const backupBinDir = join(pack.appOutDir, 'resources/helper/flyenv-helper-backup.exe')
       await mkdirp(dirname(toBinDir))
       await copyFile(fromBinDir, toBinDir)
+      await copyFile(fromBinDir, backupBinDir)
     }
     console.log('afterPack handle end !!!!!!')
     return
@@ -76,7 +80,7 @@ export default async function after(pack: PackContext) {
     const fromBinDir = resolve(pack.appOutDir, '../../src/helper-go/dist/flyenv-helper-darwin-amd64')
     const toBinDir = join(pack.appOutDir, 'PhoeniXServ.app/Contents/Resources/helper/flyenv-helper')
     await mkdirp(dirname(toBinDir))
-    const command = `cp "${fromBinDir}" "${toBinDir}" && xattr -dr "com.apple.quarantine" "${toBinDir}" && chmod 755 "${toBinDir}"`
+    const command = `cp "${fromBinDir}" "${toBinDir}" && (xattr -dr "com.apple.quarantine" "${toBinDir}" || true) && chmod 755 "${toBinDir}"`
     console.log('command: ', command)
     await execPromise(command)
   }
@@ -85,7 +89,7 @@ export default async function after(pack: PackContext) {
     const fromBinDir = resolve(pack.appOutDir, '../../src/helper-go/dist/flyenv-helper-darwin-arm64')
     const toBinDir = join(pack.appOutDir, 'PhoeniXServ.app/Contents/Resources/helper/flyenv-helper')
     await mkdirp(dirname(toBinDir))
-    const command = `cp "${fromBinDir}" "${toBinDir}" && xattr -dr "com.apple.quarantine" "${toBinDir}" && chmod 755 "${toBinDir}"`
+    const command = `cp "${fromBinDir}" "${toBinDir}" && (xattr -dr "com.apple.quarantine" "${toBinDir}" || true) && chmod 755 "${toBinDir}"`
     console.log('command: ', command)
     await execPromise(command)
   }

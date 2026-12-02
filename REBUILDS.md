@@ -1,8 +1,8 @@
-# Retro reconstructions (1.2.0 – 1.3.5)
+# Retro reconstructions (1.1.0 – 1.3.5)
 
 ## What these are
 
-`PhoeniXServ-<version>-retro-<arch>.deb` packages are **reconstructions**, not
+`PhoeniXServ-<version>-retro-<arch>.<ext>` packages are **reconstructions**, not
 historical artifacts.
 
 The repository only ever contained real code for two versions:
@@ -12,8 +12,7 @@ The repository only ever contained real code for two versions:
 | 1.1.0 | commit `112bbf13f` (initial fork release) |
 | 1.3.6 | current `phoenixserv` branch |
 
-Versions 1.2.0 through 1.3.5 existed only as changelog entries. No source
-snapshot, tag or binary survived for them, so an authentic build is impossible.
+Versions 1.1.0 (multi-platform) and 1.2.0 through 1.3.5 existed only as changelog entries or initial Linux builds. No multi-platform source snapshot survived for them, so an authentic build is impossible.
 
 A retro package therefore takes the **current 1.3.6 source tree** and stamps an
 older version into the package metadata. Concretely, it differs from 1.3.6 only
