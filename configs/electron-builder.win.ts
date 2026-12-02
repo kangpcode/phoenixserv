@@ -4,7 +4,7 @@ import AfterSign from '../build/afterSign'
 const conf: Configuration = {
   productName: 'PhoeniXServ',
   executableName: 'PhoeniXServ',
-  buildVersion: '1.1.0',
+  buildVersion: '1.3.6',
   electronVersion: '39.8.10',
   appId: 'com.phoenixserv.app',
   asar: true,

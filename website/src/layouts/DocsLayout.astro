@@ -1,6 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro'
-import { DOCS_NAV, withBase } from '../consts'
+import { DOCS_NAV, SITE, withBase } from '../consts'
 
 interface Props {
   title: string
@@ -60,7 +60,7 @@ const crumbs = [
       </nav>
 
       <h1>{title}</h1>
-      <p class="docs-meta">Updated {updated} · PhoeniXServ 1.1.0</p>
+      <p class="docs-meta">Updated {updated} · PhoeniXServ {SITE.version}</p>
 
       <div class="prose">
         <slot />

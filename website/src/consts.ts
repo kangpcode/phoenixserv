@@ -9,7 +9,7 @@ export const SITE = {
   repo: 'https://github.com/kangpcode/PhoeniXServ',
   upstream: 'https://github.com/xpf0000/FlyEnv',
   upstreamSite: 'https://flyenv.com',
-  version: '1.1.0',
+  version: '1.3.6',
   license: 'BSD-3-Clause',
   ogImage: '/og.png',
   themeColor: '#0a0f1c'
