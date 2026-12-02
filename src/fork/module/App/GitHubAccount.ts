@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { machineId } from '@shared/machineId'
 import { getAxiosProxy } from '../../util/Axios'
+import { buildInternalApiHeaders, buildInternalApiUrl } from '@shared/InternalApi'
 
 type RequestFn = (config: Record<string, any>) => Promise<{ data?: any }>
 
@@ -36,10 +37,11 @@ export class GitHubAccountService {
     return this.uuidPromise
   }
 
-  private async post(url: string, data: Record<string, any>) {
+  private async post(path: string, data: Record<string, any>) {
     return this.deps.request({
-      url,
+      url: buildInternalApiUrl(path),
       method: 'post',
+      headers: buildInternalApiHeaders(),
       data,
       proxy: this.deps.getProxy(),
       timeout: 30000
@@ -49,7 +51,7 @@ export class GitHubAccountService {
   async fetchUser(userUuid: string): Promise<Record<string, any>> {
     if (!userUuid) return {}
     const uuid = await this.getMachineId()
-    const response = await this.post('https://api.one-env.com/api/app/user_github_auth', {
+    const response = await this.post('/api/app/user_github_auth', {
       user_uuid: userUuid,
       uuid
     })
@@ -59,7 +61,7 @@ export class GitHubAccountService {
   async fetchLicenses(userUuid: string): Promise<any[]> {
     if (!userUuid) return []
     const uuid = await this.getMachineId()
-    const response = await this.post('https://api.one-env.com/api/app/user_github_license', {
+    const response = await this.post('/api/app/user_github_license', {
       user_uuid: userUuid,
       uuid
     })
@@ -73,7 +75,7 @@ export class GitHubAccountService {
     license: string
   ): Promise<any[]> {
     if (!userUuid) throw new Error(await this.deps.failureMessage())
-    const response = await this.post(`https://api.one-env.com/api/app/${endpoint}`, {
+    const response = await this.post(`/api/app/${endpoint}`, {
       user_uuid: userUuid,
       uuid,
       license

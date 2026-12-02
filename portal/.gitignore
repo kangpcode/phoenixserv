@@ -1,0 +1,5 @@
+.data/
+.wrangler/
+.vercel/
+.env
+node_modules/

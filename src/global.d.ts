@@ -50,6 +50,8 @@ export interface ServerType {
   WindowsHostsFile?: string
   Licenses?: string
   UserUUID?: string
+  ApiUrl?: string
+  ApiKey?: string
   LangCustomer?: any
   isMacOS?: boolean
   isLinux?: boolean

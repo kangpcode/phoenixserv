@@ -18,23 +18,55 @@
               <strong>kangpcode</strong>.
             </div>
             <div>
-              Original FlyEnv — Copyright © 2023 徐鹏飞 (Pengfei Xu). Distributed under the
-              BSD 3-Clause License; the upstream notice and disclaimer are retained in full.
+              Original FlyEnv — Copyright © 2023 徐鹏飞 (Pengfei Xu). Distributed under the BSD
+              3-Clause License; the upstream notice and disclaimer are retained in full.
             </div>
             <div class="mt-2 opacity-70">
-              This program is free software: you may use, modify and redistribute it as long
-              as the copyright notice, the list of conditions and the disclaimer are kept.
-              "FlyEnv" and "PhoeniXServ" are the names of their respective projects and are
-              not covered by the source license.
+              This program is free software: you may use, modify and redistribute it as long as the
+              copyright notice, the list of conditions and the disclaimer are kept. "FlyEnv" and
+              "PhoeniXServ" are the names of their respective projects and are not covered by the
+              source license.
             </div>
           </div>
         </el-card>
         <el-alert
           type="info"
           :closable="false"
-          title="PhoeniXServ memakai layanan lisensi upstream FlyEnv"
-          description="Aktivasi, pembelian, dan pengikatan perangkat diproses oleh layanan FlyEnv (api.one-env.com). PhoeniXServ tidak menerbitkan kode lisensi sendiri, sehingga lisensi FlyEnv yang sah tetap berlaku di sini."
+          title="PhoeniXServ terhubung ke Internal API &amp; Portal Website sendiri"
+          description="Katalog versi software (Caddy, Apache, PHP, dll), prompt AI, telemetri, dan aktivasi perangkat dikelola terpusat melalui server website internal PhoeniXServ menggunakan API Key."
         />
+        <el-card>
+          <template #header>
+            <div class="w-full flex items-center justify-between">
+              <span>Internal API &amp; Website Dashboard</span>
+              <el-button link type="primary" @click="openDashboard">Buka Dashboard Login</el-button>
+            </div>
+          </template>
+          <el-form label-width="140px" label-position="left" @submit.prevent>
+            <el-form-item label="Portal API URL">
+              <el-input
+                v-model.trim="apiUrl"
+                placeholder="https://api.phoenixserv.dev (atau http://localhost:8787)"
+                clearable
+              />
+            </el-form-item>
+            <el-form-item label="Internal API Key">
+              <el-input
+                v-model.trim="apiKey"
+                type="password"
+                show-password
+                placeholder="phx_..."
+                clearable
+              />
+            </el-form-item>
+            <el-form-item>
+              <div class="flex items-center gap-2">
+                <el-button type="primary" @click="saveApiConfig">Simpan</el-button>
+                <el-button :loading="testingApi" @click="testApiConfig">Test Koneksi</el-button>
+              </div>
+            </el-form-item>
+          </el-form>
+        </el-card>
         <el-card>
           <template #header>
             <span>{{ I18nT('licenses.currentLicenseState') }}</span>
@@ -250,22 +282,63 @@
   </div>
 </template>
 <script lang="ts" setup>
+  import { computed, ref } from 'vue'
   import { SetupStore } from '@/components/Setup/store'
+  import { AppStore } from '@/store/app'
   import { I18nT } from '@lang/index'
   import { shell } from '@/util/NodeFn'
+  import IPC from '@/util/IPC'
+  import { MessageError, MessageSuccess } from '@/util/Element'
+  import { resolveInternalApiUrl } from '@shared/InternalApi'
 
-  const store = SetupStore()
+  const store = computed(() => SetupStore())
+  const appStore = AppStore()
+
+  const apiUrl = ref(appStore.config.setup.apiUrl ?? '')
+  const apiKey = ref(appStore.config.setup.apiKey ?? '')
+  const testingApi = ref(false)
+
+  const saveApiConfig = async () => {
+    appStore.config.setup.apiUrl = apiUrl.value.trim()
+    appStore.config.setup.apiKey = apiKey.value.trim()
+    await appStore.saveConfig()
+    MessageSuccess(I18nT('base.success'))
+  }
+
+  const testApiConfig = () => {
+    if (testingApi.value) return
+    testingApi.value = true
+    IPC.send('app-fork:app', 'testApiConnection', apiUrl.value.trim(), apiKey.value.trim()).then(
+      (key: string, res?: any) => {
+        IPC.off(key)
+        testingApi.value = false
+        if (res?.code === 0) {
+          const info = res?.data ?? {}
+          MessageSuccess(
+            `Terhubung ke ${info.siteName || 'PhoeniXServ Portal'} (${info.modules ?? 0} module, ${info.versions ?? 0} versi)`
+          )
+        } else {
+          MessageError(res?.msg || I18nT('base.fail'))
+        }
+      }
+    )
+  }
+
+  const openDashboard = () => {
+    const base = resolveInternalApiUrl(apiUrl.value.trim())
+    shell.openExternal(`${base}/login`)
+  }
 
   const toUrl = (url: string) => {
     shell.openExternal(url)
   }
   const openDoc = (doc: 'LICENSE' | 'NOTICE') => {
-    shell.openExternal(`https://github.com/kangpcode/phoenixserv/blob/main/${doc}`)
+    shell.openExternal(`https://github.com/kangpcode/phoenixserv/blob/phoenixserv/${doc}`)
   }
   const doRequest = () => {
-    store.postRequest()
+    store.value.postRequest()
   }
   const doRefresh = () => {
-    store.refreshState()
+    store.value.refreshState()
   }
 </script>

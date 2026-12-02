@@ -86,6 +86,8 @@ interface ConfigOptions {
       proxy: string
     }
     autoCheck: boolean
+    apiUrl?: string
+    apiKey?: string
     windowsElevationMethod: WindowsElevationMethod
     // 可缺省的显式选择标记；旧默认 helper 不等于用户已经同意使用常驻程序。
     windowsElevationChoiceVersion?: number
@@ -196,6 +198,8 @@ export default class ConfigManager {
             proxy: ''
           },
           autoCheck: true,
+          apiUrl: '',
+          apiKey: '',
           windowsElevationMethod: DEFAULT_WINDOWS_ELEVATION_METHOD,
           editorConfig: {
             theme: 'vs-dark',

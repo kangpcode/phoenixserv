@@ -31,6 +31,7 @@ import { pcReportLinux } from './Linux'
 import { pcReportWindows } from './Windows'
 import process from 'node:process'
 import { withBinVersionCache } from '../../util/BinVersionCache'
+import { buildInternalApiHeaders, buildInternalApiUrl } from '@shared/InternalApi'
 
 const archiveSuffixes = ['.tar.zst', '.tar.gz', '.tar.xz', '.tar.bz2', '.tgz', '.tbz2', '.zip']
 
@@ -329,8 +330,9 @@ class Ollama extends Base {
       let list: any = []
       try {
         const res = await axios({
-          url: 'https://api.one-env.com/api/version/fetch',
+          url: buildInternalApiUrl('/api/version/fetch'),
           method: 'post',
+          headers: buildInternalApiHeaders(),
           data: {
             app: 'ollama_models',
             os: 'mac',

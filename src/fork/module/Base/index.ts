@@ -33,6 +33,7 @@ import { isLinux, isMacOS, isWindows } from '@shared/utils'
 import { unpack } from '../../util/Zip'
 import { StopProcessListFetch } from '@shared/StopProcessList'
 import { getAxiosProxy } from '../../util/Axios'
+import { buildInternalApiHeaders, buildInternalApiUrl } from '@shared/InternalApi'
 import Helper from '../../Helper'
 import {
   cleanupStoppedServicePidFiles,
@@ -736,8 +737,9 @@ export class Base {
         }
       }
       const res = await axios({
-        url: 'https://api.one-env.com/api/version/fetch',
+        url: buildInternalApiUrl('/api/version/fetch'),
         method: 'post',
+        headers: buildInternalApiHeaders(),
         data,
         timeout: 30000,
         withCredentials: false,

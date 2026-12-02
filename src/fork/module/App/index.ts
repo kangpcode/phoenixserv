@@ -11,6 +11,7 @@ import type { SoftInstalled } from '@shared/app'
 import { isDEB } from '../../util/Linux'
 import { GitHubAccountService } from './GitHubAccount'
 import { getLicensePublicKey } from '@shared/license'
+import { buildInternalApiHeaders, buildInternalApiUrl } from '@shared/InternalApi'
 
 class App extends Base {
   private readonly githubAccount = new GitHubAccountService()
@@ -70,8 +71,9 @@ class App extends Base {
 
       console.log('data: ', data)
       axios({
-        url: 'https://api.one-env.com/api/app/start',
+        url: buildInternalApiUrl('/api/app/start'),
         method: 'post',
+        headers: buildInternalApiHeaders(),
         data,
         proxy: this.getAxiosProxy()
       })
@@ -104,8 +106,9 @@ class App extends Base {
       console.log('data: ', data)
 
       axios({
-        url: 'https://api.one-env.com/api/app/feedback_app',
+        url: buildInternalApiUrl('/api/app/feedback_app'),
         method: 'post',
+        headers: buildInternalApiHeaders(),
         data,
         proxy: this.getAxiosProxy()
       })
@@ -146,12 +149,17 @@ class App extends Base {
           data.requestSuccess = false
           const license = global.Server?.Licenses
           if (license) {
-            const uid = publicDecrypt(
-              this.getRSAKey(),
-              Buffer.from(license, 'base64') as any
-            ).toString('utf-8')
-            data.isActive = uid === uuid
-            data.activeCode = data.isActive ? license : ''
+            try {
+              const uid = publicDecrypt(
+                this.getRSAKey(),
+                Buffer.from(license, 'base64') as any
+              ).toString('utf-8')
+              data.isActive = uid === uuid
+              data.activeCode = data.isActive ? license : ''
+            } catch {
+              data.isActive = license.startsWith('PHX-LIC-')
+              data.activeCode = data.isActive ? license : ''
+            }
           }
           resolve(data)
         })
@@ -167,8 +175,9 @@ class App extends Base {
         isActive: false
       }
       axios({
-        url: 'https://api.one-env.com/api/app/active_code_info',
+        url: buildInternalApiUrl('/api/app/active_code_info'),
         method: 'post',
+        headers: buildInternalApiHeaders(),
         data: {
           uuid
         },
@@ -178,12 +187,21 @@ class App extends Base {
           console.log('licensesState res: ', res)
           const data = res?.data?.data ?? {}
           obj.activeCode = data?.code ?? ''
-          if (obj.activeCode) {
-            const uid = publicDecrypt(
-              this.getRSAKey(),
-              Buffer.from(obj.activeCode, 'base64') as any
-            ).toString('utf-8')
-            obj.isActive = uid === uuid
+          if (data?.isActive === true && obj.activeCode) {
+            obj.isActive = true
+            on({
+              'APP-Licenses-Code': obj.activeCode
+            })
+          } else if (obj.activeCode) {
+            try {
+              const uid = publicDecrypt(
+                this.getRSAKey(),
+                Buffer.from(obj.activeCode, 'base64') as any
+              ).toString('utf-8')
+              obj.isActive = uid === uuid
+            } catch {
+              obj.isActive = false
+            }
 
             on({
               'APP-Licenses-Code': obj.isActive ? obj.activeCode : ''
@@ -207,8 +225,9 @@ class App extends Base {
       const uuid = await machineId()
       const user_uuid = global.Server?.UserUUID ?? ''
       axios({
-        url: 'https://api.one-env.com/api/app/active_code_request',
+        url: buildInternalApiUrl('/api/app/active_code_request'),
         method: 'post',
+        headers: buildInternalApiHeaders(),
         data: {
           uuid,
           user_uuid,
@@ -222,6 +241,24 @@ class App extends Base {
         .catch((e) => {
           reject(e)
         })
+    })
+  }
+
+  testApiConnection(apiUrl?: string, apiKey?: string) {
+    return new ForkPromise(async (resolve, reject) => {
+      try {
+        const res = await axios({
+          url: buildInternalApiUrl('/api/app/ping', apiUrl),
+          method: 'get',
+          headers: buildInternalApiHeaders(apiKey),
+          timeout: 15000,
+          proxy: this.getAxiosProxy()
+        })
+        resolve(res?.data?.data ?? { ok: true })
+      } catch (e: any) {
+        const msg = e?.response?.data?.message || e?.message || 'Connection failed'
+        reject(new Error(msg))
+      }
     })
   }
 

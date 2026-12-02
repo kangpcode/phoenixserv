@@ -160,8 +160,21 @@ src/helper-go/      privileged helper written in Go
 src/lang/           translations (branding rebranded in values only)
 build/icons/        application icons (16–1024 px, @2x variants, multi-size .ico)
 scripts/install.sh  install / uninstall / purge helper for deb-based systems
+portal/             Cloudflare Workers / Vercel Serverless API + login dashboard
 website/            Astro landing page, docs and SEO feeds (GitHub Pages)
 docs/screenshots/   screenshots used by this README
+```
+
+## Internal API Portal & Dashboard (`portal/`)
+
+PhoeniXServ replaces `api.one-env.com` with a self-hosted API and login-gated admin dashboard in `portal/` (deployable to Cloudflare Workers or Vercel Serverless, or locally via Node.js):
+
+- **Login-protected Dashboard** (`/login` → `/dashboard`) for managing internal API keys, software version catalogs (Caddy, Apache, PHP, Nginx, MySQL, PostgreSQL, Redis, Ollama, etc.), AI languages/prompts, device licenses, activation requests, and telemetry.
+- **Desktop Configuration**: set `PHOENIXSERV_API_URL` and `PHOENIXSERV_API_KEY` as environment variables or configure them inside **Settings → License**.
+
+```bash
+cd portal
+ADMIN_PASSWORD=your-password BOOTSTRAP_API_KEY=phx_dev_key npm run dev
 ```
 
 ## Differences from upstream FlyEnv

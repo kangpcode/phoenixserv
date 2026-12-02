@@ -4,6 +4,7 @@ import type { SoftInstalled } from '@shared/app'
 import axios from 'axios'
 import http from 'http'
 import https from 'https'
+import { buildInternalApiHeaders, buildInternalApiUrl } from '@shared/InternalApi'
 
 class Ai extends Base {
   constructor() {
@@ -16,8 +17,9 @@ class Ai extends Base {
       let list: any = []
       try {
         const res = await axios({
-          url: 'https://api.one-env.com/api/ai/lang_list_all',
+          url: buildInternalApiUrl('/api/ai/lang_list_all'),
           method: 'post',
+          headers: buildInternalApiHeaders(),
           timeout: 30000,
           withCredentials: false,
           httpAgent: new http.Agent({ keepAlive: false }),
@@ -37,8 +39,9 @@ class Ai extends Base {
       let list: any = []
       try {
         const res = await axios({
-          url: 'https://api.one-env.com/api/ai/prompt_list_all',
+          url: buildInternalApiUrl('/api/ai/prompt_list_all'),
           method: 'post',
+          headers: buildInternalApiHeaders(),
           timeout: 30000,
           withCredentials: false,
           httpAgent: new http.Agent({ keepAlive: false }),

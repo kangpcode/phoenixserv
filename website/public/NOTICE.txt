@@ -50,9 +50,9 @@ Trademarks and services:
   * "FlyEnv" and the FlyEnv logo belong to the upstream project and its author;
     "PhoeniXServ" and its logo belong to kangpcode. Neither name is granted under
     the source license (BSD 3-Clause, clause 3).
-  * License activation, purchase, device binding and the activation API
-    (api.one-env.com) are upstream FlyEnv services. This fork does not host,
-    modify or reimplement them, and does not issue license codes.
+  * PhoeniXServ uses its own internal API & admin portal (portal/) with
+    API-key authentication and a login-protected dashboard for software
+    version catalogs, AI prompts, telemetry and internal device licenses.
 
 Support and reporting:
 

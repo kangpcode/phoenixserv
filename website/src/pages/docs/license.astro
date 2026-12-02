@@ -34,16 +34,18 @@ import { SITE, withBase } from '../../consts'
     <a href={withBase('/NOTICE.txt')}>NOTICE.txt</a>
   </p>
 
-  <h2>Activation and license codes</h2>
+  <h2>Activation, API keys and central portal</h2>
   <p>
-    PhoeniXServ does not issue, sell or validate license codes. Activation, purchase and device
-    binding — if you choose to use them — are handled by the upstream FlyEnv service
-    (<code>api.one-env.com</code>). This fork does not modify, reimplement or bypass that
-    mechanism.
+    PhoeniXServ routes software version catalogs, AI prompts, telemetry and device license
+    verification through its own internal portal (<code>portal/</code>), protected by API keys
+    and a login-gated admin dashboard. You can configure the Portal API URL and API key in
+    <strong>Settings → License</strong> or via <code>PHOENIXSERV_API_URL</code> and
+    <code>PHOENIXSERV_API_KEY</code>.
   </p>
   <p>
-    Consequently, the License page in the app shows two things in order: the project license for
-    this build, and the activation state reported by the upstream service.
+    Existing upstream FlyEnv RSA activation codes remain compatible via local signature checks,
+    while internal device activations can be issued and approved directly from the PhoeniXServ
+    portal dashboard.
   </p>
 
   <h2>Trademarks</h2>

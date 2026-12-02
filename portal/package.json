@@ -1,0 +1,12 @@
+{
+  "name": "phoenixserv-portal",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npx tsx src/node.ts",
+    "dev:worker": "npx wrangler dev",
+    "deploy:worker": "npx wrangler deploy",
+    "deploy:vercel": "npx vercel --prod"
+  }
+}

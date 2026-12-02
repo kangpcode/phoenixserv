@@ -139,6 +139,8 @@ export default class ServerManager {
     global.Server.ForceStart = this.configManager.getConfig('setup.forceStart')
     global.Server.Licenses = this.configManager.getConfig('setup.license')
     global.Server.UserUUID = this.configManager.getConfig('setup.user_uuid')
+    global.Server.ApiUrl = this.configManager.getConfig('setup.apiUrl') ?? ''
+    global.Server.ApiKey = this.configManager.getConfig('setup.apiKey') ?? ''
     global.Server.WindowsElevationMethod = resolveWindowsElevationMethod(
       this.configManager.getConfig('setup.windowsElevationMethod')
     )

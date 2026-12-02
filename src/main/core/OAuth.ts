@@ -5,6 +5,7 @@ import { getAxiosProxy } from '../../fork/util/Axios'
 import http from 'http'
 import url from 'url'
 import { I18nT } from '@lang/runtime'
+import { buildInternalApiHeaders, buildInternalApiUrl } from '@shared/InternalApi'
 
 // 添加常量定义
 const GITHUB_AUTH_URL = 'https://github.com/login/oauth/authorize'
@@ -38,8 +39,9 @@ class OAuth {
       console.log('发送登录请求到服务端:', data)
 
       const res = await axios({
-        url: 'https://api.one-env.com/api/app/user_github_auth_by_code',
+        url: buildInternalApiUrl('/api/app/user_github_auth_by_code'),
         method: 'post',
+        headers: buildInternalApiHeaders(),
         data,
         proxy: getAxiosProxy(),
         timeout: 30000 // 30秒超时
