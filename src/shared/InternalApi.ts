@@ -75,3 +75,35 @@ export function buildInternalApiHeaders(overrideKey?: string): Record<string, st
     Authorization: `Bearer ${apiKey}`
   }
 }
+
+export function formatInternalApiError(error: any): Error {
+  const status = Number(error?.response?.status || 0)
+  const serverMsg =
+    typeof error?.response?.data?.message === 'string' ? error.response.data.message.trim() : ''
+
+  if (status === 401) {
+    const detail = serverMsg ? ` (${serverMsg})` : ''
+    return new Error(
+      `Autentikasi Portal gagal (HTTP 401)${detail}. Periksa atau isi Internal API Key (phx_...) di Settings → License lalu klik Simpan.`
+    )
+  }
+
+  if (serverMsg) {
+    return new Error(serverMsg)
+  }
+
+  if (error instanceof Error) {
+    return error
+  }
+
+  return new Error(String(error || 'Request failed'))
+}
+
+export function shouldFallbackInternalApiError(error: any): boolean {
+  const status = Number(error?.response?.status || 0)
+  // Do not retry fallback endpoints for explicit 4xx client/auth errors (400/401/403/404/409/429).
+  if (status >= 400 && status < 500) {
+    return false
+  }
+  return true
+}
