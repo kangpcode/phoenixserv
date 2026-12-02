@@ -38,7 +38,7 @@
   import type { editor } from 'monaco-editor/esm/vs/editor/editor.api.js'
   import { KeyCode, KeyMod } from 'monaco-editor/esm/vs/editor/editor.api.js'
   import 'monaco-editor/esm/vs/editor/contrib/find/browser/findController.js'
-  import 'monaco-editor/esm/vs/basic-languages/ini/ini.contribution.js'
+  import 'monaco-editor/esm/vs/basic-languages/monaco.contribution.js'
   import { EditorConfigMake, EditorCreate, EditorDestroy } from '@/util/Editor'
   import IPC from '@/util/IPC'
   import { MessageError, MessageSuccess } from '@/util/Element'

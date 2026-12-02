@@ -15,6 +15,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const renderPath = path.resolve(__dirname, '../src/render/')
 const sharePath = path.resolve(__dirname, '../src/shared/')
 const langPath = path.resolve(__dirname, '../src/lang/')
+const monacoVsPath = path.resolve(__dirname, '../node_modules/monaco-editor/esm/vs') + path.sep
 
 const monacoEditorPlugin = require('vite-plugin-monaco-editor').default
 
@@ -51,11 +52,14 @@ const config: UserConfig = {
   },
   root: renderPath,
   resolve: {
-    alias: {
-      '@': renderPath,
-      '@shared': sharePath,
-      '@lang': langPath
-    }
+    alias: [
+      { find: '@', replacement: renderPath },
+      { find: '@shared', replacement: sharePath },
+      { find: '@lang', replacement: langPath },
+      // monaco-editor@0.58 restricts subpath imports via its "exports" map;
+      // resolve the legacy /esm/vs/* specifiers directly to the package files.
+      { find: /^monaco-editor\/esm\/vs\//, replacement: monacoVsPath }
+    ]
   },
   css: {
     // CSS preprocessor

@@ -26,7 +26,7 @@
   import { AsyncComponentSetup } from '@/util/AsyncComponent'
   import { I18nT } from '@lang/index'
   import 'monaco-editor/esm/vs/editor/contrib/find/browser/findController.js'
-  import 'monaco-editor/esm/vs/basic-languages/ini/ini.contribution.js'
+  import 'monaco-editor/esm/vs/basic-languages/monaco.contribution.js'
   import { FolderOpened } from '@element-plus/icons-vue'
   import { MessageError } from '@/util/Element'
   import { isAbsolute } from '@/util/path-browserify'
