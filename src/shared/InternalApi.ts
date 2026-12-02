@@ -107,3 +107,63 @@ export function shouldFallbackInternalApiError(error: any): boolean {
   }
   return true
 }
+
+export interface InternalApiRequestOptions {
+  path: string
+  method: 'get' | 'post'
+  request: (config: Record<string, any>) => Promise<any>
+  data?: any
+  apiUrl?: string
+  apiKey?: string
+  proxy?: any
+  timeout?: number
+  allowAnonymousFallback?: boolean
+}
+
+/** Execute a Portal API call across primary/fallback endpoints with optional anonymous retry on 401. */
+export async function requestInternalApi(options: InternalApiRequestOptions): Promise<any> {
+  const urls = resolveInternalApiUrls(options.apiUrl)
+  const normalizedPath = options.path.startsWith('/') ? options.path : `/${options.path}`
+  const headers = buildInternalApiHeaders(options.apiKey)
+  const hasAuthHeaders = Object.keys(headers).length > 0
+  let lastErr: any = null
+
+  for (const base of urls) {
+    const targetUrl = `${base}${normalizedPath}`
+    const baseConfig: Record<string, any> = {
+      url: targetUrl,
+      method: options.method,
+      ...(options.data !== undefined ? { data: options.data } : {}),
+      timeout: options.timeout ?? 15000,
+      ...(options.proxy !== undefined ? { proxy: options.proxy } : {})
+    }
+    try {
+      return await options.request({
+        ...baseConfig,
+        ...(hasAuthHeaders ? { headers } : {})
+      })
+    } catch (err: any) {
+      if (
+        options.allowAnonymousFallback &&
+        hasAuthHeaders &&
+        Number(err?.response?.status) === 401
+      ) {
+        try {
+          return await options.request(baseConfig)
+        } catch (retryErr: any) {
+          lastErr = retryErr
+          if (!shouldFallbackInternalApiError(retryErr)) {
+            break
+          }
+          continue
+        }
+      }
+      lastErr = err
+      if (!shouldFallbackInternalApiError(err)) {
+        break
+      }
+    }
+  }
+
+  throw formatInternalApiError(lastErr)
+}

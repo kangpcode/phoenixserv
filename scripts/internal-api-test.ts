@@ -4,12 +4,13 @@ import {
   buildInternalApiUrl,
   DEFAULT_INTERNAL_API_URL,
   formatInternalApiError,
+  requestInternalApi,
   resolveInternalApiKey,
   resolveInternalApiUrl,
   shouldFallbackInternalApiError
 } from '../src/shared/InternalApi'
 
-function main() {
+async function main() {
   delete process.env.PHOENIXSERV_API_URL
   delete process.env.PHOENIXSERV_API_KEY
   ;(globalThis as any).Server = {}
@@ -54,7 +55,31 @@ function main() {
   delete process.env.PHOENIXSERV_API_KEY
   ;(globalThis as any).Server = {}
 
+  // When allowAnonymousFallback is enabled, a 401 caused by a stale API key retries without auth headers.
+  let calls = 0
+  const retryRes = await requestInternalApi({
+    path: '/api/app/active_code_info',
+    method: 'post',
+    data: { uuid: 'dev-1' },
+    apiKey: 'phx_stale_key',
+    allowAnonymousFallback: true,
+    request: async (cfg) => {
+      calls++
+      if (cfg.headers?.['X-API-Key']) {
+        const err: any = new Error('Request failed with status code 401')
+        err.response = { status: 401, data: { message: 'Invalid key' } }
+        throw err
+      }
+      return { data: { code: 200, data: { isActive: false } } }
+    }
+  })
+  assert.equal(calls, 2)
+  assert.equal(retryRes.data.code, 200)
+
   console.log('internal-api-test: all assertions passed')
 }
 
-main()
+main().catch((err) => {
+  console.error(err)
+  process.exit(1)
+})

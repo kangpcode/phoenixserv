@@ -1,12 +1,7 @@
 import axios from 'axios'
 import { machineId } from '@shared/machineId'
 import { getAxiosProxy } from '../../util/Axios'
-import {
-  buildInternalApiHeaders,
-  formatInternalApiError,
-  resolveInternalApiUrls,
-  shouldFallbackInternalApiError
-} from '@shared/InternalApi'
+import { requestInternalApi } from '@shared/InternalApi'
 
 type RequestFn = (config: Record<string, any>) => Promise<{ data?: any }>
 
@@ -42,31 +37,16 @@ export class GitHubAccountService {
     return this.uuidPromise
   }
 
-  private async post(path: string, data: Record<string, any>) {
-    const normalizedPath = path.startsWith('/') ? path : `/${path}`
-    const headers = buildInternalApiHeaders()
-    const proxy = this.deps.getProxy()
-    let lastErr: any = null
-
-    for (const base of resolveInternalApiUrls()) {
-      try {
-        return await this.deps.request({
-          url: `${base}${normalizedPath}`,
-          method: 'post',
-          headers,
-          data,
-          proxy,
-          timeout: 30000
-        })
-      } catch (err: any) {
-        lastErr = err
-        if (!shouldFallbackInternalApiError(err)) {
-          break
-        }
-      }
-    }
-
-    throw formatInternalApiError(lastErr)
+  private post(path: string, data: Record<string, any>) {
+    return requestInternalApi({
+      path,
+      method: 'post',
+      data,
+      request: this.deps.request,
+      proxy: this.deps.getProxy(),
+      timeout: 30000,
+      allowAnonymousFallback: true
+    })
   }
 
   async fetchUser(userUuid: string): Promise<Record<string, any>> {

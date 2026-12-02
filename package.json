@@ -1,6 +1,7 @@
 {
   "name": "PhoenixServ",
   "version": "2.3.5",
+  "desktopName": "phoenixserv.desktop",
   "description": "PhoeniXServ - All-In-One Full-Stack Environment Management Tool, powered from Indonesia by kangpcode",
   "author": {
     "name": "kangpcode"

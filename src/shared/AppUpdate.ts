@@ -25,9 +25,43 @@ export interface AppUpdateInfo {
 
 export const PHOENIXSERV_RELEASES_PAGE = 'https://github.com/kangpcode/phoenixserv/releases'
 export const PHOENIXSERV_CHANGELOG_URL = 'https://kangpcode.github.io/phoenixserv/changelog/'
+export const CLOUD_DEFAULT_DIR = '/opt/phxserv-cloud'
+export const CLOUD_CHANGELOG_URL = 'https://kangpcode.github.io/phoenixserv/changelog/#cloud'
+export const CLOUD_INSTALL_CMD =
+  'curl -fsSL https://raw.githubusercontent.com/kangpcode/phxserv-cloud/main/scripts/install.sh | bash'
+export const CLOUD_UPDATE_CMD =
+  'curl -fsSL https://raw.githubusercontent.com/kangpcode/phxserv-cloud/main/scripts/update.sh | bash'
+
+export interface CloudUpdateCandidate {
+  version: string
+  url?: string
+  releaseUrl?: string
+  changelogUrl?: string
+  notes?: string
+  source: 'portal' | 'github' | 'feed'
+}
+
+export interface CloudUpdateInfo {
+  current: string
+  online: string
+  check: number
+  installed: boolean
+  dir: string
+  url: string
+  releaseUrl: string
+  changelogUrl: string
+  installCmd: string
+  updateCmd: string
+  notes: string
+  source: 'portal' | 'github' | 'feed' | 'none'
+}
 
 export function normalizeVersionTag(raw?: string): string {
-  return (raw || '').trim().replace(/^v/i, '')
+  return (raw || '')
+    .trim()
+    .replace(/^phxserv-cloud-v/i, '')
+    .replace(/^cloud-v/i, '')
+    .replace(/^v/i, '')
 }
 
 export function buildPlatformAssetName(
@@ -148,6 +182,93 @@ export function selectBestUpdateCandidate(
     url: best.url || buildGitHubAssetDownloadUrl(bestVersion, defaultAsset),
     releaseUrl: best.releaseUrl || `${PHOENIXSERV_RELEASES_PAGE}/tag/v${bestVersion}`,
     changelogUrl: best.changelogUrl || PHOENIXSERV_CHANGELOG_URL,
+    notes: best.notes || '',
+    source: best.source
+  }
+}
+
+export function parseLatestCloudFromRss(xml: string): CloudUpdateCandidate | null {
+  if (!xml || typeof xml !== 'string') return null
+  const items = xml.match(/<item>[\s\S]*?<\/item>/gi) || []
+  for (const item of items) {
+    if (!/<category>cloud<\/category>/i.test(item)) continue
+    const catVer = item.match(/<category>v?(\d+\.\d+\.\d+(?:[-+][^<]+)?)<\/category>/i)?.[1]
+    const title = item.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i)?.[1]?.trim() || ''
+    const titleVer = title.match(/(\d+\.\d+\.\d+)/)?.[1]
+    const version = normalizeVersionTag(catVer || titleVer)
+    if (!version) continue
+    const desc =
+      item.match(/<description>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/description>/i)?.[1]?.trim() ||
+      ''
+    const link = item.match(/<link>([\s\S]*?)<\/link>/i)?.[1]?.trim() || CLOUD_CHANGELOG_URL
+    return {
+      version,
+      changelogUrl: link,
+      releaseUrl: PHOENIXSERV_RELEASES_PAGE,
+      notes: desc || title,
+      source: 'feed'
+    }
+  }
+  return null
+}
+
+export function selectBestCloudUpdateCandidate(
+  currentVersion: string,
+  candidates: CloudUpdateCandidate[],
+  installed = false,
+  dir = CLOUD_DEFAULT_DIR
+): CloudUpdateInfo {
+  const cleanCurrent = normalizeVersionTag(currentVersion) || '1.1.2'
+  const valid = candidates.filter((c) => {
+    const clean = normalizeVersionTag(c.version)
+    if (!clean) return false
+    try {
+      compareVersions(clean, cleanCurrent)
+      return true
+    } catch {
+      return false
+    }
+  })
+
+  if (valid.length === 0) {
+    return {
+      current: cleanCurrent,
+      online: cleanCurrent,
+      check: 0,
+      installed,
+      dir,
+      url: CLOUD_CHANGELOG_URL,
+      releaseUrl: PHOENIXSERV_RELEASES_PAGE,
+      changelogUrl: CLOUD_CHANGELOG_URL,
+      installCmd: CLOUD_INSTALL_CMD,
+      updateCmd: CLOUD_UPDATE_CMD,
+      notes: '',
+      source: 'none'
+    }
+  }
+
+  const rank = (s: CloudUpdateCandidate['source']) => (s === 'portal' ? 0 : s === 'github' ? 1 : 2)
+  valid.sort((a, b) => {
+    const cmp = safeCompareVersions(b.version, a.version)
+    if (cmp !== 0) return cmp
+    return rank(a.source) - rank(b.source)
+  })
+
+  const best = valid[0]
+  const bestVersion = normalizeVersionTag(best.version)
+  const check = safeCompareVersions(bestVersion, cleanCurrent)
+
+  return {
+    current: cleanCurrent,
+    online: bestVersion,
+    check,
+    installed,
+    dir,
+    url: best.url || best.releaseUrl || CLOUD_CHANGELOG_URL,
+    releaseUrl: best.releaseUrl || `${PHOENIXSERV_RELEASES_PAGE}/tag/phxserv-cloud-v${bestVersion}`,
+    changelogUrl: best.changelogUrl || CLOUD_CHANGELOG_URL,
+    installCmd: CLOUD_INSTALL_CMD,
+    updateCmd: CLOUD_UPDATE_CMD,
     notes: best.notes || '',
     source: best.source
   }

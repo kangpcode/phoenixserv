@@ -11,12 +11,7 @@ import type { SoftInstalled } from '@shared/app'
 import { isDEB } from '../../util/Linux'
 import { GitHubAccountService } from './GitHubAccount'
 import { getLicensePublicKey } from '@shared/license'
-import {
-  buildInternalApiHeaders,
-  formatInternalApiError,
-  resolveInternalApiUrls,
-  shouldFallbackInternalApiError
-} from '@shared/InternalApi'
+import { requestInternalApi, resolveInternalApiUrls } from '@shared/InternalApi'
 import {
   buildPlatformAssetName,
   pickBestGitHubAsset,
@@ -72,39 +67,20 @@ class App extends Base {
     }
   }
 
-  private async requestPortal(options: {
+  private requestPortal(options: {
     path: string
     method: 'get' | 'post'
     data?: any
     apiUrl?: string
     apiKey?: string
     timeout?: number
+    allowAnonymousFallback?: boolean
   }) {
-    const urls = resolveInternalApiUrls(options.apiUrl)
-    const normalizedPath = options.path.startsWith('/') ? options.path : `/${options.path}`
-    const headers = buildInternalApiHeaders(options.apiKey)
-    const proxy = this.getAxiosProxy()
-    let lastErr: any = null
-
-    for (const base of urls) {
-      try {
-        return await axios({
-          url: `${base}${normalizedPath}`,
-          method: options.method,
-          headers,
-          ...(options.data !== undefined ? { data: options.data } : {}),
-          timeout: options.timeout ?? 15000,
-          proxy
-        })
-      } catch (err: any) {
-        lastErr = err
-        if (!shouldFallbackInternalApiError(err)) {
-          break
-        }
-      }
-    }
-
-    throw formatInternalApiError(lastErr)
+    return requestInternalApi({
+      ...options,
+      request: (config) => axios(config),
+      proxy: this.getAxiosProxy()
+    })
   }
 
   start(version: string) {
@@ -230,7 +206,8 @@ class App extends Base {
         method: 'post',
         data: { uuid },
         apiUrl,
-        apiKey
+        apiKey,
+        allowAnonymousFallback: true
       })
         .then((res) => {
           console.log('licensesState res: ', res)
@@ -273,7 +250,8 @@ class App extends Base {
           message
         },
         apiUrl,
-        apiKey
+        apiKey,
+        allowAnonymousFallback: true
       })
         .then(() => {
           resolve(true)
@@ -310,7 +288,8 @@ class App extends Base {
           license: cleanCode
         },
         apiUrl,
-        apiKey
+        apiKey,
+        allowAnonymousFallback: true
       })
         .then((res) => {
           const data = res?.data?.data ?? {}

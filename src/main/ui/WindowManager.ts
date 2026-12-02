@@ -12,6 +12,7 @@ import TrayManager from './TrayManager'
 import logger from '../core/Logger'
 import { createScaledPageOptions } from './PageOptions'
 import WindowPresentation from './WindowPresentation'
+import { loadStaticNativeImage } from '../utils/StaticAsset'
 
 const defaultBrowserOptions: BrowserWindowConstructorOptions = {
   titleBarStyle: 'hiddenInset',
@@ -136,7 +137,7 @@ export default class WindowManager extends EventEmitter {
     window = new BrowserWindow({
       ...defaultBrowserOptions,
       ...pageOptions.attrs,
-      icon: nativeImage.createFromPath(join(global.__static, '512x512.png'))
+      icon: loadStaticNativeImage('512x512.png', '256x256.png', '32x32.png')
     })
     window.webContents.on('before-input-event', (event, input) => {
       if ((input.control || input.meta) && input.key.toLowerCase() === 'r') {

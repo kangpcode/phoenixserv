@@ -22,6 +22,9 @@ if (is.production() && !isLinux()) {
 }
 
 global.__static = getElectronResourcePath('static').replace(/\\/g, '\\\\')
+if (isLinux()) {
+  ;(app as any).setDesktopName?.('phoenixserv.desktop')
+}
 global.launcher = new Launcher()
 
 export default () => {}

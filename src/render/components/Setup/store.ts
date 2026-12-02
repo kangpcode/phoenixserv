@@ -141,7 +141,12 @@ export const SetupStore = defineStore('setup', {
         store.config.setup.license = this.activeCode
         store.saveConfig().then().catch()
         this.fetching = false
-        this.githubLicenseFetch()
+        if (this.isActive) {
+          ElMessage.success(I18nT('licenses.licenseActivated'))
+        } else {
+          ElMessage.success(I18nT('base.success'))
+        }
+        this.githubLicenseFetch(true)
       })
     },
     postRequest(apiUrl?: string, apiKey?: string) {
@@ -252,7 +257,7 @@ export const SetupStore = defineStore('setup', {
         localForage.removeItem('phoenixserv-user-github').catch()
       })
     },
-    githubLicenseFetch() {
+    githubLicenseFetch(silent = false) {
       if (this.githubAuthing || !this.githubUser?.uuid) {
         return
       }
@@ -263,7 +268,7 @@ export const SetupStore = defineStore('setup', {
         if (res?.code === 0) {
           this.githubLicense = reactive(res?.data ?? [])
           this.githubInfoSave()
-        } else if (res?.code === 1) {
+        } else if (res?.code === 1 && !silent) {
           MessageError(res?.msg ?? I18nT('base.fail'))
         }
       })

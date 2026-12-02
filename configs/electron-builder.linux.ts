@@ -84,6 +84,7 @@ const conf: Configuration = {
     maintainer: 'kangpcode <kangpcode@users.noreply.github.com>',
     vendor: 'kangpcode',
     icon: 'build/icons',
+    syncDesktopName: true,
     asarUnpack: ['**/*.node', '**/node_modules/sharp/**/*', '**/node_modules/@img/**/*'],
     category: 'Development',
     desktop: {

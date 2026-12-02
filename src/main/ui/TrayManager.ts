@@ -7,6 +7,7 @@ import { isWindows } from '@shared/utils'
 import type { TrayPopupSide, TrayState } from '@shared/Tray'
 import { I18nT } from '@lang/runtime'
 import logger from '../core/Logger'
+import { loadStaticNativeImage } from '../utils/StaticAsset'
 import MenuItemConstructorOptions = Electron.MenuItemConstructorOptions
 
 interface TrayPopupPlacement {
@@ -44,15 +45,18 @@ export default class TrayManager extends EventEmitter {
   constructor() {
     super()
     this.active = false
-    this.normalIcon = nativeImage.createFromPath(join(global.__static, '32x32.png'))
-    this.activeIcon = nativeImage.createFromPath(join(global.__static, '32x32_active.png'))
+    this.normalIcon = loadStaticNativeImage('32x32.png', '32x32@2x.png', '512x512.png')
+    this.activeIcon = loadStaticNativeImage(
+      '32x32_active.png',
+      '32x32_active@2x.png',
+      '32x32.png',
+      '512x512.png'
+    )
     const size = isWindows() ? 9 : 10
-    this.stopIcon = nativeImage
-      .createFromPath(join(__static, 'stop.png'))
-      .resize({ width: size, height: size })
-    this.runIcon = nativeImage
-      .createFromPath(join(__static, 'run.png'))
-      .resize({ width: size, height: size })
+    const rawStop = loadStaticNativeImage('stop.png')
+    this.stopIcon = rawStop.isEmpty() ? rawStop : rawStop.resize({ width: size, height: size })
+    const rawRun = loadStaticNativeImage('run.png')
+    this.runIcon = rawRun.isEmpty() ? rawRun : rawRun.resize({ width: size, height: size })
     this.tray = new Tray(this.normalIcon)
     this.tray.setToolTip('PhoeniXServ')
     this.onBlur = this.onBlur.bind(this)
