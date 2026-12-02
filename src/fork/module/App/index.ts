@@ -25,8 +25,10 @@ import {
   buildPlatformAssetName,
   CLOUD_DEFAULT_DIR,
   normalizeVersionTag,
+  parseLatestAppFromRss,
   parseLatestCloudFromRss,
   pickBestGitHubAsset,
+  pickLatestGitHubAppRelease,
   selectBestCloudUpdateCandidate,
   selectBestUpdateCandidate,
   type AppPlatformArch,
@@ -68,6 +70,22 @@ class App extends Base {
 
   private getRSAKey() {
     return getLicensePublicKey()
+  }
+
+  private getInstalledAppVersion(): string {
+    const fromGlobal = normalizeVersionTag(global.Server?.APPVersion)
+    if (fromGlobal) return fromGlobal
+    for (const base of [global.Server?.AppDir, process.cwd()]) {
+      if (!base) continue
+      const pkgPath = join(base, 'package.json')
+      try {
+        if (!existsSync(pkgPath)) continue
+        const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'))
+        const ver = normalizeVersionTag(pkg?.version)
+        if (ver) return ver
+      } catch {}
+    }
+    return '0.0.0'
   }
 
   private verifyOfflineLicense(license: string, uuid: string): boolean {
@@ -178,7 +196,8 @@ class App extends Base {
         requestSuccess: false,
         uuid,
         activeCode: '',
-        isActive: false
+        isActive: false,
+        plan: 'community'
       }
 
       this.licensesState()
@@ -213,7 +232,8 @@ class App extends Base {
       const obj = {
         uuid,
         activeCode: '',
-        isActive: false
+        isActive: false,
+        plan: 'community'
       }
       this.requestPortal({
         path: '/api/app/active_code_info',
@@ -227,6 +247,7 @@ class App extends Base {
           console.log('licensesState res: ', res)
           const data = res?.data?.data ?? {}
           obj.activeCode = data?.code ?? ''
+          obj.plan = data?.plan || 'community'
           if (data?.isActive === true && obj.activeCode) {
             obj.isActive = true
             on({
@@ -327,6 +348,61 @@ class App extends Base {
     })
   }
 
+  fetchPaymentInfo(apiUrl?: string, apiKey?: string) {
+    return new ForkPromise(async (resolve, reject) => {
+      try {
+        const res = await this.requestPortal({
+          path: '/api/app/payment_info',
+          method: 'get',
+          apiUrl,
+          apiKey,
+          timeout: 15000,
+          allowAnonymousFallback: true
+        })
+        resolve(res?.data?.data ?? { manual: true, note: '', accounts: [], plans: [] })
+      } catch (e: any) {
+        reject(e instanceof Error ? e : new Error('Failed to load payment info'))
+      }
+    })
+  }
+
+  submitPaymentRequest(
+    payload: {
+      plan: string
+      method?: string
+      account_id?: string
+      amount?: string
+      sender_name?: string
+      proof_url?: string
+      note?: string
+    },
+    apiUrl?: string,
+    apiKey?: string
+  ) {
+    return new ForkPromise(async (resolve, reject) => {
+      try {
+        const uuid = await machineId()
+        const user_uuid = global.Server?.UserUUID ?? ''
+        const res = await this.requestPortal({
+          path: '/api/app/payment_request',
+          method: 'post',
+          data: {
+            uuid,
+            user_uuid,
+            ...payload
+          },
+          apiUrl,
+          apiKey,
+          timeout: 15000,
+          allowAnonymousFallback: true
+        })
+        resolve(res?.data?.data ?? { ok: true })
+      } catch (e: any) {
+        reject(e instanceof Error ? e : new Error('Failed to submit payment request'))
+      }
+    })
+  }
+
   testApiConnection(apiUrl?: string, apiKey?: string) {
     return new ForkPromise(async (resolve, reject) => {
       try {
@@ -346,7 +422,7 @@ class App extends Base {
 
   checkAppVersionUpdate() {
     return new ForkPromise(async (resolve, reject) => {
-      const currentVersion = global.Server?.APPVersion || '2.3.5'
+      const currentVersion = this.getInstalledAppVersion()
       const rawArch = arch()
       const platformArch: AppPlatformArch =
         rawArch === 'arm64' || global.Server?.Arch === 'arm64' ? 'arm64' : 'x64'
@@ -383,18 +459,14 @@ class App extends Base {
           })
         } catch {
           const listRes = await axios({
-            url: 'https://api.github.com/repos/kangpcode/phoenixserv/releases?per_page=20',
+            url: 'https://api.github.com/repos/kangpcode/phoenixserv/releases?per_page=30',
             method: 'get',
             headers,
             timeout: 8000,
             proxy
           })
           const releases = Array.isArray(listRes.data) ? listRes.data : []
-          const appRelease = releases.find((r: any) => {
-            if (r?.draft) return false
-            const tag = String(r?.tag_name || '')
-            return /^v?\d+\.\d+\.\d+/.test(tag) && !/^phxserv-cloud-v/i.test(tag)
-          })
+          const appRelease = pickLatestGitHubAppRelease(releases)
           if (!appRelease) {
             throw new Error('No GitHub app release found')
           }
@@ -402,7 +474,22 @@ class App extends Base {
         }
       })()
 
-      const [portalRes, githubRes] = await Promise.allSettled([portalCheck, githubCheck])
+      const feedCheck = axios({
+        url: 'https://kangpcode.github.io/phoenixserv/rss.xml',
+        method: 'get',
+        headers: {
+          Accept: 'application/rss+xml, application/xml, text/xml',
+          'User-Agent': `PhoeniXServ/${currentVersion}`
+        },
+        timeout: 8000,
+        proxy
+      })
+
+      const [portalRes, githubRes, feedRes] = await Promise.allSettled([
+        portalCheck,
+        githubCheck,
+        feedCheck
+      ])
       const candidates: UpdateCandidate[] = []
 
       if (portalRes.status === 'fulfilled') {
@@ -434,13 +521,22 @@ class App extends Base {
         }
       }
 
+      if (feedRes.status === 'fulfilled') {
+        const parsed = parseLatestAppFromRss(String(feedRes.value?.data || ''))
+        if (parsed) {
+          candidates.push(parsed)
+        }
+      }
+
       if (candidates.length === 0) {
         const reason =
           portalRes.status === 'rejected'
             ? portalRes.reason
             : githubRes.status === 'rejected'
               ? githubRes.reason
-              : new Error('Unable to reach update servers')
+              : feedRes.status === 'rejected'
+                ? feedRes.reason
+                : new Error('Unable to reach update servers')
         reject(reason)
         return
       }
@@ -585,6 +681,7 @@ class App extends Base {
         local.version || normalizeVersionTag(currentCloudVersion) || '1.1.2'
       const proxy = this.getAxiosProxy()
 
+      const appVer = this.getInstalledAppVersion()
       const portalCheck = (async () => {
         try {
           return await this.requestPortal({
@@ -602,7 +699,7 @@ class App extends Base {
             path: '/api/app/check_update',
             method: 'post',
             data: {
-              currentVersion: global.Server?.APPVersion || '2.3.5',
+              currentVersion: appVer,
               currentCloudVersion: currentVersion,
               channel: 'stable'
             },
@@ -620,7 +717,7 @@ class App extends Base {
         method: 'get',
         headers: {
           Accept: 'application/vnd.github+json',
-          'User-Agent': `PhoeniXServ/${global.Server?.APPVersion || '2.3.5'}`
+          'User-Agent': `PhoeniXServ/${appVer}`
         },
         timeout: 8000,
         proxy
@@ -631,7 +728,7 @@ class App extends Base {
         method: 'get',
         headers: {
           Accept: 'application/rss+xml, application/xml, text/xml',
-          'User-Agent': `PhoeniXServ/${global.Server?.APPVersion || '2.3.5'}`
+          'User-Agent': `PhoeniXServ/${appVer}`
         },
         timeout: 8000,
         proxy
