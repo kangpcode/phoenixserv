@@ -2,8 +2,10 @@ import assert from 'node:assert/strict'
 import {
   buildGitHubAssetDownloadUrl,
   buildPlatformAssetName,
+  parseLatestAppFromRss,
   parseLatestCloudFromRss,
   pickBestGitHubAsset,
+  pickLatestGitHubAppRelease,
   selectBestCloudUpdateCandidate,
   selectBestUpdateCandidate
 } from '../src/shared/AppUpdate'
@@ -132,6 +134,40 @@ function main() {
   assert.ok(cloudUpdate.check > 0)
   assert.equal(cloudUpdate.source, 'portal')
   assert.equal(cloudUpdate.installed, true)
+
+  const pickedRelease = pickLatestGitHubAppRelease([
+    { tag_name: 'v1.3.6-retro-20260401', draft: false, prerelease: false, body: 'Retro release' },
+    { tag_name: 'phxserv-cloud-v1.1.3', draft: false, prerelease: false, body: 'Cloud release' },
+    { tag_name: 'v2.4.0-beta.1', draft: false, prerelease: true, body: 'Beta release' },
+    { tag_name: 'v2.3.9', draft: false, prerelease: false, body: 'Stable release' },
+    { tag_name: 'v2.5.0', draft: true, prerelease: false, body: 'Draft release' }
+  ])
+  assert.equal(pickedRelease?.tag_name, 'v2.3.9')
+
+  const parsedAppRss = parseLatestAppFromRss(
+    [
+      '<feed>',
+      '  <entry>',
+      '    <title>phxserv-cloud-v1.1.3</title>',
+      '    <link href="https://github.com/kangpcode/phoenixserv/releases/tag/phxserv-cloud-v1.1.3" />',
+      '    <content>Cloud panel update</content>',
+      '  </entry>',
+      '  <entry>',
+      '    <title>PhoeniXServ v2.3.8</title>',
+      '    <link href="https://github.com/kangpcode/phoenixserv/releases/tag/v2.3.8" />',
+      '    <content>Stable desktop update</content>',
+      '  </entry>',
+      '  <entry>',
+      '    <title>v1.3.6-retro-20260401</title>',
+      '    <link href="https://github.com/kangpcode/phoenixserv/releases/tag/v1.3.6-retro-20260401" />',
+      '    <content>Retro tag</content>',
+      '  </entry>',
+      '</feed>'
+    ].join('\n')
+  )
+  assert.ok(parsedAppRss)
+  assert.equal(parsedAppRss.version, '2.3.8')
+  assert.equal(parsedAppRss.source, 'feed')
 
   console.log('app-update-test: all assertions passed')
 }
