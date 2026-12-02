@@ -30,7 +30,7 @@ const lazyRouter = new Proxy(
   {
     get(_target, property) {
       const router = (globalThis as any).__FLYENV_PLUGIN_ROUTER__
-      if (!router) throw new Error('FlyEnv plugin router is not initialized')
+      if (!router) throw new Error('PhoeniXServ plugin router is not initialized')
       const value = router[property]
       return typeof value === 'function' ? value.bind(router) : value
     }
@@ -69,7 +69,7 @@ const pluginHost: Record<string, any> = {
   stores: {
     AppStore: (...args: any[]) => {
       const appStore = (globalThis as any).__FLYENV_PLUGIN_APP_STORE__
-      if (!appStore) throw new Error('FlyEnv plugin AppStore is not initialized')
+      if (!appStore) throw new Error('PhoeniXServ plugin AppStore is not initialized')
       return appStore(...args)
     },
     BrewStore: (...args: any[]) => BrewStore(...args)

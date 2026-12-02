@@ -436,7 +436,7 @@ class Capturer {
     clipboard.writeImage(nativeImage.createFromBuffer(buffer))
     const chooseDirSave = () => {
       const timestamp = Math.floor(new Date().getTime() / 1000)
-      const name = `flyenv-capturer-${timestamp}.png`
+      const name = `phoenixserv-capturer-${timestamp}.png`
       dialog
         .showSaveDialog({
           properties: ['showHiddenFiles', 'createDirectory', 'showOverwriteConfirmation'],
@@ -493,7 +493,7 @@ class Capturer {
       }
       name += '.png'
     } else {
-      name = `flyenv-capturer-${timestamp}.png`
+      name = `phoenixserv-capturer-${timestamp}.png`
     }
     const filePath = join(this.config.dir, name)
     writeFile(filePath, buffer).then(() => {

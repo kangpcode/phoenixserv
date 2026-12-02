@@ -234,8 +234,8 @@ export default class WindowManager extends EventEmitter {
         gpuInfo
       }
       const message = JSON.stringify(payload)
-      logger.error(`[FlyEnv][WindowDiagnostics] ${message}`)
-      appDebugLog('[FlyEnv-WindowDiagnostics]', message).catch()
+      logger.error(`[PhoeniXServ][WindowDiagnostics] ${message}`)
+      appDebugLog('[PhoeniXServ-WindowDiagnostics]', message).catch()
     }
 
     window.webContents.on('render-process-gone', (_event, details) => {

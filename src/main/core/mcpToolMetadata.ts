@@ -174,69 +174,69 @@ export function isMcpInstallableFlag(flag: string): flag is (typeof MCP_INSTALLA
 
 export const MCP_TOOL_DESCRIPTIONS = {
   listServices:
-    'List FlyEnv-managed modules with installed-version inventory and running state. This includes long-running services and inspectable runtimes/toolchains such as bun, node, php, nginx, mysql, python, and golang.',
+    'List PhoeniXServ-managed modules with installed-version inventory and running state. This includes long-running services and inspectable runtimes/toolchains such as bun, node, php, nginx, mysql, python, and golang.',
   serviceStatus:
-    'Get installed versions and running state for one version-managed FlyEnv module. This is read-only and never installs, starts, stops, or restarts anything.',
+    'Get installed versions and running state for one version-managed PhoeniXServ module. This is read-only and never installs, starts, stops, or restarts anything.',
   listSites:
-    'List local development sites managed by FlyEnv, including domain, aliases, root path, project type, PHP version, SSL mode, and port-related metadata when available.',
+    'List local development sites managed by PhoeniXServ, including domain, aliases, root path, project type, PHP version, SSL mode, and port-related metadata when available.',
   getDatabaseConnectionInfo:
-    'Return connection facts for a FlyEnv-managed local database or cache module, including host, port, socket, credentials, config files, log files, data paths, and executable hints.',
+    'Return connection facts for a PhoeniXServ-managed local database or cache module, including host, port, socket, credentials, config files, log files, data paths, and executable hints.',
   resolveSiteRuntime:
-    'Resolve a FlyEnv-managed site into runtime facts such as site root, detected project runtime, preferred web server, PHP selection, and managed file locations.',
+    'Resolve a PhoeniXServ-managed site into runtime facts such as site root, detected project runtime, preferred web server, PHP selection, and managed file locations.',
   getServiceExecInfo:
-    'Return executable and runtime facts for one version-managed FlyEnv module version, including bin/path, phpBin/phpConfig when present, config files, log files, and execution hints.',
+    'Return executable and runtime facts for one version-managed PhoeniXServ module version, including bin/path, phpBin/phpConfig when present, config files, log files, and execution hints.',
   resolveSiteUrls:
-    'Return the canonical URL set for a FlyEnv-managed site, including aliases, preferred server URLs, SSL entrypoints, and reverse proxy declarations.',
+    'Return the canonical URL set for a PhoeniXServ-managed site, including aliases, preferred server URLs, SSL entrypoints, and reverse proxy declarations.',
   getManagedFileMap:
-    'Return important FlyEnv-managed file paths for either a site or a version-managed module, grouped by env/config/log/cert/runtime/data.',
+    'Return important PhoeniXServ-managed file paths for either a site or a version-managed module, grouped by env/config/log/cert/runtime/data.',
   listLogFiles:
-    'List known log files for one version-managed FlyEnv module as {name, path, exists}. This returns paths only, not file contents.',
+    'List known log files for one version-managed PhoeniXServ module as {name, path, exists}. This returns paths only, not file contents.',
   listConfigFiles:
-    'List known config files for one version-managed FlyEnv module as {name, path, exists}. This returns paths only, not file contents.',
+    'List known config files for one version-managed PhoeniXServ module as {name, path, exists}. This returns paths only, not file contents.',
   listOnlineVersions:
-    'List downloadable versions for an installable FlyEnv module. Use this before install_service to choose an exact version. This does not install or start anything.',
+    'List downloadable versions for an installable PhoeniXServ module. Use this before install_service to choose an exact version. This does not install or start anything.',
   startService:
-    'Start an already-installed long-running FlyEnv service version, such as nginx, mysql, php, or redis. This tool never downloads or installs missing versions. Runtime/toolchain modules such as bun, node, python, golang, java, rust, deno, or zig are intentionally excluded; use list_online_versions plus install_service for installation tasks.',
+    'Start an already-installed long-running PhoeniXServ service version, such as nginx, mysql, php, or redis. This tool never downloads or installs missing versions. Runtime/toolchain modules such as bun, node, python, golang, java, rust, deno, or zig are intentionally excluded; use list_online_versions plus install_service for installation tasks.',
   stopService:
-    'Stop a running long-lived FlyEnv service. Only lifecycle-managed services are supported here; runtime/toolchain modules such as bun or node are excluded.',
+    'Stop a running long-lived PhoeniXServ service. Only lifecycle-managed services are supported here; runtime/toolchain modules such as bun or node are excluded.',
   restartService:
-    'Restart a running long-lived FlyEnv service. This only applies to lifecycle-managed services and never installs new versions.',
+    'Restart a running long-lived PhoeniXServ service. This only applies to lifecycle-managed services and never installs new versions.',
   createSite:
-    'Create a new FlyEnv local development site. This writes FlyEnv host/site configuration and may require follow-up web-server reloads.',
+    'Create a new PhoeniXServ local development site. This writes PhoeniXServ host/site configuration and may require follow-up web-server reloads.',
   updateSite:
-    'Update an existing FlyEnv local development site. Only the provided fields are changed; omitted fields are left unchanged.',
-  deleteSite: 'Delete an existing FlyEnv local development site from FlyEnv configuration.',
+    'Update an existing PhoeniXServ local development site. Only the provided fields are changed; omitted fields are left unchanged.',
+  deleteSite: 'Delete an existing PhoeniXServ local development site from PhoeniXServ configuration.',
   installService:
-    'Download and install a version for an installable FlyEnv module, such as bun, php, nginx, mysql, python, or golang. This tool does not start the module after installation; if the module supports lifecycle management, call start_service separately after install.'
+    'Download and install a version for an installable PhoeniXServ module, such as bun, php, nginx, mysql, python, or golang. This tool does not start the module after installation; if the module supports lifecycle management, call start_service separately after install.'
 } as const
 
 export const MCP_FLAG_DESCRIPTIONS = {
   lifecycle:
-    'Lifecycle-managed FlyEnv service flag. Examples: nginx, mysql, php, redis. Excludes runtime/toolchain modules such as bun, node, python, golang, java, rust, deno, and zig.',
+    'Lifecycle-managed PhoeniXServ service flag. Examples: nginx, mysql, php, redis. Excludes runtime/toolchain modules such as bun, node, python, golang, java, rust, deno, and zig.',
   queryable:
-    'Version-managed FlyEnv module flag for read-only inspection tools. Examples: bun, node, php, nginx, mysql, python, golang, redis, pure-ftpd. Excludes UI-only modules such as hosts, tools, mcp, codex, kimi, and openCode.',
+    'Version-managed PhoeniXServ module flag for read-only inspection tools. Examples: bun, node, php, nginx, mysql, python, golang, redis, pure-ftpd. Excludes UI-only modules such as hosts, tools, mcp, codex, kimi, and openCode.',
   database:
     'Database/cache module flag. Allowed values: mysql, mariadb, postgresql, clickhouse, redis, mongodb, memcached.',
   installable:
-    'Installable FlyEnv module flag. Examples: bun, php, nginx, mysql, python, golang, mkcert. Use list_online_versions first to see available versions.'
+    'Installable PhoeniXServ module flag. Examples: bun, php, nginx, mysql, python, golang, mkcert. Use list_online_versions first to see available versions.'
 } as const
 
 export const MCP_PARAM_DESCRIPTIONS = {
   installedVersion:
-    'Optional installed version string. If omitted, FlyEnv usually prefers the running version, otherwise the enabled/default installed version.',
+    'Optional installed version string. If omitted, PhoeniXServ usually prefers the running version, otherwise the enabled/default installed version.',
   lifecycleVersion:
-    'Installed version string to operate on. If omitted, FlyEnv uses the current enabled version for that lifecycle-managed service.',
-  siteName: 'FlyEnv site domain name, for example "demo.test".',
+    'Installed version string to operate on. If omitted, PhoeniXServ uses the current enabled version for that lifecycle-managed service.',
+  siteName: 'PhoeniXServ site domain name, for example "demo.test".',
   siteRoot: 'Absolute filesystem path to the site root directory.',
   siteAlias: 'Optional newline-separated alias hostnames for the site.',
-  sitePhpVersion: 'FlyEnv PHP version number used by site config, for example 83 for PHP 8.3.',
-  siteUseSsl: 'Whether HTTPS is enabled for the site in FlyEnv.',
-  siteAutoSsl: 'Whether FlyEnv should manage/generate SSL assets automatically for the site.',
+  sitePhpVersion: 'PhoeniXServ PHP version number used by site config, for example 83 for PHP 8.3.',
+  siteUseSsl: 'Whether HTTPS is enabled for the site in PhoeniXServ.',
+  siteAutoSsl: 'Whether PhoeniXServ should manage/generate SSL assets automatically for the site.',
   siteSslCert: 'Absolute path to a custom SSL certificate file.',
   siteSslKey: 'Absolute path to a custom SSL private key file.',
   siteUrl: 'Optional canonical site URL override, for example "https://demo.test".',
-  siteMark: 'Optional FlyEnv site note/mark field.',
-  siteBookmark: 'Optional bookmark label stored with the FlyEnv site.',
+  siteMark: 'Optional PhoeniXServ site note/mark field.',
+  siteBookmark: 'Optional bookmark label stored with the PhoeniXServ site.',
   siteEnvFile: 'Optional project env file path associated with the site.',
   projectName: 'Optional detected or assigned project runtime name.',
   projectPort: 'Optional upstream project/runtime port used behind the web server.',
@@ -244,9 +244,9 @@ export const MCP_PARAM_DESCRIPTIONS = {
   reverseProxyPath: 'Path prefix for a reverse proxy rule, for example "/api".',
   reverseProxyUrl:
     'Target upstream URL for a reverse proxy rule, for example "http://127.0.0.1:3000".',
-  rewriteSnippet: 'Optional Nginx rewrite snippet content managed by FlyEnv.',
+  rewriteSnippet: 'Optional Nginx rewrite snippet content managed by PhoeniXServ.',
   managedFileScope:
-    'Select "site" to inspect FlyEnv site-managed files or "service" to inspect files for a version-managed module.',
+    'Select "site" to inspect PhoeniXServ site-managed files or "service" to inspect files for a version-managed module.',
   managedFileVersion:
-    'Optional installed version string for module file lookup. If omitted, FlyEnv prefers the running or enabled installed version.'
+    'Optional installed version string for module file lookup. If omitted, PhoeniXServ prefers the running or enabled installed version.'
 } as const

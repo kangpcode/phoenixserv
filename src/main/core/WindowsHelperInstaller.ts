@@ -184,7 +184,7 @@ export const runWindowsHelperInstaller = async (
     )
       throw new AppHelperError(
         'elevation_pipe_connect_failed',
-        'The elevated installer could not connect to the FlyEnv result pipe. An antivirus or pipe policy may have blocked it.',
+        'The elevated installer could not connect to the PhoeniXServ result pipe. An antivirus or pipe policy may have blocked it.',
         launchError?.stderr
       )
     // 能确认 RunAs 启动失败的原生错误，与“子进程可能已安装但结果丢失”分开。

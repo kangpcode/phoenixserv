@@ -8,13 +8,13 @@ export type MCPResourceDef = {
 const RESOURCE_DEFS: MCPResourceDef[] = [
   {
     uri: 'flyenv://services',
-    name: 'FlyEnv services',
+    name: 'PhoeniXServ services',
     mimeType: 'application/json',
     requiredTool: 'list_services'
   },
   {
     uri: 'flyenv://sites',
-    name: 'FlyEnv local sites',
+    name: 'PhoeniXServ local sites',
     mimeType: 'application/json',
     requiredTool: 'list_sites'
   }

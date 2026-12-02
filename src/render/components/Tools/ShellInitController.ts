@@ -120,7 +120,7 @@ export class ShellInitController {
         }
         reject(
           appHelperErrorFromIPC(response) ??
-            new Error(response?.msg ?? 'FlyEnv PowerShell integration failed')
+            new Error(response?.msg ?? 'PhoeniXServ PowerShell integration failed')
         )
       })
     })

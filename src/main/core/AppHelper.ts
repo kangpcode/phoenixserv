@@ -181,7 +181,7 @@ if [ "$mode" = production ]; then
   for path in "$source" "$source/Contents" "$resources" "$resources/helper" "$resources/plist" "$resources/helper/phoenixserv-helper-init.sh" "$resources/helper/flyenv-helper" "$resources/plist/com.phoenixserv.helper.plist"; do
     [ ! -L "$path" ] || { echo 'FLYENV_HELPER_INSTALL_ERROR:helper_signature_invalid:Symlink in installer resource path' >&2; exit 1; }
   done
-  /usr/bin/codesign --verify --deep --strict --all-architectures -R '=identifier "phpstudy.xpfme.com" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] and certificate leaf[field.1.2.840.113635.100.6.1.13] and certificate leaf[subject.OU] = "956BZQ2F2P"' "$source" || { echo 'FLYENV_HELPER_INSTALL_ERROR:helper_signature_invalid:FlyEnv application signature or resources are invalid. Use an officially signed build.' >&2; exit 1; }
+  /usr/bin/codesign --verify --deep --strict --all-architectures -R '=identifier "phpstudy.xpfme.com" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] and certificate leaf[field.1.2.840.113635.100.6.1.13] and certificate leaf[subject.OU] = "956BZQ2F2P"' "$source" || { echo 'FLYENV_HELPER_INSTALL_ERROR:helper_signature_invalid:PhoeniXServ application signature or resources are invalid. Use an officially signed build.' >&2; exit 1; }
   [ "$(/usr/libexec/PlistBuddy -c 'Print :FlyEnvHelperProtocolVersion' "$source/Contents/Info.plist")" = ${HelperVersion} ] || { echo 'FLYENV_HELPER_INSTALL_ERROR:helper_version_mismatch:Unsupported signed helper installation protocol' >&2; exit 1; }
   binary_source="$resources/helper/flyenv-helper"
   installer_source="$resources/helper/phoenixserv-helper-init.sh"
@@ -207,7 +207,7 @@ done
 /bin/chmod 0700 "$stage" "$binary"
 /usr/bin/xattr -dr com.apple.quarantine "$binary" "$installer" "$plist"
 if [ "$mode" = production ]; then
-  /usr/bin/codesign --verify --strict --all-architectures -R '=identifier "flyenv-helper" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] and certificate leaf[field.1.2.840.113635.100.6.1.13] and certificate leaf[subject.OU] = "956BZQ2F2P"' "$binary" || { echo 'FLYENV_HELPER_INSTALL_ERROR:helper_signature_invalid:FlyEnv helper signature is invalid. Use an officially signed build.' >&2; exit 1; }
+  /usr/bin/codesign --verify --strict --all-architectures -R '=identifier "flyenv-helper" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] and certificate leaf[field.1.2.840.113635.100.6.1.13] and certificate leaf[subject.OU] = "956BZQ2F2P"' "$binary" || { echo 'FLYENV_HELPER_INSTALL_ERROR:helper_signature_invalid:PhoeniXServ helper signature is invalid. Use an officially signed build.' >&2; exit 1; }
 fi
 /bin/sh "$installer" "$binary" "$plist" "$role" "$data"
 `

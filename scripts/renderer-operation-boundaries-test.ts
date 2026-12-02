@@ -87,7 +87,7 @@ assert.match(
   /Fork modules own child processes, PID\/port state, and companion shutdown/
 )
 assert.match(agentsSource, /generic loading-state map cannot replace a controller/)
-assert.match(agentsSource, /\.codex\/skills\/flyenv-module-boundaries\/SKILL\.md/)
+assert.match(agentsSource, /\.codex\/skills\/phoenixserv-module-boundaries\/SKILL\.md/)
 
 assert.equal(
   packageJson.scripts?.['test:renderer-operation-boundaries'],
@@ -201,10 +201,10 @@ assert.equal(englishCommon.session.lastSession, 'Last Session')
 assert.equal(chineseCommon.session.newSession, '新会话')
 assert.equal(chineseCommon.session.lastSession, '上次会话')
 
-const skillPath = join(root, '.codex', 'skills', 'flyenv-module-boundaries', 'SKILL.md')
+const skillPath = join(root, '.codex', 'skills', 'phoenixserv-module-boundaries', 'SKILL.md')
 assert.equal(existsSync(skillPath), true)
 const skillSource = readFileSync(skillPath, 'utf-8')
-assert.match(skillSource, /^---\nname: flyenv-module-boundaries\n/m)
+assert.match(skillSource, /^---\nname: phoenixserv-module-boundaries\n/m)
 assert.match(skillSource, /^description: Use when /m)
 assert.match(skillSource, /AGENTS\.md/)
 assert.match(skillSource, /view, domain, renderer operation, or fork process state/)
@@ -220,7 +220,7 @@ const skillMetadataPath = join(
   root,
   '.codex',
   'skills',
-  'flyenv-module-boundaries',
+  'phoenixserv-module-boundaries',
   'agents',
   'openai.yaml'
 )
