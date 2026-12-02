@@ -52,7 +52,16 @@ controls, and full light/dark support.
 
 ## Install
 
-### Debian / Ubuntu
+### Debian / Ubuntu — one command
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/main/scripts/install.sh \
+  | sudo bash
+```
+
+Pin a release: add `-s -- --version 1.3.6` after `sudo bash`.
+
+From a checkout:
 
 ```bash
 # installer script (installs the newest build in release/)

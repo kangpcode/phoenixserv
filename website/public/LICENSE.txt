@@ -1,0 +1,63 @@
+PhoeniXServ
+===========
+
+SPDX-License-Identifier: BSD-3-Clause
+
+PhoeniXServ is an independent, rebranded build of FlyEnv, created and maintained
+by kangpcode (Indonesia). "Powerfull asal Indonesia oleh kangpcode."
+
+This license file is self-contained: it covers the PhoeniXServ project as a whole,
+including all branding, translations, packaging, the Liquid Glass theme layer and
+every change made for this fork, together with the unmodified upstream FlyEnv code
+it is based on. The project is distributed under the BSD 3-Clause License. The
+original copyright notice and disclaimer are retained in full below, as required by
+clause 1 and clause 2 of that license.
+
+  PhoeniXServ modifications, branding and documentation:
+    Copyright (c) 2026 kangpcode
+    https://github.com/kangpcode/PhoeniXServ
+
+  Original FlyEnv:
+    Copyright (c) 2023, 徐鹏飞 (Pengfei Xu)
+    https://github.com/xpf0000/FlyEnv
+
+Scope notes:
+
+  * This license grants rights to the software only. The names "FlyEnv" and
+    "PhoeniXServ", their logos, and the upstream license/activation service are
+    not licensed under it (BSD 3-Clause, clause 3).
+  * Device activation, purchase and license codes remain provided by the upstream
+    FlyEnv service; PhoeniXServ does not issue license codes of its own.
+  * Third-party components bundled with this software (Electron, Chromium, npm
+    packages, bundled runtimes) keep their own licenses; see
+    LICENSES.chromium.html, LICENSE.electron.txt and the dependency list in
+    Settings -> License.
+  * A plain-language summary of the changes made for this fork is kept in NOTICE.
+
+------------------------------------------------------------------------------
+BSD 3-Clause License
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

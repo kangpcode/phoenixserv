@@ -1,0 +1,79 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to build (must match package.json)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  linux-deb:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Verify version matches the tag
+        run: |
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG_VERSION="${{ github.event.inputs.version }}"
+          fi
+          echo "package=$PKG_VERSION tag=$TAG_VERSION"
+          test "$PKG_VERSION" = "$TAG_VERSION" || { echo "Version mismatch"; exit 1; }
+
+      - name: Install dependencies
+        run: |
+          corepack yarn install --frozen-lockfile \
+            --registry https://registry.npmjs.org \
+            --network-timeout 600000 --network-concurrency 8
+
+      - name: Build privileged helper
+        run: cd src/helper-go && bash build-os.sh
+
+      - name: Build application
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: |
+          export PATH="$PWD/.bin:$PATH"
+          corepack yarn build
+
+      - name: List artifacts
+        run: ls -lh release/*.deb
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.deb
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          body: |
+            PhoeniXServ ${{ github.ref_name }}
+
+            Linux package: `.deb` (x64), install with
+
+            ```bash
+            curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/main/scripts/install.sh | sudo bash
+            ```
+
+            Full notes: https://kangpcode.github.io/phoenixserv/changelog/

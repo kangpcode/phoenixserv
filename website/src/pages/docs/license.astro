@@ -1,6 +1,6 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro'
-import { SITE } from '../../consts'
+import { SITE, withBase } from '../../consts'
 ---
 
 <DocsLayout
@@ -27,6 +27,11 @@ import { SITE } from '../../consts'
   <p>
     The full text ships in <code>LICENSE</code> at the repository root and inside the installed
     application at <code>resources/LICENSE</code>. Change notes are in <code>NOTICE</code>.
+  </p>
+  <p>
+    Download directly:
+    <a href={withBase('/LICENSE.txt')}>LICENSE.txt</a> ·
+    <a href={withBase('/NOTICE.txt')}>NOTICE.txt</a>
   </p>
 
   <h2>Activation and license codes</h2>

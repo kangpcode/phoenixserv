@@ -1,0 +1,65 @@
+PhoeniXServ
+Copyright (c) 2026 kangpcode
+https://github.com/kangpcode/PhoeniXServ
+
+This product is an independent, rebranded fork of FlyEnv.
+
+  Upstream project: FlyEnv — https://flyenv.com — https://github.com/xpf0000/FlyEnv
+  Upstream author:  Pengfei Xu (徐鹏飞)
+  Upstream license: BSD 3-Clause
+
+The upstream BSD 3-Clause license and copyright notice are retained in the
+LICENSE file and must remain with every source or binary distribution of this
+software. LICENSE is the complete, self-contained license for this project;
+this NOTICE file only documents the changes and the attribution.
+
+Changes made for this fork (non-exhaustive):
+
+  * Product, executable and package branding renamed to PhoeniXServ
+    (appId com.phoenixserv.app, deb/rpm package name "phoenixserv").
+  * Application icon replaced with the PhoeniXServ phoenix mark.
+  * User-interface strings rebranded to PhoeniXServ (all bundled locales).
+  * Liquid Glass visual design layer added (src/render/style/liquid-glass.scss).
+  * New "Creator" page in Settings describing the fork and its maintainer.
+  * Upstream auto-update feed disabled so a fork build is never replaced by an
+    upstream FlyEnv release. Update checks point at the PhoeniXServ repository.
+  * Version line: 1.1.0 → 1.2.0 → 1.2.1 → 1.3.0 → 1.3.1 → 1.3.2 → 1.3.3 →
+    1.3.4 → 1.3.5 → 1.3.6 (current).
+  * LICENSE reworked into a standalone license document covering both the
+    downstream modifications and the retained upstream notice.
+  * Website and documentation (Astro) with dashboard, sitemap.xml, rss.xml,
+    robots.txt and llms.txt.
+  * Files renamed from *flyenv* to *phoenixserv*: helper init and async-exec
+    scripts, auto-start scripts, shell environment loader, MCP stdio bridge,
+     helper launchd plist, helper components, Go tests, docs and skill files.
+  * Legacy FlyEnv marketing images removed.
+
+Internal identifiers are intentionally unchanged where renaming would break
+installed components or existing data:
+
+  * Environment variables (FLYENV_*), IPC channel names and plugin identifiers.
+  * The privileged helper executable name (flyenv-helper / flyenv-helper-linux-*
+    / flyenv-helper-windows-*.exe) and its macOS code-signing identifier.
+  * Launchd labels for managed services (com.flyenv.*).
+  * The local root CA name (FlyEnv-Root-CA) so existing certificates keep
+    working.
+  * The configuration directory handed to plugins and helper scripts.
+
+Trademarks and services:
+
+  * "FlyEnv" and the FlyEnv logo belong to the upstream project and its author;
+    "PhoeniXServ" and its logo belong to kangpcode. Neither name is granted under
+    the source license (BSD 3-Clause, clause 3).
+  * License activation, purchase, device binding and the activation API
+    (api.one-env.com) are upstream FlyEnv services. This fork does not host,
+    modify or reimplement them, and does not issue license codes.
+
+Support and reporting:
+
+  * Fork issues:  https://github.com/kangpcode/PhoeniXServ/issues
+  * Fork author:  https://github.com/kangpcode
+  * Upstream:     https://github.com/xpf0000/FlyEnv
+
+Third-party components bundled with this software keep their own licenses; see
+LICENSES.chromium.html, LICENSE.electron.txt and the dependency licenses shown
+in the application's Settings → License page.
