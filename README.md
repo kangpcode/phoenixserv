@@ -119,6 +119,27 @@ Artifacts:
 The `build` script expects `yarn` on `PATH`. If Yarn is provided through Corepack,
 `.bin/yarn` in this repository is a shim that forwards to `corepack yarn`.
 
+## Website and documentation
+
+The landing page, docs, changelog and SEO feeds live in `website/` (Astro, static output).
+
+```bash
+cd website
+npm install
+npm run dev      # local preview at http://localhost:4321/PhoeniXServ/
+npm run build    # static site in website/dist
+```
+
+Published automatically to GitHub Pages by `.github/workflows/deploy-site.yml` on every push
+to `main` that touches `website/`. The site ships:
+
+- landing page, feature matrix, interface gallery, creator section and FAQ
+- documentation pages with breadcrumbs and previous/next navigation
+- `sitemap.xml` / `sitemap-index.xml`, `rss.xml`, `robots.txt` and `llms.txt`
+- structured data (SoftwareApplication, WebSite, BreadcrumbList, FAQPage) and Open Graph images
+
+Expected URL: <https://kangpcode.github.io/PhoeniXServ/>
+
 ## Project layout
 
 ```
@@ -130,6 +151,7 @@ src/helper-go/      privileged helper written in Go
 src/lang/           translations (branding rebranded in values only)
 build/icons/        application icons (16–1024 px, @2x variants, multi-size .ico)
 scripts/install.sh  install / uninstall / purge helper for deb-based systems
+website/            Astro landing page, docs and SEO feeds (GitHub Pages)
 docs/screenshots/   screenshots used by this README
 ```
 
