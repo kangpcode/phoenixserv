@@ -13,8 +13,9 @@ import { GitHubAccountService } from './GitHubAccount'
 import { getLicensePublicKey } from '@shared/license'
 import {
   buildInternalApiHeaders,
-  buildInternalApiUrl,
-  resolveInternalApiUrls
+  formatInternalApiError,
+  resolveInternalApiUrls,
+  shouldFallbackInternalApiError
 } from '@shared/InternalApi'
 import {
   buildPlatformAssetName,
@@ -60,6 +61,53 @@ class App extends Base {
     return getLicensePublicKey()
   }
 
+  private verifyOfflineLicense(license: string, uuid: string): boolean {
+    try {
+      const uid = publicDecrypt(
+        this.getRSAKey(),
+        Buffer.from(license, 'base64') as any
+      ).toString('utf-8')
+      return uid === uuid
+    } catch {
+      return false
+    }
+  }
+
+  private async requestPortal(options: {
+    path: string
+    method: 'get' | 'post'
+    data?: any
+    apiUrl?: string
+    apiKey?: string
+    timeout?: number
+  }) {
+    const urls = resolveInternalApiUrls(options.apiUrl)
+    const normalizedPath = options.path.startsWith('/') ? options.path : `/${options.path}`
+    const headers = buildInternalApiHeaders(options.apiKey)
+    const proxy = this.getAxiosProxy()
+    let lastErr: any = null
+
+    for (const base of urls) {
+      try {
+        return await axios({
+          url: `${base}${normalizedPath}`,
+          method: options.method,
+          headers,
+          ...(options.data !== undefined ? { data: options.data } : {}),
+          timeout: options.timeout ?? 15000,
+          proxy
+        })
+      } catch (err: any) {
+        lastErr = err
+        if (!shouldFallbackInternalApiError(err)) {
+          break
+        }
+      }
+    }
+
+    throw formatInternalApiError(lastErr)
+  }
+
   start(version: string) {
     return new ForkPromise(async (resolve, reject) => {
       const uuid_new = await machineId()
@@ -82,12 +130,10 @@ class App extends Base {
       }
 
       console.log('data: ', data)
-      axios({
-        url: buildInternalApiUrl('/api/app/start'),
+      this.requestPortal({
+        path: '/api/app/start',
         method: 'post',
-        headers: buildInternalApiHeaders(),
-        data,
-        proxy: this.getAxiosProxy()
+        data
       })
         .then((res) => {
           if (res?.data?.code === 200) {
@@ -117,12 +163,10 @@ class App extends Base {
 
       console.log('data: ', data)
 
-      axios({
-        url: buildInternalApiUrl('/api/app/feedback_app'),
+      this.requestPortal({
+        path: '/api/app/feedback_app',
         method: 'post',
-        headers: buildInternalApiHeaders(),
-        data,
-        proxy: this.getAxiosProxy()
+        data
       })
         .then(() => {
           resolve(true)
@@ -161,14 +205,10 @@ class App extends Base {
           data.requestSuccess = false
           const license = global.Server?.Licenses
           if (license) {
-            try {
-              const uid = publicDecrypt(
-                this.getRSAKey(),
-                Buffer.from(license, 'base64') as any
-              ).toString('utf-8')
-              data.isActive = uid === uuid
-              data.activeCode = data.isActive ? license : ''
-            } catch {
+            if (this.verifyOfflineLicense(license, uuid)) {
+              data.isActive = true
+              data.activeCode = license
+            } else {
               data.isActive = license.startsWith('PHX-LIC-')
               data.activeCode = data.isActive ? license : ''
             }
@@ -178,7 +218,7 @@ class App extends Base {
     })
   }
 
-  licensesState() {
+  licensesState(apiUrl?: string, apiKey?: string) {
     return new ForkPromise(async (resolve, reject, on) => {
       const uuid = await machineId()
       const obj = {
@@ -186,14 +226,12 @@ class App extends Base {
         activeCode: '',
         isActive: false
       }
-      axios({
-        url: buildInternalApiUrl('/api/app/active_code_info'),
+      this.requestPortal({
+        path: '/api/app/active_code_info',
         method: 'post',
-        headers: buildInternalApiHeaders(),
-        data: {
-          uuid
-        },
-        proxy: this.getAxiosProxy()
+        data: { uuid },
+        apiUrl,
+        apiKey
       })
         .then((res) => {
           console.log('licensesState res: ', res)
@@ -205,16 +243,7 @@ class App extends Base {
               'APP-Licenses-Code': obj.activeCode
             })
           } else if (obj.activeCode) {
-            try {
-              const uid = publicDecrypt(
-                this.getRSAKey(),
-                Buffer.from(obj.activeCode, 'base64') as any
-              ).toString('utf-8')
-              obj.isActive = uid === uuid
-            } catch {
-              obj.isActive = false
-            }
-
+            obj.isActive = this.verifyOfflineLicense(obj.activeCode, uuid)
             on({
               'APP-Licenses-Code': obj.isActive ? obj.activeCode : ''
             })
@@ -232,20 +261,20 @@ class App extends Base {
     })
   }
 
-  licensesRequest(message: string) {
+  licensesRequest(message: string, apiUrl?: string, apiKey?: string) {
     return new ForkPromise(async (resolve, reject) => {
       const uuid = await machineId()
       const user_uuid = global.Server?.UserUUID ?? ''
-      axios({
-        url: buildInternalApiUrl('/api/app/active_code_request'),
+      this.requestPortal({
+        path: '/api/app/active_code_request',
         method: 'post',
-        headers: buildInternalApiHeaders(),
         data: {
           uuid,
           user_uuid,
           message
         },
-        proxy: this.getAxiosProxy()
+        apiUrl,
+        apiKey
       })
         .then(() => {
           resolve(true)
@@ -256,20 +285,69 @@ class App extends Base {
     })
   }
 
+  activateLicenseCode(licenseCode: string, apiUrl?: string, apiKey?: string) {
+    return new ForkPromise(async (resolve, reject, on) => {
+      const cleanCode = (licenseCode || '').trim()
+      if (!cleanCode) {
+        reject(new Error('Kode lisensi tidak boleh kosong'))
+        return
+      }
+      const uuid = await machineId()
+      const user_uuid = global.Server?.UserUUID ?? ''
+
+      // Fast path for RSA-signed offline codes matching this device UUID
+      if (this.verifyOfflineLicense(cleanCode, uuid)) {
+        on({ 'APP-Licenses-Code': cleanCode })
+        resolve({ uuid, activeCode: cleanCode, isActive: true })
+        return
+      }
+
+      this.requestPortal({
+        path: '/api/app/license_activate',
+        method: 'post',
+        data: {
+          uuid,
+          user_uuid,
+          license: cleanCode
+        },
+        apiUrl,
+        apiKey
+      })
+        .then((res) => {
+          const data = res?.data?.data ?? {}
+          const activeCode = data?.code || cleanCode
+          const isActive = data?.isActive === true && Boolean(activeCode)
+          if (!isActive) {
+            reject(new Error(res?.data?.message || 'Kode lisensi tidak valid'))
+            return
+          }
+          on({ 'APP-Licenses-Code': activeCode })
+          resolve({
+            uuid,
+            activeCode,
+            isActive: true,
+            plan: data?.plan
+          })
+        })
+        .catch((e) => {
+          reject(e)
+        })
+    })
+  }
+
   testApiConnection(apiUrl?: string, apiKey?: string) {
     return new ForkPromise(async (resolve, reject) => {
       try {
-        const res = await axios({
-          url: buildInternalApiUrl('/api/app/ping', apiUrl),
+        const res = await this.requestPortal({
+          path: '/api/app/ping',
           method: 'get',
-          headers: buildInternalApiHeaders(apiKey),
-          timeout: 15000,
-          proxy: this.getAxiosProxy()
+          apiUrl,
+          apiKey,
+          timeout: 15000
         })
         resolve(res?.data?.data ?? { ok: true })
       } catch (e: any) {
-        const msg = e?.response?.data?.message || e?.message || 'Connection failed'
-        reject(new Error(msg))
+        reject(e instanceof Error ? e : new Error('Connection failed'))
       }
     })
   }
