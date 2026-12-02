@@ -42,3 +42,6 @@ src/helper-go/rsrc_windows_386.syso
 
 # Private centralized API & dashboard portal (not pushed to GitHub)
 /portal/
+
+# Separate private repository for PhoeniXServ Cloud Hosting Panel
+/phxserv-cloud/
