@@ -3,7 +3,7 @@
     <div class="mt-3 shrink-0 max-[960px]:pl-5">
       <div
         role="tablist"
-        class="inline-flex items-center gap-0.5 rounded-lg border border-[var(--flyenv-light-border)] bg-[var(--flyenv-light-surface-muted)] p-1 shadow-[0_2px_8px_var(--flyenv-light-shadow)] dark:border-white/10 dark:bg-[var(--base-bg-color-1)] dark:shadow-none"
+        class="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[var(--pxs-glass-border)] bg-[var(--pxs-glass-inner)] p-1 backdrop-blur-md shadow-[var(--pxs-glass-highlight)]"
       >
         <button
           v-for="item in tabs"
@@ -11,11 +11,11 @@
           type="button"
           role="tab"
           :aria-selected="store.tab === item.value"
-          class="cursor-pointer h-7 rounded-lg border-0 bg-transparent px-3 py-1 text-xs transition-all active:scale-[0.98]"
+          class="cursor-pointer h-7 rounded-lg border-0 bg-transparent px-3 py-1 text-xs font-medium transition-all active:scale-[0.98]"
           :class="
             store.tab === item.value
-              ? '!bg-[var(--el-color-primary)] !text-white shadow-[0_2px_6px_var(--flyenv-light-primary-shadow)]'
-              : 'text-[var(--el-text-color-primary)] opacity-60 hover:bg-[var(--el-color-primary-light-9)] hover:opacity-90'
+              ? '!bg-[var(--el-color-primary)] !text-white shadow-[0_2px_10px_rgba(64,158,255,0.35)]'
+              : 'text-[var(--el-text-color-primary)] opacity-70 hover:bg-[var(--el-color-primary-light-9)] hover:opacity-100'
           "
           @click="store.tab = item.value"
           >{{ item.label }}</button

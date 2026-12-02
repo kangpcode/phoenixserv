@@ -10,8 +10,8 @@
  */
 
 html {
-  --pxs-glass-blur: 22px;
-  --pxs-glass-saturate: 170%;
+  --pxs-glass-blur: 24px;
+  --pxs-glass-saturate: 180%;
   --pxs-radius-lg: 18px;
   --pxs-radius-md: 14px;
   --pxs-radius-sm: 10px;
@@ -26,61 +26,66 @@ html {
 
 /* ---------------------------------------------------------------- light */
 html.light {
-  --pxs-canvas: #eaf2fd;
-  --pxs-ambient-1: rgba(21, 115, 230, 0.26);
-  --pxs-ambient-2: rgba(0, 190, 170, 0.18);
-  --pxs-ambient-3: rgba(140, 96, 246, 0.16);
+  --pxs-canvas: #e8f1fd;
+  --pxs-ambient-1: rgba(24, 122, 240, 0.28);
+  --pxs-ambient-2: rgba(0, 198, 178, 0.2);
+  --pxs-ambient-3: rgba(140, 96, 246, 0.18);
 
-  --pxs-glass-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.82), rgba(244, 250, 255, 0.62));
-  --pxs-glass-bg-strong: linear-gradient(150deg, rgba(255, 255, 255, 0.94), rgba(243, 249, 255, 0.82));
-  --pxs-glass-bg-sidebar: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(240, 247, 255, 0.72));
-  --pxs-glass-border: rgba(255, 255, 255, 0.85);
-  --pxs-glass-border-outline: rgba(21, 115, 230, 0.14);
+  --pxs-glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(240, 248, 255, 0.56));
+  --pxs-glass-bg-strong: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(242, 249, 255, 0.8));
+  --pxs-glass-bg-sidebar: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(236, 245, 255, 0.68));
+  --pxs-glass-border: rgba(255, 255, 255, 0.88);
+  --pxs-glass-border-outline: rgba(21, 115, 230, 0.16);
   --pxs-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --pxs-glass-shadow: 0 16px 40px rgba(18, 56, 104, 0.1), 0 2px 8px rgba(18, 56, 104, 0.05);
-  --pxs-glass-shadow-hover: 0 22px 54px rgba(18, 56, 104, 0.16), 0 4px 12px rgba(18, 56, 104, 0.07);
+  --pxs-glass-shadow: 0 14px 36px rgba(18, 56, 104, 0.1), 0 2px 8px rgba(18, 56, 104, 0.05);
+  --pxs-glass-shadow-hover: 0 22px 52px rgba(18, 56, 104, 0.16), 0 4px 12px rgba(18, 56, 104, 0.08);
   --pxs-glass-inner: rgba(255, 255, 255, 0.55);
 }
 
 /* ----------------------------------------------------------------- dark */
 html.dark {
-  --pxs-canvas: #0b0f1c;
-  --pxs-ambient-1: rgba(53, 126, 255, 0.3);
-  --pxs-ambient-2: rgba(0, 204, 170, 0.16);
-  --pxs-ambient-3: rgba(150, 108, 255, 0.2);
+  --pxs-canvas: #090e1a;
+  --pxs-ambient-1: rgba(56, 132, 255, 0.34);
+  --pxs-ambient-2: rgba(0, 212, 178, 0.2);
+  --pxs-ambient-3: rgba(155, 110, 255, 0.24);
 
-  --pxs-glass-bg: linear-gradient(150deg, rgba(44, 50, 74, 0.72), rgba(22, 26, 42, 0.6));
-  --pxs-glass-bg-strong: linear-gradient(150deg, rgba(48, 55, 80, 0.86), rgba(24, 28, 45, 0.8));
-  --pxs-glass-bg-sidebar: linear-gradient(180deg, rgba(38, 44, 66, 0.8), rgba(18, 22, 36, 0.72));
-  --pxs-glass-border: rgba(255, 255, 255, 0.12);
-  --pxs-glass-border-outline: rgba(120, 170, 255, 0.16);
-  --pxs-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  --pxs-glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.42), 0 2px 10px rgba(0, 0, 0, 0.28);
-  --pxs-glass-shadow-hover: 0 26px 60px rgba(0, 0, 0, 0.5), 0 4px 16px rgba(0, 0, 0, 0.32);
-  --pxs-glass-inner: rgba(255, 255, 255, 0.04);
+  --pxs-glass-bg: linear-gradient(155deg, rgba(36, 44, 68, 0.64), rgba(18, 23, 38, 0.54));
+  --pxs-glass-bg-strong: linear-gradient(155deg, rgba(42, 50, 76, 0.82), rgba(20, 25, 42, 0.78));
+  --pxs-glass-bg-sidebar: linear-gradient(180deg, rgba(30, 37, 58, 0.78), rgba(15, 19, 32, 0.72));
+  --pxs-glass-border: rgba(255, 255, 255, 0.14);
+  --pxs-glass-border-outline: rgba(130, 180, 255, 0.2);
+  --pxs-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --pxs-glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.44), 0 2px 10px rgba(0, 0, 0, 0.28);
+  --pxs-glass-shadow-hover: 0 26px 60px rgba(0, 0, 0, 0.54), 0 4px 16px rgba(0, 0, 0, 0.34);
+  --pxs-glass-inner: rgba(255, 255, 255, 0.05);
 }
 
 /* ------------------------------------------------------- ambient canvas */
 html.light #app,
 html.dark #app {
   background:
-    radial-gradient(900px 620px at 8% -6%, var(--pxs-ambient-1), transparent 62%),
-    radial-gradient(760px 560px at 96% 2%, var(--pxs-ambient-2), transparent 58%),
-    radial-gradient(820px 640px at 78% 104%, var(--pxs-ambient-3), transparent 60%),
-    var(--pxs-canvas);
+    radial-gradient(940px 640px at 6% -8%, var(--pxs-ambient-1), transparent 62%),
+    radial-gradient(780px 580px at 96% 4%, var(--pxs-ambient-2), transparent 58%),
+    radial-gradient(840px 660px at 78% 104%, var(--pxs-ambient-3), transparent 60%),
+    var(--pxs-canvas) !important;
   background-attachment: fixed;
 }
 
-html.light #container,
-html.dark #container {
-  background: transparent;
+html.light #app #container,
+html.dark #app #container {
+  background: transparent !important;
+}
+
+html.light #app #container .main-right-panel,
+html.dark #app #container .main-right-panel {
+  background: transparent !important;
 }
 
 /* ------------------------------------------------------------- sidebar */
-html.light #container > .aside,
-html.dark #container > .aside {
+html.light #app #container > .aside,
+html.dark #app #container > .aside {
   @include pxs-glass;
-  background: var(--pxs-glass-bg-sidebar);
+  background: var(--pxs-glass-bg-sidebar) !important;
   border-right: 1px solid var(--pxs-glass-border);
   box-shadow: var(--pxs-glass-highlight), 1px 0 0 var(--pxs-glass-border-outline);
 }
@@ -90,8 +95,11 @@ html.dark #container > .aside .top-menu > li,
 html.light #container > .aside .setup-menu > li,
 html.dark #container > .aside .setup-menu > li {
   border-radius: var(--pxs-radius-sm);
+  border: 1px solid transparent;
   transition:
     background-color 0.22s var(--pxs-ease-fast),
+    border-color 0.22s var(--pxs-ease-fast),
+    box-shadow 0.22s var(--pxs-ease-fast),
     transform 0.22s var(--pxs-ease);
 }
 
@@ -100,27 +108,84 @@ html.dark #container > .aside .top-menu > li:hover,
 html.light #container > .aside .setup-menu > li:hover,
 html.dark #container > .aside .setup-menu > li:hover {
   transform: translateX(2px);
+  border-color: var(--pxs-glass-border);
 }
 
 html.light #container > .aside .top-menu > li.active,
 html.dark #container > .aside .top-menu > li.active,
 html.light #container > .aside .setup-menu > li.active,
 html.dark #container > .aside .setup-menu > li.active {
+  @include pxs-glass;
+  background: var(--pxs-glass-bg-strong) !important;
+  border-color: var(--pxs-glass-border-outline);
+  box-shadow: var(--pxs-glass-highlight), 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+
+/* ------------------------------------------------------- main panels & cards */
+html.light .main-right-panel .setup-common .main,
+html.dark .main-right-panel .setup-common .main,
+html.light .main-right-panel > .main-block > .setup-config .main,
+html.dark .main-right-panel > .main-block > .setup-config .main,
+html.light .main-right-panel > .tools-panel > li,
+html.dark .main-right-panel > .tools-panel > li,
+html.light .main-right-panel > .http-serve-list .http-serve-item,
+html.dark .main-right-panel > .http-serve-list .http-serve-item,
+html.light .main-right-panel .php-versions-list .http-serve-item,
+html.dark .main-right-panel .php-versions-list .http-serve-item,
+html.light .main-right-panel > .main-block > .module-config > .block,
+html.dark .main-right-panel > .main-block > .module-config > .block,
+html.light .tools-system-env .main-wapper > .file,
+html.dark .tools-system-env .main-wapper > .file {
+  @include pxs-glass;
+  background: var(--pxs-glass-bg) !important;
+  border: 1px solid var(--pxs-glass-border) !important;
+  border-radius: var(--pxs-radius-md);
+  box-shadow: var(--pxs-glass-highlight), var(--pxs-glass-shadow);
+  transition:
+    transform 0.24s var(--pxs-ease),
+    box-shadow 0.24s var(--pxs-ease),
+    border-color 0.24s var(--pxs-ease);
+}
+
+html.light .main-right-panel > .tools-panel > li:hover,
+html.dark .main-right-panel > .tools-panel > li:hover,
+html.light .main-right-panel > .http-serve-list .http-serve-item:hover,
+html.dark .main-right-panel > .http-serve-list .http-serve-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--pxs-glass-border-outline) !important;
+  box-shadow: var(--pxs-glass-highlight), var(--pxs-glass-shadow-hover);
+}
+
+html.light .main-right-panel > .top-tab > li,
+html.dark .main-right-panel > .top-tab > li {
+  border-radius: var(--pxs-radius-sm);
+  border: 1px solid transparent;
+  transition:
+    background-color 0.2s var(--pxs-ease-fast),
+    border-color 0.2s var(--pxs-ease-fast),
+    box-shadow 0.2s var(--pxs-ease-fast);
+}
+
+html.light .main-right-panel > .top-tab > li.active,
+html.dark .main-right-panel > .top-tab > li.active {
+  @include pxs-glass;
+  background: var(--pxs-glass-bg-strong) !important;
+  border-color: var(--pxs-glass-border-outline);
   box-shadow: var(--pxs-glass-highlight);
 }
 
-/* --------------------------------------------------------------- cards */
 .el-card {
   --el-card-bg-color: transparent;
   --el-card-border-color: transparent;
   @include pxs-glass;
   background: var(--pxs-glass-bg-strong) !important;
-  border: 1px solid var(--pxs-glass-border);
+  border: 1px solid var(--pxs-glass-border) !important;
   border-radius: var(--pxs-radius-lg);
   box-shadow: var(--pxs-glass-highlight), var(--pxs-glass-shadow);
   transition:
     transform 0.26s var(--pxs-ease),
-    box-shadow 0.26s var(--pxs-ease);
+    box-shadow 0.26s var(--pxs-ease),
+    border-color 0.26s var(--pxs-ease);
 }
 
 .el-card:hover {
@@ -132,10 +197,15 @@ html.dark #container > .aside .setup-menu > li.active {
 }
 
 /* ------------------------------------------------- dialogs and popovers */
-.el-dialog {
+html.light .el-dialog,
+html.dark .el-dialog,
+html.light .el-dialog.host-edit,
+html.dark .el-dialog.host-edit,
+html.light .el-dialog.about-dialog,
+html.dark .el-dialog.about-dialog {
   @include pxs-glass;
-  background: var(--pxs-glass-bg-strong);
-  border: 1px solid var(--pxs-glass-border);
+  background: var(--pxs-glass-bg-strong) !important;
+  border: 1px solid var(--pxs-glass-border) !important;
   border-radius: var(--pxs-radius-lg);
   box-shadow: var(--pxs-glass-highlight), var(--pxs-glass-shadow-hover);
 }
@@ -144,18 +214,42 @@ html.dark #container > .aside .setup-menu > li.active {
   padding-bottom: 14px;
 }
 
-.el-message-box {
+html.light .el-message-box,
+html.dark .el-message-box {
   @include pxs-glass;
-  background: var(--pxs-glass-bg-strong);
-  border: 1px solid var(--pxs-glass-border);
+  background: var(--pxs-glass-bg-strong) !important;
+  border: 1px solid var(--pxs-glass-border) !important;
   border-radius: var(--pxs-radius-lg);
   box-shadow: var(--pxs-glass-highlight), var(--pxs-glass-shadow-hover);
 }
 
-.el-drawer {
+html.light .el-drawer,
+html.dark .el-drawer,
+html.light .el-drawer .el-drawer__body,
+html.dark .el-drawer .el-drawer__body {
   @include pxs-glass;
-  background: var(--pxs-glass-bg-strong);
+  background: var(--pxs-glass-bg-strong) !important;
   box-shadow: var(--pxs-glass-highlight), var(--pxs-glass-shadow-hover);
+}
+
+html.light .el-drawer .el-drawer__body .host-vhost,
+html.dark .el-drawer .el-drawer__body .host-vhost,
+html.light .el-drawer .el-drawer__body .host-edit:not(.tools),
+html.dark .el-drawer .el-drawer__body .host-edit:not(.tools),
+html.light .el-drawer .el-drawer__body .host-logs,
+html.dark .el-drawer .el-drawer__body .host-logs,
+html.light .el-drawer .el-drawer__body .php-extensions,
+html.dark .el-drawer .el-drawer__body .php-extensions {
+  background: transparent !important;
+}
+
+html.light .el-drawer .el-drawer__body .nav,
+html.dark .el-drawer .el-drawer__body .nav,
+html.light .app-chat .nav,
+html.dark .app-chat .nav {
+  @include pxs-glass;
+  background: var(--pxs-glass-bg) !important;
+  border-bottom: 1px solid var(--pxs-glass-border-outline);
 }
 
 .el-popover.el-popper,
@@ -174,7 +268,7 @@ html.dark #container > .aside .setup-menu > li.active {
 }
 
 .el-overlay {
-  backdrop-filter: blur(2px);
+  backdrop-filter: blur(4px);
 }
 
 /* ------------------------------------------------------ controls polish */
@@ -218,7 +312,14 @@ html.dark #container > .aside .setup-menu > li.active {
 }
 
 .el-table {
+  @include pxs-glass;
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: transparent;
+  background: var(--pxs-glass-bg) !important;
+  border: 1px solid var(--pxs-glass-border);
   border-radius: var(--pxs-radius-md);
+  box-shadow: var(--pxs-glass-highlight), var(--pxs-glass-shadow);
   overflow: hidden;
 }
 

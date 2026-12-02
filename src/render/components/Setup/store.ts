@@ -24,6 +24,7 @@ interface State {
   uuid: string
   activeCode: string
   isActive: boolean
+  plan: string
   message: string
   fetching: boolean
   githubAuthing: boolean
@@ -37,6 +38,7 @@ const state: State = {
   uuid: '',
   activeCode: '',
   isActive: false,
+  plan: 'community',
   message: '',
   fetching: false,
   githubAuthing: false
@@ -81,6 +83,7 @@ export const SetupStore = defineStore('setup', {
               this.uuid = data.uuid
               this.isActive = data.isActive
               this.activeCode = data.activeCode
+              this.plan = data.plan || (data.isActive ? 'pro' : 'community')
             }
 
             if (!this.isActive) {
