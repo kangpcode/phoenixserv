@@ -126,19 +126,19 @@ The landing page, docs, changelog and SEO feeds live in `website/` (Astro, stati
 ```bash
 cd website
 npm install
-npm run dev      # local preview at http://localhost:4321/PhoeniXServ/
+npm run dev      # local preview at http://localhost:4321/phoenixserv/
 npm run build    # static site in website/dist
 ```
 
 Published automatically to GitHub Pages by `.github/workflows/deploy-site.yml` on every push
-to `main` that touches `website/`. The site ships:
+to `phoenixserv` (or `main`) that touches `website/`. The site ships:
 
 - landing page, feature matrix, interface gallery, creator section and FAQ
 - documentation pages with breadcrumbs and previous/next navigation
 - `sitemap.xml` / `sitemap-index.xml`, `rss.xml`, `robots.txt` and `llms.txt`
 - structured data (SoftwareApplication, WebSite, BreadcrumbList, FAQPage) and Open Graph images
 
-Expected URL: <https://kangpcode.github.io/PhoeniXServ/>
+Website URL: <https://kangpcode.github.io/phoenixserv/>
 
 ## Project layout
 

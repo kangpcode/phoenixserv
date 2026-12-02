@@ -2,7 +2,7 @@ name: Deploy website
 
 on:
   push:
-    branches: [main]
+    branches: [phoenixserv, main]
     paths:
       - 'website/**'
       - '.github/workflows/deploy-site.yml'

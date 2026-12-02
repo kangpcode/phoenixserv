@@ -12,19 +12,19 @@ Key facts:
 
 ## Docs
 
-- [Overview](https://kangpcode.github.io/PhoeniXServ/docs/): what the app includes and how the fork relates to FlyEnv.
-- [Getting started](https://kangpcode.github.io/PhoeniXServ/docs/getting-started/): install, add a runtime, create a site with HTTPS, connect an AI coding tool.
-- [Installation](https://kangpcode.github.io/PhoeniXServ/docs/installation/): packages, installer script, upgrades, uninstall, data directory, helper, build from source, troubleshooting.
-- [Features](https://kangpcode.github.io/PhoeniXServ/docs/features/): runtime, database, web server, HTTPS, startup group, MCP and tooling matrix.
-- [License & activation](https://kangpcode.github.io/PhoeniXServ/docs/license/): BSD 3-Clause terms, attribution, trademarks, third-party components, activation scope.
-- [FAQ](https://kangpcode.github.io/PhoeniXServ/docs/faq/): short answers about licensing, data, migration and updates.
+- [Overview](https://kangpcode.github.io/phoenixserv/docs/): what the app includes and how the fork relates to FlyEnv.
+- [Getting started](https://kangpcode.github.io/phoenixserv/docs/getting-started/): install, add a runtime, create a site with HTTPS, connect an AI coding tool.
+- [Installation](https://kangpcode.github.io/phoenixserv/docs/installation/): packages, installer script, upgrades, uninstall, data directory, helper, build from source, troubleshooting.
+- [Features](https://kangpcode.github.io/phoenixserv/docs/features/): runtime, database, web server, HTTPS, startup group, MCP and tooling matrix.
+- [License & activation](https://kangpcode.github.io/phoenixserv/docs/license/): BSD 3-Clause terms, attribution, trademarks, third-party components, activation scope.
+- [FAQ](https://kangpcode.github.io/phoenixserv/docs/faq/): short answers about licensing, data, migration and updates.
 
 ## Project
 
-- [Landing page](https://kangpcode.github.io/PhoeniXServ/): overview, interface screenshots, license summary, creator.
-- [Changelog](https://kangpcode.github.io/PhoeniXServ/changelog/): release notes.
-- [RSS](https://kangpcode.github.io/PhoeniXServ/rss.xml): changelog feed.
-- [Sitemap](https://kangpcode.github.io/PhoeniXServ/sitemap-index.xml): all pages.
+- [Landing page](https://kangpcode.github.io/phoenixserv/): overview, interface screenshots, license summary, creator.
+- [Changelog](https://kangpcode.github.io/phoenixserv/changelog/): release notes.
+- [RSS](https://kangpcode.github.io/phoenixserv/rss.xml): changelog feed.
+- [Sitemap](https://kangpcode.github.io/phoenixserv/sitemap-index.xml): all pages.
 - [Source code](https://github.com/kangpcode/PhoeniXServ): application source.
 - [Releases](https://github.com/kangpcode/PhoeniXServ/releases): downloadable builds.
 - [Creator](https://github.com/kangpcode): kangpcode.

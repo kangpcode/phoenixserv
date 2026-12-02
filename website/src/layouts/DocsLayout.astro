@@ -15,7 +15,11 @@ const currentIndex = DOCS_NAV.findIndex((item) => item.href === path)
 const prev = currentIndex > 0 ? DOCS_NAV[currentIndex - 1] : null
 const next = currentIndex >= 0 && currentIndex < DOCS_NAV.length - 1 ? DOCS_NAV[currentIndex + 1] : null
 
-const crumbs = [{ name: 'Home', path: withBase('/') }, { name: 'Docs', path: withBase('/docs/') }, ...breadcrumbs]
+const crumbs = [
+  { name: 'Home', path: withBase('/') },
+  { name: 'Docs', path: withBase('/docs/') },
+  ...breadcrumbs.map((crumb) => ({ ...crumb, path: withBase(crumb.path) }))
+]
 ---
 
 <BaseLayout title={title} description={description} type="article" breadcrumbs={crumbs}>

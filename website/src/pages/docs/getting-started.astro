@@ -1,6 +1,6 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro'
-import { SITE } from '../../consts'
+import { SITE, withBase } from '../../consts'
 ---
 
 <DocsLayout
@@ -74,8 +74,8 @@ phoenixserv</code></pre>
 
   <h2>Next</h2>
   <ul>
-    <li><a href="/PhoeniXServ/docs/features/">Feature tour</a> — every module in detail.</li>
-    <li><a href="/PhoeniXServ/docs/installation/">Installation reference</a> — upgrades and removal.</li>
+    <li><a href={withBase('/docs/features/')}>Feature tour</a> — every module in detail.</li>
+    <li><a href={withBase('/docs/installation/')}>Installation reference</a> — upgrades and removal.</li>
     <li><a href={SITE.repo} rel="noopener">Source and issues</a>.</li>
   </ul>
 </DocsLayout>

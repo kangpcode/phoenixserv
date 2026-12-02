@@ -2,13 +2,13 @@
   "name": "PhoeniXServ",
   "short_name": "PhoeniXServ",
   "description": "Native local development environment: runtimes, databases, web servers and local HTTPS in one app.",
-  "start_url": "/PhoeniXServ/",
-  "scope": "/PhoeniXServ/",
+  "start_url": "/phoenixserv/",
+  "scope": "/phoenixserv/",
   "display": "standalone",
   "background_color": "#04070f",
   "theme_color": "#0a0f1c",
   "icons": [
-    { "src": "/PhoeniXServ/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/PhoeniXServ/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/phoenixserv/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/phoenixserv/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

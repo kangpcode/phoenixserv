@@ -1,10 +1,10 @@
 import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
 
-// Project page: https://kangpcode.github.io/PhoeniXServ
+// Project page: https://kangpcode.github.io/phoenixserv
 export default defineConfig({
   site: 'https://kangpcode.github.io',
-  base: '/PhoeniXServ',
+  base: '/phoenixserv',
   trailingSlash: 'always',
   integrations: [
     sitemap({
