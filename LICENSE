@@ -24,10 +24,9 @@ clause 1 and clause 2 of that license.
 Scope notes:
 
   * This license grants rights to the software only. The names "FlyEnv" and
-    "PhoeniXServ", their logos, and the upstream license/activation service are
-    not licensed under it (BSD 3-Clause, clause 3).
-  * Device activation, purchase and license codes remain provided by the upstream
-    FlyEnv service; PhoeniXServ does not issue license codes of its own.
+    "PhoeniXServ" and their logos are not licensed under it (BSD 3-Clause, clause 3).
+  * PhoeniXServ device activation, plans and software catalogs are served natively
+    through the PhoeniXServ Portal (https://portal-phxserv.vercel.app).
   * Third-party components bundled with this software (Electron, Chromium, npm
     packages, bundled runtimes) keep their own licenses; see
     LICENSES.chromium.html, LICENSE.electron.txt and the dependency list in
