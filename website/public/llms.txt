@@ -1,15 +1,15 @@
 # PhoeniXServ
 
-> PhoeniXServ is a native local development environment for Windows, macOS and Linux. It runs PHP, Node.js, Python, Java, Go, Rust, .NET, Flutter, Deno and Bun alongside MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Elasticsearch, Neo4j and RabbitMQ, with Nginx, Apache, Caddy or Tomcat, generated virtual hosts and trusted local HTTPS. It is an independently maintained, BSD 3-Clause fork of FlyEnv 4.21.1, rebranded and maintained by kangpcode in Indonesia. Current version: 1.3.6.
+> PhoeniXServ is a native local development environment for Windows, macOS and Linux. It runs PHP, Node.js, Python, Java, Go, Rust, .NET, Flutter, Deno and Bun alongside MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Elasticsearch, Neo4j and RabbitMQ, with Nginx, Apache, Caddy or Tomcat, generated virtual hosts and trusted local HTTPS. It is an independently maintained, BSD 3-Clause fork of FlyEnv 4.21.1, rebranded and maintained by kangpcode in Indonesia. Latest desktop app version: 2.3.5; cloud panel version: 1.1.2 (independent version line).
 
 Key facts:
 - License: BSD 3-Clause (application and source). Upstream FlyEnv copyright (Pengfei Xu, 2023) is retained; fork modifications © 2026 kangpcode.
-- Central API Portal (`https://api-phxserv.pcode.my.id`): PhoeniXServ replaces `api.one-env.com` with its own centralized API and login-gated admin dashboard for API keys, software versions (Caddy, Apache, PHP, Nginx, databases, etc.), AI prompts, telemetry and internal device licenses.
+- Central API Portal (`https://portal-phxserv.vercel.app`): PhoeniXServ's own centralized API and login-gated admin dashboard for API keys, software versions (Caddy, Apache, PHP, Nginx, databases, etc.), AI prompts, telemetry, internal device licenses, release/changelog feeds and manual payment verification (bank / e-wallet / QRIS). Licensing is native — see the license docs.
 - The upstream auto-update feed is disabled; releases are published on GitHub.
 - Data directory: ~/.config/PhoenixServ (Linux), ~/Library/Application Support/PhoenixServ (macOS), %APPDATA%\PhoenixServ (Windows).
 - Entry point: `phoenixserv`; Linux package `phoenixserv`; appId `com.phoenixserv.app`.
 - Install: `sudo ./scripts/install.sh` from the repository, or install the .deb with apt/dpkg.
-- Release history: 1.1.0, 1.2.0, 1.2.1, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.3.6.
+- Release history (desktop app): 1.1.0, 1.2.0, 1.2.1, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.3.6, 2.0.0, 2.1.0, 2.3.5. Cloud panel line: 1.1.0, 1.1.1, 1.1.2.
 
 ## Docs
 
@@ -24,14 +24,9 @@ Key facts:
 
 - [Landing page](https://kangpcode.github.io/phoenixserv/): overview, interface screenshots, license summary, creator.
 - [Dashboard](https://kangpcode.github.io/phoenixserv/dashboard/): current version, download targets and feed status.
-- [Changelog](https://kangpcode.github.io/phoenixserv/changelog/): full release history from 1.1.0 to 1.3.6.
+- [Changelog](https://kangpcode.github.io/phoenixserv/changelog/): full release history from 1.1.0 to 2.3.5 plus the phxserv-cloud panel line.
 - [RSS](https://kangpcode.github.io/phoenixserv/rss.xml): changelog feed.
 - [Sitemap](https://kangpcode.github.io/phoenixserv/sitemap.xml): all pages.
 - [Source code](https://github.com/kangpcode/phoenixserv): application source.
-- [Releases](https://github.com/kangpcode/phoenixserv/releases): downloadable builds.
+- [Releases](https://github.com/kangpcode/phoenixserv/releases): downloadable builds (desktop app tags `v2.x`, cloud panel tags `phxserv-cloud-v1.x`).
 - [Creator](https://github.com/kangpcode): kangpcode.
-
-## Optional
-
-- [Upstream FlyEnv](https://github.com/xpf0000/FlyEnv): the original project this fork is based on.
-- [FlyEnv website](https://flyenv.com): upstream documentation and services.

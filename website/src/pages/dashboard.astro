@@ -3,13 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import { SITE, withBase } from '../consts'
 
 const targets = [
-  { name: 'Linux · .deb / .rpm / AppImage', detail: 'x64 & arm64', asset: 'PhoeniXServ-1.3.6-x64.deb' },
-  { name: 'Windows · .exe', detail: 'Setup & Portable (x64)', asset: 'PhoeniXServ-Setup-1.3.6.exe' },
-  { name: 'macOS · .dmg / .zip', detail: 'Apple silicon (arm64) & Intel (x64)', asset: 'PhoeniXServ-1.3.6-mac-arm64.dmg' }
+  { name: 'Linux · .deb / .rpm / AppImage', detail: 'x64 & arm64', asset: `PhoeniXServ-${SITE.appVersion}-x64.deb` },
+  { name: 'Windows · .exe', detail: 'Setup & Portable (x64)', asset: `PhoeniXServ-Setup-${SITE.appVersion}.exe` },
+  { name: 'macOS · .dmg / .zip', detail: 'Apple silicon (arm64) & Intel (x64)', asset: `PhoeniXServ-${SITE.appVersion}-mac-arm64.dmg` }
 ]
 
 const channels = [
-  { name: 'Stable', value: `v${SITE.version}`, note: 'Recommended for daily use' },
+  { name: 'Desktop app', value: `v${SITE.appVersion}`, note: 'Windows · macOS · Linux' },
+  { name: 'Cloud panel', value: `v${SITE.cloudVersion}`, note: 'phxserv-cloud · independent version line' },
   { name: 'Source', value: 'main', note: 'git clone from GitHub' },
   { name: 'Docs', value: 'static', note: 'Deployed with GitHub Pages' }
 ]
@@ -30,9 +31,9 @@ const channels = [
         </p>
       </div>
       <div class="dash-version glass">
-        <span class="dash-label">Current version</span>
-        <strong>v{SITE.version}</strong>
-        <span class="dash-license">BSD 3-Clause</span>
+        <span class="dash-label">Desktop app</span>
+        <strong>v{SITE.appVersion}</strong>
+        <span class="dash-license">Cloud panel v{SITE.cloudVersion} · BSD 3-Clause</span>
       </div>
     </div>
 
@@ -50,11 +51,22 @@ const channels = [
 
     <section class="dash-section glass">
       <div class="dash-section-head">
-        <h2>Latest release</h2>
+        <h2>Latest releases</h2>
         <a class="btn btn-ghost" href={`${SITE.repo}/releases`} rel="noopener">All releases</a>
       </div>
-      <div id="release-status" data-repo="kangpcode/PhoeniXServ" data-fallback={`v${SITE.version}`}>
-        <p class="muted">Loading release metadata from GitHub…</p>
+      <div class="release-grid">
+        <div>
+          <span class="dash-label">Desktop app</span>
+          <div id="app-release" data-fallback={`v${SITE.appVersion}`}>
+            <p class="muted">Loading app release from GitHub…</p>
+          </div>
+        </div>
+        <div>
+          <span class="dash-label">Cloud panel</span>
+          <div id="cloud-release" data-fallback={`phxserv-cloud-v${SITE.cloudVersion}`} data-changelog={withBase(`/changelog/#cloud-v${SITE.cloudVersion}`)}>
+            <p class="muted">Loading cloud panel release from GitHub…</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -80,7 +92,7 @@ const channels = [
       </div>
       <p class="muted small">
         Builds are published on the GitHub releases page. The installer also accepts
-        <code>--version 1.3.6</code>, <code>--uninstall</code> and <code>--purge</code>.
+        <code>--version {SITE.appVersion}</code>, <code>--uninstall</code> and <code>--purge</code>.
       </p>
     </section>
 
@@ -116,56 +128,73 @@ const channels = [
 </BaseLayout>
 
 <script>
-  const box = document.getElementById('release-status')
-  const repo = box?.dataset.repo
-  const fallback = box?.dataset.fallback ?? ''
-
-  const render = (html: string) => {
-    if (box) box.innerHTML = html
-  }
+  const repo = 'kangpcode/PhoeniXServ'
+  const appBox = document.getElementById('app-release')
+  const cloudBox = document.getElementById('cloud-release')
 
   const fmt = (value?: string) =>
     value ? new Date(value).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '—'
 
-  if (repo) {
-    fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+  const renderRelease = (box: HTMLElement | null, release: any, fallback: string, changelog?: string) => {
+    if (!box) return
+    if (!release) {
+      box.innerHTML = `
+        <div class="release-top">
+          <div>
+            <span class="dash-label">Fallback</span>
+            <h3>${fallback}</h3>
+            <p class="muted">GitHub metadata is unavailable right now (rate limit or offline).</p>
+          </div>
+          ${
+            changelog
+              ? `<a class="btn btn-ghost" href="${changelog}">Changelog</a>`
+              : `<a class="btn btn-ghost" href="https://github.com/${repo}/releases" rel="noopener">Releases</a>`
+          }
+        </div>`
+      return
+    }
+    const assets: { name: string; size: number; browser_download_url: string }[] = release.assets ?? []
+    const rows = assets
+      .map(
+        (asset) => `<li><a href="${asset.browser_download_url}" rel="noopener">${asset.name}</a>
+        <span class="muted">${(asset.size / 1024 / 1024).toFixed(1)} MB</span></li>`
+      )
+      .join('')
+    box.innerHTML = `
+      <div class="release-top">
+        <div>
+          <span class="dash-label">Tag</span>
+          <h3>${release.tag_name ?? fallback}</h3>
+          <p class="muted">Published ${fmt(release.published_at)}</p>
+        </div>
+        <a class="btn btn-primary" href="${release.html_url}" rel="noopener">Open release</a>
+      </div>
+      ${rows ? `<ul class="assets">${rows}</ul>` : '<p class="muted">No binary assets on this release yet.</p>'}`
+  }
+
+  if (appBox || cloudBox) {
+    const appFallback = appBox?.dataset.fallback ?? ''
+    const cloudFallback = cloudBox?.dataset.fallback ?? ''
+    const cloudChangelog = cloudBox?.dataset.changelog ?? ''
+
+    fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, {
       headers: { Accept: 'application/vnd.github+json' }
     })
       .then((res) => {
         if (!res.ok) throw new Error(String(res.status))
         return res.json()
       })
-      .then((release) => {
-        const assets: { name: string; size: number; browser_download_url: string }[] = release.assets ?? []
-        const rows = assets
-          .map(
-            (asset) => `<li><a href="${asset.browser_download_url}" rel="noopener">${asset.name}</a>
-            <span class="muted">${(asset.size / 1024 / 1024).toFixed(1)} MB</span></li>`
-          )
-          .join('')
-        render(`
-          <div class="release-top">
-            <div>
-              <span class="dash-label">Tag</span>
-              <h3>${release.tag_name ?? fallback}</h3>
-              <p class="muted">Published ${fmt(release.published_at)}</p>
-            </div>
-            <a class="btn btn-primary" href="${release.html_url}" rel="noopener">Open release</a>
-          </div>
-          ${rows ? `<ul class="assets">${rows}</ul>` : '<p class="muted">No binary assets on the latest release yet.</p>'}
-        `)
+      .then((list: Array<any>) => {
+        const isCloud = (tag?: string) => /^phxserv-cloud-v/i.test(tag || '')
+        const isApp = (tag?: string) => /^v?\d+\.\d+\.\d+/.test(tag || '') && !isCloud(tag)
+        const appRel = list.find((r) => isApp(r.tag_name))
+        const cloudRel = list.find((r) => isCloud(r.tag_name))
+        renderRelease(appBox, appRel, appFallback)
+        renderRelease(cloudBox, cloudRel, cloudFallback, cloudChangelog)
       })
       .catch(() => {
-        render(`
-          <div class="release-top">
-            <div>
-              <span class="dash-label">Fallback</span>
-              <h3>${fallback}</h3>
-              <p class="muted">GitHub metadata is unavailable right now (rate limit or offline).</p>
-            </div>
-            <a class="btn btn-ghost" href="https://github.com/kangpcode/phoenixserv/releases" rel="noopener">Releases</a>
-          </div>
-        `)
+        renderRelease(appBox, null, appFallback)
+        renderRelease(cloudBox, null, cloudFallback, cloudChangelog)
       })
   }
 </script>
@@ -230,6 +259,18 @@ const channels = [
     justify-content: space-between;
     gap: 16px;
     flex-wrap: wrap;
+  }
+
+  .release-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 10px;
+  }
+
+  .release-grid > div > .dash-label {
+    display: block;
+    margin-bottom: 6px;
   }
 
   .license-panel {
