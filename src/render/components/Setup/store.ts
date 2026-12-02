@@ -118,18 +118,21 @@ export const SetupStore = defineStore('setup', {
         })
       })
     },
-    refreshState() {
+    refreshState(apiUrl?: string, apiKey?: string) {
       if (this.fetching) {
         return
       }
       this.fetching = true
-      IPC.send('app-fork:app', 'licensesState').then((key: string, res?: any) => {
+      IPC.send('app-fork:app', 'licensesState', apiUrl, apiKey).then((key: string, res?: any) => {
         if (res?.code !== 200) {
           IPC.off(key)
         }
         if (res?.code === 1) {
           this.fetching = false
           MessageError(res?.msg ?? I18nT('base.fail'))
+          return
+        }
+        if (res?.code === 200) {
           return
         }
         console.log('refreshState: ', res)
@@ -141,23 +144,52 @@ export const SetupStore = defineStore('setup', {
         this.githubLicenseFetch()
       })
     },
-    postRequest() {
+    postRequest(apiUrl?: string, apiKey?: string) {
       if (this.fetching) {
         return
       }
       this.fetching = true
       const msg = this.message.trim()
       localStorage.setItem('phoenixserv-licenses-post-message', msg)
-      IPC.send('app-fork:app', 'licensesRequest', msg).then((key: string, res?: any) => {
-        IPC.off(key)
-        console.log('postRequest: ', res)
-        this.fetching = false
-        if (res?.code === 1) {
-          MessageError(res?.msg ?? I18nT('base.fail'))
-          return
+      IPC.send('app-fork:app', 'licensesRequest', msg, apiUrl, apiKey).then(
+        (key: string, res?: any) => {
+          IPC.off(key)
+          console.log('postRequest: ', res)
+          this.fetching = false
+          if (res?.code === 1) {
+            MessageError(res?.msg ?? I18nT('base.fail'))
+            return
+          }
+          ElMessage.success(I18nT('setup.requestedTips'))
         }
-        ElMessage.success(I18nT('setup.requestedTips'))
-      })
+      )
+    },
+    activateLicenseCode(licenseCode: string, apiUrl?: string, apiKey?: string) {
+      const clean = licenseCode.trim()
+      if (!clean || this.fetching) {
+        return
+      }
+      this.fetching = true
+      IPC.send('app-fork:app', 'activateLicenseCode', clean, apiUrl, apiKey).then(
+        (key: string, res?: any) => {
+          if (res?.code !== 200) {
+            IPC.off(key)
+          }
+          if (res?.code === 200) {
+            return
+          }
+          this.fetching = false
+          if (res?.code === 1) {
+            MessageError(res?.msg ?? I18nT('base.fail'))
+            return
+          }
+          Object.assign(this, res?.data)
+          const store = AppStore()
+          store.config.setup.license = this.activeCode
+          store.saveConfig().then().catch()
+          ElMessage.success(I18nT('licenses.licenseActivated'))
+        }
+      )
     },
     githubInfoSave() {
       localForage

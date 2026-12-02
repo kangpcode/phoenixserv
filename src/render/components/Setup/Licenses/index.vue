@@ -86,6 +86,23 @@
               <el-descriptions-item label-align="left" :align="'center'" label="UUID">
                 {{ store.uuid }}
               </el-descriptions-item>
+              <el-descriptions-item v-if="!store.isActive" label="Pasang Kode Lisensi">
+                <div class="w-full flex items-center gap-2">
+                  <el-input
+                    v-model.trim="licenseCodeInput"
+                    placeholder="Tempel kode lisensi (PHX-LIC-... atau RSA key)"
+                    clearable
+                  />
+                  <el-button
+                    type="primary"
+                    :loading="store.fetching"
+                    :disabled="store.fetching || !licenseCodeInput.trim()"
+                    @click.stop="doActivateCode"
+                  >
+                    Pasang Lisensi
+                  </el-button>
+                </div>
+              </el-descriptions-item>
             </el-descriptions>
           </template>
         </el-card>
@@ -296,7 +313,22 @@
 
   const apiUrl = ref(appStore.config.setup.apiUrl ?? '')
   const apiKey = ref(appStore.config.setup.apiKey ?? '')
+  const licenseCodeInput = ref('')
   const testingApi = ref(false)
+
+  const syncApiConfigIfChanged = async () => {
+    const nextUrl = apiUrl.value.trim()
+    const nextKey = apiKey.value.trim()
+    if (
+      (appStore.config.setup.apiUrl ?? '') !== nextUrl ||
+      (appStore.config.setup.apiKey ?? '') !== nextKey
+    ) {
+      appStore.config.setup.apiUrl = nextUrl
+      appStore.config.setup.apiKey = nextKey
+      await appStore.saveConfig()
+    }
+    return { nextUrl, nextKey }
+  }
 
   const saveApiConfig = async () => {
     appStore.config.setup.apiUrl = apiUrl.value.trim()
@@ -335,10 +367,16 @@
   const openDoc = (doc: 'LICENSE' | 'NOTICE') => {
     shell.openExternal(`https://github.com/kangpcode/phoenixserv/blob/phoenixserv/${doc}`)
   }
-  const doRequest = () => {
-    store.value.postRequest()
+  const doRequest = async () => {
+    const { nextUrl, nextKey } = await syncApiConfigIfChanged()
+    store.value.postRequest(nextUrl, nextKey)
   }
-  const doRefresh = () => {
-    store.value.refreshState()
+  const doRefresh = async () => {
+    const { nextUrl, nextKey } = await syncApiConfigIfChanged()
+    store.value.refreshState(nextUrl, nextKey)
+  }
+  const doActivateCode = async () => {
+    const { nextUrl, nextKey } = await syncApiConfigIfChanged()
+    store.value.activateLicenseCode(licenseCodeInput.value, nextUrl, nextKey)
   }
 </script>
