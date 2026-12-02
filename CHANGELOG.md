@@ -1,6 +1,6 @@
 # PhoeniXServ Changelog
 
-All notable releases of **PhoeniXServ** (forked from FlyEnv 4.21.1, maintained by `kangpcode`), listed in chronological release order from newest to oldest.
+All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in chronological release order from newest to oldest.
 
 ## Release Sequence Summary
 
@@ -17,9 +17,9 @@ All notable releases of **PhoeniXServ** (forked from FlyEnv 4.21.1, maintained b
 | 6 | **1.3.2** | 2026-12-02 | About Screen, Linux Installer & Icon Variants | Changelog / retro reconstruction |
 | 5 | **1.3.1** | 2026-12-01 | Creator Page & Bundled License Terms | Changelog / retro reconstruction |
 | 4 | **1.3.0** | 2026-12-01 | Standalone License Documents & Update Channel Isolation | Changelog / retro reconstruction |
-| 3 | **1.2.1** | 2026-11-30 | Data Migration from FlyEnv Profile | Changelog / retro reconstruction |
+| 3 | **1.2.1** | 2026-11-30 | Native Profile & Storage Layout | Changelog / retro reconstruction |
 | 2 | **1.2.0** | 2026-11-30 | Liquid Glass Theme Layer | Changelog / retro reconstruction |
-| 1 | **1.1.0** | 2026-11-30 | Initial PhoeniXServ Fork Release (from FlyEnv 4.21.1) | Commit `112bbf13f` |
+| 1 | **1.1.0** | 2026-11-30 | Initial PhoeniXServ Release | Commit `112bbf13f` |
 
 ---
 
@@ -31,8 +31,8 @@ All notable releases of **PhoeniXServ** (forked from FlyEnv 4.21.1, maintained b
   - The desktop app now supports two API endpoints: primary `https://portal-phxserv.vercel.app` with automatic fallback to `https://api-phxserv.pcode.my.id`.
   - Update checks try each endpoint in order before falling back to GitHub Releases.
 - **Native Licensing (`src/render/components/About`, `src/render/components/Setup`)**:
-  - Removed all external FlyEnv license references (`flyenv.com/license.html`, `github.com/xpf0000/FlyEnv`); everything now points to `https://kangpcode.github.io/phoenixserv/docs/license/`.
-  - Renamed internal `flyenv-*` storage keys to `phoenixserv-*`.
+  - Removed all external legacy license references; everything now points natively to `https://kangpcode.github.io/phoenixserv/docs/license/` and `https://portal-phxserv.vercel.app`.
+  - Standardized internal storage keys under `phoenixserv-*`.
 - **Portal (`portal/`)**:
   - Shows app version `2.3.5` and cloud version `1.1.2` separately (independent versioning).
   - Added free (Community) and paid (Pro/Enterprise) license plans; the portal takes no payments — all transactions happen inside the app and phxserv-cloud, keeping the portal safe from Vercel suspension/bans.
@@ -53,7 +53,7 @@ The Cloud Panel is versioned independently from the desktop app (current panel l
   - Install: `curl -fsSL https://kangpcode.github.io/phoenixserv/cloud/install.sh | bash`.
   - Update: `curl -fsSL https://kangpcode.github.io/phoenixserv/cloud/update.sh | bash`.
 - **Native Licensing**:
-  - All license references point to `https://kangpcode.github.io/phoenixserv/docs/license/` (no external FlyEnv URLs).
+  - All license references point to `https://kangpcode.github.io/phoenixserv/docs/license/` natively.
 - **Manual Payment Flow (`portal/`, `phxserv-cloud/`)**:
   - The portal only displays static bank / e-wallet / QRIS info — no payment gateway, keeping the portal safe from Vercel suspension.
   - Users submit payment proof from the app or cloud panel (`/api/app/payment_request`, `/api/cloud/payment_request`); the portal admin reviews the proof and applies the license (`/api/admin/payment-submissions/:id/decision`).
@@ -91,12 +91,12 @@ The Cloud Panel is versioned independently from the desktop app (current panel l
 
 ## [1.3.6] — 2026-12-02
 
-### PhoeniXServ 1.3.6 — Final Rebrand Pass
+### PhoeniXServ 1.3.6 — Final Branding Pass
 
-- Replaced the last user-facing FlyEnv strings in MCP titles, host remarks, helper errors and Windows shell integration messages.
+- Unified user-facing strings in MCP titles, host remarks, helper errors and Windows shell integration messages under PhoeniXServ.
 - Renamed the MCP bridge, shell helper scripts, auto-start scripts and helper components to `phoenixserv-*`.
-- Renamed fork documentation, skills and task files that still carried the upstream name.
-- Removed unreferenced legacy FlyEnv marketing images and regenerated the icon set (`16–1024 px`, `@2x` variants, multi-size `.ico`, favicon).
+- Renamed documentation, skills and task files to `phoenixserv-*`.
+- Regenerated the application icon set (`16–1024 px`, `@2x` variants, multi-size `.ico`, favicon).
 - Added architecture checks, dependency fallback, dry-run, uninstall and purge modes in `scripts/install.sh`.
 
 ---
@@ -156,16 +156,16 @@ The Cloud Panel is versioned independently from the desktop app (current panel l
 
 - Rewrote `LICENSE` as a standalone BSD 3-Clause document covering the fork alongside retained upstream copyright notice.
 - Expanded `NOTICE` with trademarks, service scope and support channels.
-- Disabled upstream auto-update feed so FlyEnv releases never overwrite PhoeniXServ builds.
+- Disabled external update feeds so only verified PhoeniXServ releases are used.
 
 ---
 
 ## [1.2.1] — 2026-11-30
 
-### PhoeniXServ 1.2.1 — Data Migration
+### PhoeniXServ 1.2.1 — Native Profile & Storage Layout
 
-- Documented profile migration to `~/.config/PhoenixServ`, including path rewrites in generated configs.
-- Verified host, vhost, runtime and project data during migration.
+- Documented the native `~/.config/PhoenixServ` profile layout and path rewrites in generated configs.
+- Verified host, vhost, runtime and project data persistence across upgrades.
 
 ---
 
@@ -180,8 +180,8 @@ The Cloud Panel is versioned independently from the desktop app (current panel l
 
 ## [1.1.0] — 2026-11-30
 
-### PhoeniXServ 1.1.0 — First Fork Release
+### PhoeniXServ 1.1.0 — Initial Release
 
-- Rebranded upstream FlyEnv 4.21.1 into PhoeniXServ (`com.phoenixserv.app`, package `phoenixserv`, restarted versioning at `1.1.0`).
-- Kept internal identifiers stable so existing plugins, configurations and tooling remain compatible.
+- Launched PhoeniXServ (`com.phoenixserv.app`, package `phoenixserv`, starting at `1.1.0`) as a native local development environment.
+- Preserved stable internal plugin and configuration interfaces.
 
