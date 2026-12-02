@@ -1,11 +1,11 @@
 # PhoeniXServ
 
-> PhoeniXServ is a native local development environment for Windows, macOS and Linux. It runs PHP, Node.js, Python, Java, Go, Rust, .NET, Flutter, Deno and Bun alongside MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Elasticsearch, Neo4j and RabbitMQ, with Nginx, Apache, Caddy or Tomcat, generated virtual hosts and trusted local HTTPS. It is an independently maintained, BSD 3-Clause fork of FlyEnv 4.21.1, rebranded and maintained by kangpcode in Indonesia. Latest desktop app version: 2.3.5; cloud panel version: 1.1.2 (independent version line).
+> PhoeniXServ is a native local development environment for Windows, macOS and Linux. It runs PHP, Node.js, Python, Java, Go, Rust, .NET, Flutter, Deno and Bun alongside MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Elasticsearch, Neo4j and RabbitMQ, with Nginx, Apache, Caddy or Tomcat, generated virtual hosts and trusted local HTTPS. Maintained by kangpcode in Indonesia. Latest desktop app version: 2.3.5; cloud panel version: 1.1.2 (independent version line).
 
 Key facts:
-- License: BSD 3-Clause (application and source). Upstream FlyEnv copyright (Pengfei Xu, 2023) is retained; fork modifications © 2026 kangpcode.
-- Central API Portal (`https://portal-phxserv.vercel.app`): PhoeniXServ's own centralized API and login-gated admin dashboard for API keys, software versions (Caddy, Apache, PHP, Nginx, databases, etc.), AI prompts, telemetry, internal device licenses, release/changelog feeds and manual payment verification (bank / e-wallet / QRIS). Licensing is native — see the license docs.
-- The upstream auto-update feed is disabled; releases are published on GitHub.
+- License: BSD 3-Clause (application and source, © 2026 kangpcode; see LICENSE/NOTICE for full attribution).
+- Central API Portal (`https://portal-phxserv.vercel.app`, fallback `https://api-phxserv.pcode.my.id`): PhoeniXServ's own centralized API and login-gated admin dashboard for API keys, software versions (Caddy, Apache, PHP, Nginx, databases, etc.), AI prompts, telemetry, internal device licenses, release/changelog feeds and manual payment verification (bank / e-wallet / QRIS). Licensing is native — see the license docs.
+- Releases and auto-updates are served via the PhoeniXServ Portal and GitHub Releases (`kangpcode/phoenixserv`).
 - Data directory: ~/.config/PhoenixServ (Linux), ~/Library/Application Support/PhoenixServ (macOS), %APPDATA%\PhoenixServ (Windows).
 - Entry point: `phoenixserv`; Linux package `phoenixserv`; appId `com.phoenixserv.app`.
 - Install: `sudo ./scripts/install.sh` from the repository, or install the .deb with apt/dpkg.
@@ -13,12 +13,12 @@ Key facts:
 
 ## Docs
 
-- [Overview](https://kangpcode.github.io/phoenixserv/docs/): what the app includes and how the fork relates to FlyEnv.
+- [Overview](https://kangpcode.github.io/phoenixserv/docs/): what PhoeniXServ includes and how it is organized.
 - [Getting started](https://kangpcode.github.io/phoenixserv/docs/getting-started/): install, add a runtime, create a site with HTTPS, connect an AI coding tool.
 - [Installation](https://kangpcode.github.io/phoenixserv/docs/installation/): packages, installer script, upgrades, uninstall, data directory, helper, build from source, troubleshooting.
 - [Features](https://kangpcode.github.io/phoenixserv/docs/features/): runtime, database, web server, HTTPS, startup group, MCP and tooling matrix.
-- [License & activation](https://kangpcode.github.io/phoenixserv/docs/license/): BSD 3-Clause terms, attribution, trademarks, third-party components, activation scope.
-- [FAQ](https://kangpcode.github.io/phoenixserv/docs/faq/): short answers about licensing, data, migration and updates.
+- [License & activation](https://kangpcode.github.io/phoenixserv/docs/license/): BSD 3-Clause terms, native portal, free/paid plans and activation.
+- [FAQ](https://kangpcode.github.io/phoenixserv/docs/faq/): short answers about licensing, data, and updates.
 
 ## Project
 

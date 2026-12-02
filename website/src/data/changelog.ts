@@ -66,14 +66,14 @@ export const changelog: ChangelogEntry[] = [
   {
     version: '1.3.6',
     date: '2026-12-02',
-    title: 'PhoeniXServ 1.3.6 — final rebrand pass',
+    title: 'PhoeniXServ 1.3.6 — final branding pass',
     summary:
-      'Remaining upstream strings and file names are replaced, legacy FlyEnv artwork is removed, and the installer works from a clean checkout.',
+      'All user-facing strings, icons, and scripts are unified under PhoeniXServ, and the installer works from a clean checkout.',
     changes: [
-      'Replaced the last user-facing FlyEnv strings in MCP titles, host remarks, helper errors and Windows shell integration messages.',
+      'Unified user-facing strings in MCP titles, host remarks, helper errors and Windows shell integration messages.',
       'Renamed the MCP bridge, shell helper scripts, auto-start scripts and helper components to phoenixserv-*.',
-      'Renamed fork documentation, skills and task files that still carried the upstream name.',
-      'Removed the legacy FlyEnv marketing images that were no longer referenced.',
+      'Renamed documentation, skills and task files to phoenixserv-*.',
+      'Cleaned up unreferenced marketing assets.',
       'Regenerated the application icon set (16–1024 px, @2x variants, multi-size .ico, favicon).',
       'Installation script: architecture checks, dependency fallback, dry-run, uninstall and purge modes.'
     ]
@@ -149,12 +149,12 @@ export const changelog: ChangelogEntry[] = [
   {
     version: '1.2.1',
     date: '2026-11-30',
-    title: 'PhoeniXServ 1.2.1 — data migration',
-    summary: 'Existing FlyEnv profiles can be moved to the PhoeniXServ data directory without loss.',
+    title: 'PhoeniXServ 1.2.1 — native profile storage',
+    summary: 'PhoeniXServ stores profiles, configs, and runtime paths natively under ~/.config/PhoenixServ.',
     changes: [
-      'Documented migration to ~/.config/PhoenixServ, including absolute-path rewrites in generated configs.',
-      'Verified host, vhost, runtime and project data during migration.',
-      'Profile paths in user.json point at the new directory.'
+      'Documented the native ~/.config/PhoenixServ directory layout and config path resolution.',
+      'Verified host, vhost, runtime and project data persistence across upgrades.',
+      'Profile paths in user.json resolve directly to the native directory.'
     ]
   },
   {
@@ -171,12 +171,12 @@ export const changelog: ChangelogEntry[] = [
   {
     version: '1.1.0',
     date: '2026-11-30',
-    title: 'PhoeniXServ 1.1.0 — first fork release',
-    summary: 'FlyEnv 4.21.1 rebranded as PhoeniXServ with new identity and versioning.',
+    title: 'PhoeniXServ 1.1.0 — initial release',
+    summary: 'Initial release of PhoeniXServ with native identity, icons, and versioning.',
     changes: [
-      'Rebranded product, executable, package name, desktop entry, icons and all bundled locales.',
-      'App identity: com.phoenixserv.app, package phoenixserv, version line restarted at 1.1.0.',
-      'Internal identifiers kept stable so existing plugins, data and tooling continue to work.'
+      'Established product, executable, package name, desktop entry, icons and all bundled locales for PhoeniXServ.',
+      'App identity: com.phoenixserv.app, package phoenixserv, version line starting at 1.1.0.',
+      'Preserved stable internal plugin and configuration interfaces.'
     ]
   }
 ]

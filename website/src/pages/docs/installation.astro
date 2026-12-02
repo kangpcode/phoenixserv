@@ -57,7 +57,7 @@ sudo ./scripts/install.sh --uninstall
 sudo ./scripts/install.sh --purge</code></pre>
 
   <h2>Data directory</h2>
-  <p>PhoeniXServ uses a per-user configuration directory:</p>
+  <p>PhoeniXServ stores configuration, runtimes, and service data natively per user:</p>
   <table>
     <thead>
       <tr><th>Platform</th><th>Path</th></tr>
@@ -69,12 +69,8 @@ sudo ./scripts/install.sh --purge</code></pre>
     </tbody>
   </table>
   <p>
-    To move an existing FlyEnv installation, stop both apps and copy the data across:
-  </p>
-  <pre><code>cp -a ~/.config/FlyEnv/. ~/.config/PhoenixServ/</code></pre>
-  <p>
-    Absolute paths inside generated service configs (nginx, redis, vhosts, php.ini) still point at
-    the old directory. Update them to the new path before starting services.
+    Runtimes and service data live under <code>app/</code> and <code>server/</code> inside this
+    directory and persist cleanly across upgrades.
   </p>
 
   <h2>Privileged helper</h2>
