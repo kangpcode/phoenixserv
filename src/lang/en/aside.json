@@ -1,0 +1,21 @@
+{
+  "console": "Console",
+  "webServer": "Web Server",
+  "dataBaseServer": "Database Server",
+  "emailServer": "Email Server",
+  "language": "Language & Runtime",
+  "searchEngine": "Search Engine",
+  "dnsServer": "DNS Server",
+  "ftpServer": "FTP Server",
+  "containerRuntime": "Container Runtime",
+  "appLog": "App Log",
+  "aiCoding": "AI Coding",
+  "ai": "AI",
+  "objectStorage": "Object Storage",
+  "appExit": "Stop all running services and exit PhoeniXServ",
+  "groupStart": "One-click start all available services displayed on the panel",
+  "networkTunnel": "Network Tunnel",
+  "cacheAndQueue": "Cache & Message Queue",
+  "serviceGovernance": "Service Governance",
+  "other": "Other"
+}

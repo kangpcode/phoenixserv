@@ -1,0 +1,25 @@
+{
+  "setaliase": "Alias setzen",
+  "env": "Env",
+  "alias": "Alias",
+  "envTips": "Wurde der Pfad zur Umgebungsvariable hinzugefügt",
+  "aliasTips": "Alias im Terminal verwendet",
+  "useSysPHP": "Standard-PHP-Version verwenden",
+  "setByApp": "Umgebungsvariablen von PhoeniXServ",
+  "setByNoApp": "Umgebungsvariablen nicht von PhoeniXServ gesetzt",
+  "bundleinVersionDelTips": "Dies ist die integrierte Version. Möchten Sie sie wirklich nicht mehr anzeigen?",
+  "customDirVersionDelTips": "Diese Version ist eine benutzerdefinierte Pfadversion, bestätigen Sie nicht angezeigt?",
+  "ErrorTips": {
+    "VCRuntime": {
+      "title": "Ihrem System fehlen die für die Ausführung dieser Version erforderlichen Visual C++ Redistributable (DLLs). Bitte klicken Sie auf den untenstehenden Link, um die VC Runtime von der offiziellen Website von Microsoft herunterzuladen und zu installieren.",
+      "versionRelation": "Versionskompatibilitätsreferenz:",
+      "software": "Software",
+      "versionRange": "Versionsbereich",
+      "msvsVersion": "MSVC-Version"
+    }
+  },
+  "linuxSudoRequiresTerminal": "Starten Sie diese Aufgabe mit erhöhten Rechten manuell und schließen Sie die Autorisierung im Terminal ab; macOS/Linux unterstützt kein automatisches sudo im Hintergrund.",
+  "linuxFtpUnmanagedRoot": "Dieser als root laufende FTP-Prozess wurde nicht vom verwalteten Dienst von PhoeniXServ gestartet. Beenden Sie ihn mit Administratorrechten, bevor Sie den Dienst erneut starten.",
+  "linuxFtpUsersRefreshFailed": "Die Änderungen an den FTP-Konten wurden gespeichert, konnten jedoch vom laufenden Dienst nicht übernommen werden: {error}",
+  "pathSavedRefreshFailed": "Die Umgebungsvariablen wurden gespeichert, aber die Liste konnte nicht aktualisiert werden: {error}"
+}

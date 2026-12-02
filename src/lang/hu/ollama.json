@@ -1,0 +1,19 @@
+{
+  "OLLAMA_DEBUG": "További hibakeresési információk megjelenítése (pl. OLLAMA_DEBUG=1)",
+  "OLLAMA_HOST": "Az ollama szerver IP-címe (alapértelmezett 127.0.0.1:11434)",
+  "OLLAMA_KEEP_ALIVE": "Az időtartam, ameddig a modellek betöltve maradnak a memóriában (alapértelmezett \"5m\")",
+  "OLLAMA_MAX_LOADED_MODELS": "GPU-nként betöltött modellek maximális száma",
+  "OLLAMA_MAX_QUEUE": "Sorba állított kérések maximális száma",
+  "OLLAMA_MODELS": "A modellek könyvtárának útvonala",
+  "OLLAMA_NUM_PARALLEL": "Párhuzamos kérések maximális száma",
+  "OLLAMA_NOPRUNE": "Ne törölje a modell blobokat indításkor",
+  "OLLAMA_ORIGINS": "Engedélyezett originök vesszővel elválasztott listája",
+  "OLLAMA_SCHED_SPREAD": "A modellek ütemezése mindig az összes GPU-ra",
+  "OLLAMA_FLASH_ATTENTION": "Flash attention engedélyezve",
+  "OLLAMA_KV_CACHE_TYPE": "K/V gyorsítótár kvantálási típusa (alapértelmezett: f16)",
+  "OLLAMA_LLM_LIBRARY": "LLM könyvtár beállítása az automatikus észlelés megkerüléséhez",
+  "OLLAMA_GPU_OVERHEAD": "VRAM egy részének fenntartása GPU-nként (bájt)",
+  "OLLAMA_LOAD_TIMEOUT": "Mennyi ideig állhat meg a modell betöltése, mielőtt feladja (alapértelmezett \"5m\")",
+  "needServiceRun": "Előbb indítsa el az Olama szolgáltatást",
+  "model": "Modellek"
+}

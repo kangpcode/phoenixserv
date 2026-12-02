@@ -1,0 +1,21 @@
+{
+  "console": "控制台",
+  "webServer": "Web服务器",
+  "dataBaseServer": "数据库服务器",
+  "emailServer": "邮件服务器",
+  "language": "语言&运行时",
+  "searchEngine": "搜索引擎",
+  "dnsServer": "DNS服务器",
+  "ftpServer": "FTP服务器",
+  "containerRuntime": "容器运行时",
+  "appLog": "App日志",
+  "aiCoding": "AI 编码",
+  "ai": "AI",
+  "objectStorage": "对象存储",
+  "appExit": "停止所有已启动的服务并退出PhoeniXServ",
+  "groupStart": "一键启动所有显示在面板上的可用服务",
+  "networkTunnel": "网络隧道",
+  "cacheAndQueue": "缓存&消息队列",
+  "serviceGovernance": "服务治理",
+  "other": "其他"
+}

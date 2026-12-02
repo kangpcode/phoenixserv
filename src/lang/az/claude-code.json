@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Claude Code CLI quraşdırılmayıb. Rəsmi quraşdırıcını işə salmaq üçün aşağıdakı düyməyə klikləyin.",
+  "officialWebsite": "Claude Code GitHub səhifəsi",
+  "officialDocs": "Claude Code sənədləri",
+  "includeCoAuthoredBy": "Co-Authored-By daxil et",
+  "cleanupPeriodDays": "Söhbət saxlanma müddəti (gün)",
+  "pluginEnabled": "Plugin aktivdir",
+  "pluginDisabled": "Plugin deaktivdir",
+  "uninstallConfirm": "\"{name}\" pluginini silmək istədiyinizə əminsiniz?",
+  "cmd": {
+    "update": "Yeniləmələri yoxla və mövcuddursa quraşdır",
+    "doctor": "Claude Code quraşdırmanızın sağlamlığını yoxla",
+    "continue": "Cari qovluqdakı ən son söhbəti davam etdir",
+    "resume": "Əvvəlki söhbəti seç və davam etdir",
+    "print": "Tək sorğunu işə sal və cavabı çap et",
+    "pluginList": "Quraşdırılmış pluginləri siyahıla",
+    "setupToken": "Uzunömürlü autentifikasiya tokeni qur"
+  }
+}

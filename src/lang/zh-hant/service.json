@@ -1,0 +1,35 @@
+{
+  "sidebarSwitch": {
+    "loading": "正在載入模組資料，請稍候。",
+    "busy": "服務操作正在進行，請稍候。",
+    "installVersion": "找不到可用版本。請前往版本管理下載並安裝，或檢查已安裝的版本。",
+    "addProject": "請先新增專案並將其設為服務。",
+    "addService": "請先在此模組中新增服務。",
+    "addTunnel": "請先新增 Cloudflare 通道。",
+    "addInstance": "請先建立資料庫執行個體。",
+    "installModule": "請開啟此模組並完成安裝。"
+  },
+  "pathSavedRefreshFailed": "環境變數已儲存，但列表重新整理失敗：{error}",
+  "setaliase": "設定別名",
+  "env": "環境變數",
+  "alias": "別名",
+  "envTips": "路徑是否已添加到環境變數中",
+  "aliasTips": "在終端中使用的別名",
+  "useSysPHP": "使用預設 PHP 版本",
+  "setByApp": "PhoeniXServ 設定的環境變數",
+  "setByNoApp": "非 PhoeniXServ 設定的環境變數",
+  "bundleinVersionDelTips": "此版本為內建版本，確定不再顯示？",
+  "customDirVersionDelTips": "此版本為使用者自訂版本，確定不再顯示？",
+  "ErrorTips": {
+    "VCRuntime": {
+      "title": "此問題是系統缺少執行此版本所需的 VC 執行階段 DLL。請點擊下方連結前往微軟官網下載安裝 VC 執行階段",
+      "versionRelation": "版本對應關係如下",
+      "software": "軟體",
+      "versionRange": "版本範圍",
+      "msvsVersion": "MSVC 版本"
+    }
+  },
+  "linuxSudoRequiresTerminal": "請手動啟動此工作並在終端機完成授權；macOS/Linux 不支援在背景自動執行 sudo。",
+  "linuxFtpUnmanagedRoot": "此 root FTP 程序不屬於 PhoeniXServ 管理的服務。請先以管理員權限停止舊程序，再重新啟動。",
+  "linuxFtpUsersRefreshFailed": "FTP 帳號變更已儲存，但執行中的服務無法套用變更：{error}"
+}

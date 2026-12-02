@@ -1,0 +1,183 @@
+{
+  "label": {
+    "model": "Model",
+    "name": "Name",
+    "status": "Status",
+    "workingDirectory": "Working Directory",
+    "action": "Action",
+    "comment": "Comment",
+    "source": "Source",
+    "site": "Site",
+    "errorLog": "Error Log",
+    "library": "Library",
+    "path": "Path",
+    "description": "Description",
+    "port": "Port",
+    "startCommand": "Start Command",
+    "licenseDescription": "License Description",
+    "password": "Password",
+    "username": "Username",
+    "size": "Size",
+    "containerEnvVars": "Container Environment Variables",
+    "createdTime": "Created Time",
+    "image": "Image",
+    "state": "State",
+    "grid": "Grid",
+    "gridSpacing": "Grid Spacing (pixels)",
+    "fontSize": "Font Size",
+    "code": "Code"
+  },
+  "action": {
+    "enable": "Enable",
+    "disable": "Disable",
+    "resume": "Resume",
+    "uninstall": "Uninstall",
+    "copy": "Copy",
+    "preview": "Preview",
+    "search": "Search",
+    "clear": "Clear",
+    "resetPassword": "Reset Password",
+    "delete": "Delete",
+    "add": "Add",
+    "edit": "Edit",
+    "generate": "Generate",
+    "refresh": "Refresh",
+    "save": "Save",
+    "start": "Start",
+    "stop": "Stop",
+    "close": "Close",
+    "selectAll": "Select All",
+    "changeName": "Edit Name",
+    "changeOwnerPassword": "Change Owner Password",
+    "changeRole": "Change Role"
+  },
+  "state": {
+    "running": "Running",
+    "installed": "Installed",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "available": "Available"
+  },
+  "session": {
+    "list": "Sessions",
+    "title": "Title",
+    "id": "Session ID",
+    "lastPrompt": "Last Prompt",
+    "search": "Search sessions",
+    "newSession": "New Session",
+    "lastSession": "Last Session",
+    "deleted": "Session deleted",
+    "resumed": "Session resumed in terminal"
+  },
+  "mcp": {
+    "type": "Type",
+    "commandOrUrl": "Command / URL",
+    "scope": "Scope",
+    "addServer": "Add Server"
+  },
+  "category": {
+    "basic": "Basic",
+    "mcp": "MCP",
+    "skills": "Skills",
+    "basicInfo": "Basic Info",
+    "configuration": "Configuration",
+    "favorites": "Favorites",
+    "plugins": "Plugins",
+    "backupUpdate": "Backup & Update"
+  },
+  "skills": {
+    "openSkillsDir": "Open skills directory",
+    "openSkillDir": "Open skill directory",
+    "revealSkillFile": "Reveal skill file",
+    "noSkills": "No skills found",
+    "skillFileMissing": "Skill file not found",
+    "skillLoadFailed": "Failed to load skill file",
+    "builtin": "Built-in"
+  },
+  "cli": {
+    "help": "Display help information",
+    "version": "Show version number",
+    "start": "Start a new interactive session",
+    "mcpList": "List configured MCP servers",
+    "doctor": "Run health checks",
+    "doctorFix": "Run health checks with auto-fix",
+    "gatewayStart": "Start gateway service",
+    "gatewayStop": "Stop gateway service",
+    "gatewayRestart": "Restart gateway service",
+    "gatewayStatus": "Show gateway status",
+    "gatewayRun": "Run gateway in foreground",
+    "gatewayUninstall": "Uninstall gateway service",
+    "skillsList": "List available skills"
+  },
+  "gateway": {
+    "category": "Gateway Service",
+    "status": "Gateway Status",
+    "running": "Gateway is running",
+    "stopped": "Gateway is stopped",
+    "startFailed": "Gateway start failed"
+  },
+  "value": {
+    "yes": "Yes",
+    "no": "No",
+    "other": "Other",
+    "default": "Default",
+    "none": "None",
+    "local": "Local"
+  },
+  "plugin": {
+    "search": "Search plugins",
+    "removed": "Plugin removed"
+  },
+  "schedule": {
+    "everyHour": "Every hour",
+    "everyMinute": "Every minute"
+  },
+  "error": {
+    "phpiniNotFound": "php.ini file not found"
+  },
+  "startupGroup": {
+    "title": "Startup Groups",
+    "description": "Start and stop exact service versions and language projects in a controlled order.",
+    "add": "Add startup group",
+    "edit": "Edit startup group",
+    "default": "Default startup group",
+    "controlDefaultTooltip": "Start or stop the default startup group: {name}",
+    "controlLegacyTooltip": "Start or stop all displayed services",
+    "defaultTooltip": "The top-left one-click control and automatic service startup will use this startup group.",
+    "licenseTips": "Without a license, only one startup group can be created.",
+    "defaultEmptyDisabled": "An empty startup group cannot be the default.",
+    "basicInfo": "Basic information",
+    "selectServices": "Select services",
+    "startOrder": "Startup order",
+    "previous": "Previous",
+    "next": "Next",
+    "color": "Color",
+    "continueOnFailure": "Continue starting remaining members if one fails",
+    "nameRequired": "Enter a startup group name.",
+    "noGroups": "Create a startup group to start related services in order.",
+    "noCandidates": "No independently runnable installed services or projects were found.",
+    "noRemark": "No remark",
+    "emptyMembers": "No members selected",
+    "sameModuleWarning": "Multiple versions of this module may conflict",
+    "samePortWarning": "Selected services use the same known port",
+    "deleteConfirm": "Delete startup group {name}? Running services will not be stopped.",
+    "hideConfirm": "Hiding Startup Groups stops every service contained in any startup group. Continue?",
+    "hideFailed": "Startup Groups stays visible because these services could not be stopped:",
+    "hideBusy": "Wait for the current startup group operation to finish.",
+    "state":   {
+      "stopped": "Stopped",
+      "running": "Running",
+      "partial-running": "Partially running",
+      "executing": "Executing",
+      "invalid": "Configuration invalid"
+    },
+    "outcome":   {
+      "started": "Started",
+      "stopped": "Stopped",
+      "skipped": "Skipped",
+      "failed": "Failed",
+      "not-run": "Not run",
+      "invalid": "Configuration invalid"
+    }
+  }
+}

@@ -1,0 +1,277 @@
+/**
+ * PhoeniXServ — Liquid Glass design layer
+ *
+ * Modifications Copyright (c) 2026 kangpcode.
+ * Based on FlyEnv, Copyright (c) 2023 Pengfei Xu (BSD 3-Clause).
+ *
+ * A visual layer on top of the existing Element Plus / token themes:
+ * translucent "glass" surfaces, an ambient gradient canvas, softer radii,
+ * layered shadows and calm motion. Purely cosmetic — no behaviour changes.
+ */
+
+html {
+  --pxs-glass-blur: 22px;
+  --pxs-glass-saturate: 170%;
+  --pxs-radius-lg: 18px;
+  --pxs-radius-md: 14px;
+  --pxs-radius-sm: 10px;
+  --pxs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pxs-ease-fast: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@mixin pxs-glass {
+  backdrop-filter: blur(var(--pxs-glass-blur)) saturate(var(--pxs-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--pxs-glass-blur)) saturate(var(--pxs-glass-saturate));
+}
+
+/* ---------------------------------------------------------------- light */
+html.light {
+  --pxs-canvas: #eaf2fd;
+  --pxs-ambient-1: rgba(21, 115, 230, 0.26);
+  --pxs-ambient-2: rgba(0, 190, 170, 0.18);
+  --pxs-ambient-3: rgba(140, 96, 246, 0.16);
+
+  --pxs-glass-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.82), rgba(244, 250, 255, 0.62));
+  --pxs-glass-bg-strong: linear-gradient(150deg, rgba(255, 255, 255, 0.94), rgba(243, 249, 255, 0.82));
+  --pxs-glass-bg-sidebar: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(240, 247, 255, 0.72));
+  --pxs-glass-border: rgba(255, 255, 255, 0.85);
+  --pxs-glass-border-outline: rgba(21, 115, 230, 0.14);
+  --pxs-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --pxs-glass-shadow: 0 16px 40px rgba(18, 56, 104, 0.1), 0 2px 8px rgba(18, 56, 104, 0.05);
+  --pxs-glass-shadow-hover: 0 22px 54px rgba(18, 56, 104, 0.16), 0 4px 12px rgba(18, 56, 104, 0.07);
+  --pxs-glass-inner: rgba(255, 255, 255, 0.55);
+}
+
+/* ----------------------------------------------------------------- dark */
+html.dark {
+  --pxs-canvas: #0b0f1c;
+  --pxs-ambient-1: rgba(53, 126, 255, 0.3);
+  --pxs-ambient-2: rgba(0, 204, 170, 0.16);
+  --pxs-ambient-3: rgba(150, 108, 255, 0.2);
+
+  --pxs-glass-bg: linear-gradient(150deg, rgba(44, 50, 74, 0.72), rgba(22, 26, 42, 0.6));
+  --pxs-glass-bg-strong: linear-gradient(150deg, rgba(48, 55, 80, 0.86), rgba(24, 28, 45, 0.8));
+  --pxs-glass-bg-sidebar: linear-gradient(180deg, rgba(38, 44, 66, 0.8), rgba(18, 22, 36, 0.72));
+  --pxs-glass-border: rgba(255, 255, 255, 0.12);
+  --pxs-glass-border-outline: rgba(120, 170, 255, 0.16);
+  --pxs-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --pxs-glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.42), 0 2px 10px rgba(0, 0, 0, 0.28);
+  --pxs-glass-shadow-hover: 0 26px 60px rgba(0, 0, 0, 0.5), 0 4px 16px rgba(0, 0, 0, 0.32);
+  --pxs-glass-inner: rgba(255, 255, 255, 0.04);
+}
+
+/* ------------------------------------------------------- ambient canvas */
+html.light #app,
+html.dark #app {
+  background:
+    radial-gradient(900px 620px at 8% -6%, var(--pxs-ambient-1), transparent 62%),
+    radial-gradient(760px 560px at 96% 2%, var(--pxs-ambient-2), transparent 58%),
+    radial-gradient(820px 640px at 78% 104%, var(--pxs-ambient-3), transparent 60%),
+    var(--pxs-canvas);
+  background-attachment: fixed;
+}
+
+html.light #container,
+html.dark #container {
+  background: transparent;
+}
+
+/* ------------------------------------------------------------- sidebar */
+html.light #container > .aside,
+html.dark #container > .aside {
+  @include pxs-glass;
+  background: var(--pxs-glass-bg-sidebar);
+  border-right: 1px solid var(--pxs-glass-border);
+  box-shadow: var(--pxs-glass-highlight), 1px 0 0 var(--pxs-glass-border-outline);
+}
+
+html.light #container > .aside .top-menu > li,
+html.dark #container > .aside .top-menu > li,
+html.light #container > .aside .setup-menu > li,
+html.dark #container > .aside .setup-menu > li {
+  border-radius: var(--pxs-radius-sm);
+  transition:
+    background-color 0.22s var(--pxs-ease-fast),
+    transform 0.22s var(--pxs-ease);
+}
+
+html.light #container > .aside .top-menu > li:hover,
+html.dark #container > .aside .top-menu > li:hover,
+html.light #container > .aside .setup-menu > li:hover,
+html.dark #container > .aside .setup-menu > li:hover {
+  transform: translateX(2px);
+}
+
+html.light #container > .aside .top-menu > li.active,
+html.dark #container > .aside .top-menu > li.active,
+html.light #container > .aside .setup-menu > li.active,
+html.dark #container > .aside .setup-menu > li.active {
+  box-shadow: var(--pxs-glass-highlight);
+}
+
+/* --------------------------------------------------------------- cards */
+.el-card {
+  --el-card-bg-color: transparent;
+  --el-card-border-color: transparent;
+  @include pxs-glass;
+  background: var(--pxs-glass-bg-strong) !important;
+  border: 1px solid var(--pxs-glass-border);
+  border-radius: var(--pxs-radius-lg);
+  box-shadow: var(--pxs-glass-highlight), var(--pxs-glass-shadow);
+  transition:
+    transform 0.26s var(--pxs-ease),
+    box-shadow 0.26s var(--pxs-ease);
+}
+
+.el-card:hover {
+  box-shadow: var(--pxs-glass-highlight), var(--pxs-glass-shadow-hover);
+}
+
+.el-card .el-card__header {
+  border-bottom: 1px solid var(--pxs-glass-border-outline);
+}
+
+/* ------------------------------------------------- dialogs and popovers */
+.el-dialog {
+  @include pxs-glass;
+  background: var(--pxs-glass-bg-strong);
+  border: 1px solid var(--pxs-glass-border);
+  border-radius: var(--pxs-radius-lg);
+  box-shadow: var(--pxs-glass-highlight), var(--pxs-glass-shadow-hover);
+}
+
+.el-dialog__header {
+  padding-bottom: 14px;
+}
+
+.el-message-box {
+  @include pxs-glass;
+  background: var(--pxs-glass-bg-strong);
+  border: 1px solid var(--pxs-glass-border);
+  border-radius: var(--pxs-radius-lg);
+  box-shadow: var(--pxs-glass-highlight), var(--pxs-glass-shadow-hover);
+}
+
+.el-drawer {
+  @include pxs-glass;
+  background: var(--pxs-glass-bg-strong);
+  box-shadow: var(--pxs-glass-highlight), var(--pxs-glass-shadow-hover);
+}
+
+.el-popover.el-popper,
+.el-popper.is-light,
+.el-popper.is-dark {
+  @include pxs-glass;
+  border: 1px solid var(--pxs-glass-border);
+  border-radius: var(--pxs-radius-md);
+  box-shadow: var(--pxs-glass-highlight), var(--pxs-glass-shadow);
+}
+
+.el-dropdown-menu {
+  @include pxs-glass;
+  background: transparent;
+  border-radius: var(--pxs-radius-md);
+}
+
+.el-overlay {
+  backdrop-filter: blur(2px);
+}
+
+/* ------------------------------------------------------ controls polish */
+.el-button {
+  border-radius: var(--pxs-radius-sm);
+  transition:
+    transform 0.18s var(--pxs-ease),
+    box-shadow 0.18s var(--pxs-ease),
+    background-color 0.18s var(--pxs-ease-fast);
+}
+
+.el-button:not(.is-text):not(.is-link):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px var(--pxs-glass-inner);
+}
+
+.el-button:not(.is-text):not(.is-link):active {
+  transform: translateY(0) scale(0.99);
+}
+
+.el-button--primary:not(.is-text):not(.is-link) {
+  background-image: linear-gradient(135deg, var(--el-color-primary), var(--el-color-primary-light-3));
+  border-color: transparent;
+}
+
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  border-radius: var(--pxs-radius-sm);
+  transition: box-shadow 0.18s var(--pxs-ease-fast);
+}
+
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 2px var(--pxs-glass-border-outline) !important;
+}
+
+.el-tag {
+  border-radius: 8px;
+}
+
+.el-table {
+  border-radius: var(--pxs-radius-md);
+  overflow: hidden;
+}
+
+.el-table th.el-table__cell {
+  background-image: linear-gradient(180deg, var(--pxs-glass-inner), transparent);
+}
+
+/* ------------------------------------------------------------ scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background-color: var(--pxs-glass-border-outline);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--el-color-primary-light-5);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ------------------------------------------------------------- fallback */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html.light {
+    --pxs-glass-bg: #ffffff;
+    --pxs-glass-bg-strong: #ffffff;
+    --pxs-glass-bg-sidebar: #f7faff;
+  }
+
+  html.dark {
+    --pxs-glass-bg: #1d2033;
+    --pxs-glass-bg-strong: #22263a;
+    --pxs-glass-bg-sidebar: #1a1e30;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .el-card,
+  .el-button,
+  #container > .aside .top-menu > li,
+  #container > .aside .setup-menu > li {
+    transition: none !important;
+  }
+
+  .el-card:hover,
+  .el-button:not(.is-text):not(.is-link):hover,
+  #container > .aside .top-menu > li:hover,
+  #container > .aside .setup-menu > li:hover {
+    transform: none !important;
+  }
+}

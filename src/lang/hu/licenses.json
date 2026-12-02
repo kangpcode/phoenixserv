@@ -1,0 +1,62 @@
+{
+  "description": "A PhoeniXServ licenc a projekt folyamatos fejlesztését és karbantartását támogatja. Nem célja az alapvető helyi fejlesztés akadályozása – az alapvető futtatókörnyezetek és a környezetkezelési funkciók mindig elérhetők maradnak. A licenc megszünteti a prémium eszközök próbaidőszaki korlátozásait, és hozzájárul ahhoz, hogy a PhoeniXServ macOS-en, Windowson és Linuxon is karbantartott maradjon.",
+  "restrictions": {
+    "title": "A PhoeniXServ licenc nélkül is működik, de az alábbi próbaidőszaki korlátozások érvényesek:",
+    "items": {
+      "0": "A webhelykezelés legfeljebb 3 helyi webhelyre korlátozódik.",
+      "1": "Az AI asszisztens 3 napos próbaidőszakra korlátozódik.",
+      "2": "A képernyőkép-készítő eszköz 3 napos próbaidőszakra korlátozódik.",
+      "3": "A képoptimalizáló 3 napos próbaidőszakra korlátozódik.",
+      "4": "Az új prémium funkciókra hasonló próbaidőszakok vagy korlátozások vonatkozhatnak."
+    }
+  },
+  "howToObtain": {
+    "title": "Licenc megszerzése",
+    "description": "A PhoeniXServ a következő három módot kínálja a licenc megszerzésére. A licencek kiállítása egyelőre nem automatizált, ezért minden kérelmet manuálisan ellenőrzünk és állítunk ki:",
+    "methods": {
+      "0": {
+        "title": "Personal License vásárlása",
+        "description": "A PhoeniXServ Personal License ára $10 USD. Egy aktív eszközre vonatkozik (az eszköz átvitele a licenckezelésen keresztül támogatott), és megszünteti az összes próbaidőszaki korlátozást. A fizetést a Paddle dolgozza fel. A vásárlás után adja meg a Paddle rendelésazonosítóját az alábbi űrlapon. Vásárlási oldal:"
+      },
+      "1": {
+        "title": "Hozzájárulás a kódbázishoz",
+        "description": "Küldjön be Pull Requestet a GitHubon, hogy segítse a PhoeniXServ fejlesztését. Minden értékes hozzájárulás számít – a nagyobb funkcióktól az egyszerű dokumentációjavításokig."
+      },
+      "2": {
+        "title": "Terjessze a hírt",
+        "description": "Ossza meg PhoeniXServ-s tapasztalatait bármely platformon, bármilyen nyelven – cikkekben, videókban, blogokban vagy bejegyzésekben. A tartalomnak eredetinek és hitelesnek kell lennie; a 3 hónapnál régebben közzétett tartalmak már nem feltétlenül jogosítanak licencre."
+      }
+    }
+  },
+  "submitInfo": "Miután a fenti módszerek bármelyikét elvégezte, illessze be a bizonyítékot az alábbi üzenetmezőbe egy érvényes e-mail-címmel együtt, majd kattintson a „Licenc igénylése” gombra. A kérelmeket manuálisan dolgozzuk fel, általában 24 órán belül, és a licenc kiállításáról e-mailben értesítjük.",
+  "messageLabel": "Üzenet",
+  "messagePlaceholder": "Vásárlók: a Paddle rendelésazonosítója vagy a vásárláshoz használt e-mail-cím.\nKözreműködők: a GitHub Pull Request hivatkozása.\nNépszerűsítők: a bejegyzés, videó vagy cikk hivatkozása.\nKérjük, adjon meg egy érvényes e-mail-címet is, hogy a licenc kiállításáról értesíthessük.",
+  "requestButton": "Licenc igénylése",
+  "refreshButton": "Állapot frissítése",
+  "licenseActivated": "Licenc aktiválva",
+  "licenseNoActivated": "A licenc nincs aktiválva",
+  "licenseInfo": "A jelenlegi licenc állandó, és az egy licenc egy eszközre szabályt követi. Minden licenc egy adott hardver-UUID-hez kötődik. Ha új számítógépre vált, jelentkezzen be GitHub-fiókjával, és a „Saját licencek” részen válassza le a régi eszközt és kösse az újat, vagy igényeljen új licencet.",
+  "logoutTips": "Biztosan kijelentkezik?",
+  "delBindTips": "Biztosan leválasztja a licencet erről az UUID-ről?",
+  "addBindTips": "Biztosan ehhez az UUID-hez köti a licencet?",
+  "currentLicenseState": "Licenc állapota ezen az eszközön",
+  "activeState": "Aktiválási állapot",
+  "myLicense": "Saját licencek",
+  "loginTips": "Előbb jelentkezzen be",
+  "logingTips": "Bejelentkezés GitHubon keresztül...",
+  "licenseNo": "Licencszám",
+  "licenseBindUUID": "Hozzákötött UUID",
+  "delBind": "Leválasztás",
+  "bindCurrentUUID": "Eszköz hozzákötése",
+  "loginFail": "Bejelentkezés sikertelen",
+  "oauthCanceledTitle": "Engedélyezés megszakítva",
+  "oauthCanceledMessage": "A felhasználó megszakította az engedélyezési folyamatot",
+  "oauthFailedTitle": "Engedélyezés sikertelen",
+  "oauthFailedMessage": "Az engedélyezés sikertelen. Ok: {error}",
+  "oauthFailedByNoAuthCode": "Nem érkezett engedélyezési kód",
+  "oauthTimeout": "Engedélyezési időtúllépés",
+  "oauthSuccessTitle": "Engedélyezés sikeres",
+  "oauthSuccessMessage": "Ez az oldal bezárható. Térjen vissza a PhoeniXServ-be a licencinformációk megtekintéséhez.",
+  "trialExpiredTitle": "A licenc nincs aktiválva",
+  "trialExpiredTips": "{days} napja használja a PhoeniXServ-et. Ha a PhoeniXServ hasznos volt Önnek, fontolja meg a licenc megszerzését a projekt támogatásához."
+}

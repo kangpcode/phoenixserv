@@ -1,0 +1,13 @@
+{
+  "binNotFound": "Startfilen finns inte, åtgärden misslyckades.",
+  "confNotFound": "Konfigurationsfilen finns inte, servern kunde inte starta.",
+  "apacheLogPathErr": "Loggsökvägen i konfigurationsfilen är felaktig, växlingen misslyckades.",
+  "versionError": "Versionen är felaktig, välj igen.",
+  "hostsFileNotFound": "hosts-filen finns inte.",
+  "startFail": "Starten misslyckades, kontrollera loggfilen.",
+  "versionNotFound": "Misslyckades med att hämta programvaruversion, åtgärden misslyckades.",
+  "postgresqlInit": "Tjänsten startades framgångsrikt\nData Katalog är {dir}\nInitial användare är root, lösenord är root.",
+  "downloadFileFail": "Nedladdning av fil misslyckades!",
+  "trialEnd": "Testperioden har gått ut. För att fortsätta använda denna funktion, vänligen skaffa en licens.",
+  "noEPMD": "Processen epmd hittades inte. Aterstall Erlang-miljovariablerna"
+}

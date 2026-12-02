@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Codex CLI er ikke installert. Klikk på knappen nedenfor for å installere det med det offisielle installasjonsprogrammet.",
+  "officialWebsite": "Codex på GitHub",
+  "officialDocs": "Codex CLI-dokumentasjon",
+  "reasoningEffort": "Resonneringsnivå",
+  "approvalPolicy": "Godkjenningspolicy",
+  "sandboxMode": "Sandbox-modus",
+  "pluginEnabled": "Plugin installert",
+  "uninstallConfirm": "Er du sikker på at du vil fjerne pluginen \"{name}\"?",
+  "cmd": {
+    "update": "Oppdater Codex til nyeste versjon",
+    "continue": "Fortsett den nyeste økten",
+    "resume": "Gjenoppta en tidligere økt (velger)",
+    "exec": "Kjør Codex uten interaktiv modus",
+    "review": "Kjør en kodegjennomgang uten interaktiv modus",
+    "pluginList": "List opp tilgjengelige plugins",
+    "login": "Administrer innlogging / autentisering"
+  }
+}

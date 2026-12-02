@@ -1,0 +1,62 @@
+{
+  "description": "Licența PhoeniXServ susține dezvoltarea și întreținerea continuă a proiectului. Aceasta nu este destinată blocării dezvoltării locale de bază — runtime-urile esențiale și funcțiile de gestionare a mediului vor rămâne întotdeauna accesibile. O licență elimină limitele de evaluare ale instrumentelor premium și ajută la menținerea PhoeniXServ pe macOS, Windows și Linux.",
+  "restrictions": {
+    "title": "PhoeniXServ rămâne funcțional fără licență, însă se aplică următoarele limite de evaluare:",
+    "items": {
+      "0": "Gestionarea siturilor este limitată la maximum 3 situri locale.",
+      "1": "Asistentul AI este limitat la o perioadă de probă de 3 zile.",
+      "2": "Instrumentul de captură de ecran este limitat la o perioadă de probă de 3 zile.",
+      "3": "Optimizatorul de imagini este limitat la o perioadă de probă de 3 zile.",
+      "4": "Noile funcții premium pot face obiectul unor perioade de probă sau limite similare."
+    }
+  },
+  "howToObtain": {
+    "title": "Cum să obții o licență",
+    "description": "PhoeniXServ oferă următoarele trei modalități de a obține o licență. Licențele nu pot fi emise automat încă, așa că toate cererile sunt verificate și emise manual:",
+    "methods": {
+      "0": {
+        "title": "Achiziționează o licență personală",
+        "description": "O licență personală PhoeniXServ costă $10 USD. Aceasta acoperă un dispozitiv activ (transferul pe alt dispozitiv este acceptat prin gestionarea licenței) și elimină toate limitele de evaluare. Plata este procesată de Paddle. După achiziție, trimite ID-ul comenzii Paddle în formularul de cerere de mai jos. Pagina de achiziție:"
+      },
+      "1": {
+        "title": "Contribuie la codul sursă",
+        "description": "Trimite un Pull Request pe GitHub pentru a ajuta la îmbunătățirea PhoeniXServ. Fiecare contribuție semnificativă contează — de la funcții majore la simple corecturi de documentație."
+      },
+      "2": {
+        "title": "Promovează proiectul",
+        "description": "Împărtășește experiența ta cu PhoeniXServ pe orice platformă, în orice limbă — articole, videoclipuri, bloguri sau postări. Conținutul trebuie să fie original și autentic; conținutul publicat cu mai mult de 3 luni în urmă ar putea să nu mai fie eligibil."
+      }
+    }
+  },
+  "submitInfo": "După finalizarea oricăreia dintre metodele de mai sus, lipește dovada în caseta de mesaj de mai jos împreună cu o adresă de e-mail validă, apoi apasă butonul 'Solicită licență'. Cererile sunt procesate manual, de obicei în 24 de ore, și vei fi notificat prin e-mail după emiterea licenței.",
+  "messageLabel": "Mesaj",
+  "messagePlaceholder": "Cumpărători: ID-ul comenzii Paddle sau e-mailul de confirmare a plății.\nContribuitori: link-ul către Pull Request-ul tău de pe GitHub.\nPromotori: link-ul către postarea, videoclipul sau articolul tău.\nTe rugăm să incluzi și o adresă de e-mail validă, pentru a te putea notifica după emiterea licenței.",
+  "requestButton": "Solicită licență",
+  "refreshButton": "Reîmprospătare stare",
+  "licenseActivated": "Licență activată",
+  "licenseNoActivated": "Licenta nu este activata",
+  "licenseInfo": "Licența actuală este permanentă și urmează politica unei licențe per dispozitiv. Fiecare licență este legată de un UUID hardware specific. Dacă treci la un computer nou, conectează-te cu contul tău GitHub și accesează 'Licențele mele' pentru a dezlega dispozitivul vechi și a lega noul dispozitiv, sau solicită o licență nouă.",
+  "logoutTips": "Sigur doriți să vă deconectați?",
+  "delBindTips": "Sigur doriți să dezlegați licența de acest UUID?",
+  "addBindTips": "Sigur doriți să legați licența la acest UUID?",
+  "currentLicenseState": "Starea licenței pe acest dispozitiv",
+  "activeState": "Stare Activare",
+  "myLicense": "Licențele mele",
+  "loginTips": "Vă rugăm să vă conectați mai întâi",
+  "logingTips": "Conectare prin GitHub...",
+  "licenseNo": "Număr Licență",
+  "licenseBindUUID": "UUID Legat",
+  "delBind": "Dezleagă",
+  "bindCurrentUUID": "Leagă acest Dispozitiv",
+  "loginFail": "Autentificare eșuată",
+  "oauthCanceledTitle": "Autorizare anulată",
+  "oauthCanceledMessage": "Utilizatorul a anulat procesul de autorizare",
+  "oauthFailedTitle": "Autorizare eșuată",
+  "oauthFailedMessage": "Autorizare eșuată. Motiv: {error}",
+  "oauthFailedByNoAuthCode": "Cod de autorizare neprimit",
+  "oauthTimeout": "Autorizare expirată",
+  "oauthSuccessTitle": "Autorizare reușită",
+  "oauthSuccessMessage": "Această pagină poate fi închisă. Vă rugăm să reveniți la PhoeniXServ pentru a vizualiza informațiile despre licență.",
+  "trialExpiredTitle": "Licența nu este activată",
+  "trialExpiredTips": "Folosești PhoeniXServ de {days} zile. Dacă PhoeniXServ ți-a fost de ajutor, ia în considerare obținerea unei licențe pentru a susține proiectul."
+}

@@ -1,0 +1,19 @@
+{
+  "notInstalled": "O Claude Code CLI não está instalado. Clique no botão abaixo para executar o instalador oficial.",
+  "officialWebsite": "Claude Code no GitHub",
+  "officialDocs": "Documentação do Claude Code",
+  "includeCoAuthoredBy": "Incluir Co-Authored-By",
+  "cleanupPeriodDays": "Retenção de chat (dias)",
+  "pluginEnabled": "Plugin ativado",
+  "pluginDisabled": "Plugin desativado",
+  "uninstallConfirm": "Tem certeza de que deseja desinstalar o plugin \"{name}\"?",
+  "cmd": {
+    "update": "Verificar atualizações e instalá-las se estiverem disponíveis",
+    "doctor": "Verificar o estado da sua instalação do Claude Code",
+    "continue": "Continuar a conversa mais recente no diretório atual",
+    "resume": "Selecionar e retomar uma conversa anterior",
+    "print": "Executar um prompt único e imprimir a resposta",
+    "pluginList": "Listar plugins instalados",
+    "setupToken": "Configurar um token de autenticação de longa duração"
+  }
+}

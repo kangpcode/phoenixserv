@@ -1,0 +1,12 @@
+{
+  "checking": "Đang kiểm tra cài đặt...",
+  "isInstalled": "Đã cài đặt",
+  "notInstalled": "mkcert chưa được cài đặt",
+  "install": "Cài đặt mkcert",
+  "checkAgain": "Kiểm tra lại",
+  "recheck": "Kiểm tra lại",
+  "installCA": "Cài đặt CA",
+  "carootLabel": "Đường dẫn CA Root",
+  "certificates": "Chứng chỉ",
+  "noSSLHosts": "Không có host nào được bật SSL. Vui lòng bật SSL trên một host trước."
+}

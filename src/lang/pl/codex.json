@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Codex CLI nie jest zainstalowany. Kliknij przycisk poniżej, aby zainstalować go oficjalnym instalatorem.",
+  "officialWebsite": "Codex na GitHubie",
+  "officialDocs": "Dokumentacja Codex CLI",
+  "reasoningEffort": "Poziom rozumowania",
+  "approvalPolicy": "Polityka zatwierdzania",
+  "sandboxMode": "Tryb sandbox",
+  "pluginEnabled": "Wtyczka została zainstalowana",
+  "uninstallConfirm": "Czy na pewno chcesz usunąć wtyczkę „{name}”?",
+  "cmd": {
+    "update": "Zaktualizuj Codex do najnowszej wersji",
+    "continue": "Kontynuuj najnowszą sesję",
+    "resume": "Wznów poprzednią sesję (wybór)",
+    "exec": "Uruchom Codex w trybie nieinteraktywnym",
+    "review": "Uruchom przegląd kodu w trybie nieinteraktywnym",
+    "pluginList": "Wyświetl dostępne wtyczki",
+    "login": "Zarządzaj logowaniem / uwierzytelnianiem"
+  }
+}

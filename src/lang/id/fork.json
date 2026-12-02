@@ -1,0 +1,13 @@
+{
+  "binNotFound": "File startup tidak ada, operasi gagal.",
+  "confNotFound": "File konfigurasi tidak ada, server gagal untuk dimulai.",
+  "apacheLogPathErr": "Path log pada file konfigurasi salah, dan pengalihan gagal.",
+  "versionError": "Versi salah, silakan pilih lagi.",
+  "hostsFileNotFound": "File hosts tidak ditemukan.",
+  "startFail": "Gagal untuk memulai, silakan periksa file log.",
+  "versionNotFound": "Gagal mendapatkan versi perangkat lunak, operasi gagal.",
+  "postgresqlInit": "Layanan berhasil dimulai\nDirektori Data adalah {dir}\nPengguna Awal adalah root, Kata Sandi adalah root.",
+  "downloadFileFail": "Gagal mengunduh file!",
+  "trialEnd": "Masa percobaan telah berakhir. Untuk terus menggunakan fitur ini, silakan dapatkan lisensi.",
+  "noEPMD": "Proses epmd tidak ditemukan. Silakan reset variabel lingkungan Erlang"
+}

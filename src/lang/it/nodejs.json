@@ -1,0 +1,16 @@
+{
+  "installFNM": "Installa <a href=\"javascript:void();\" onclick=\"openUrl('https://github.com/Schniz/fnm')\">fnm</a>",
+  "installNVM": "Installa <a href=\"javascript:void();\" onclick=\"openUrl('https://github.com/nvm-sh/nvm')\">nvm</a>",
+  "Terminal": "Terminale",
+  "registry": "Sorgente",
+  "checkPackageJsonUpdate": "Controlla aggiornamenti",
+  "updatePackageJsonFile": "Aggiorna il file package.json",
+  "updatePackageJsonFileTips": "Questa azione modificherà il file package.json. Sei sicuro di voler procedere?",
+  "copyDirPath": "Copia percorso cartella progetto",
+  "openIN": "Apri con",
+  "VSCode": "Editor Visual Studio Code",
+  "PhpStorm": "PhpStorm",
+  "WebStorm": "WebStorm",
+  "projectEnvSet": "Ambiente del progetto",
+  "installGit": "Installa <a href=\"javascript:void();\" onclick=\"openUrl('https://git-scm.com')\">Git</a>"
+}

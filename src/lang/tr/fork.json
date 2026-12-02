@@ -1,0 +1,13 @@
+{
+  "binNotFound": "Başlatma dosyası bulunamadı, işlem başarısız.",
+  "confNotFound": "Yapılandırma dosyası mevcut değil, sunucu başlatılamadı",
+  "apacheLogPathErr": "Yapılandırma dosyasındaki günlük yolu hatalı, işlem başarısız",
+  "versionError": "Sürüm hatalı, lütfen tekrar seçin",
+  "hostsFileNotFound": "Hosts dosyası mevcut değil",
+  "startFail": "Başlatılamadı, lütfen günlük dosyasını kontrol edin",
+  "versionNotFound": "Yazılım sürümü alınamadı, işlem başarısız.",
+  "postgresqlInit": "Servis başarıyla başlatıldı\nVeri Dizin: {dir}\nİlk Kullanıcı: root, Parola: root",
+  "downloadFileFail": "Dosya indirilemedi!",
+  "trialEnd": "Deneme süresi sona erdi. Bu özelliği kullanmaya devam etmek için lütfen bir lisans edinin",
+  "noEPMD": "EPMD işlemi bulunamadı. Lütfen Erlang ortam değişkenlerini sıfırlayın."
+}

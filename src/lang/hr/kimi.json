@@ -1,0 +1,21 @@
+{
+  "notInstalled": "Kimi Code CLI nije instaliran. Kliknite donji gumb za pokretanje službenog instalacijskog programa.",
+  "officialWebsite": "Kimi Code CLI na GitHubu",
+  "officialDocs": "Dokumentacija Kimi Code CLI-ja",
+  "permissionMode": "Način dozvola",
+  "defaultThinking": "Zadani način razmišljanja",
+  "defaultPlanMode": "Zadani način planiranja",
+  "telemetry": "Telemetrija",
+  "cmd": {
+    "upgrade": "Nadogradi Kimi Code CLI",
+    "continue": "Nastavi najnoviju sesiju u trenutnom direktoriju",
+    "sessionSelect": "Odaberi i nastavi sesiju",
+    "plan": "Pokreni u načinu planiranja",
+    "yolo": "Automatski odobri uobičajene pozive alata",
+    "export": "Izvezi sesiju u ZIP",
+    "vis": "Otvori vizualizator sesije u pregledniku",
+    "providerList": "Prikaži konfigurirane davatelje",
+    "providerAdd": "Dodaj davatelje s URL-a registra",
+    "providerRemove": "Ukloni davatelja"
+  }
+}

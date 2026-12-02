@@ -1,0 +1,25 @@
+{
+  "setaliase": "Définir un alias",
+  "env": "Env",
+  "alias": "Alias",
+  "envTips": "Le chemin a-t-il été ajouté à la variable d'environnement",
+  "aliasTips": "Alias utilisé dans le terminal",
+  "useSysPHP": "Utiliser la version PHP par défaut",
+  "setByApp": "Variables d'environnement définies par PhoeniXServ",
+  "setByNoApp": "Variables d'environnement non définies par PhoeniXServ",
+  "bundleinVersionDelTips": "Cette version est une version intégrée, confirmer non affichée ?",
+  "customDirVersionDelTips": "Cette version est une version de chemin d'accès personnalisée, confirmez-la non affichée ?",
+  "ErrorTips": {
+    "VCRuntime": {
+      "title": "Il manque à votre système le Visual C++ Redistributable (DLLs) nécessaire pour exécuter cette version. Veuillez cliquer sur le lien ci-dessous pour télécharger et installer le VC Runtime à partir du site Web officiel de Microsoft.",
+      "versionRelation": "Référence de compatibilité de version:",
+      "software": "Logiciels",
+      "versionRange": "Plage de version",
+      "msvsVersion": "Version MSVC"
+    }
+  },
+  "linuxSudoRequiresTerminal": "Démarrez manuellement cette tâche nécessitant des privilèges élevés et terminez l’autorisation dans le terminal ; macOS/Linux ne prend pas en charge sudo automatique en arrière-plan.",
+  "linuxFtpUnmanagedRoot": "Ce processus FTP exécuté en tant que root n’a pas été démarré par le service géré par PhoeniXServ. Arrêtez-le avec les droits administrateur avant de le redémarrer.",
+  "linuxFtpUsersRefreshFailed": "Les modifications des comptes FTP ont été enregistrées, mais le service en cours d’exécution n’a pas pu les appliquer : {error}",
+  "pathSavedRefreshFailed": "Les variables d’environnement ont été enregistrées, mais la liste n’a pas pu être actualisée : {error}"
+}

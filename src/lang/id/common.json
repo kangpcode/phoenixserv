@@ -1,0 +1,183 @@
+{
+  "label": {
+    "model": "Model",
+    "name": "Nama",
+    "status": "Status",
+    "workingDirectory": "Direktori Kerja",
+    "action": "Aksi",
+    "comment": "Komentar",
+    "source": "Sumber",
+    "site": "Situs",
+    "errorLog": "Log Error",
+    "library": "Library",
+    "path": "Path",
+    "description": "Deskripsi",
+    "port": "Port",
+    "startCommand": "Perintah Mulai",
+    "licenseDescription": "Deskripsi Lisensi",
+    "password": "Kata Sandi",
+    "username": "Nama Pengguna",
+    "size": "Ukuran",
+    "containerEnvVars": "Variabel Lingkungan dalam Kontainer",
+    "createdTime": "Waktu Dibuat",
+    "image": "Citra",
+    "state": "Status",
+    "grid": "Grid",
+    "gridSpacing": "Jarak grid (piksel)",
+    "fontSize": "Ukuran Font",
+    "code": "Kode"
+  },
+  "action": {
+    "enable": "Aktifkan",
+    "disable": "Nonaktifkan",
+    "resume": "Lanjutkan",
+    "uninstall": "Copot",
+    "copy": "Salin",
+    "preview": "Pratinjau",
+    "search": "Cari",
+    "clear": "Bersihkan",
+    "resetPassword": "Reset Kata Sandi",
+    "delete": "Hapus",
+    "add": "Tambah",
+    "edit": "Edit",
+    "generate": "Buat",
+    "refresh": "Muat Ulang",
+    "save": "Simpan",
+    "start": "Mulai",
+    "stop": "Berhenti",
+    "close": "Tutup",
+    "selectAll": "Pilih Semua",
+    "changeName": "Edit Nama",
+    "changeOwnerPassword": "Ubah kata sandi pemilik",
+    "changeRole": "Ubah Peran"
+  },
+  "state": {
+    "running": "Berjalan",
+    "installed": "Terinstal",
+    "enabled": "Diaktifkan",
+    "disabled": "Dinonaktifkan",
+    "available": "Tersedia"
+  },
+  "session": {
+    "list": "Sesi",
+    "title": "Judul",
+    "id": "ID Sesi",
+    "lastPrompt": "Prompt Terakhir",
+    "search": "Cari sesi",
+    "deleted": "Sesi dihapus",
+    "resumed": "Sesi dilanjutkan di terminal",
+    "newSession": "Sesi baru",
+    "lastSession": "Sesi terakhir"
+  },
+  "mcp": {
+    "type": "Tipe",
+    "commandOrUrl": "Perintah / URL",
+    "scope": "Cakupan",
+    "addServer": "Tambah Server"
+  },
+  "category": {
+    "basic": "Dasar",
+    "mcp": "MCP",
+    "skills": "Keterampilan",
+    "basicInfo": "Informasi Dasar",
+    "configuration": "Konfigurasi",
+    "favorites": "Favorit",
+    "plugins": "Plugin",
+    "backupUpdate": "Cadangan & Pembaruan"
+  },
+  "skills": {
+    "openSkillsDir": "Buka direktori skill",
+    "openSkillDir": "Buka direktori keterampilan",
+    "revealSkillFile": "Ungkapkan file keterampilan",
+    "noSkills": "Tidak ada skill yang ditemukan",
+    "skillFileMissing": "File keterampilan tidak ditemukan",
+    "skillLoadFailed": "Gagal memuat file keterampilan",
+    "builtin": "Bawaan"
+  },
+  "cli": {
+    "help": "Tampilkan informasi bantuan",
+    "version": "Tampilkan nomor versi",
+    "start": "Mulai sesi interaktif baru",
+    "mcpList": "Tampilkan daftar server MCP yang dikonfigurasi",
+    "doctor": "Jalankan pemeriksaan kesehatan",
+    "doctorFix": "Jalankan pemeriksaan kesehatan dengan perbaikan otomatis",
+    "gatewayStart": "Mulai layanan gateway",
+    "gatewayStop": "Hentikan layanan gateway",
+    "gatewayRestart": "Mulai ulang layanan gateway",
+    "gatewayStatus": "Tampilkan status gateway",
+    "gatewayRun": "Jalankan gateway di latar depan",
+    "gatewayUninstall": "Copot layanan gateway",
+    "skillsList": "Daftarkan skill yang tersedia"
+  },
+  "gateway": {
+    "category": "Layanan Gateway",
+    "status": "Status Gateway",
+    "running": "Gateway sedang berjalan",
+    "stopped": "Gateway dihentikan",
+    "startFailed": "Gagal memulai gateway"
+  },
+  "value": {
+    "yes": "Ya",
+    "no": "Tidak",
+    "other": "Lainnya",
+    "default": "Default",
+    "none": "Tidak ada",
+    "local": "Lokal"
+  },
+  "plugin": {
+    "search": "Cari plugin",
+    "removed": "Plugin dihapus"
+  },
+  "schedule": {
+    "everyHour": "Setiap jam",
+    "everyMinute": "Setiap menit"
+  },
+  "error": {
+    "phpiniNotFound": "File php.ini tidak ditemukan"
+  },
+  "startupGroup": {
+    "title": "Grup startup",
+    "description": "Jalankan dan hentikan versi layanan tertentu serta proyek bahasa dalam urutan yang terkontrol.",
+    "add": "Tambah grup startup",
+    "edit": "Edit grup startup",
+    "default": "Grup startup default",
+    "controlDefaultTooltip": "Jalankan atau hentikan grup startup default: {name}",
+    "controlLegacyTooltip": "Jalankan atau hentikan semua layanan yang ditampilkan",
+    "defaultTooltip": "Kontrol sekali klik di kiri atas dan startup layanan otomatis akan menggunakan grup ini.",
+    "licenseTips": "Tanpa lisensi, hanya satu grup startup yang dapat dibuat.",
+    "defaultEmptyDisabled": "Grup startup kosong tidak dapat dijadikan default.",
+    "basicInfo": "Informasi dasar",
+    "selectServices": "Pilih layanan",
+    "startOrder": "Urutan startup",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "color": "Warna",
+    "nameRequired": "Masukkan nama grup startup.",
+    "noGroups": "Buat grup startup untuk menjalankan layanan terkait secara berurutan.",
+    "noCandidates": "Tidak ditemukan layanan atau proyek terinstal yang dapat dijalankan secara mandiri.",
+    "noRemark": "Tidak ada catatan",
+    "emptyMembers": "Belum ada item yang dipilih",
+    "sameModuleWarning": "Beberapa versi modul ini dapat saling bertentangan",
+    "samePortWarning": "Layanan yang dipilih menggunakan port umum yang sama",
+    "deleteConfirm": "Hapus grup startup {name}? Layanan yang sedang berjalan tidak akan dihentikan.",
+    "hideConfirm": "Menyembunyikan Grup Startup akan menghentikan semua layanan di dalam grup. Lanjutkan?",
+    "hideFailed": "Grup Startup tetap ditampilkan karena layanan berikut tidak dapat dihentikan:",
+    "hideBusy": "Tunggu hingga operasi grup startup saat ini selesai.",
+    "state": {
+      "stopped": "Dihentikan",
+      "running": "Berjalan",
+      "partial-running": "Berjalan sebagian",
+      "executing": "Sedang dijalankan",
+      "invalid": "Konfigurasi tidak valid"
+    },
+    "outcome": {
+      "started": "Dimulai",
+      "stopped": "Dihentikan",
+      "skipped": "Dilewati",
+      "failed": "Gagal",
+      "not-run": "Tidak dijalankan",
+      "invalid": "Konfigurasi tidak valid"
+    },
+    "continueOnFailure": "Lanjutkan menjalankan anggota lain jika salah satunya gagal"
+  }
+}

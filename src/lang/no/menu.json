@@ -1,0 +1,23 @@
+{
+  "about": "Om",
+  "app": "PhoeniXServ",
+  "checkForUpdates": "Se etter oppdateringer...",
+  "hide": "Skjul PhoeniXServ",
+  "hideOthers": "Skjul andre",
+  "unhide": "Vis alle",
+  "quit": "Avslutt PhoeniXServ",
+  "cut": "Klipp",
+  "paste": "Lim",
+  "window": "Vindu",
+  "minimize": "Minimize",
+  "zoom": "Forstørre",
+  "fullscreen": "Gå til fullskjerm",
+  "front": "Plasser PhoeniXServ foran",
+  "dev": "Åpne feilsøkningsvindu",
+  "needInstallHelper": "PhoeniXServ må installere et hjelpeprogram",
+  "helperInstalling": "Hjelper program installerer, vennligst vent",
+  "waitHelper": "Hjelper program starter, vennligst vent",
+  "helperInstallFailTips": "Installasjon av hjelpeprogrammet mislyktes.",
+  "helperInstallSuccessTips": "Hjelper program installasjon vellykket",
+  "helperInstallTitle": "Installer PhoeniXServ Helper"
+}

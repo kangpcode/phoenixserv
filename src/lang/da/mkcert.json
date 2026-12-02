@@ -1,0 +1,12 @@
+{
+  "checking": "Kontrollerer installation...",
+  "isInstalled": "installeret",
+  "notInstalled": "mkcert er ikke installeret",
+  "install": "Installer mkcert",
+  "checkAgain": "Kontroller Igen",
+  "recheck": "Gentjek",
+  "installCA": "Installer CA",
+  "carootLabel": "Cas Rod Sti",
+  "certificates": "Certifikater",
+  "noSSLHosts": "Ingen værter med SSL aktiveret. Aktiver SSL på en vært først."
+}

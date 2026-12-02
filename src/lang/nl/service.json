@@ -1,0 +1,25 @@
+{
+  "setaliase": "Stel alias in",
+  "env": "Env",
+  "alias": "Alias",
+  "envTips": "Is het pad toegevoegd aan de omgevingsvariabele",
+  "aliasTips": "Alias gebruikt in de terminal",
+  "useSysPHP": "Gebruik standaard PHP versie",
+  "setByApp": "Omgeving variabelen ingesteld door PhoeniXServ",
+  "setByNoApp": "Omgevingsvariabelen niet ingesteld door PhoeniXServ",
+  "bundleinVersionDelTips": "Deze versie is een ingebouwde versie, bevestig niet weergegeven?",
+  "customDirVersionDelTips": "Deze versie is een aangepaste path versie, bevestig niet weergegeven?",
+  "ErrorTips": {
+    "VCRuntime": {
+      "title": "Je systeem mist de Visual C++ Herdistributable (DLL's) die nodig is om deze versie uit te voeren. Klik op de onderstaande link om de VC Runtime van Microsoft's officiële website te downloaden en te installeren.",
+      "versionRelation": "Versie Compatibiliteitsreferentie:",
+      "software": "Software",
+      "versionRange": "Versie Bereik",
+      "msvsVersion": "MSVC versie"
+    }
+  },
+  "linuxSudoRequiresTerminal": "Start deze taak met verhoogde rechten handmatig en voltooi de autorisatie in de terminal; macOS/Linux ondersteunt geen automatische uitvoering van sudo op de achtergrond.",
+  "linuxFtpUnmanagedRoot": "Dit FTP-proces dat als root draait, is niet gestart door de beheerde service van PhoeniXServ. Stop het met beheerdersrechten voordat u het opnieuw start.",
+  "linuxFtpUsersRefreshFailed": "De wijzigingen aan de FTP-accounts zijn opgeslagen, maar de actieve service kon ze niet toepassen: {error}",
+  "pathSavedRefreshFailed": "De omgevingsvariabelen zijn opgeslagen, maar de lijst kon niet worden vernieuwd: {error}"
+}

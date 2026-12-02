@@ -1,0 +1,21 @@
+{
+  "webServer": "Webserver",
+  "dataBaseServer": "Databaseserver",
+  "emailServer": "Mailserver",
+  "language": "Sprog & Kørtid",
+  "searchEngine": "Søgemaskine",
+  "dnsServer": "DNS-server",
+  "ftpServer": "FTP-server",
+  "containerRuntime": "Container-runtime",
+  "appLog": "Applikationslog",
+  "aiCoding": "AI-kodning",
+  "ai": "AI",
+  "objectStorage": "Opbevaring Af Objekt",
+  "appExit": "Stop alle kørende tjenester og afslut PhoeniXServ",
+  "groupStart": "Start alle tilgængelige tjenester på panelet med et enkelt klik",
+  "networkTunnel": "Netværk Tunnel",
+  "cacheAndQueue": "Cache & Brevskø",
+  "serviceGovernance": "Styring Af Tjenester",
+  "other": "Andet",
+  "console": "Konsol"
+}

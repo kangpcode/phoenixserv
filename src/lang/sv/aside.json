@@ -1,0 +1,21 @@
+{
+  "webServer": "Webbserver",
+  "dataBaseServer": "Databasserver",
+  "emailServer": "E-postserver",
+  "language": "Språk & Körning",
+  "searchEngine": "Sökmotor",
+  "dnsServer": "DNS-server",
+  "ftpServer": "FTP-server",
+  "containerRuntime": "Containerkörning",
+  "appLog": "App-logg",
+  "aiCoding": "AI-kodning",
+  "ai": "AI",
+  "objectStorage": "Objektlagring",
+  "appExit": "Stoppa alla startade tjänster och avsluta PhoeniXServ",
+  "groupStart": "Starta enkelt alla tillgängliga tjänster som visas på panelen",
+  "networkTunnel": "Nätverkstunnel",
+  "cacheAndQueue": "Cache & Meddelandekö",
+  "serviceGovernance": "Styrning av tjänster",
+  "other": "Annat",
+  "console": "Konsol"
+}

@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Codex CLI nije instaliran. Kliknite donji gumb kako biste ga instalirali službenim instalacijskim programom.",
+  "officialWebsite": "Codex na GitHubu",
+  "officialDocs": "Dokumentacija Codex CLI-ja",
+  "reasoningEffort": "Razina zaključivanja",
+  "approvalPolicy": "Pravila odobravanja",
+  "sandboxMode": "Sandbox način rada",
+  "pluginEnabled": "Dodatak je instaliran",
+  "uninstallConfirm": "Jeste li sigurni da želite ukloniti dodatak \"{name}\"?",
+  "cmd": {
+    "update": "Ažuriraj Codex na najnoviju verziju",
+    "continue": "Nastavi najnoviju sesiju",
+    "resume": "Nastavi prethodnu sesiju (odabir)",
+    "exec": "Pokreni Codex bez interaktivnog načina rada",
+    "review": "Pokreni pregled koda bez interaktivnog načina rada",
+    "pluginList": "Prikaži dostupne dodatke",
+    "login": "Upravljaj prijavom / autentifikacijom"
+  }
+}

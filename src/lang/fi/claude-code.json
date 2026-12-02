@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Claude Code CLI ei ole asennettu. Napsauta alla olevaa painiketta käynnistääksesi virallisen asentajan.",
+  "officialWebsite": "Claude Code GitHubissa",
+  "officialDocs": "Claude Code -ohjeet",
+  "includeCoAuthoredBy": "Sisällytä Co-Authored-By",
+  "cleanupPeriodDays": "Chatin säilytys (päivää)",
+  "pluginEnabled": "Liitännäinen käytössä",
+  "pluginDisabled": "Liitännäinen poistettu käytöstä",
+  "uninstallConfirm": "Haluatko varmasti poistaa liitännäisen \"{name}\"?",
+  "cmd": {
+    "update": "Tarkista päivitykset ja asenna ne, jos saatavilla",
+    "doctor": "Tarkista Claude Code -asennuksesi kunto",
+    "continue": "Jatka uusinta keskustelua nykyisessä hakemistossa",
+    "resume": "Valitse ja jatka aiempaa keskustelua",
+    "print": "Suorita kertaluonteinen kehote ja tulosta vastaus",
+    "pluginList": "Listaa asennetut liitännäiset",
+    "setupToken": "Määritä pitkäikäinen todennustunnus"
+  }
+}

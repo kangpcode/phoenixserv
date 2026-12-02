@@ -1,0 +1,9 @@
+{
+  "checkForUpdates": "Проверка за обновления",
+  "update-available-message": "Налична е по-нова версия на PhoeniXServ, да я актуализираме ли сега?",
+  "update-not-available-message": "Вече сте в крак с новостите!",
+  "update-downloaded-message": "Готово за инсталиране...",
+  "update-error-message": "Грешка при актуализиране",
+  "view-update-log": "Виж лога с актуализациите",
+  "download-new-version": "Изтегли новата версия"
+}

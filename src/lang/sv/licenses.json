@@ -1,0 +1,62 @@
+{
+  "description": "PhoeniXServ-licensen stödjer den fortsatta utvecklingen och det löpande underhållet av projektet. Den är inte avsedd att blockera den centrala lokala utvecklingen — viktiga körtider och miljöhanteringsfunktioner kommer alltid att förbli tillgängliga. En licens tar bort provbegränsningarna i premiumverktygen och hjälper till att hålla PhoeniXServ underhållet på macOS, Windows och Linux.",
+  "restrictions": {
+    "title": "PhoeniXServ fungerar utan licens, men följande provbegränsningar gäller:",
+    "items": {
+      "0": "Webbplatshanteringen är begränsad till maximalt 3 lokala webbplatser.",
+      "1": "AI-assistenten är begränsad till en provperiod på 3 dagar.",
+      "2": "Skärmdumpsverktyget är begränsat till en provperiod på 3 dagar.",
+      "3": "Bildoptimeraren är begränsad till en provperiod på 3 dagar.",
+      "4": "Nya premiumfunktioner kan omfattas av liknande provperioder eller begränsningar."
+    }
+  },
+  "howToObtain": {
+    "title": "Hur man skaffar en licens",
+    "description": "PhoeniXServ erbjuder följande tre sätt att skaffa en licens. Licenser kan ännu inte utfärdas automatiskt, så alla förfrågningar granskas och utfärdas manuellt:",
+    "methods": {
+      "0": {
+        "title": "Köp en personlig licens",
+        "description": "En personlig PhoeniXServ-licens kostar $10 USD. Den täcker en aktiv enhet (enhetsbyte stöds via licenshanteringen) och tar bort alla provbegränsningar. Betalningen hanteras av Paddle. Efter köpet anger du ditt Paddle-order-ID i ansökningsformuläret nedan. Köpsida:"
+      },
+      "1": {
+        "title": "Bidra till kodbasen",
+        "description": "Skicka in en Pull Request på GitHub för att hjälpa till att förbättra PhoeniXServ. Varje meningsfullt bidrag räknas — från stora funktioner till enkla dokumentationsrättningar."
+      },
+      "2": {
+        "title": "Sprid budskapet",
+        "description": "Dela din erfarenhet av PhoeniXServ på valfri plattform och på valfritt språk — artiklar, videor, bloggar eller inlägg. Innehållet måste vara originellt och äkta; innehåll som publicerats för mer än 3 månader sedan kanske inte längre är giltigt."
+      }
+    }
+  },
+  "submitInfo": "Efter att ha slutfört någon av metoderna ovan, klistra in ditt bevis i meddelanderutan nedan tillsammans med en giltig e-postadress och klicka sedan på knappen 'Begär licens'. Förfrågningar behandlas manuellt, vanligtvis inom 24 timmar, och du meddelas via e-post när din licens har utfärdats.",
+  "messageLabel": "Meddelande",
+  "messagePlaceholder": "Köpare: ditt Paddle-order-ID eller din kvittens-e-postadress.\nBidragsgivare: länken till din GitHub Pull Request.\nMarknadsförare: länken till ditt inlägg, din video eller din artikel.\nAnge även en giltig e-postadress så att vi kan meddela dig när licensen har utfärdats.",
+  "requestButton": "Begär licens",
+  "refreshButton": "Uppdatera status",
+  "licenseActivated": "Licens aktiverad",
+  "licenseNoActivated": "Licensen är inte aktiverad",
+  "licenseInfo": "Den nuvarande licensen är permanent och följer principen en licens per enhet. Varje licens är knuten till ett specifikt hårdvaru-UUID. Om du byter till en ny dator, logga in med ditt GitHub-konto och gå till 'Mina licenser' för att avbinda den gamla enheten och binda den nya, eller begär en ny licens.",
+  "logoutTips": "Är du säker på att du vill logga ut?",
+  "delBindTips": "Är du säker på att du vill ta bort bindningen av licensen från detta UUID?",
+  "addBindTips": "Är du säker på att du vill binda licensen till detta UUID?",
+  "currentLicenseState": "Licensstatus på denna enhet",
+  "activeState": "Aktiveringsstatus",
+  "myLicense": "Mina licenser",
+  "loginTips": "Var god logga in först",
+  "logingTips": "Loggar in via GitHub...",
+  "licenseNo": "Licensnummer",
+  "licenseBindUUID": "Bundet UUID",
+  "delBind": "Ta bort bindning",
+  "bindCurrentUUID": "Bind denna enhet",
+  "loginFail": "Inloggning misslyckades",
+  "oauthCanceledTitle": "Auktorisering avbruten",
+  "oauthCanceledMessage": "Användaren avbröt auktoriseringsprocessen",
+  "oauthFailedTitle": "Auktorisering misslyckades",
+  "oauthFailedMessage": "Auktorisering misslyckades. Anledning: {error}",
+  "oauthFailedByNoAuthCode": "Auktoriseringskod inte mottagen",
+  "oauthTimeout": "Auktoriseringstimeout",
+  "oauthSuccessTitle": "Auktorisering lyckades",
+  "oauthSuccessMessage": "Den här sidan kan stängas. Vänligen återvänd till PhoeniXServ för att se licensinformationen.",
+  "trialExpiredTitle": "Licensen är inte aktiverad",
+  "trialExpiredTips": "Du har använt PhoeniXServ i {days} dagar. Om PhoeniXServ har varit till hjälp för dig, överväg att skaffa en licens för att stödja projektet."
+}

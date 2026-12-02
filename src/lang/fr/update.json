@@ -1,0 +1,9 @@
+{
+  "checkForUpdates": "Vérifier les mises à jour",
+  "update-available-message": "Une nouvelle version de PhoeniXServ est disponible, mettre à jour maintenant ?",
+  "update-not-available-message": "Vous êtes à jour !",
+  "update-downloaded-message": "Prêt pour l'installation...",
+  "update-error-message": "Erreur de mise à jour",
+  "view-update-log": "Voir le journal de mise à jour",
+  "download-new-version": "Télécharger la nouvelle version"
+}

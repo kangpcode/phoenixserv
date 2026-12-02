@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Claude Code CLI belum terinstal. Klik tombol di bawah untuk menjalankan installer resmi.",
+  "officialWebsite": "GitHub Claude Code",
+  "officialDocs": "Dokumentasi Claude Code",
+  "includeCoAuthoredBy": "Sertakan Co-Authored-By",
+  "cleanupPeriodDays": "Penyimpanan Chat (hari)",
+  "pluginEnabled": "Plugin diaktifkan",
+  "pluginDisabled": "Plugin dinonaktifkan",
+  "uninstallConfirm": "Apakah Anda yakin ingin mencopot plugin \"{name}\"?",
+  "cmd": {
+    "update": "Periksa update dan instal jika tersedia",
+    "doctor": "Periksa kesehatan instalasi Claude Code",
+    "continue": "Lanjutkan percakapan terbaru di direktori saat ini",
+    "resume": "Pilih dan lanjutkan percakapan sebelumnya",
+    "print": "Jalankan prompt sekali jalan dan cetak hasilnya",
+    "pluginList": "Tampilkan daftar plugin yang terinstal",
+    "setupToken": "Atur token autentikasi jangka panjang"
+  }
+}

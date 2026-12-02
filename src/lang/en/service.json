@@ -1,0 +1,35 @@
+{
+  "sidebarSwitch": {
+    "loading": "Loading module data. Please wait.",
+    "busy": "A service operation is in progress. Please wait.",
+    "installVersion": "No usable version found. Open the Version tab to download a version or check your installed versions.",
+    "addProject": "Add a project and enable its service option to use this switch.",
+    "addService": "Add a service to this module first.",
+    "addTunnel": "Add a Cloudflare tunnel first.",
+    "addInstance": "Create a database instance first.",
+    "installModule": "Open this module and install it first."
+  },
+  "pathSavedRefreshFailed": "Environment variables were saved, but the list could not be refreshed: {error}",
+  "linuxSudoRequiresTerminal": "Start this privileged task interactively in the terminal; background sudo is unavailable.",
+  "linuxFtpUnmanagedRoot": "This root FTP process was not started by PhoeniXServ's managed service. Stop it with administrator privileges before starting again.",
+  "linuxFtpUsersRefreshFailed": "FTP account changes were saved, but the running service could not apply them: {error}",
+  "setaliase": "Set Alias",
+  "env": "Env",
+  "alias": "Alias",
+  "envTips": "Has the path been added to the environment variable",
+  "aliasTips": "Alias used in the terminal",
+  "useSysPHP": "Use default PHP version",
+  "setByApp": "Environment variables set by PhoeniXServ",
+  "setByNoApp": "Environment variables not set by PhoeniXServ",
+  "bundleinVersionDelTips": "This version is a built-in version, confirm not displayed?",
+  "customDirVersionDelTips": "This version is a custom path version, confirm not displayed?",
+  "ErrorTips": {
+    "VCRuntime": {
+      "title": "Your system is missing the Visual C++ Redistributable (DLLs) required to run this version. Please click the link below to download and install the VC Runtime from Microsoft's official website.",
+      "versionRelation": "Version Compatibility Reference:",
+      "software": "Software",
+      "versionRange": "Version Range",
+      "msvsVersion": "MSVC Version"
+    }
+  }
+}

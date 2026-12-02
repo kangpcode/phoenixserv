@@ -1,0 +1,62 @@
+{
+  "description": "The PhoeniXServ license supports the ongoing development and maintenance of the project. It is not intended to block core local development — core runtimes and environment management features will always remain accessible. A license removes the evaluation limits of premium tools and helps keep PhoeniXServ maintained across macOS, Windows, and Linux.",
+  "restrictions": {
+    "title": "PhoeniXServ remains functional without a license, but the following evaluation limits apply:",
+    "items": {
+      "0": "Site management is limited to a maximum of 3 local sites.",
+      "1": "The AI assistant is limited to a 3-day trial.",
+      "2": "The screenshot tool is limited to a 3-day trial.",
+      "3": "The image optimizer is limited to a 3-day trial.",
+      "4": "New premium features may be subject to similar trial periods or limits."
+    }
+  },
+  "howToObtain": {
+    "title": "How to Get Licensed",
+    "description": "PhoeniXServ offers the following three ways to obtain a license. Licenses cannot be issued automatically yet, so all requests are reviewed and issued manually:",
+    "methods": {
+      "0": {
+        "title": "Purchase a Personal License",
+        "description": "A PhoeniXServ Personal License costs $10 USD. It covers one active device (device transfer is supported via license management) and removes all evaluation limits. Checkout is processed by Paddle. After purchasing, submit your Paddle order ID in the request form below. Purchase page:"
+      },
+      "1": {
+        "title": "Contribute to the Codebase",
+        "description": "Submit a Pull Request on GitHub to help improve PhoeniXServ. Every meaningful contribution counts — from major features to simple documentation fixes."
+      },
+      "2": {
+        "title": "Spread the Word",
+        "description": "Share your PhoeniXServ experience on any platform in any language — articles, videos, blogs, or posts. Content must be original and authentic; content published more than 3 months ago may no longer be eligible."
+      }
+    }
+  },
+  "submitInfo": "After completing any of the methods above, paste your proof into the message box below together with a valid email address, then click the 'Request License' button. Requests are processed manually, usually within 24 hours, and you will be notified by email once your license has been issued.",
+  "messageLabel": "Message",
+  "messagePlaceholder": "Purchasers: your Paddle order ID or receipt email.\nContributors: the link to your GitHub Pull Request.\nPromoters: the link to your post, video, or article.\nPlease also include a valid email address so we can notify you once the license is issued.",
+  "requestButton": "Request License",
+  "refreshButton": "Refresh State",
+  "licenseActivated": "License activated",
+  "licenseNoActivated": "License not activated",
+  "licenseInfo": "The current license is permanent and follows a one-license-per-device policy. Each license is tied to a specific hardware UUID. If you switch to a new computer, log in with your GitHub account and go to 'My Licenses' to unbind the old device and bind the new one, or request a new license.",
+  "logoutTips": "Are you sure you want to log out?",
+  "delBindTips": "Are you sure to unbind the license from this UUID?",
+  "addBindTips": "Are you sure to bind the license to this UUID?",
+  "currentLicenseState": "License status on this device",
+  "activeState": "Activation Status",
+  "myLicense": "My Licenses",
+  "loginTips": "Please log in first",
+  "logingTips": "Logging in via GitHub...",
+  "licenseNo": "License Number",
+  "licenseBindUUID": "Bound UUID",
+  "delBind": "Unbind",
+  "bindCurrentUUID": "Bind This Device",
+  "loginFail": "Login failed",
+  "oauthCanceledTitle": "Authorization Canceled",
+  "oauthCanceledMessage": "User canceled the authorization process",
+  "oauthFailedTitle": "Authorization Failed",
+  "oauthFailedMessage": "Authorization failed. Reason: {error}",
+  "oauthFailedByNoAuthCode": "Authorization code not received",
+  "oauthTimeout": "Authorization timeout",
+  "oauthSuccessTitle": "Authorization Successful",
+  "oauthSuccessMessage": "This page can be closed. Please return to PhoeniXServ to view the license information.",
+  "trialExpiredTitle": "License Not Activated",
+  "trialExpiredTips": "You have been using PhoeniXServ for {days} days. If PhoeniXServ has been helpful to you, please consider obtaining a license to support the project."
+}

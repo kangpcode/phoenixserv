@@ -1,0 +1,146 @@
+# PhoeniXServ
+
+<div align="center">
+  <img src="build/icons/256x256.png" width="132" alt="PhoeniXServ logo" />
+
+  <h3>Powerfull asal Indonesia oleh kangpcode.</h3>
+
+  <p><strong>PhoeniXServ is a rebranded, independently maintained build of FlyEnv</strong> — a native local development environment for Windows, macOS, and Linux, wrapped in a Liquid Glass interface.</p>
+
+  <p>
+    <img src="https://img.shields.io/badge/version-1.1.0-blue" alt="Version 1.1.0">
+    <img src="https://img.shields.io/badge/license-BSD--3--Clause-blue" alt="BSD 3-Clause">
+    <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey" alt="Platforms">
+  </p>
+
+  <p><sub>Version <strong>1.1.0</strong> · Maintainer <strong>kangpcode</strong> · Upstream <a href="https://github.com/xpf0000/FlyEnv">FlyEnv</a> by Pengfei Xu</sub></p>
+</div>
+
+![PhoeniXServ startup groups](docs/screenshots/startup-groups.png)
+
+## What it does
+
+PhoeniXServ runs a complete local development stack natively, without containers or a
+separate control panel:
+
+- **Runtimes** — PHP, Node.js, Python, Java, Go, Rust, .NET, Flutter and more, installed
+  and switched per project.
+- **Databases** — MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Elasticsearch,
+  Neo4j, RabbitMQ.
+- **Web servers** — Nginx, Apache, Caddy, Tomcat, with automatic virtual hosts and
+  local HTTPS (`PhoeniXServ-Root-CA`).
+- **Startup Groups** — start and stop exact service versions in a controlled order.
+- **Sites & MkCert** — per-project hosts, SSL certificates, and DNS helpers.
+- **AI Coding helpers** — one-click setup for Claude Code, Codex, GitHub Copilot CLI,
+  Antigravity CLI, Kimi, OpenCode, plus MCP access to the local environment.
+- **Plugin Market** — extend the app with additional modules.
+
+## Interface
+
+Liquid Glass theme layer: translucent surfaces, layered ambient gradients, refined
+controls, and full light/dark support.
+
+| Settings | About |
+| --- | --- |
+| ![Settings](docs/screenshots/settings.png) | ![About](docs/screenshots/about.png) |
+
+| License | Startup Groups |
+| --- | --- |
+| ![License](docs/screenshots/license.png) | ![Startup Groups](docs/screenshots/startup-groups.png) |
+
+## Install
+
+### Debian / Ubuntu
+
+```bash
+sudo apt install ./PhoeniXServ-1.1.0-x64.deb
+phoenixserv
+```
+
+The package installs to `/opt/PhoeniXServ` and registers the `phoenixserv` command,
+desktop entry and icons.
+
+> Linux builds require the privileged helper for hosts-file edits, ports below 1024
+> and system environment changes. On first launch PhoeniXServ offers to install it.
+
+### Data location
+
+User data lives in the per-user config directory:
+
+- Linux: `~/.config/PhoenixServ`
+- macOS: `~/Library/Application Support/PhoenixServ`
+- Windows: `%APPDATA%\PhoenixServ`
+
+Runtimes and service data are stored under `app/` and `server/` inside that directory.
+Data from an existing FlyEnv installation can be copied in as-is:
+
+```bash
+cp -a ~/.config/FlyEnv/. ~/.config/PhoenixServ/
+```
+
+## Build from source
+
+Requirements: Node.js 22+, Go 1.21+, Yarn via Corepack.
+
+```bash
+corepack yarn install --frozen-lockfile
+
+# privileged helper (required by the packaged app)
+cd src/helper-go && bash build-os.sh && cd ../..
+
+NODE_OPTIONS=--max-old-space-size=8192 corepack yarn build
+```
+
+Artifacts:
+
+- `release/PhoeniXServ-1.1.0-x64.deb`
+- `release/linux-unpacked/` — run directly with `--no-sandbox` when testing as root
+
+The `build` script expects `yarn` on `PATH`. If Yarn is provided through Corepack,
+`.bin/yarn` in this repository is a shim that forwards to `corepack yarn`.
+
+## Project layout
+
+```
+configs/            electron-builder configuration (base, linux, win)
+src/main/           Electron main process (services, updater, windows)
+src/render/         Vue 3 renderer (components, store, style)
+src/render/style/   liquid-glass.scss — PhoeniXServ theme layer
+src/helper-go/      privileged helper written in Go
+src/lang/           translations (branding rebranded in values only)
+build/              icons and packaging resources
+docs/screenshots/   screenshots used by this README
+```
+
+## Differences from upstream FlyEnv
+
+- Product name, version (`1.1.0`), icons, window title, installer metadata and desktop
+  entry are PhoeniXServ-branded.
+- New Liquid Glass theme layer (`src/render/style/liquid-glass.scss`).
+- User-facing strings rebranded across all 528 translation files; translation keys and
+  internal identifiers are unchanged for compatibility.
+- The upstream auto-update feed is disabled: a FlyEnv release must never replace this
+  build. Update checks point at the PhoeniXServ repository instead.
+- License and activation are **not** modified: activation, purchase and device binding
+  are still served by the upstream FlyEnv license service.
+- Internal identifiers (`FLYENV_*`, IPC channel names, config paths passed to plugins)
+  are intentionally unchanged so plugins and existing data keep working.
+
+See [NOTICE](NOTICE) for the full change list and attribution.
+
+## License
+
+PhoeniXServ is distributed under the **BSD 3-Clause License**.
+
+- Original FlyEnv: Copyright (c) 2023 Pengfei Xu — see [LICENSE](LICENSE).
+- PhoeniXServ modifications: Copyright (c) 2026 kangpcode.
+
+The BSD license requires retaining the upstream copyright notice and disclaimer, so the
+LICENSE text is kept intact and the fork's modifications are attributed in
+[NOTICE](NOTICE).
+
+## Links
+
+- Repository: <https://github.com/kangpcode/PhoeniXServ>
+- Upstream project: <https://github.com/xpf0000/FlyEnv>
+- Upstream documentation: <https://flyenv.com>

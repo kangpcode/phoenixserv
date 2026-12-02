@@ -1,0 +1,12 @@
+{
+  "checking": "ইনস্টলেশন যাচাই করা হচ্ছে...",
+  "isInstalled": "installed",
+  "notInstalled": "mkcert ইনস্টল করা নেই",
+  "install": "mkcert ইনস্টল করুন",
+  "checkAgain": "আবার যাচাই করুন",
+  "recheck": "আবার পরীক্ষা করুন",
+  "installCA": "CA ইনস্টল করুন",
+  "carootLabel": "CA রুট পথ",
+  "certificates": "সার্টিফিকেট",
+  "noSSLHosts": "SSL সক্রিয় করা কোনো হোস্ট নেই। আগে একটি হোস্টে SSL সক্রিয় করুন।"
+}

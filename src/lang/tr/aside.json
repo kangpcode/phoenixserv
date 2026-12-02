@@ -1,0 +1,21 @@
+{
+  "webServer": "Web Sunucusu",
+  "dataBaseServer": "Veritabanı Sunucusu",
+  "emailServer": "E-posta Sunucusu",
+  "language": "Dil ve Çalışma Zamanı",
+  "searchEngine": "Arama Motoru",
+  "dnsServer": "DNS Sunucusu",
+  "ftpServer": "FTP Sunucusu",
+  "containerRuntime": "Kapsayıcı Çalışma Zamanı",
+  "appLog": "Uygulama Günlüğü",
+  "aiCoding": "Yapay Zeka Kodlama",
+  "ai": "Yapay Zeka",
+  "objectStorage": "Nesne Depolama",
+  "appExit": "Başlatılan tüm hizmetleri durdur ve PhoeniXServ'ten çık",
+  "groupStart": "Panoda görünen kullanılabilir tüm hizmetleri tek tıkla başlat",
+  "networkTunnel": "Ağ Tüneli",
+  "cacheAndQueue": "Önbellek ve Mesaj Kuyruğu",
+  "serviceGovernance": "Servis Yönetimi",
+  "other": "Diğer",
+  "console": "Konsol"
+}

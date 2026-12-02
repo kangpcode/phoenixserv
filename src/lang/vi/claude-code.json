@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Claude Code CLI chưa được cài đặt. Nhấp vào nút bên dưới để chạy trình cài đặt chính thức.",
+  "officialWebsite": "GitHub của Claude Code",
+  "officialDocs": "Tài liệu Claude Code",
+  "includeCoAuthoredBy": "Bao gồm Co-Authored-By",
+  "cleanupPeriodDays": "Thời gian lưu trữ chat (ngày)",
+  "pluginEnabled": "Plugin đã được bật",
+  "pluginDisabled": "Plugin đã được tắt",
+  "uninstallConfirm": "Bạn có chắc chắn muốn gỡ cài đặt plugin \"{name}\" không?",
+  "cmd": {
+    "update": "Kiểm tra và cài đặt bản cập nhật nếu có",
+    "doctor": "Kiểm tra tình trạng cài đặt Claude Code",
+    "continue": "Tiếp tục cuộc hội thoại gần nhất trong thư mục hiện tại",
+    "resume": "Chọn và khôi phục một cuộc hội thoại trước đó",
+    "print": "Chạy một prompt một lần (one-shot) và in kết quả",
+    "pluginList": "Liệt kê các plugin đã cài đặt",
+    "setupToken": "Thiết lập token xác thực dài hạn"
+  }
+}

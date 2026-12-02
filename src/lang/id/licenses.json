@@ -1,0 +1,62 @@
+{
+  "description": "Lisensi PhoeniXServ mendukung pengembangan dan pemeliharaan proyek ini secara berkelanjutan. Lisensi ini tidak dimaksudkan untuk memblokir pengembangan lokal inti — runtime inti dan fitur manajemen lingkungan akan selalu tetap dapat diakses. Lisensi menghapus batas evaluasi pada alat premium dan membantu menjaga PhoeniXServ tetap terpelihara di macOS, Windows, dan Linux.",
+  "restrictions": {
+    "title": "PhoeniXServ tetap berfungsi tanpa lisensi, tetapi batas evaluasi berikut berlaku:",
+    "items": {
+      "0": "Manajemen situs dibatasi maksimal 3 situs lokal.",
+      "1": "Asisten AI dibatasi untuk masa percobaan 3 hari.",
+      "2": "Alat tangkapan layar dibatasi untuk masa percobaan 3 hari.",
+      "3": "Pengoptimal gambar dibatasi untuk masa percobaan 3 hari.",
+      "4": "Fitur premium baru mungkin dikenakan masa percobaan atau batasan serupa."
+    }
+  },
+  "howToObtain": {
+    "title": "Cara Mendapatkan Lisensi",
+    "description": "PhoeniXServ menawarkan tiga cara berikut untuk mendapatkan lisensi. Lisensi belum dapat diterbitkan secara otomatis, sehingga semua permohonan ditinjau dan diterbitkan secara manual:",
+    "methods": {
+      "0": {
+        "title": "Beli Lisensi Personal",
+        "description": "Lisensi Personal PhoeniXServ seharga $10 USD. Lisensi ini mencakup satu perangkat aktif (perpindahan perangkat didukung melalui manajemen lisensi) dan menghapus semua batas evaluasi. Pembayaran diproses oleh Paddle. Setelah membeli, kirimkan ID pesanan Paddle Anda di formulir permohonan di bawah. Halaman pembelian:"
+      },
+      "1": {
+        "title": "Berkontribusi pada Kode",
+        "description": "Kirimkan Pull Request di GitHub untuk membantu meningkatkan PhoeniXServ. Setiap kontribusi yang bermakna diperhitungkan — mulai dari fitur besar hingga perbaikan dokumentasi sederhana."
+      },
+      "2": {
+        "title": "Sebarkan Kabar",
+        "description": "Bagikan pengalaman PhoeniXServ Anda di platform mana pun dalam bahasa apa pun — artikel, video, blog, atau postingan. Konten harus orisinal dan autentik; konten yang dipublikasikan lebih dari 3 bulan yang lalu mungkin tidak lagi memenuhi syarat."
+      }
+    }
+  },
+  "submitInfo": "Setelah menyelesaikan salah satu metode di atas, tempelkan bukti Anda ke dalam kotak pesan di bawah ini bersama dengan alamat email yang valid, lalu klik tombol 'Ajukan Lisensi'. Permohonan diproses secara manual, biasanya dalam waktu 24 jam, dan Anda akan diberi tahu melalui email setelah lisensi Anda diterbitkan.",
+  "messageLabel": "Pesan",
+  "messagePlaceholder": "Pembeli: ID pesanan Paddle atau email tanda terima Anda.\nKontributor: tautan ke Pull Request GitHub Anda.\nPromotor: tautan ke postingan, video, atau artikel Anda.\nHarap sertakan juga alamat email yang valid agar kami dapat memberi tahu Anda setelah lisensi diterbitkan.",
+  "requestButton": "Ajukan Lisensi",
+  "refreshButton": "Segarkan Status",
+  "licenseActivated": "Lisensi diaktifkan",
+  "licenseNoActivated": "Lisensi tidak diaktifkan",
+  "licenseInfo": "Lisensi saat ini bersifat permanen dan mengikuti kebijakan satu lisensi per perangkat. Setiap lisensi terikat pada UUID perangkat keras tertentu. Jika Anda beralih ke komputer baru, masuk dengan akun GitHub Anda dan buka 'Lisensi Saya' untuk melepaskan ikatan perangkat lama dan mengikat perangkat baru, atau ajukan lisensi baru.",
+  "logoutTips": "Apakah Anda yakin ingin keluar?",
+  "delBindTips": "Apakah Anda yakin ingin membatalkan ikatan lisensi dari UUID ini?",
+  "addBindTips": "Apakah Anda yakin ingin mengikat lisensi ke UUID ini?",
+  "currentLicenseState": "Status lisensi di perangkat ini",
+  "activeState": "Status Aktivasi",
+  "myLicense": "Lisensi Saya",
+  "loginTips": "Silakan masuk terlebih dahulu",
+  "logingTips": "Sedang masuk melalui GitHub...",
+  "licenseNo": "Nomor Lisensi",
+  "licenseBindUUID": "UUID yang Terikat",
+  "delBind": "Batalkan Ikat",
+  "bindCurrentUUID": "Ikat Perangkat Ini",
+  "loginFail": "Gagal masuk",
+  "oauthCanceledTitle": "Otorisasi Dibatalkan",
+  "oauthCanceledMessage": "Pengguna membatalkan proses otorisasi",
+  "oauthFailedTitle": "Otorisasi Gagal",
+  "oauthFailedMessage": "Otorisasi gagal. Alasan: {error}",
+  "oauthFailedByNoAuthCode": "Kode otorisasi tidak diterima",
+  "oauthTimeout": "Waktu otorisasi habis",
+  "oauthSuccessTitle": "Otorisasi Berhasil",
+  "oauthSuccessMessage": "Halaman ini dapat ditutup. Silakan kembali ke PhoeniXServ untuk melihat informasi lisensi.",
+  "trialExpiredTitle": "Lisensi belum diaktifkan",
+  "trialExpiredTips": "Anda telah menggunakan PhoeniXServ selama {days} hari. Jika PhoeniXServ bermanfaat bagi Anda, pertimbangkan untuk mendapatkan lisensi untuk mendukung proyek ini."
+}

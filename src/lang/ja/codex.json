@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Codex CLI はインストールされていません。下のボタンをクリックして公式インストーラーでインストールしてください。",
+  "officialWebsite": "Codex の GitHub",
+  "officialDocs": "Codex CLI ドキュメント",
+  "reasoningEffort": "推論の強さ",
+  "approvalPolicy": "承認ポリシー",
+  "sandboxMode": "サンドボックスモード",
+  "pluginEnabled": "プラグインをインストールしました",
+  "uninstallConfirm": "プラグイン「{name}」を削除してもよろしいですか？",
+  "cmd": {
+    "update": "Codex を最新版に更新",
+    "continue": "最新のセッションを続行",
+    "resume": "以前のセッションを再開（選択）",
+    "exec": "Codex を非対話式で実行",
+    "review": "コードレビューを非対話式で実行",
+    "pluginList": "利用可能なプラグインを一覧表示",
+    "login": "ログイン / 認証を管理"
+  }
+}

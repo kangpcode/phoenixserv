@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Codex CLI ei ole asennettu. Napsauta alla olevaa painiketta asentaaksesi sen virallisella asentajalla.",
+  "officialWebsite": "Codex GitHubissa",
+  "officialDocs": "Codex CLI -ohjeet",
+  "reasoningEffort": "Päättelyn taso",
+  "approvalPolicy": "Hyväksyntäkäytäntö",
+  "sandboxMode": "Sandbox-tila",
+  "pluginEnabled": "Liitännäinen asennettu",
+  "uninstallConfirm": "Haluatko varmasti poistaa liitännäisen \"{name}\"?",
+  "cmd": {
+    "update": "Päivitä Codex uusimpaan versioon",
+    "continue": "Jatka uusinta istuntoa",
+    "resume": "Jatka aiempaa istuntoa (valitsin)",
+    "exec": "Suorita Codex ilman vuorovaikutusta",
+    "review": "Suorita koodikatselmointi ilman vuorovaikutusta",
+    "pluginList": "Listaa saatavilla olevat liitännäiset",
+    "login": "Hallitse kirjautumista / todennusta"
+  }
+}

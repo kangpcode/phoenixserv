@@ -1,0 +1,21 @@
+{
+  "webServer": "Webszerver",
+  "dataBaseServer": "Adatbázis-szerver",
+  "emailServer": "E-mail szerver",
+  "language": "Nyelv és futtatókörnyezet",
+  "searchEngine": "Keresőmotor",
+  "dnsServer": "DNS-szerver",
+  "ftpServer": "FTP-szerver",
+  "containerRuntime": "Konténer futtatókörnyezet",
+  "appLog": "Alkalmazásnapló",
+  "aiCoding": "AI-kódolás",
+  "ai": "AI",
+  "objectStorage": "Objektumtároló",
+  "appExit": "Az összes futó szolgáltatás leállítása és a PhoeniXServ bezárása",
+  "groupStart": "Az összes elérhető szolgáltatás indítása egy kattintással",
+  "networkTunnel": "Hálózati alagút",
+  "cacheAndQueue": "Gyorsítótár és üzenetsor",
+  "serviceGovernance": "Szolgáltatásirányítás",
+  "other": "Egyéb",
+  "console": "Konzol"
+}

@@ -1,0 +1,12 @@
+{
+  "checking": "Έλεγχος εγκατάστασης...",
+  "isInstalled": "εγκαταστάθηκε",
+  "notInstalled": "το mkcert δεν είναι εγκατεστημένο",
+  "install": "Εγκατάσταση mkcert",
+  "checkAgain": "Έλεγχος Ξανά",
+  "recheck": "Επανέλεγχος",
+  "installCA": "Εγκατάσταση CA",
+  "carootLabel": "CA Root Διαδρομή",
+  "certificates": "Πιστοποιητικά",
+  "noSSLHosts": "Κανένας υπολογιστής με ενεργοποιημένο SSL. Ενεργοποιήστε το SSL σε έναν υπολογιστή πρώτα."
+}

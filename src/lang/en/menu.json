@@ -1,0 +1,23 @@
+{
+  "about": "About",
+  "app": "PhoeniXServ",
+  "checkForUpdates": "Check for Updates...",
+  "hide": "Hide PhoeniXServ",
+  "hideOthers": "Hide Others",
+  "unhide": "Show All",
+  "quit": "Quit PhoeniXServ",
+  "cut": "Cut",
+  "paste": "Paste",
+  "window": "Window",
+  "minimize": "Minimize",
+  "zoom": "Zoom",
+  "fullscreen": "Enter Full Screen",
+  "front": "Bring PhoeniXServ to Front",
+  "dev": "Open Debug Window",
+  "needInstallHelper": "PhoeniXServ needs to install a helper program",
+  "helperInstalling": "Helper program is installing, please wait",
+  "waitHelper": "Helper program is starting, please wait",
+  "helperInstallFailTips": "Helper program installation failed.",
+  "helperInstallSuccessTips": "Helper program installation succeeded",
+  "helperInstallTitle": "Install PhoeniXServ Helper"
+}

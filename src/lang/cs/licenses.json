@@ -1,0 +1,62 @@
+{
+  "description": "Licence PhoeniXServ podporuje průběžný vývoj a údržbu projektu. Jejím cílem není blokovat základní lokální vývoj — základní runtime prostředí a funkce správy prostředí zůstanou vždy dostupné. Licence odstraňuje zkušební omezení prémiových nástrojů a pomáhá udržovat PhoeniXServ v chodu na macOS, Windows i Linuxu.",
+  "restrictions": {
+    "title": "PhoeniXServ zůstává funkční i bez licence, platí však následující zkušební omezení:",
+    "items": {
+      "0": "Správa stránek je omezena na maximálně 3 lokální stránky.",
+      "1": "AI asistent je omezen na 3denní zkušební dobu.",
+      "2": "Nástroj pro snímky obrazovky je omezen na 3denní zkušební dobu.",
+      "3": "Optimalizátor obrázků je omezen na 3denní zkušební dobu.",
+      "4": "Nové prémiové funkce mohou podléhat podobným zkušebním dobám nebo omezením."
+    }
+  },
+  "howToObtain": {
+    "title": "Jak získat licenci",
+    "description": "PhoeniXServ nabízí následující tři způsoby, jak získat licenci. Licence zatím nelze vydávat automaticky, takže všechny žádosti jsou kontrolovány a vydávány ručně:",
+    "methods": {
+      "0": {
+        "title": "Zakoupit osobní licenci",
+        "description": "Osobní licence PhoeniXServ stojí $10 USD. Vztahuje se na jedno aktivní zařízení (přenos na jiné zařízení je podporován prostřednictvím správy licencí) a odstraňuje všechna zkušební omezení. Platba je zpracovávána službou Paddle. Po zakoupení zadejte ID své objednávky Paddle do formuláře žádosti níže. Stránka nákupu:"
+      },
+      "1": {
+        "title": "Přispět do kódu projektu",
+        "description": "Odešlete Pull Request na GitHubu a pomozte vylepšit PhoeniXServ. Počítá se každý smysluplný příspěvek — od rozsáhlých funkcí až po jednoduché opravy dokumentace."
+      },
+      "2": {
+        "title": "Šiřte povědomí o projektu",
+        "description": "Sdílejte své zkušenosti s PhoeniXServ na libovolné platformě a v libovolném jazyce — články, videa, blogy nebo příspěvky. Obsah musí být originální a autentický; obsah publikovaný před více než 3 měsíci již nemusí být způsobilý."
+      }
+    }
+  },
+  "submitInfo": "Po dokončení některé z výše uvedených metod vložte svůj důkaz do pole pro zprávu níže spolu s platnou e-mailovou adresou a poté klikněte na tlačítko 'Požádat o licenci'. Žádosti jsou zpracovávány ručně, obvykle do 24 hodin, a po vydání licence budete informováni e-mailem.",
+  "messageLabel": "Zpráva",
+  "messagePlaceholder": "Kupující: ID vaší objednávky Paddle nebo e-mail s potvrzením.\nPřispěvatelé: odkaz na váš GitHub Pull Request.\nPropagátoři: odkaz na váš příspěvek, video nebo článek.\nUveďte prosím také platnou e-mailovou adresu, abychom vás mohli po vydání licence informovat.",
+  "requestButton": "Žádost o licenci",
+  "refreshButton": "Obnovit stav",
+  "licenseActivated": "Licence aktivována",
+  "licenseNoActivated": "Licence není aktivována",
+  "licenseInfo": "Aktuální licence je trvalá a řídí se zásadou jedna licence na jedno zařízení. Každá licence je vázána na konkrétní hardwarové UUID. Pokud přejdete na nový počítač, přihlaste se svým účtem GitHub, v části 'Moje licence' zrušte vazbu starého zařízení a navážte nové, nebo požádejte o novou licenci.",
+  "logoutTips": "Opravdu se chcete odhlásit?",
+  "delBindTips": "Opravdu chcete zrušit vazbu licence na toto UUID?",
+  "addBindTips": "Opravdu chcete navázat licenci na toto UUID?",
+  "currentLicenseState": "Stav licence na tomto zařízení",
+  "activeState": "Stav aktivace",
+  "myLicense": "Moje licence",
+  "loginTips": "Nejprve se přihlaste",
+  "logingTips": "Probíhá přihlášení přes GitHub...",
+  "licenseNo": "Číslo licence",
+  "licenseBindUUID": "Navázané UUID",
+  "delBind": "Zrušit vazbu",
+  "bindCurrentUUID": "Navázat toto zařízení",
+  "loginFail": "Přihlášení se nezdařilo",
+  "oauthCanceledTitle": "Oprávnění zrušeno",
+  "oauthCanceledMessage": "Uživatel zrušil proces ověření",
+  "oauthFailedTitle": "Ověření se nezdařilo",
+  "oauthFailedMessage": "Ověření se nezdařilo. Důvod: {error}",
+  "oauthFailedByNoAuthCode": "Autorizační kód nebyl přijat",
+  "oauthTimeout": "Platnost ověření vypršela",
+  "oauthSuccessTitle": "Ověření úspěšné",
+  "oauthSuccessMessage": "Tuto stránku lze zavřít. Vraťte se do PhoeniXServ a zkontrolujte si licenční údaje.",
+  "trialExpiredTitle": "Licence není aktivována",
+  "trialExpiredTips": "Používáte PhoeniXServ {days} dní. Pokud vám PhoeniXServ pomohl, zvažte získání licence pro podporu projektu."
+}

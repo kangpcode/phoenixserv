@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Claude Code CLI yüklü değil. Resmi yükleyiciyi çalıştırmak için aşağıdaki düğmeye tıklayın.",
+  "officialWebsite": "Claude Code GitHub sayfası",
+  "officialDocs": "Claude Code Belgeleri",
+  "includeCoAuthoredBy": "Co-Authored-By Ekle",
+  "cleanupPeriodDays": "Sohbet Saklama (gün)",
+  "pluginEnabled": "Eklenti etkinleştirildi",
+  "pluginDisabled": "Eklenti devre dışı bırakıldı",
+  "uninstallConfirm": "\"{name}\" eklentisini kaldırmak istediğinizden emin misiniz?",
+  "cmd": {
+    "update": "Güncellemeleri kontrol et ve varsa yükle",
+    "doctor": "Claude Code kurulumunun sağlığını kontrol et",
+    "continue": "Geçerli dizindeki en son konuşmayı sürdür",
+    "resume": "Önceki bir konuşmayı seç ve sürdür",
+    "print": "Tek seferlik istem çalıştır ve yanıtı yazdır",
+    "pluginList": "Yüklü eklentileri listele",
+    "setupToken": "Uzun ömürlü kimlik doğrulama belirteci ayarla"
+  }
+}

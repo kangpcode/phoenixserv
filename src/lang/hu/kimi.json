@@ -1,0 +1,21 @@
+{
+  "notInstalled": "A Kimi Code CLI nincs telepítve. Kattintson az alábbi gombra a hivatalos telepítő futtatásához.",
+  "officialWebsite": "Kimi Code CLI a GitHubon",
+  "officialDocs": "Kimi Code CLI dokumentáció",
+  "permissionMode": "Engedélyezési mód",
+  "defaultThinking": "Alapértelmezett gondolkodási mód",
+  "defaultPlanMode": "Alapértelmezett tervezési mód",
+  "telemetry": "Telemetria",
+  "cmd": {
+    "upgrade": "A Kimi Code CLI frissítése",
+    "continue": "A legutóbbi munkamenet folytatása az aktuális könyvtárban",
+    "sessionSelect": "Munkamenet kiválasztása és folytatása",
+    "plan": "Indítás tervezési módban",
+    "yolo": "A szokásos eszközhívások automatikus jóváhagyása",
+    "export": "Munkamenet exportálása ZIP-be",
+    "vis": "Munkamenet-megjelenítő megnyitása a böngészőben",
+    "providerList": "Konfigurált szolgáltatók listázása",
+    "providerAdd": "Szolgáltatók hozzáadása regiszter URL-ről",
+    "providerRemove": "Szolgáltató eltávolítása"
+  }
+}

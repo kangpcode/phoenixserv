@@ -1,0 +1,23 @@
+{
+  "about": "关于",
+  "app": "应用",
+  "checkForUpdates": "检测更新",
+  "hide": "隐藏当前窗口",
+  "hideOthers": "隐藏其他窗口",
+  "unhide": "显示所有窗口",
+  "quit": "退出",
+  "cut": "剪切",
+  "paste": "粘贴",
+  "window": "窗口",
+  "minimize": "最小化",
+  "zoom": "缩放",
+  "fullscreen": "全屏切换",
+  "front": "窗口置顶",
+  "dev": "打开调试窗口",
+  "needInstallHelper": "PhoeniXServ需要安装帮助程序",
+  "helperInstalling": "帮助程序正在安装, 请稍候",
+  "waitHelper": "帮助程序正在启动, 请稍候",
+  "helperInstallFailTips": "帮助程序安装失败。",
+  "helperInstallSuccessTips": "帮助程序安装成功",
+  "helperInstallTitle": "安装帮助程序"
+}

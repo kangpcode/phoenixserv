@@ -1,0 +1,21 @@
+{
+  "webServer": "Webserver",
+  "dataBaseServer": "Databaseserver",
+  "emailServer": "E-mail server",
+  "language": "Taal & Runtime",
+  "searchEngine": "Motor zoeken",
+  "dnsServer": "DNS-server",
+  "ftpServer": "FTP server",
+  "containerRuntime": "Container-runtime",
+  "appLog": "App Logboek",
+  "aiCoding": "AI-codering",
+  "ai": "AI",
+  "objectStorage": "Object Opslag",
+  "appExit": "Stop alle actieve services en verlaat PhoeniXServ",
+  "groupStart": "Start met één klik alle beschikbare services die worden weergegeven op het paneel",
+  "networkTunnel": "Netwerktunnel",
+  "cacheAndQueue": "Cache en bericht wachtrij",
+  "serviceGovernance": "Servicebeheer",
+  "other": "anders",
+  "console": "Console"
+}

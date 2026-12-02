@@ -1,0 +1,21 @@
+{
+  "webServer": "Server Web",
+  "dataBaseServer": "Server de baze de date",
+  "emailServer": "Server de e-mail",
+  "language": "Limba & timpul petrecut",
+  "searchEngine": "Motor de Căutare",
+  "dnsServer": "Server DNS",
+  "ftpServer": "Server FTP",
+  "containerRuntime": "Recipient Runtime",
+  "appLog": "Jurnal Aplicații",
+  "aiCoding": "Programare AI",
+  "ai": "AI",
+  "objectStorage": "Stocare obiect",
+  "appExit": "Opriți toate serviciile care rulează și ieșiți din PhoeniXServ",
+  "groupStart": "Pornire cu un singur clic a tuturor serviciilor disponibile afișate pe panou",
+  "networkTunnel": "Tunelul rețelei",
+  "cacheAndQueue": "Coada de geocutii şi mesaje",
+  "serviceGovernance": "Guvernanța serviciilor",
+  "other": "Altele",
+  "console": "Consolă"
+}

@@ -1,0 +1,21 @@
+{
+  "notInstalled": "Kimi Code CLI není nainstalován. Klikněte na tlačítko níže a spusťte oficiální instalátor.",
+  "officialWebsite": "GitHub Kimi Code CLI",
+  "officialDocs": "Dokumentace Kimi Code CLI",
+  "permissionMode": "Režim oprávnění",
+  "defaultThinking": "Výchozí režim přemýšlení",
+  "defaultPlanMode": "Výchozí plánovací režim",
+  "telemetry": "Telemetrie",
+  "cmd": {
+    "upgrade": "Upgradovat Kimi Code CLI",
+    "continue": "Pokračovat v poslední relaci v aktuálním adresáři",
+    "sessionSelect": "Vybrat a obnovit relaci",
+    "plan": "Spustit v plánovacím režimu",
+    "yolo": "Automaticky schvalovat běžná volání nástrojů",
+    "export": "Exportovat relaci do ZIP",
+    "vis": "Otevřít vizualizér relace v prohlížeči",
+    "providerList": "Vypsat nakonfigurované poskytovatele",
+    "providerAdd": "Přidat poskytovatele z URL registru",
+    "providerRemove": "Odebrat poskytovatele"
+  }
+}

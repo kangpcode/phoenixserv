@@ -1,0 +1,183 @@
+{
+  "label": {
+    "model": "Model",
+    "name": "naam",
+    "status": "status",
+    "workingDirectory": "Werken Map",
+    "action": "actie",
+    "comment": "Commentaar",
+    "source": "Bron",
+    "site": "Website",
+    "errorLog": "Fout Log",
+    "library": "Bibliotheek",
+    "path": "Pad",
+    "description": "Beschrijving",
+    "port": "Poort",
+    "startCommand": "Opdracht starten",
+    "licenseDescription": "Licentieomschrijving",
+    "password": "Paswoord",
+    "username": "Gebruikersnaam",
+    "size": "Grootte",
+    "containerEnvVars": "Container Omgevingsvariabelen",
+    "createdTime": "Aangemaakt op",
+    "image": "Afbeelding",
+    "state": "Provincie",
+    "grid": "Rooster",
+    "gridSpacing": "Raster afstand (pixels)",
+    "fontSize": "Lettergrootte",
+    "code": "Code"
+  },
+  "action": {
+    "enable": "Inschakelen",
+    "disable": "Uitschakelen",
+    "resume": "Hervatten",
+    "uninstall": "Deïnstalleren",
+    "copy": "Kopiëren",
+    "preview": "Voorvertoning",
+    "search": "Zoeken",
+    "clear": "Wissen",
+    "resetPassword": "Wachtwoord opnieuw instellen",
+    "delete": "Verwijder",
+    "add": "Toevoegen",
+    "edit": "Bewerking",
+    "generate": "Genereren",
+    "refresh": "Vernieuwen",
+    "save": "Bewaar",
+    "start": "Beginnen",
+    "stop": "Stoppen",
+    "close": "Afsluiten",
+    "selectAll": "Alles selecteren",
+    "changeName": "Naam bewerken",
+    "changeOwnerPassword": "Wijzig eigenaarwachtwoord",
+    "changeRole": "Rol wijzigen"
+  },
+  "state": {
+    "running": "Hardlopen",
+    "installed": "Geïnstalleerd",
+    "enabled": "Ingeschakeld",
+    "disabled": "Uitgeschakeld",
+    "available": "Beschikbaar"
+  },
+  "session": {
+    "list": "Sessies",
+    "title": "Titel",
+    "id": "Sessie-ID",
+    "lastPrompt": "Laatste prompt",
+    "search": "Sessies zoeken",
+    "deleted": "Sessie verwijderd",
+    "resumed": "Sessie hervat in terminal",
+    "newSession": "Nieuwe sessie",
+    "lastSession": "Laatste sessie"
+  },
+  "mcp": {
+    "type": "Type",
+    "commandOrUrl": "Opdracht / URL",
+    "scope": "Scope",
+    "addServer": "Server toevoegen"
+  },
+  "category": {
+    "basic": "Basis",
+    "mcp": "MCP",
+    "skills": "Vaardigheden",
+    "basicInfo": "Algemene gegevens",
+    "configuration": "Configuratie",
+    "favorites": "Favorieten",
+    "plugins": "Plugins",
+    "backupUpdate": "Back-up en update"
+  },
+  "skills": {
+    "openSkillsDir": "Open vaardighedenmap",
+    "openSkillDir": "Skill directory openen",
+    "revealSkillFile": "Vaardighedenbestand onthullen",
+    "noSkills": "Geen skills gevonden",
+    "skillFileMissing": "Vaardigheidsbestand niet gevonden",
+    "skillLoadFailed": "Het laden van het vaardigheidsbestand is mislukt",
+    "builtin": "Ingebouwd"
+  },
+  "cli": {
+    "help": "Helpinformatie weergeven",
+    "version": "Versienummer tonen",
+    "start": "Een nieuwe interactieve sessie starten",
+    "mcpList": "Geconfigureerde MCP-servers weergeven",
+    "doctor": "Voer gezondheidscontroles uit",
+    "doctorFix": "Voer gezondheidscontroles uit met auto-fix",
+    "gatewayStart": "Gateway-service starten",
+    "gatewayStop": "Gateway-service stoppen",
+    "gatewayRestart": "Herstart gateway service",
+    "gatewayStatus": "Toon gateway status",
+    "gatewayRun": "Voer gateway uit op de voorgrond",
+    "gatewayUninstall": "Gateway service deïnstalleren",
+    "skillsList": "Beschikbare skills weergeven"
+  },
+  "gateway": {
+    "category": "Gateway-service",
+    "status": "Gateway-status",
+    "running": "Gateway is lopend",
+    "stopped": "Gateway is gestopt",
+    "startFailed": "Gateway start mislukt"
+  },
+  "value": {
+    "yes": "ja",
+    "no": "Neen",
+    "other": "anders",
+    "default": "Standaard",
+    "none": "Geen",
+    "local": "lokaal"
+  },
+  "plugin": {
+    "search": "Plugins zoeken",
+    "removed": "Plugin verwijderd"
+  },
+  "schedule": {
+    "everyHour": "Elk uur",
+    "everyMinute": "Elke minuut"
+  },
+  "error": {
+    "phpiniNotFound": "php.ini bestand niet gevonden"
+  },
+  "startupGroup": {
+    "title": "Opstartgroepen",
+    "description": "Start en stop specifieke serviceversies en taalprojecten in een gecontroleerde volgorde.",
+    "add": "Opstartgroep toevoegen",
+    "edit": "Opstartgroep bewerken",
+    "default": "Standaard opstartgroep",
+    "controlDefaultTooltip": "De standaard opstartgroep starten of stoppen: {name}",
+    "controlLegacyTooltip": "Alle weergegeven services starten of stoppen",
+    "defaultTooltip": "De eenkliksknop linksboven en het automatisch starten van services gebruiken deze opstartgroep.",
+    "licenseTips": "Zonder licentie kan slechts één opstartgroep worden gemaakt.",
+    "defaultEmptyDisabled": "Een lege opstartgroep kan niet de standaardgroep zijn.",
+    "basicInfo": "Basisinformatie",
+    "selectServices": "Services selecteren",
+    "startOrder": "Opstartvolgorde",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "color": "Kleur",
+    "nameRequired": "Voer een naam voor de opstartgroep in.",
+    "noGroups": "Maak een opstartgroep om gerelateerde services op volgorde te starten.",
+    "noCandidates": "Er zijn geen geïnstalleerde services of projecten gevonden die zelfstandig kunnen worden uitgevoerd.",
+    "noRemark": "Geen opmerking",
+    "emptyMembers": "Geen items geselecteerd",
+    "sameModuleWarning": "Meerdere versies van deze module kunnen conflicteren",
+    "samePortWarning": "De geselecteerde services gebruiken dezelfde bekende poort",
+    "deleteConfirm": "Opstartgroep {name} verwijderen? Actieve services worden niet gestopt.",
+    "hideConfirm": "Als u opstartgroepen verbergt, worden alle services erin gestopt. Doorgaan?",
+    "hideFailed": "Opstartgroepen blijven zichtbaar omdat deze services niet konden worden gestopt:",
+    "hideBusy": "Wacht tot de huidige opstartgroepbewerking is voltooid.",
+    "state": {
+      "stopped": "Gestopt",
+      "running": "Actief",
+      "partial-running": "Gedeeltelijk actief",
+      "executing": "Bezig met uitvoeren",
+      "invalid": "Ongeldige configuratie"
+    },
+    "outcome": {
+      "started": "Gestart",
+      "stopped": "Gestopt",
+      "skipped": "Overgeslagen",
+      "failed": "Mislukt",
+      "not-run": "Niet uitgevoerd",
+      "invalid": "Ongeldige configuratie"
+    },
+    "continueOnFailure": "Ga door met het starten van de overige leden als er één niet kan starten"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "checkForUpdates": "Sök efter uppdateringar",
+  "update-available-message": "En nyare version av PhoeniXServ är tillgänglig, uppdatera nu?",
+  "update-not-available-message": "Du är uppdaterad!",
+  "update-downloaded-message": "Redo att installera...",
+  "update-error-message": "Uppdateringsfel",
+  "view-update-log": "Visa uppdateringslogg",
+  "download-new-version": "Ladda ner ny version"
+}

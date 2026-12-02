@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Codex CLI není nainstalován. Klikněte na tlačítko níže a nainstalujte jej pomocí oficiálního instalátoru.",
+  "officialWebsite": "GitHub Codex",
+  "officialDocs": "Dokumentace Codex CLI",
+  "reasoningEffort": "Úroveň uvažování",
+  "approvalPolicy": "Zásady schvalování",
+  "sandboxMode": "Režim sandboxu",
+  "pluginEnabled": "Plugin je nainstalován",
+  "uninstallConfirm": "Opravdu chcete odebrat plugin „{name}“?",
+  "cmd": {
+    "update": "Aktualizovat Codex na nejnovější verzi",
+    "continue": "Pokračovat v poslední relaci",
+    "resume": "Obnovit předchozí relaci (výběr)",
+    "exec": "Spustit Codex neinteraktivně",
+    "review": "Spustit kontrolu kódu neinteraktivně",
+    "pluginList": "Vypsat dostupné pluginy",
+    "login": "Spravovat přihlášení / ověřování"
+  }
+}

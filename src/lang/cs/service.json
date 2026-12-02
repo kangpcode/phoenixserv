@@ -1,0 +1,25 @@
+{
+  "setaliase": "Nastavit alias",
+  "env": "Env",
+  "alias": "Alias",
+  "envTips": "Byla přidána cesta k proměnné prostředí",
+  "aliasTips": "Alias použitý v terminálu",
+  "useSysPHP": "Použít výchozí verzi PHP",
+  "setByApp": "Proměnné prostředí nastavené PhoeniXServ",
+  "setByNoApp": "Proměnné prostředí nejsou nastaveny PhoeniXServ",
+  "bundleinVersionDelTips": "Tato verze je vestavěná verze. Potvrdit, že se nemá zobrazovat?",
+  "customDirVersionDelTips": "Tato verze je verze z vlastní cesty. Potvrdit, že se nemá zobrazovat?",
+  "ErrorTips": {
+    "VCRuntime": {
+      "title": "Vašemu systému chybí Visual C++ Redistributable (DLL), který je nutný pro spuštění této verze. Pro stažení a instalaci VC Runtime z oficiálních stránek Microsoftu klikněte na odkaz níže.",
+      "versionRelation": "Odkaz na kompatibilitu verze:",
+      "software": "Software",
+      "versionRange": "Rozsah verze",
+      "msvsVersion": "Verze MSVC"
+    }
+  },
+  "linuxSudoRequiresTerminal": "Spusťte tuto úlohu vyžadující zvýšená oprávnění ručně a dokončete autorizaci v terminálu; macOS/Linux nepodporuje automatické sudo na pozadí.",
+  "linuxFtpUnmanagedRoot": "Tento proces FTP běžící jako root nebyl spuštěn spravovanou službou PhoeniXServ. Před opětovným spuštěním jej zastavte s oprávněními správce.",
+  "linuxFtpUsersRefreshFailed": "Změny účtů FTP byly uloženy, ale běžící služba je nemohla použít: {error}",
+  "pathSavedRefreshFailed": "Proměnné prostředí byly uloženy, ale seznam se nepodařilo obnovit: {error}"
+}

@@ -1,0 +1,25 @@
+{
+  "setaliase": "Setează Aliasul",
+  "env": "Env",
+  "alias": "Alias",
+  "envTips": "Are calea adăugată la variabila de mediu",
+  "aliasTips": "Aliasul folosit în terminal",
+  "useSysPHP": "Foloseste versiunea implicita PHP",
+  "setByApp": "Variabile de mediu setate de PhoeniXServ",
+  "setByNoApp": "Variabilele de mediu nu sunt setate de PhoeniXServ",
+  "bundleinVersionDelTips": "Această versiune este o versiune încorporată, confirmați că nu este afișată?",
+  "customDirVersionDelTips": "Această versiune este o versiune de cale personalizată, confirmați că nu este afișată?",
+  "ErrorTips": {
+    "VCRuntime": {
+      "title": "Sistemului dumneavoastră îi lipsește opțiunea vizuală C++ Redistribuabilă (DLLs) necesară pentru a rula această versiune. Vă rugăm să faceţi clic pe link-ul de mai jos pentru a descărca şi instala VC Runtime de pe site-ul oficial al Microsoft.",
+      "versionRelation": "Referință compatibilitate versiune:",
+      "software": "Soft",
+      "versionRange": "Gama versiunilor",
+      "msvsVersion": "Versiune MSVC"
+    }
+  },
+  "linuxSudoRequiresTerminal": "Porniți manual această sarcină cu privilegii ridicate și finalizați autorizarea în terminal; macOS/Linux nu acceptă sudo automat în fundal.",
+  "linuxFtpUnmanagedRoot": "Acest proces FTP cu privilegii root nu a fost pornit de serviciul gestionat de PhoeniXServ. Opriți-l cu drepturi de administrator înainte de a-l porni din nou.",
+  "linuxFtpUsersRefreshFailed": "Modificările conturilor FTP au fost salvate, dar serviciul în execuție nu le-a putut aplica: {error}",
+  "pathSavedRefreshFailed": "Variabilele de mediu au fost salvate, dar lista nu a putut fi reîmprospătată: {error}"
+}

@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Claude Code CLI غير مثبت. انقر الزر أدناه لتشغيل المثبّت الرسمي.",
+  "officialWebsite": "GitHub الخاص بـ Claude Code",
+  "officialDocs": "وثائق Claude Code",
+  "includeCoAuthoredBy": "تضمين Co-Authored-By",
+  "cleanupPeriodDays": "الاحتفاظ بالمحادثات (بالأيام)",
+  "pluginEnabled": "تم تفعيل الإضافة",
+  "pluginDisabled": "تم تعطيل الإضافة",
+  "uninstallConfirm": "هل أنت متأكد من إلغاء تثبيت الإضافة \"{name}\"؟",
+  "cmd": {
+    "update": "التحقق من التحديثات وتثبيتها إذا كانت متاحة",
+    "doctor": "التحقق من سلامة تثبيت Claude Code لديك",
+    "continue": "متابعة أحدث محادثة في الدليل الحالي",
+    "resume": "اختيار محادثة سابقة واستئنافها",
+    "print": "تشغيل مطالبة واحدة وطباعة الاستجابة",
+    "pluginList": "عرض الإضافات المثبتة",
+    "setupToken": "إعداد رمز مصادقة طويل الأمد"
+  }
+}

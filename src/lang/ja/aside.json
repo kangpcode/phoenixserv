@@ -1,0 +1,21 @@
+{
+  "webServer": "Webサーバー",
+  "dataBaseServer": "データベースサーバー",
+  "emailServer": "メールサーバー",
+  "language": "言語 & 実行時環境",
+  "searchEngine": "検索エンジン",
+  "dnsServer": "DNSサーバー",
+  "ftpServer": "FTPサーバー",
+  "containerRuntime": "コンテナランタイム",
+  "appLog": "アプリログ",
+  "aiCoding": "AIコーディング",
+  "ai": "AI",
+  "objectStorage": "オブジェクトストレージ",
+  "appExit": "起動中のすべてのサービスを停止してPhoeniXServを終了します",
+  "groupStart": "パネルに表示されている利用可能なすべてのサービスをワンクリックで起動",
+  "networkTunnel": "ネットワークトンネル",
+  "cacheAndQueue": "キャッシュとメッセージキュー",
+  "serviceGovernance": "サービスガバナンス",
+  "other": "その他",
+  "console": "コンソール"
+}

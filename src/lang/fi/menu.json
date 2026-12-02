@@ -1,0 +1,23 @@
+{
+  "about": "Tietoja",
+  "app": "PhoeniXServ",
+  "checkForUpdates": "Tarkista päivitykset...",
+  "hide": "Piilota PhoeniXServ",
+  "hideOthers": "Piilota Muut",
+  "unhide": "Näytä Kaikki",
+  "quit": "Lopeta PhoeniXServ",
+  "cut": "Leikkaa",
+  "paste": "Liitä",
+  "window": "Ikkuna",
+  "minimize": "Minimize",
+  "zoom": "Zoomaus",
+  "fullscreen": "Anna Koko Näyttö",
+  "front": "Tuo PhoeniXServ eteen",
+  "dev": "Avaa Vianetsintäikkuna",
+  "needInstallHelper": "PhoeniXServ tarvitsee asentaa apuohjelman",
+  "helperInstalling": "Helper ohjelma on asennettu, odota",
+  "waitHelper": "Helper ohjelma käynnistyy, ole hyvä ja odota",
+  "helperInstallFailTips": "Helper-ohjelman asennus epäonnistui.",
+  "helperInstallSuccessTips": "Helper ohjelman asennus onnistui",
+  "helperInstallTitle": "Asenna PhoeniXServ-apu"
+}

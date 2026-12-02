@@ -1,0 +1,23 @@
+{
+  "about": "Névjegy",
+  "app": "PhoeniXServ",
+  "checkForUpdates": "Frissítések keresése...",
+  "hide": "PhoeniXServ elrejtése",
+  "hideOthers": "Többi elrejtése",
+  "unhide": "Összes megjelenítése",
+  "quit": "Kilépés a PhoeniXServ-ből",
+  "cut": "Kivágás",
+  "paste": "Beillesztés",
+  "window": "Ablak",
+  "minimize": "Minimalizálás",
+  "zoom": "Nagyítás",
+  "fullscreen": "Teljes képernyő",
+  "front": "PhoeniXServ előtérbe hozása",
+  "dev": "Debug ablak megnyitása",
+  "needInstallHelper": "A PhoeniXServ-nek segédprogramot kell telepítenie",
+  "waitHelper": "A segédprogram indul, kérjük, várjon",
+  "helperInstalling": "A segédprogram telepítése folyamatban van, kérjük, várjon",
+  "helperInstallFailTips": "A segédprogram telepítése sikertelen.",
+  "helperInstallSuccessTips": "A segédprogram telepítése sikeres",
+  "helperInstallTitle": "PhoeniXServ Helper telepítése"
+}

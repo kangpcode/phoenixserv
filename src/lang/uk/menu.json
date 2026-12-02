@@ -1,0 +1,23 @@
+{
+  "about": "Про нас",
+  "app": "PhoeniXServ",
+  "checkForUpdates": "Перевірити наявність оновлень...",
+  "hide": "Приховати PhoeniXServ",
+  "hideOthers": "Приховати інші",
+  "unhide": "Показати всі",
+  "quit": "Вийти з PhoeniXServ",
+  "cut": "Вирізати",
+  "paste": "Вставити",
+  "window": "Вікно",
+  "minimize": "Мінімізувати",
+  "zoom": "Масштаб",
+  "fullscreen": "Перехід у повноекранний режим",
+  "front": "Перемістити PhoeniXServ на передній план",
+  "dev": "Відкрити вікно налагодження",
+  "needInstallHelper": "PhoeniXServ потрібно встановити допоміжну програму",
+  "helperInstalling": "Встановлюється допоміжна програма, зачекайте",
+  "waitHelper": "Допоміжна програма запускається, будь ласка, зачекайте",
+  "helperInstallFailTips": "Встановлення допоміжної програми не вдалося.",
+  "helperInstallSuccessTips": "Встановлення допоміжної програми успішне",
+  "helperInstallTitle": "Встановити допоміжну програму PhoeniXServ"
+}

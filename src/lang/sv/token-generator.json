@@ -1,0 +1,9 @@
+{
+  "title": "Token-generator",
+  "uppercase": "Versaler (ABC...)",
+  "lowercase": "Gemener (abc...)",
+  "numbers": "Siffror (123...)",
+  "symbols": "Symboler (!-;...)",
+  "length": "Längd",
+  "tokenPlaceholder": "Token..."
+}

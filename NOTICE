@@ -1,0 +1,31 @@
+PhoeniXServ
+Copyright (c) 2026 kangpcode
+
+This product is a rebranded fork of FlyEnv.
+
+  Upstream project: FlyEnv — https://flyenv.com — https://github.com/xpf0000/FlyEnv
+  Upstream author:  Pengfei Xu (徐鹏飞)
+  Upstream license: BSD 3-Clause
+
+The upstream BSD 3-Clause license and copyright notice are retained in the
+LICENSE file and must remain with every source or binary distribution of this
+software.
+
+Changes made for this fork (non-exhaustive):
+
+  * Product, executable and package branding renamed to PhoeniXServ
+    (appId com.phoenixserv.app, deb/rpm package name "phoenixserv").
+  * Application icon replaced with the PhoeniXServ phoenix mark.
+  * User-interface strings rebranded to PhoeniXServ (all bundled locales).
+  * Liquid Glass visual design layer added (src/render/style/liquid-glass.scss).
+  * Upstream auto-update feed disabled so a fork build is never replaced by an
+    upstream FlyEnv release.
+  * Version restarted at 1.1.0 for this fork.
+
+Internal identifiers (environment variables such as FLYENV_*, configuration
+directory names, helper binaries, API endpoints and plugin identifiers) are
+intentionally unchanged to keep compatibility with existing installations,
+plugins and tooling.
+
+Third-party components bundled with this software keep their own licenses; see
+the dependency licenses in the application's Settings → Licenses page.

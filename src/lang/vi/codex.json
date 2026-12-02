@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Codex CLI chưa được cài đặt. Nhấp vào nút bên dưới để cài đặt bằng trình cài đặt chính thức.",
+  "officialWebsite": "GitHub của Codex",
+  "officialDocs": "Tài liệu Codex CLI",
+  "reasoningEffort": "Mức độ suy luận",
+  "approvalPolicy": "Chính sách phê duyệt",
+  "sandboxMode": "Chế độ Sandbox",
+  "pluginEnabled": "Plugin đã được cài đặt",
+  "uninstallConfirm": "Bạn có chắc chắn muốn xóa plugin \"{name}\" không?",
+  "cmd": {
+    "update": "Cập nhật Codex lên phiên bản mới nhất",
+    "continue": "Tiếp tục phiên làm việc gần nhất",
+    "resume": "Khôi phục một phiên làm việc trước đó (trình chọn)",
+    "exec": "Chạy Codex ở chế độ không tương tác",
+    "review": "Chạy xem xét mã (code review) ở chế độ không tương tác",
+    "pluginList": "Liệt kê các plugin hiện có",
+    "login": "Quản lý đăng nhập / xác thực"
+  }
+}

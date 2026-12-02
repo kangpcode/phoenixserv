@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Claude Code CLI nije instaliran. Kliknite donji gumb za pokretanje službenog instalacijskog programa.",
+  "officialWebsite": "Claude Code na GitHubu",
+  "officialDocs": "Dokumentacija Claude Codea",
+  "includeCoAuthoredBy": "Uključi Co-Authored-By",
+  "cleanupPeriodDays": "Zadržavanje razgovora (dani)",
+  "pluginEnabled": "Dodatak omogućen",
+  "pluginDisabled": "Dodatak onemogućen",
+  "uninstallConfirm": "Jeste li sigurni da želite deinstalirati dodatak \"{name}\"?",
+  "cmd": {
+    "update": "Provjeri ažuriranja i instaliraj ih ako su dostupna",
+    "doctor": "Provjeri stanje svoje instalacije Claude Codea",
+    "continue": "Nastavi najnoviji razgovor u trenutnom direktoriju",
+    "resume": "Odaberi i nastavi prethodni razgovor",
+    "print": "Pokreni jednokratni upit i ispiši odgovor",
+    "pluginList": "Prikaži instalirane dodatke",
+    "setupToken": "Postavi dugotrajni autentifikacijski token"
+  }
+}

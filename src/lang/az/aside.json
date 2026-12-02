@@ -1,0 +1,21 @@
+{
+  "webServer": "Web server",
+  "dataBaseServer": "Verilənlər bazası serveri",
+  "emailServer": "E-poçt serveri",
+  "language": "Dil və İcra Mühiti",
+  "searchEngine": "Axtarış mühərriki",
+  "dnsServer": "DNS serveri",
+  "ftpServer": "FTP serveri",
+  "containerRuntime": "Konteyner icra zamanı",
+  "appLog": "Tətbiq logu",
+  "aiCoding": "AI Kodlaşdırma",
+  "ai": "Yapay Zəka",
+  "objectStorage": "Obyekt saxlama",
+  "appExit": "Başladılmış bütün xidmətləri dayandırın və PhoeniXServ-dən çıxın",
+  "groupStart": "Paneldə göstərilən bütün mövcud xidmətləri bir dəfəyə başlatın",
+  "networkTunnel": "Şəbəkə Tuneli",
+  "cacheAndQueue": "Keş və Mesaj Qrupu",
+  "serviceGovernance": "Xidmət İdarəetməsi",
+  "other": "Digər",
+  "console": "Konsol"
+}

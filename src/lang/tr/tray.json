@@ -1,0 +1,10 @@
+{
+  "showMainWin": "Ana Pencereyi Göster",
+  "exit": "Çıkış",
+  "notRun": "Çalışmıyor",
+  "trayMenuBarStyle": "Tepsi Açılır Penceresi Stili",
+  "classic": "Klasik",
+  "modern": "Modern",
+  "trayMenuBarStyleTips": "Tepsi açılır penceresi stilini seçin. Bazı Linux masaüstlerinde modern stil sorun çıkarabilir, bunun yerine klasik stili seçebilirsiniz.",
+  "more": "Daha fazla"
+}

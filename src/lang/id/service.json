@@ -1,0 +1,25 @@
+{
+  "setaliase": "Atur Alias",
+  "env": "Lingkungan",
+  "alias": "Alias",
+  "envTips": "Apakah path telah ditambahkan ke variabel lingkungan",
+  "aliasTips": "Alias yang digunakan di terminal",
+  "useSysPHP": "Gunakan versi PHP default",
+  "setByApp": "Variabel lingkungan yang disetel oleh PhoeniXServ",
+  "setByNoApp": "Variabel lingkungan yang tidak disetel oleh PhoeniXServ",
+  "bundleinVersionDelTips": "Versi ini adalah versi bawaan, yakin ingin tidak menampilkannya?",
+  "customDirVersionDelTips": "Versi ini adalah versi jalur kustom, yakin ingin tidak menampilkannya?",
+  "ErrorTips": {
+    "VCRuntime": {
+      "title": "Sistem Anda tidak memiliki Visual C++ Redistributable (DLL) yang diperlukan untuk menjalankan versi ini. Klik tautan di bawah untuk mengunduh dan menginstal VC Runtime dari situs resmi Microsoft.",
+      "versionRelation": "Referensi kompatibilitas versi:",
+      "software": "Software",
+      "versionRange": "Rentang versi",
+      "msvsVersion": "Versi MSVC"
+    }
+  },
+  "linuxSudoRequiresTerminal": "Mulai tugas ini secara manual dan berikan otorisasi di terminal; macOS/Linux tidak mendukung sudo otomatis di latar belakang.",
+  "linuxFtpUnmanagedRoot": "Proses FTP root ini tidak dimulai oleh layanan yang dikelola PhoeniXServ. Hentikan dengan hak administrator sebelum memulai kembali.",
+  "linuxFtpUsersRefreshFailed": "Perubahan akun FTP telah disimpan, tetapi layanan yang berjalan tidak dapat menerapkannya: {error}",
+  "pathSavedRefreshFailed": "Variabel lingkungan telah disimpan, tetapi daftar gagal disegarkan: {error}"
+}

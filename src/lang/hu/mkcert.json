@@ -1,0 +1,12 @@
+{
+  "checking": "Telepítés ellenőrzése...",
+  "isInstalled": "telepítve",
+  "notInstalled": "Az mkcert nincs telepítve",
+  "install": "mkcert telepítése",
+  "checkAgain": "Újraellenőrzés",
+  "recheck": "Újraellenőrzés",
+  "installCA": "CA telepítése",
+  "carootLabel": "CA gyökérútvonal",
+  "certificates": "Tanúsítványok",
+  "noSSLHosts": "Nincs SSL-lel engedélyezett host. Előbb engedélyezze az SSL-t egy hoston."
+}

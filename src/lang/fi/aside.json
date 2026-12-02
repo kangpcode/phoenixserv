@@ -1,0 +1,21 @@
+{
+  "webServer": "Web- Palvelin",
+  "dataBaseServer": "Tietokannan Palvelin",
+  "emailServer": "Sähköpostin Palvelin",
+  "language": "Kieli Ja Runtime",
+  "searchEngine": "Hakukone",
+  "dnsServer": "DNS Palvelin",
+  "ftpServer": "Ftp Palvelin",
+  "containerRuntime": "Kontti Ajoaika",
+  "appLog": "Sovelluksen Loki",
+  "aiCoding": "Tekoälykoodaus",
+  "ai": "AI",
+  "objectStorage": "Objektin Tallennustila",
+  "appExit": "Pysäytä kaikki käynnissä olevat palvelut ja poistu PhoeniXServ",
+  "groupStart": "Yhdellä napsautuksella käynnistetään kaikki paneelissa näytettävät palvelut",
+  "networkTunnel": "Verkon Tunneli",
+  "cacheAndQueue": "Välimuisti & Viestijono",
+  "serviceGovernance": "Palvelun Hallinto",
+  "other": "Muu",
+  "console": "Konsoli"
+}

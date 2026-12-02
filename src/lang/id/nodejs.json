@@ -1,0 +1,16 @@
+{
+  "installFNM": "Instal <a href=\"javascript:void();\" onclick=\"openUrl('https://github.com/Schniz/fnm')\">fnm</a>",
+  "installNVM": "Instal <a href=\"javascript:void();\" onclick=\"openUrl('https://github.com/nvm-sh/nvm')\">nvm</a>",
+  "Terminal": "Terminal",
+  "registry": "Sumber",
+  "checkPackageJsonUpdate": "Periksa pembaruan",
+  "updatePackageJsonFile": "Perbarui file package.json",
+  "updatePackageJsonFileTips": "Tindakan ini akan memodifikasi file package.json. Apakah Anda yakin ingin memperbarui?",
+  "copyDirPath": "Salin Path Folder Proyek",
+  "openIN": "Buka di",
+  "VSCode": "Editor Visual Studio Code",
+  "PhpStorm": "PhpStorm",
+  "WebStorm": "WebStorm",
+  "projectEnvSet": "Lingkungan Proyek",
+  "installGit": "Instal <a href=\"javascript:void();\" onclick=\"openUrl('https://git-scm.com')\">Git</a>"
+}

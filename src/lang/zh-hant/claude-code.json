@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Claude Code CLI 尚未安裝。點擊下方按鈕執行官方安裝器。",
+  "officialWebsite": "Claude Code GitHub 頁面",
+  "officialDocs": "Claude Code 文件",
+  "includeCoAuthoredBy": "包含 Co-Authored-By",
+  "cleanupPeriodDays": "聊天保留天數",
+  "pluginEnabled": "外掛已啟用",
+  "pluginDisabled": "外掛已停用",
+  "uninstallConfirm": "確定要解除安裝外掛「{name}」嗎？",
+  "cmd": {
+    "update": "檢查更新並在可用時安裝",
+    "doctor": "檢查你的 Claude Code 安裝狀態",
+    "continue": "繼續目前目錄中的最近對話",
+    "resume": "選擇並恢復先前的對話",
+    "print": "執行一次性提示並輸出回應",
+    "pluginList": "列出已安裝外掛",
+    "setupToken": "設定長效驗證權杖"
+  }
+}

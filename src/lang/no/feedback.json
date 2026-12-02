@@ -1,0 +1,16 @@
+{
+  "email": "Epost",
+  "country": "Land",
+  "message": "Melding",
+  "messagelengthErr": "Lengden på meldingen er 5 - 1024",
+  "sendMessage": "Send melding",
+  "anythingToSay": "Noe å si",
+  "noSelected": "Ingen valgt",
+  "inputFilter": "Inndata som skal filtreres",
+  "about": {
+    "thanks": "Takk for at du bruker PhoeniXServ. Ved spørsmål eller forslag kan du bli med i fellesskapet eller sende inn en GitHub-sak.",
+    "starSponsor": "Hvis PhoeniXServ er nyttig for deg, kan du gi prosjektet en stjerne og støtte det. Takk!",
+    "github": "GitHub:",
+    "sponsor": "Sponsor:"
+  }
+}

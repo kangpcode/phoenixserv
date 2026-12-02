@@ -1,0 +1,25 @@
+{
+  "setaliase": "Sæt Alias",
+  "env": "Env",
+  "alias": "Alias",
+  "envTips": "Er stien blevet tilføjet til miljøvariablen",
+  "aliasTips": "Alias brugt i terminalen",
+  "useSysPHP": "Brug standard PHP version",
+  "setByApp": "Miljøvariabler sat af PhoeniXServ",
+  "setByNoApp": "Miljøvariabler ikke angivet af PhoeniXServ",
+  "bundleinVersionDelTips": "Denne version er en indbygget version, bekræft ikke vist?",
+  "customDirVersionDelTips": "Denne version er en brugerdefineret sti version, bekræft ikke vist?",
+  "ErrorTips": {
+    "VCRuntime": {
+      "title": "Dit system mangler Visual C++ Redistributable (DLL), der kræves for at køre denne version. Klik på linket nedenfor for at downloade og installere VC Runtime fra Microsofts officielle hjemmeside.",
+      "versionRelation": "Reference for versionskompatibilitet:",
+      "software": "Software",
+      "versionRange": "Versions Område",
+      "msvsVersion": "MSVC-version"
+    }
+  },
+  "linuxSudoRequiresTerminal": "Start denne opgave med forhøjede rettigheder manuelt, og gennemfør godkendelsen i terminalen; macOS/Linux understøtter ikke automatisk sudo i baggrunden.",
+  "linuxFtpUnmanagedRoot": "Denne FTP-proces, som kører som root, blev ikke startet af PhoeniXServs administrerede tjeneste. Stop den med administratorrettigheder, før du starter igen.",
+  "linuxFtpUsersRefreshFailed": "Ændringerne af FTP-konti blev gemt, men den kørende tjeneste kunne ikke anvende dem: {error}",
+  "pathSavedRefreshFailed": "Miljøvariablerne blev gemt, men listen kunne ikke opdateres: {error}"
+}

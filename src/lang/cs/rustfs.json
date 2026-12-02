@@ -1,0 +1,22 @@
+{
+  "RUSTFS_ADDRESS": "Navázat na konkrétní ADDRESS:PORT, ADDRESS může být IP adresa nebo název hostitele. Výchozí hodnota je ':9000'.",
+  "RUSTFS_ACCESS_KEY": "Přístupový klíč používaný pro ověření S3 API.",
+  "RUSTFS_ACCESS_KEY_FILE": "Cesta k souboru obsahující přístupový klíč pro S3 ověření API.",
+  "RUSTFS_SECRET_KEY": "Tajný klíč použitý pro ověření S3 API.",
+  "RUSTFS_SECRET_KEY_FILE": "Cesta k souboru obsahujícímu tajný klíč pro ověření S3 API.",
+  "RUSTFS_CONSOLE_ENABLE": "Povolte server webové konzoly. Nastavte \"true\" pro povolení.",
+  "RUSTFS_CONSOLE_ADDRESS": "Vázaná adresa serveru konzoly. Výchozí hodnota je ':9001'.",
+  "RUSTFS_SERVER_DOMAINS": "Doménový název používaný pro požadavky ve stylu virtuálního hostování.",
+  "RUSTFS_TLS_PATH": "Cesta k certifikátům TLS pro RustFS API a konzoli.",
+  "RUSTFS_REGION": "Název regionu pro server.",
+  "RUSTFS_LICENSE": "Licenční klíč pro komerční funkce.",
+  "RUSTFS_KMS_ENABLE": "Povolte šifrování KMS pro šifrování na straně serveru. Nastavte \"true\" pro umožnění.",
+  "RUSTFS_KMS_BACKEND": "Typ KMS backendu: 'local' nebo 'vault'. Výchozí hodnota je 'local'.",
+  "RUSTFS_KMS_KEY_DIR": "Adresář klíčů KMS pro backend local.",
+  "RUSTFS_KMS_VAULT_ADDRESS": "Adresa serveru Vault pro backend vault.",
+  "RUSTFS_KMS_VAULT_TOKEN": "Token Vault pro ověření backendu vault.",
+  "RUSTFS_KMS_DEFAULT_KEY_ID": "Výchozí ID klíče KMS pro šifrování.",
+  "RUSTFS_OBS_ENDPOINT": "Koncový bod pro pozorovatelnost (observability) pro trasování, metriky a logy (pouze režim gRPC).",
+  "RUSTFS_BUFFER_PROFILE_DISABLE": "Zakažte adaptivní velikost vyrovnávací paměti s profily pracovního zatížení. Nastavte \"true\" pro použití fixované velikosti vyrovnávací paměti.",
+  "RUSTFS_BUFFER_PROFILE": "Profil pracovního zatížení pro adaptivní velikost vyrovnávací paměti. Volby: GeneralPurpose, AiTraining, DataAnalytics, WebWorkload, IndustrialIoT, SecureStorage."
+}

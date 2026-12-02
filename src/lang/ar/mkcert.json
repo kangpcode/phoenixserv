@@ -1,0 +1,12 @@
+{
+  "checking": "جارٍ التحقق من التثبيت...",
+  "isInstalled": "مثبت",
+  "notInstalled": "mkcert غير مثبت",
+  "install": "تثبيت mkcert",
+  "checkAgain": "تحقق مرة أخرى",
+  "recheck": "إعادة التحقق",
+  "installCA": "تثبيت CA",
+  "carootLabel": "مسار جذر CA",
+  "certificates": "الشهادات",
+  "noSSLHosts": "لا توجد مضيفات مفعّل عليها SSL. فعّل SSL على مضيف أولاً."
+}

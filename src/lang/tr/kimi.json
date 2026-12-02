@@ -1,0 +1,21 @@
+{
+  "notInstalled": "Kimi Code CLI yüklü değil. Resmi yükleyiciyi çalıştırmak için aşağıdaki düğmeye tıklayın.",
+  "officialWebsite": "Kimi Code CLI GitHub sayfası",
+  "officialDocs": "Kimi Code CLI Belgeleri",
+  "permissionMode": "İzin Modu",
+  "defaultThinking": "Düşünme Modu",
+  "defaultPlanMode": "Plan Modu",
+  "telemetry": "Telemetri",
+  "cmd": {
+    "upgrade": "Kimi Code CLI'yi yükselt",
+    "continue": "Geçerli dizindeki en son oturumu sürdür",
+    "sessionSelect": "Bir oturumu seç ve sürdür",
+    "plan": "Plan modunda başlat",
+    "yolo": "Normal araç çağrılarını otomatik olarak onayla",
+    "export": "Bir oturumu ZIP olarak dışa aktar",
+    "vis": "Oturum görselleştiricisini tarayıcıda aç",
+    "providerList": "Yapılandırılmış sağlayıcıları listele",
+    "providerAdd": "Kayıt URL'sinden sağlayıcı ekle",
+    "providerRemove": "Bir sağlayıcıyı kaldır"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "label": {
+    "model": "Model",
+    "name": "Název",
+    "status": "Stav",
+    "workingDirectory": "Pracovní adresář",
+    "action": "Akce",
+    "comment": "Komentář",
+    "source": "Zdroj",
+    "site": "Stránka",
+    "errorLog": "Protokol chyb",
+    "library": "Knihovna",
+    "path": "Cesta",
+    "description": "Popis",
+    "port": "Port",
+    "startCommand": "Spouštěcí příkaz",
+    "licenseDescription": "Popis licence",
+    "password": "Heslo",
+    "username": "Uživatelské jméno",
+    "size": "Velikost",
+    "containerEnvVars": "Proměnné prostředí kontejneru",
+    "createdTime": "Čas vytvoření",
+    "image": "Obraz",
+    "state": "Stav",
+    "grid": "Mřížka",
+    "gridSpacing": "Mezery v mřížce (pixely)",
+    "fontSize": "Velikost písma",
+    "code": "Kód"
+  },
+  "action": {
+    "enable": "Povolit",
+    "disable": "Zakázat",
+    "resume": "Obnovit",
+    "uninstall": "Odinstalovat",
+    "copy": "Kopírovat",
+    "preview": "Náhled",
+    "search": "Hledat",
+    "clear": "Vyčistit",
+    "resetPassword": "Obnovit heslo",
+    "delete": "Smazat",
+    "add": "Přidat",
+    "edit": "Upravit",
+    "generate": "Generovat",
+    "refresh": "Aktualizovat",
+    "save": "Uložit",
+    "start": "Spustit",
+    "stop": "Zastavit",
+    "close": "Zavřít",
+    "selectAll": "Vybrat vše",
+    "changeName": "Upravit název",
+    "changeOwnerPassword": "Změnit heslo vlastníka",
+    "changeRole": "Změnit roli"
+  },
+  "state": {
+    "running": "Běží",
+    "installed": "Nainstalováno",
+    "enabled": "Povoleno",
+    "disabled": "Zakázáno",
+    "available": "Dostupné"
+  },
+  "session": {
+    "list": "Relace",
+    "title": "Název",
+    "id": "ID relace",
+    "lastPrompt": "Poslední prompt",
+    "search": "Hledat relace",
+    "deleted": "Relace byla smazána",
+    "resumed": "Relace byla obnovena v terminálu",
+    "newSession": "Nová relace",
+    "lastSession": "Poslední relace"
+  },
+  "mcp": {
+    "type": "Typ",
+    "commandOrUrl": "Příkaz / URL",
+    "scope": "Rozsah",
+    "addServer": "Přidat server"
+  },
+  "category": {
+    "basic": "Základní",
+    "mcp": "MCP",
+    "skills": "Dovednosti",
+    "basicInfo": "Základní informace",
+    "configuration": "Konfigurace",
+    "favorites": "Oblíbené",
+    "plugins": "Pluginy",
+    "backupUpdate": "Zálohování a aktualizace"
+  },
+  "skills": {
+    "openSkillsDir": "Otevřít složku dovedností",
+    "openSkillDir": "Otevřít adresář dovedností",
+    "revealSkillFile": "Odhalit soubor dovedností",
+    "noSkills": "Nebyly nalezeny žádné dovednosti",
+    "skillFileMissing": "Soubor dovedností nebyl nalezen",
+    "skillLoadFailed": "Načtení souboru dovedností se nezdařilo",
+    "builtin": "Vestavěné"
+  },
+  "cli": {
+    "help": "Zobrazit nápovědu",
+    "version": "Zobrazit číslo verze",
+    "start": "Spustit novou interaktivní relaci",
+    "mcpList": "Vypsat nakonfigurované servery MCP",
+    "doctor": "Spustit zdravotní kontroly",
+    "doctorFix": "Spustit zdravotní kontroly s automatickou opravou",
+    "gatewayStart": "Spustit službu brány",
+    "gatewayStop": "Zastavit službu brány",
+    "gatewayRestart": "Restartovat službu brány",
+    "gatewayStatus": "Zobrazit stav brány",
+    "gatewayRun": "Spustit bránu v popředí",
+    "gatewayUninstall": "Odinstalovat službu brány",
+    "skillsList": "Vypsat dostupné dovednosti"
+  },
+  "gateway": {
+    "category": "Služba brány",
+    "status": "Stav brány",
+    "running": "Brána je spuštěna",
+    "stopped": "Brána je zastavena",
+    "startFailed": "Spuštění brány selhalo"
+  },
+  "value": {
+    "yes": "Ano",
+    "no": "Ne",
+    "other": "Ostatní",
+    "default": "Výchozí",
+    "none": "Nic",
+    "local": "Místní"
+  },
+  "plugin": {
+    "search": "Hledat pluginy",
+    "removed": "Plugin byl odstraněn"
+  },
+  "schedule": {
+    "everyHour": "Každou hodinu",
+    "everyMinute": "Každou minutu"
+  },
+  "error": {
+    "phpiniNotFound": "php.ini soubor nebyl nalezen"
+  },
+  "startupGroup": {
+    "title": "Spouštěcí skupiny",
+    "description": "Spouštějte a zastavujte konkrétní verze služeb a jazykové projekty v řízeném pořadí.",
+    "add": "Přidat spouštěcí skupinu",
+    "edit": "Upravit spouštěcí skupinu",
+    "default": "Výchozí spouštěcí skupina",
+    "controlDefaultTooltip": "Spustit nebo zastavit výchozí spouštěcí skupinu: {name}",
+    "controlLegacyTooltip": "Spustit nebo zastavit všechny zobrazené služby",
+    "defaultTooltip": "Ovládání jedním kliknutím vlevo nahoře a automatické spouštění služeb použije tuto skupinu.",
+    "licenseTips": "Bez licence lze vytvořit pouze jednu spouštěcí skupinu.",
+    "defaultEmptyDisabled": "Prázdná spouštěcí skupina nemůže být výchozí.",
+    "basicInfo": "Základní informace",
+    "selectServices": "Vybrat služby",
+    "startOrder": "Pořadí spouštění",
+    "previous": "Předchozí",
+    "next": "Další",
+    "color": "Barva",
+    "nameRequired": "Zadejte název spouštěcí skupiny.",
+    "noGroups": "Vytvořte spouštěcí skupinu a spouštějte související služby v daném pořadí.",
+    "noCandidates": "Nebyly nalezeny žádné nainstalované služby ani projekty, které lze spouštět samostatně.",
+    "noRemark": "Bez poznámky",
+    "emptyMembers": "Nebyly vybrány žádné položky",
+    "sameModuleWarning": "Více verzí tohoto modulu může být ve vzájemném konfliktu",
+    "samePortWarning": "Vybrané služby používají stejný známý port",
+    "deleteConfirm": "Odstranit spouštěcí skupinu {name}? Spuštěné služby nebudou zastaveny.",
+    "hideConfirm": "Skrytím spouštěcích skupin se zastaví všechny služby, které obsahují. Pokračovat?",
+    "hideFailed": "Spouštěcí skupiny zůstanou zobrazené, protože tyto služby se nepodařilo zastavit:",
+    "hideBusy": "Počkejte na dokončení aktuální operace se spouštěcí skupinou.",
+    "state":   {
+      "stopped": "Zastaveno",
+      "running": "Běží",
+      "partial-running": "Částečně spuštěno",
+      "executing": "Provádí se",
+      "invalid": "Neplatná konfigurace"
+    },
+    "outcome":   {
+      "started": "Spuštěno",
+      "stopped": "Zastaveno",
+      "skipped": "Přeskočeno",
+      "failed": "Selhalo",
+      "not-run": "Nespuštěno",
+      "invalid": "Neplatná konfigurace"
+    },
+    "continueOnFailure": "Pokračovat ve spouštění ostatních členů, pokud se některý nespustí"
+  }
+}

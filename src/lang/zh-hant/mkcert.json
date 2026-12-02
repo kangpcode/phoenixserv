@@ -1,0 +1,12 @@
+{
+  "checking": "檢查安裝狀態...",
+  "isInstalled": "已安裝",
+  "notInstalled": "mkcert 未安裝",
+  "install": "安裝 mkcert",
+  "checkAgain": "重新檢查",
+  "recheck": "重新檢查",
+  "installCA": "安裝 CA",
+  "carootLabel": "CA 根目錄",
+  "certificates": "憑證",
+  "noSSLHosts": "沒有啟用 SSL 的主機，請先為主機啟用 SSL。"
+}

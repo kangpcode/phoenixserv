@@ -1,0 +1,19 @@
+{
+  "notInstalled": "A Claude Code CLI nincs telepítve. Kattintson az alábbi gombra a hivatalos telepítő futtatásához.",
+  "officialWebsite": "Claude Code a GitHubon",
+  "officialDocs": "Claude Code dokumentáció",
+  "includeCoAuthoredBy": "Co-Authored-By belefoglalása",
+  "cleanupPeriodDays": "Csevegésmegőrzés (nap)",
+  "pluginEnabled": "Bővítmény engedélyezve",
+  "pluginDisabled": "Bővítmény letiltva",
+  "uninstallConfirm": "Biztosan el szeretné távolítani a(z) \"{name}\" bővítményt?",
+  "cmd": {
+    "update": "Frissítések keresése és telepítése, ha elérhetők",
+    "doctor": "A Claude Code telepítés állapotának ellenőrzése",
+    "continue": "A legutóbbi beszélgetés folytatása az aktuális könyvtárban",
+    "resume": "Korábbi beszélgetés kiválasztása és folytatása",
+    "print": "Egyszeri prompt futtatása és a válasz kiírása",
+    "pluginList": "A telepített bővítmények listázása",
+    "setupToken": "Hosszú élettartamú hitelesítési token beállítása"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "installFNM": "<a href=\"javascript:void();\" onclick=\"openUrl('https://github.com/Schniz/fnm')\">fnm</a> telepítése",
+  "installNVM": "<a href=\"javascript:void();\" onclick=\"openUrl('https://github.com/nvm-sh/nvm')\">nvm</a> telepítése",
+  "registry": "Forrás",
+  "Terminal": "Terminál",
+  "checkPackageJsonUpdate": "Frissítések keresése",
+  "updatePackageJsonFile": "package.json fájl frissítése",
+  "updatePackageJsonFileTips": "Ez a művelet módosítani fogja a package.json fájlt. Biztosan frissíteni szeretné?",
+  "copyDirPath": "Projektmappa elérési útjának másolása",
+  "openIN": "Megnyitás",
+  "VSCode": "Visual Studio Code szerkesztő",
+  "PhpStorm": "PhpStorm",
+  "WebStorm": "WebStorm",
+  "projectEnvSet": "Projektkörnyezet",
+  "installGit": "<a href=\"javascript:void();\" onclick=\"openUrl('https://git-scm.com')\">Git</a> telepítése"
+}

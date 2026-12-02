@@ -1,0 +1,38 @@
+{
+  "noBrewFound": "<a href=\"javascript:void();\" onclick=\"openUrl('https://brew.sh/')\">Homebrew</a> nebyl nalezen\nPro instalaci Homebrew, klikněte na tlačítko instalace pro pokračování\nMůžete také kliknout na tento odkaz\n<a href=\"javascript:void();\" onclick=\"openUrl('https://flyenv.com/guide/getting-started.html#macos-1')\">https://flyenv.com/guide/getting-started.html#macos-1</a>\nPostupujte podle dokumentace pro instalaci.",
+  "noPortFound": "<a href=\"javascript:void();\" onclick=\"openUrl('https://www.macports.org/')\">Macports</a> nebyl nalezen.\nPro instalaci Macports můžete kliknout na tento odkaz\n<a href=\"javascript:void();\" onclick=\"openUrl('https://www.macports.org/install.php')\">https://www.macports.org/install.php</a>\nPostupujte podle dokumentace.",
+  "brewErrorTips": "Na tomto místě {bin} byly zjištěny spustitelné soubory Homebrew.\nPhoeniXServ je však nemůže spustit. Zpráva o chybě:\n{error}",
+  "noSDKMANFound": "<a href=\"javascript:void();\" onclick=\"openUrl('https://sdkman.io/')\">SDKMAN</a> nenalezen\nChcete-li nainstalovat SDKMAN, klikněte na tlačítko instalace pro pokračování",
+  "brewFormulaConflict": "Aktuální zdroj: {source}\nPřed přepnutím zdroje odinstalujte aktuální verzi PHP.",
+  "brewFormulaUnavailable": "Nedostupné",
+  "brewAvailableVersion": "Available version",
+  "brewUpgrade": "Update",
+  "brewUpgradeConfirm": "Confirm update",
+  "brewUpgradeWarning": "Updating first stops related services and may change the version and installation path. You must manually update configuration files, extensions, environment variables and other related settings, and start services yourself. Continue?",
+  "brewUpgradeSeriesChange": "This update changes the PHP release series. Check configuration and extension compatibility manually.",
+  "brewUpgradeImpact": "Potenciálně dotčené formule. Zastavte související služby spuštěné mimo PhoeniXServ.",
+  "brewUpgradeStops": "Services to stop",
+  "brewUpgradeNoServices": "No related managed services are running.",
+  "brewUpgradeLogs": "Logs",
+  "brewUpgradeSuccess": "Update succeeded. Complete related configuration and start services manually.",
+  "brewPackageSuccess": "Homebrew operation succeeded.",
+  "brewUpgradeRefreshFailed": "Update succeeded, but refreshing the lists failed. Refresh manually.",
+  "brewUpgradeCatalogFailed": "Some Homebrew update information could not be loaded. Refresh the list and try again.",
+  "brewUpgradeReason": {
+    "identity": "Cannot verify installation source or architecture",
+    "pinned": "Pinned in Homebrew",
+    "disabled": "Formula disabled",
+    "latest": "Up to date"
+  },
+  "brewUpgradePhase": {
+    "idle": "Ready",
+    "checking": "Checking Homebrew…",
+    "stopping": "Stopping related services…",
+    "upgrading": "Running Homebrew…",
+    "refreshing": "Refreshing installed versions…",
+    "succeeded": "Update succeeded",
+    "failed": "Update failed. Check logs.",
+    "unknown": "Result unknown. Do not repeat the operation."
+  },
+  "brewPackagePartial": "Homebrew completed, but a follow-up step failed. Check the logs."
+}

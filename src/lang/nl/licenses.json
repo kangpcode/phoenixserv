@@ -1,0 +1,62 @@
+{
+  "description": "De PhoeniXServ-licentie ondersteunt de doorlopende ontwikkeling en het onderhoud van het project. Ze is niet bedoeld om lokale kernontwikkeling te blokkeren — kernruntimes en functies voor omgevingsbeheer blijven altijd toegankelijk. Een licentie verwijdert de evaluatiebeperkingen van premiumtools en helpt PhoeniXServ onderhouden te blijven op macOS, Windows en Linux.",
+  "restrictions": {
+    "title": "PhoeniXServ blijft functioneel zonder licentie, maar de volgende evaluatiebeperkingen zijn van toepassing:",
+    "items": {
+      "0": "Sitebeheer is beperkt tot maximaal 3 lokale sites.",
+      "1": "De AI-assistent is beperkt tot een proefperiode van 3 dagen.",
+      "2": "De schermafbeeldingstool is beperkt tot een proefperiode van 3 dagen.",
+      "3": "De afbeeldingsoptimalisator is beperkt tot een proefperiode van 3 dagen.",
+      "4": "Nieuwe premiumfuncties kunnen onderworpen zijn aan vergelijkbare proefperiodes of beperkingen."
+    }
+  },
+  "howToObtain": {
+    "title": "Hoe een licentie verkrijgen",
+    "description": "PhoeniXServ biedt de volgende drie manieren om een licentie te verkrijgen. Licenties kunnen nog niet automatisch worden uitgegeven, dus alle aanvragen worden handmatig beoordeeld en uitgegeven:",
+    "methods": {
+      "0": {
+        "title": "Koop een persoonlijke licentie",
+        "description": "Een persoonlijke PhoeniXServ-licentie kost $10 USD. Ze dekt één actief apparaat (overdracht naar een ander apparaat wordt ondersteund via licentiebeheer) en verwijdert alle evaluatiebeperkingen. De afrekening wordt verwerkt door Paddle. Dien na aankoop uw Paddle-order-ID in via het onderstaande aanvraagformulier. Aankooppagina:"
+      },
+      "1": {
+        "title": "Draag bij aan de codebase",
+        "description": "Dien een Pull Request in op GitHub om PhoeniXServ te helpen verbeteren. Elke betekenisvolle bijdrage telt — van grote functies tot eenvoudige documentatiecorrecties."
+      },
+      "2": {
+        "title": "Verspreid het woord",
+        "description": "Deel uw PhoeniXServ-ervaring op elk platform in elke taal — artikelen, video's, blogs of berichten. De inhoud moet origineel en authentiek zijn; inhoud die meer dan 3 maanden geleden is gepubliceerd, komt mogelijk niet meer in aanmerking."
+      }
+    }
+  },
+  "submitInfo": "Nadat u een van de bovenstaande methoden hebt voltooid, plakt u uw bewijs in het onderstaande berichtenvak samen met een geldig e-mailadres en klikt u op de knop 'Licentie aanvragen'. Aanvragen worden handmatig verwerkt, meestal binnen 24 uur, en u ontvangt een e-mail zodra uw licentie is uitgegeven.",
+  "messageLabel": "Bericht",
+  "messagePlaceholder": "Kopers: uw Paddle-order-ID of ontvangstbevestigings-e-mail.\nBijdragers: de link naar uw GitHub Pull Request.\nPromotors: de link naar uw bericht, video of artikel.\nVermeld ook een geldig e-mailadres zodat we u kunnen informeren zodra de licentie is uitgegeven.",
+  "requestButton": "Licentie aanvragen",
+  "refreshButton": "Ververs status",
+  "licenseActivated": "Licentie geactiveerd",
+  "licenseNoActivated": "Licentie niet geactiveerd",
+  "licenseInfo": "De huidige licentie is permanent en volgt een beleid van één licentie per apparaat. Elke licentie is gekoppeld aan een specifieke hardware-UUID. Als u overstapt naar een nieuwe computer, log dan in met uw GitHub-account en ga naar 'Mijn Licenties' om het oude apparaat te ontkoppelen en het nieuwe te koppelen, of vraag een nieuwe licentie aan.",
+  "logoutTips": "Weet u zeker dat u wilt uitloggen?",
+  "delBindTips": "Weet u zeker dat u de licentie van deze UUID wilt ontkoppelen?",
+  "addBindTips": "Weet u zeker dat u de licentie aan deze UUID wilt koppelen?",
+  "currentLicenseState": "Licentiestatus op dit apparaat",
+  "activeState": "Activeringsstatus",
+  "myLicense": "Mijn Licenties",
+  "loginTips": "Log eerst in",
+  "logingTips": "Inloggen via GitHub...",
+  "licenseNo": "Licentienummer",
+  "licenseBindUUID": "Gekoppelde UUID",
+  "delBind": "Ontkoppelen",
+  "bindCurrentUUID": "Koppel dit apparaat",
+  "loginFail": "Inloggen mislukt",
+  "oauthCanceledTitle": "Autorisatie geannuleerd",
+  "oauthCanceledMessage": "Gebruiker heeft het autorisatieproces geannuleerd",
+  "oauthFailedTitle": "Autorisatie mislukt",
+  "oauthFailedMessage": "Autorisatie mislukt. Reden: {error}",
+  "oauthFailedByNoAuthCode": "Autorisatiecode niet ontvangen",
+  "oauthTimeout": "Autorisatietime-out",
+  "oauthSuccessTitle": "Autorisatie geslaagd",
+  "oauthSuccessMessage": "Deze pagina kan worden gesloten. Ga alstublieft terug naar PhoeniXServ om de licentiegegevens te bekijken.",
+  "trialExpiredTitle": "Licentie niet geactiveerd",
+  "trialExpiredTips": "Je gebruikt PhoeniXServ al {days} dagen. Als PhoeniXServ nuttig voor je is geweest, overweeg dan een licentie te verkrijgen om het project te ondersteunen."
+}

@@ -1,0 +1,23 @@
+{
+  "about": "Sobre",
+  "app": "Aplicativo",
+  "checkForUpdates": "Verificar atualizações",
+  "hide": "Esconder janela atual",
+  "hideOthers": "Esconder outras janelas",
+  "unhide": "Mostrar todas as janelas",
+  "quit": "Sair",
+  "cut": "Cortar",
+  "paste": "Colar",
+  "window": "Janela",
+  "minimize": "Minimizar",
+  "zoom": "Ampliar",
+  "fullscreen": "Alternar tela cheia",
+  "front": "Trazer para a frente",
+  "dev": "Abrir janela de depuração",
+  "needInstallHelper": "PhoeniXServ precisa instalar um programa auxiliar",
+  "helperInstalling": "O programa auxiliar está sendo instalado, por favor, aguarde",
+  "waitHelper": "O programa auxiliar está sendo iniciado, por favor, aguarde",
+  "helperInstallFailTips": "Falha na instalação do programa auxiliar.",
+  "helperInstallSuccessTips": "Programa auxiliar instalado com sucesso",
+  "helperInstallTitle": "Instalar programa auxiliar"
+}

@@ -1,0 +1,183 @@
+{
+  "label": {
+    "model": "Modelo",
+    "name": "Nome",
+    "status": "Estado",
+    "workingDirectory": "Diretório de trabalho",
+    "action": "Ação",
+    "comment": "Comentário",
+    "source": "fonte",
+    "site": "Site",
+    "errorLog": "Log de erros",
+    "library": "Biblioteca",
+    "path": "Caminho",
+    "description": "Descrição:",
+    "port": "Porta",
+    "startCommand": "Comando de início",
+    "licenseDescription": "Descrição da Licença",
+    "password": "Senha",
+    "username": "Nome de usuário",
+    "size": "Tamanho",
+    "containerEnvVars": "Variáveis de ambiente no contentor",
+    "createdTime": "Tempo de criação",
+    "image": "Imagem",
+    "state": "Estado",
+    "grid": "Grade",
+    "gridSpacing": "Espaçamento em Grade (pixels)",
+    "fontSize": "Tamanho da fonte",
+    "code": "Código"
+  },
+  "action": {
+    "enable": "Habilitar",
+    "disable": "Desativar",
+    "resume": "Retomar",
+    "uninstall": "Desinstalar",
+    "copy": "Copiar",
+    "preview": "Pré-visualização",
+    "search": "Pesquisar",
+    "clear": "Limpar",
+    "resetPassword": "Redefinir a senha",
+    "delete": "Excluir",
+    "add": "Adicionar",
+    "edit": "Editar",
+    "generate": "Gerar",
+    "refresh": "Atualizar",
+    "save": "Salvar",
+    "start": "Iniciar",
+    "stop": "Parar",
+    "close": "Fechar",
+    "selectAll": "Selecionar tudo",
+    "changeName": "Editar Nome",
+    "changeOwnerPassword": "Alterar senha do proprietário",
+    "changeRole": "Alterar função"
+  },
+  "state": {
+    "running": "Em execução",
+    "installed": "Instalado",
+    "enabled": "Ativado",
+    "disabled": "Desativado",
+    "available": "Disponível"
+  },
+  "session": {
+    "list": "Sessões",
+    "title": "Título",
+    "id": "ID da sessão",
+    "lastPrompt": "Último prompt",
+    "search": "Pesquisar sessões",
+    "deleted": "Sessão removida",
+    "resumed": "Sessão retomada no terminal",
+    "newSession": "Nova sessão",
+    "lastSession": "Última sessão"
+  },
+  "mcp": {
+    "type": "Type",
+    "commandOrUrl": "Comando / URL",
+    "scope": "Scope",
+    "addServer": "Adicionar servidor"
+  },
+  "category": {
+    "basic": "Básico",
+    "mcp": "MCP",
+    "skills": "Competências",
+    "basicInfo": "Informação básica",
+    "configuration": "Configuração",
+    "favorites": "Meus Favoritos",
+    "plugins": "Plugins",
+    "backupUpdate": "Backup e atualização"
+  },
+  "skills": {
+    "openSkillsDir": "Abrir diretório de habilidades",
+    "openSkillDir": "Abrir pasta da habilidade",
+    "revealSkillFile": "Mostrar arquivo da habilidade",
+    "noSkills": "Nenhuma habilidade encontrada",
+    "skillFileMissing": "Arquivo da habilidade não encontrado",
+    "skillLoadFailed": "Falha ao carregar o arquivo da habilidade",
+    "builtin": "Internos"
+  },
+  "cli": {
+    "help": "Mostrar informações de ajuda",
+    "version": "Mostrar número da versão",
+    "start": "Iniciar uma nova sessão interativa",
+    "mcpList": "Listar servidores MCP configurados",
+    "doctor": "Executar verificações de saúde",
+    "doctorFix": "Executar verificações de saúde com correção automática",
+    "gatewayStart": "Iniciar serviço de gateway",
+    "gatewayStop": "Parar serviço de gateway",
+    "gatewayRestart": "Reiniciar serviço de gateway",
+    "gatewayStatus": "Mostrar status do gateway",
+    "gatewayRun": "Executar gateway em primeiro plano",
+    "gatewayUninstall": "Desinstalar serviço de gateway",
+    "skillsList": "Listar habilidades disponíveis"
+  },
+  "gateway": {
+    "category": "Serviço de Gateway",
+    "status": "Estado De Gateway",
+    "running": "Gateway está sendo executado",
+    "stopped": "Gateway parado",
+    "startFailed": "Falha ao iniciar gateway"
+  },
+  "value": {
+    "yes": "Sim",
+    "no": "Não",
+    "other": "Outros",
+    "default": "Padrão",
+    "none": "Nenhum",
+    "local": "Localização"
+  },
+  "plugin": {
+    "search": "Pesquisar plugins",
+    "removed": "Plugin removido"
+  },
+  "schedule": {
+    "everyHour": "A cada hora",
+    "everyMinute": "A cada minuto"
+  },
+  "error": {
+    "phpiniNotFound": "Falha ao obter arquivo php.ini"
+  },
+  "startupGroup": {
+    "title": "Grupos de inicialização",
+    "description": "Inicie e pare versões específicas de serviços e projetos de linguagem em uma ordem controlada.",
+    "add": "Adicionar grupo de inicialização",
+    "edit": "Editar grupo de inicialização",
+    "default": "Grupo de inicialização padrão",
+    "controlDefaultTooltip": "Iniciar ou parar o grupo de inicialização padrão: {name}",
+    "controlLegacyTooltip": "Iniciar ou parar todos os serviços exibidos",
+    "defaultTooltip": "O controle de um clique no canto superior esquerdo e a inicialização automática dos serviços usarão este grupo.",
+    "licenseTips": "Sem licença, apenas um grupo de inicialização pode ser criado.",
+    "defaultEmptyDisabled": "Um grupo de inicialização vazio não pode ser o padrão.",
+    "basicInfo": "Informações básicas",
+    "selectServices": "Selecionar serviços",
+    "startOrder": "Ordem de inicialização",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "color": "Cor",
+    "nameRequired": "Digite um nome para o grupo de inicialização.",
+    "noGroups": "Crie um grupo de inicialização para iniciar os serviços relacionados na ordem definida.",
+    "noCandidates": "Nenhum serviço ou projeto instalado que possa ser executado de forma independente foi encontrado.",
+    "noRemark": "Sem observações",
+    "emptyMembers": "Nenhum item selecionado",
+    "sameModuleWarning": "Várias versões deste módulo podem entrar em conflito",
+    "samePortWarning": "Os serviços selecionados usam a mesma porta conhecida",
+    "deleteConfirm": "Excluir o grupo de inicialização {name}? Os serviços em execução não serão interrompidos.",
+    "hideConfirm": "Ocultar os grupos de inicialização interromperá todos os serviços contidos neles. Continuar?",
+    "hideFailed": "Os grupos de inicialização continuarão visíveis porque estes serviços não puderam ser interrompidos:",
+    "hideBusy": "Aguarde a conclusão da operação atual do grupo de inicialização.",
+    "state": {
+      "stopped": "Parado",
+      "running": "Em execução",
+      "partial-running": "Parcialmente em execução",
+      "executing": "Executando",
+      "invalid": "Configuração inválida"
+    },
+    "outcome": {
+      "started": "Iniciado",
+      "stopped": "Interrompido",
+      "skipped": "Ignorado",
+      "failed": "Falhou",
+      "not-run": "Não executado",
+      "invalid": "Configuração inválida"
+    },
+    "continueOnFailure": "Continuar iniciando os demais membros se um deles falhar"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "about": "Haqqında",
+  "app": "PhoeniXServ",
+  "checkForUpdates": "Yeniləmələri yoxla...",
+  "hide": "PhoeniXServ-i gizlət",
+  "hideOthers": "Digərlərini gizlət",
+  "unhide": "Hamısını göstər",
+  "quit": "PhoeniXServ-dən çıx",
+  "cut": "Kəs",
+  "paste": "Yapışdır",
+  "window": "Pəncərə",
+  "minimize": "Kiçilt",
+  "zoom": "Böyüt",
+  "fullscreen": "Tam ekran rejiminə keç",
+  "front": "PhoeniXServ-i önə gətir",
+  "dev": "Xəta sazlama pəncərəsini aç",
+  "needInstallHelper": "PhoeniXServ köməkçi proqramı quraşdırılmalıdır",
+  "helperInstalling": "Köməkçi proqram quraşdırılır, zəhmət olmasa gözləyin",
+  "waitHelper": "Köməkçi proqram işə salınır, zəhmət olmasa gözləyin",
+  "helperInstallFailTips": "Köməkçi proqramın quraşdırılması uğursuz oldu.",
+  "helperInstallSuccessTips": "Köməkçi proqram uğurla quraşdırıldı",
+  "helperInstallTitle": "Köməkçi Proqramı Quraşdır"
+}

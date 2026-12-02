@@ -1,0 +1,9 @@
+{
+  "title": "Gerador de Token",
+  "uppercase": "Maiúsculas (ABC...)",
+  "lowercase": "Minúsculas (abc...)",
+  "numbers": "Números (123...)",
+  "symbols": "Símbolos (!-;...)",
+  "length": "Comprimento",
+  "tokenPlaceholder": "O token..."
+}

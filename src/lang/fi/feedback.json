@@ -1,0 +1,16 @@
+{
+  "email": "EMail",
+  "country": "Maa",
+  "message": "Viesti",
+  "messagelengthErr": "Viestin pituus on 5 - 1024",
+  "sendMessage": "Lähetä Viesti",
+  "anythingToSay": "Kaikki mitä sanottavaa",
+  "noSelected": "Ei Valittu",
+  "inputFilter": "Sisääntulo Suodattamaan",
+  "about": {
+    "thanks": "Kiitos, että käytät PhoeniXServiä. Jos sinulla on kysymyksiä tai ehdotuksia, liity yhteisöön tai lähetä GitHub-issue.",
+    "starSponsor": "Jos PhoeniXServ on sinulle hyödyllinen, anna projektille tähti ja tue sitä. Kiitos!",
+    "github": "GitHub:",
+    "sponsor": "Sponsoroi:"
+  }
+}

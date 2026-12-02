@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Claude Code CLI 尚未安装。点击下方按钮运行官方安装命令。",
+  "officialWebsite": "Claude Code GitHub 页面",
+  "officialDocs": "Claude Code 文档",
+  "includeCoAuthoredBy": "提交包含 Co-Authored-By",
+  "cleanupPeriodDays": "聊天保留天数",
+  "pluginEnabled": "插件已启用",
+  "pluginDisabled": "插件已禁用",
+  "uninstallConfirm": "确定要卸载插件 \"{name}\" 吗?",
+  "cmd": {
+    "update": "检查并安装更新",
+    "doctor": "检查 Claude Code 安装的健康状态",
+    "continue": "继续当前目录最近的对话",
+    "resume": "选择并恢复历史对话",
+    "print": "执行一次性提示并打印结果",
+    "pluginList": "列出已安装的插件",
+    "setupToken": "设置长期认证令牌"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "notInstalled": "A Codex CLI nincs telepítve. Kattintson az alábbi gombra a hivatalos telepítővel történő telepítéshez.",
+  "officialWebsite": "Codex a GitHubon",
+  "officialDocs": "Codex CLI dokumentáció",
+  "reasoningEffort": "Érvelési szint",
+  "approvalPolicy": "Jóváhagyási szabályzat",
+  "sandboxMode": "Sandbox mód",
+  "pluginEnabled": "Bővítmény telepítve",
+  "uninstallConfirm": "Biztosan el szeretné távolítani a(z) \"{name}\" bővítményt?",
+  "cmd": {
+    "update": "A Codex frissítése a legújabb verzióra",
+    "continue": "A legutóbbi munkamenet folytatása",
+    "resume": "Korábbi munkamenet folytatása (választó)",
+    "exec": "A Codex futtatása nem interaktív módban",
+    "review": "Kódfelülvizsgálat futtatása nem interaktív módban",
+    "pluginList": "Az elérhető bővítmények listázása",
+    "login": "Bejelentkezés / hitelesítés kezelése"
+  }
+}

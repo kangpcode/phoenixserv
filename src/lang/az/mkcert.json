@@ -1,0 +1,12 @@
+{
+  "checking": "Quraşdırma yoxlanılır...",
+  "isInstalled": "installed",
+  "notInstalled": "mkcert quraşdırılmayıb",
+  "install": "mkcert quraşdır",
+  "checkAgain": "Yenidən yoxla",
+  "recheck": "Yenidən yoxla",
+  "installCA": "CA quraşdır",
+  "carootLabel": "CA kök yolu",
+  "certificates": "Sertifikatlar",
+  "noSSLHosts": "SSL aktiv edilmiş host yoxdur. Əvvəlcə hostda SSL-i aktiv edin."
+}

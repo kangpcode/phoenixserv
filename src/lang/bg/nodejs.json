@@ -1,0 +1,16 @@
+{
+  "installFNM": "Инсталирайте <a href=\"javascript:void();\" onclick=\"openUrl('https://github.com/Schniz/fnm')\">fnm</a>",
+  "installNVM": "Инсталирайте <a href=\"javascript:void();\" onclick=\"openUrl('https://github.com/nvm-sh/nvm')\">nvm</a>",
+  "Terminal": "Терминал",
+  "registry": "Източник",
+  "checkPackageJsonUpdate": "Проверка за обновления",
+  "updatePackageJsonFile": "Актуализирайте package.json файла",
+  "updatePackageJsonFileTips": "Тази операция ще промени файла package.json. Сигурен ли сте, че искате да го актуализирате?",
+  "copyDirPath": "Копиране на пътя към папката на проекта",
+  "openIN": "Отвори в",
+  "VSCode": "Редактор Visual Studio Code",
+  "PhpStorm": "PhpStorm",
+  "WebStorm": "WebStorm",
+  "projectEnvSet": "Среда на проекта",
+  "installGit": "Инсталиране на <a href=\"javascript:void();\" onclick=\"openUrl('https://git-scm.com')\">Git</a>"
+}

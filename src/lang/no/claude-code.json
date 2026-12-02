@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Claude Code CLI er ikke installert. Klikk på knappen nedenfor for å kjøre det offisielle installasjonsprogrammet.",
+  "officialWebsite": "Claude Code på GitHub",
+  "officialDocs": "Claude Code-dokumentasjon",
+  "includeCoAuthoredBy": "Inkluder Co-Authored-By",
+  "cleanupPeriodDays": "Bevaring av chat (dager)",
+  "pluginEnabled": "Plugin aktivert",
+  "pluginDisabled": "Plugin deaktivert",
+  "uninstallConfirm": "Er du sikker på at du vil avinstallere pluginen \"{name}\"?",
+  "cmd": {
+    "update": "Se etter oppdateringer og installer dem hvis tilgjengelige",
+    "doctor": "Sjekk tilstanden til Claude Code-installasjonen din",
+    "continue": "Fortsett den nyeste samtalen i gjeldende katalog",
+    "resume": "Velg og fortsett en tidligere samtale",
+    "print": "Kjør en engangsprompt og skriv ut svaret",
+    "pluginList": "List opp installerte plugins",
+    "setupToken": "Sett opp et langvarig autentiseringstoken"
+  }
+}

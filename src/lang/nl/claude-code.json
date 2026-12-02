@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Claude Code CLI is niet geïnstalleerd. Klik op de knop hieronder om het officiële installatieprogramma uit te voeren.",
+  "officialWebsite": "Claude Code op GitHub",
+  "officialDocs": "Claude Code-documentatie",
+  "includeCoAuthoredBy": "Co-Authored-By opnemen",
+  "cleanupPeriodDays": "Chatbewaring (dagen)",
+  "pluginEnabled": "Plugin ingeschakeld",
+  "pluginDisabled": "Plugin uitgeschakeld",
+  "uninstallConfirm": "Weet je zeker dat je plugin \"{name}\" wilt verwijderen?",
+  "cmd": {
+    "update": "Controleer op updates en installeer indien beschikbaar",
+    "doctor": "Controleer de gezondheid van je Claude Code-installatie",
+    "continue": "Ga verder met het meest recente gesprek in de huidige map",
+    "resume": "Selecteer en hervat een eerder gesprek",
+    "print": "Voer een eenmalige prompt uit en druk het antwoord af",
+    "pluginList": "Geïnstalleerde plugins weergeven",
+    "setupToken": "Een langlevend authenticatietoken instellen"
+  }
+}

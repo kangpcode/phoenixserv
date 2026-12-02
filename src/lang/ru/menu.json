@@ -1,0 +1,23 @@
+{
+  "about": "О программе",
+  "app": "ФлиЭнв",
+  "checkForUpdates": "Проверить обновления...",
+  "hide": "Скрыть PhoeniXServ",
+  "hideOthers": "Скрыть другие",
+  "unhide": "Показать все",
+  "quit": "Выйти из PhoeniXServ",
+  "cut": "Вырезать",
+  "paste": "Вставить",
+  "window": "Окно",
+  "minimize": "Minimize",
+  "zoom": "Масштаб",
+  "fullscreen": "Полноэкранный режим",
+  "front": "Довести PhoeniXServ на передний план",
+  "dev": "Открыть окно отладки",
+  "needInstallHelper": "PhoeniXServ необходимо установить вспомогательную программу",
+  "helperInstalling": "Helper устанавливается, пожалуйста, подождите",
+  "waitHelper": "Helper запускается, пожалуйста, подождите",
+  "helperInstallFailTips": "Не удалось установить Helper.",
+  "helperInstallSuccessTips": "Установка программы Helper прошла успешно",
+  "helperInstallTitle": "Установить PhoeniXServ Helper"
+}

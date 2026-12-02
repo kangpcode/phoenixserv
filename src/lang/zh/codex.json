@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Codex CLI 尚未安装。点击下方按钮使用官方安装器安装。",
+  "officialWebsite": "Codex GitHub 页面",
+  "officialDocs": "Codex CLI 文档",
+  "reasoningEffort": "推理强度",
+  "approvalPolicy": "审批策略",
+  "sandboxMode": "沙箱模式",
+  "pluginEnabled": "插件已安装",
+  "uninstallConfirm": "确定要移除插件 \"{name}\" 吗?",
+  "cmd": {
+    "update": "更新 Codex 到最新版本",
+    "continue": "继续最近的会话",
+    "resume": "恢复历史会话(选择器)",
+    "exec": "非交互方式运行 Codex",
+    "review": "非交互方式运行代码审查",
+    "pluginList": "列出可用插件",
+    "login": "管理登录 / 认证"
+  }
+}

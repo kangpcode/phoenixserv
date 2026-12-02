@@ -1,0 +1,23 @@
+{
+  "about": "Informazioni",
+  "app": "PhoeniXServ",
+  "checkForUpdates": "Controlla aggiornamenti...",
+  "hide": "Nascondi PhoeniXServ",
+  "hideOthers": "Nascondi gli altri",
+  "unhide": "Mostra tutto",
+  "quit": "Esci da PhoeniXServ",
+  "cut": "Taglia",
+  "paste": "Incolla",
+  "window": "Finestra",
+  "minimize": "Minimizza",
+  "zoom": "Zoom",
+  "fullscreen": "Schermo intero",
+  "front": "Porta PhoeniXServ in primo piano",
+  "dev": "Apri finestra di debug",
+  "needInstallHelper": "PhoeniXServ necessita di installare un programma ausiliario",
+  "helperInstalling": "Installazione del programma di supporto in corso, attendere prego",
+  "waitHelper": "Il programma ausiliario si sta avviando, attendere",
+  "helperInstallFailTips": "Installazione del programma di supporto non riuscita.",
+  "helperInstallSuccessTips": "Programma di supporto installato con successo",
+  "helperInstallTitle": "Installa programma di supporto"
+}

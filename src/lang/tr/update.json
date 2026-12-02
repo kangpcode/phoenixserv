@@ -1,0 +1,9 @@
+{
+  "checkForUpdates": "Güncellemeleri Kontrol Et",
+  "update-available-message": "PhoeniXServ'in daha yeni bir sürümü var, şimdi güncellemek ister misiniz?",
+  "update-not-available-message": "Uygulamanız zaten güncel!",
+  "update-downloaded-message": "Kurulum için hazır...",
+  "update-error-message": "Güncelleme Hatası",
+  "view-update-log": "Güncelleme Günlüğünü Görüntüle",
+  "download-new-version": "Yeni Sürümü İndir"
+}

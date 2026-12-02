@@ -1,0 +1,23 @@
+{
+  "about": "Hakkında",
+  "app": "PhoeniXServ",
+  "checkForUpdates": "Güncellemeleri Kontrol Et...",
+  "hide": "PhoeniXServ'i Gizle",
+  "hideOthers": "Diğerlerini Gizle",
+  "unhide": "Tümünü Göster",
+  "quit": "PhoeniXServ'den Çık",
+  "cut": "Kes",
+  "paste": "Yapıştır",
+  "window": "Pencere",
+  "minimize": "Küçült",
+  "zoom": "Yakınlaştır",
+  "fullscreen": "Tam Ekran Moduna Geç",
+  "front": "PhoeniXServ'i Öne Getir",
+  "dev": "Hata Ayıklama Penceresini Aç",
+  "needInstallHelper": "PhoeniXServ yardımcı programı yüklemelidir",
+  "helperInstalling": "Yardımcı program yükleniyor, lütfen bekleyin",
+  "waitHelper": "Yardımcı program başlatılıyor, lütfen bekleyin",
+  "helperInstallFailTips": "Yardımcı program yüklemesi başarısız oldu.",
+  "helperInstallSuccessTips": "Yardımcı program başarıyla yüklendi",
+  "helperInstallTitle": "Yardımcı Programı Yükle"
+}

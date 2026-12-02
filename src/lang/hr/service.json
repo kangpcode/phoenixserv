@@ -1,0 +1,25 @@
+{
+  "setaliase": "Postavi Alias",
+  "env": "Okruženje",
+  "alias": "Alias",
+  "envTips": "Je li putanja dodana u varijablu okruženja",
+  "aliasTips": "Alias koji se koristi u terminalu",
+  "useSysPHP": "Koristi zadanu PHP verziju",
+  "setByApp": "Varijable okruženja postavljene od PhoeniXServ-a",
+  "setByNoApp": "Varijable okruženja nisu postavljene od PhoeniXServ-a",
+  "bundleinVersionDelTips": "Ova verzija je ugrađena verzija, potvrdite da nije prikazana?",
+  "customDirVersionDelTips": "Ova verzija je verzija prilagođene putanje, potvrdite da nije prikazana?",
+  "ErrorTips": {
+    "VCRuntime": {
+      "title": "Vašem sustavu nedostaje Visual C++ Redistributable (DLL-ovi) potreban za pokretanje ove verzije. Molimo kliknite vezu ispod za preuzimanje i instalaciju VC Runtime s Microsoftove službene web stranice.",
+      "versionRelation": "Referenca Kompatibilnosti Verzija:",
+      "software": "Softver",
+      "versionRange": "Raspon Verzija",
+      "msvsVersion": "MSVC Verzija"
+    }
+  },
+  "linuxSudoRequiresTerminal": "Ručno pokrenite ovaj zadatak s povišenim ovlastima i dovršite autorizaciju u terminalu; macOS/Linux ne podržava automatski sudo u pozadini.",
+  "linuxFtpUnmanagedRoot": "Ovaj FTP proces s ovlastima root nije pokrenula upravljana usluga PhoeniXServa. Zaustavite ga s administratorskim ovlastima prije ponovnog pokretanja.",
+  "linuxFtpUsersRefreshFailed": "Promjene FTP računa su spremljene, ali ih pokrenuta usluga nije mogla primijeniti: {error}",
+  "pathSavedRefreshFailed": "Varijable okruženja spremljene su, ali osvježavanje popisa nije uspjelo: {error}"
+}

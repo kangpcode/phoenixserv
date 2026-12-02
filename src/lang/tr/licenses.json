@@ -1,0 +1,62 @@
+{
+  "description": "PhoeniXServ lisansı, projenin sürekli gelişimini ve bakımını destekler. Amacı temel yerel geliştirmeyi engellemek değildir — temel çalışma zamanları ve ortam yönetimi özellikleri her zaman erişilebilir kalacaktır. Bir lisans, premium araçların deneme sınırlarını kaldırır ve PhoeniXServ'in macOS, Windows ve Linux'ta bakımının sürdürülmesine yardımcı olur.",
+  "restrictions": {
+    "title": "PhoeniXServ lisans olmadan da çalışmaya devam eder, ancak aşağıdaki deneme sınırları uygulanır:",
+    "items": {
+      "0": "Site yönetimi en fazla 3 yerel siteyle sınırlıdır.",
+      "1": "AI asistanı 3 günlük deneme süresiyle sınırlıdır.",
+      "2": "Ekran görüntüsü aracı 3 günlük deneme süresiyle sınırlıdır.",
+      "3": "Görsel iyileştirici 3 günlük deneme süresiyle sınırlıdır.",
+      "4": "Yeni premium özellikler benzer deneme sürelerine veya sınırlara tabi olabilir."
+    }
+  },
+  "howToObtain": {
+    "title": "Nasıl Lisans Alınır?",
+    "description": "PhoeniXServ lisans almak için aşağıdaki üç yolu sunar. Lisanslar henüz otomatik olarak verilemediğinden, tüm talepler manuel olarak incelenir ve düzenlenir:",
+    "methods": {
+      "0": {
+        "title": "Kişisel Lisans Satın Alın",
+        "description": "PhoeniXServ Kişisel Lisansı 10 USD'dir. Bir aktif cihazı kapsar (lisans yönetimi aracılığıyla cihaz aktarımı desteklenir) ve tüm deneme sınırlarını kaldırır. Ödeme işlemi Paddle tarafından gerçekleştirilir. Satın aldıktan sonra, aşağıdaki talep formuna Paddle sipariş numaranızı girin. Satın alma sayfası:"
+      },
+      "1": {
+        "title": "Kod Tabanına Katkıda Bulunun",
+        "description": "PhoeniXServ'i geliştirmeye yardımcı olmak için GitHub'da bir Pull Request gönderin. Büyük özelliklerden basit dokümantasyon düzeltmelerine kadar her anlamlı katkı değerlidir."
+      },
+      "2": {
+        "title": "Duyurun",
+        "description": "PhoeniXServ deneyiminizi herhangi bir platformda, herhangi bir dilde paylaşın — makaleler, videolar, bloglar veya gönderiler. İçerik özgün ve samimi olmalıdır; 3 aydan daha önce yayınlanmış içerikler artık uygun olmayabilir."
+      }
+    }
+  },
+  "submitInfo": "Yukarıdaki yöntemlerden herhangi birini tamamladıktan sonra, kanıtınızı geçerli bir e-posta adresiyle birlikte aşağıdaki mesaj kutusuna yapıştırın ve ardından 'Lisans Talep Et' butonuna tıklayın. Talepler manuel olarak işlenir, genellikle 24 saat içinde tamamlanır ve lisansınız düzenlendiğinde e-posta ile bilgilendirilirsiniz.",
+  "messageLabel": "Mesaj",
+  "messagePlaceholder": "Satın alanlar: Paddle sipariş numaranız veya makbuz e-postanız.\nKatkıda bulunanlar: GitHub Pull Request bağlantınız.\nTanıtanlar: Gönderinizin, videonuzun veya makalenizin bağlantısı.\nLütfen lisans düzenlendiğinde sizi bilgilendirebilmemiz için geçerli bir e-posta adresi de ekleyin.",
+  "requestButton": "Lisans Talep Et",
+  "refreshButton": "Durumu Yenile",
+  "licenseActivated": "Lisans etkinleştirildi",
+  "licenseNoActivated": "Lisans etkinleştirilmedi",
+  "licenseInfo": "Mevcut lisans kalıcıdır ve cihaz başına bir lisans politikasını takip eder. Her lisans belirli bir donanım UUID'sine bağlıdır. Yeni bir bilgisayara geçerseniz, GitHub hesabınızla giriş yapın ve 'Lisanslarım' bölümüne giderek eski cihazın bağlantısını kaldırıp yenisini bağlayın veya yeni bir lisans talep edin.",
+  "logoutTips": "Oturumu kapatmak istediğinizden emin misiniz?",
+  "delBindTips": "Lisansı bu UUID'den bağlamayı kaldırmak istediğinizden emin misiniz?",
+  "addBindTips": "Lisansı bu UUID'ye bağlamak istediğinizden emin misiniz?",
+  "currentLicenseState": "Bu cihazdaki lisans durumu",
+  "activeState": "Etkinleştirme Durumu",
+  "myLicense": "Lisanslarım",
+  "loginTips": "Lütfen önce giriş yapın",
+  "logingTips": "GitHub üzerinden giriş yapılıyor...",
+  "licenseNo": "Lisans Numarası",
+  "licenseBindUUID": "Bağlı UUID",
+  "delBind": "Bağlamayı Kaldır",
+  "bindCurrentUUID": "Bu Cihazı Bağla",
+  "loginFail": "Giriş başarısız",
+  "oauthCanceledTitle": "Yetkilendirme İptal Edildi",
+  "oauthCanceledMessage": "Kullanıcı yetkilendirme sürecini iptal etti",
+  "oauthFailedTitle": "Yetkilendirme Başarısız",
+  "oauthFailedMessage": "Yetkilendirme başarısız oldu. Sebep: {error}",
+  "oauthFailedByNoAuthCode": "Yetkilendirme kodu alınmadı",
+  "oauthTimeout": "Yetkilendirme zaman aşımı",
+  "oauthSuccessTitle": "Yetkilendirme Başarılı",
+  "oauthSuccessMessage": "Bu sayfa kapatılabilir. Lütfen lisans bilgilerini görüntülemek için PhoeniXServ'ye dönün.",
+  "trialExpiredTitle": "Lisans Aktif Değil",
+  "trialExpiredTips": "PhoeniXServ'i {days} gündür kullanıyorsunuz. PhoeniXServ size yardımcı olduysa, projeyi desteklemek için bir lisans edinmeyi düşünün."
+}

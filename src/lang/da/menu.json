@@ -1,0 +1,23 @@
+{
+  "about": "Om",
+  "app": "PhoeniXServ",
+  "checkForUpdates": "Tjek for opdateringer...",
+  "hide": "Skjul PhoeniXServ",
+  "hideOthers": "Skjul Andre",
+  "unhide": "Vis Alle",
+  "quit": "Afslut PhoeniXServ",
+  "cut": "Klip",
+  "paste": "Indsæt",
+  "window": "Vindue",
+  "minimize": "Minimize",
+  "zoom": "Zoom",
+  "fullscreen": "Angiv Fuld Skærm",
+  "front": "Bring PhoeniXServ til Front",
+  "dev": "Åbn Fejlsøgningsvindue",
+  "needInstallHelper": "PhoeniXServ skal installere et hjælpeprogram",
+  "helperInstalling": "Hjælper program installerer, vent venligst",
+  "waitHelper": "Hjælper program starter, vent venligst",
+  "helperInstallFailTips": "Installation af hjælpeprogrammet mislykkedes.",
+  "helperInstallSuccessTips": "Helper program installation lykkedes",
+  "helperInstallTitle": "Installer PhoeniXServ Helper"
+}

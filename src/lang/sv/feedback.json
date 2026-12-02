@@ -1,0 +1,16 @@
+{
+  "email": "E-post",
+  "country": "Land",
+  "message": "Meddelande",
+  "messagelengthErr": "Meddelandets längd är 5 - 1024",
+  "sendMessage": "Skicka meddelande",
+  "anythingToSay": "Något att säga",
+  "noSelected": "Inget valt",
+  "inputFilter": "Skriv för att filtrera",
+  "about": {
+    "thanks": "Tack för att du använder PhoeniXServ. Om du har frågor eller förslag kan du delta i communityn eller skicka in ett GitHub-ärende.",
+    "starSponsor": "Om PhoeniXServ är användbart för dig kan du ge projektet en stjärna och stödja det. Tack!",
+    "github": "GitHub:",
+    "sponsor": "Sponsra:"
+  }
+}

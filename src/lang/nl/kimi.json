@@ -1,0 +1,21 @@
+{
+  "notInstalled": "Kimi Code CLI is niet geïnstalleerd. Klik op de knop hieronder om het officiële installatieprogramma uit te voeren.",
+  "officialWebsite": "Kimi Code CLI op GitHub",
+  "officialDocs": "Kimi Code CLI-documentatie",
+  "permissionMode": "Machtigingsmodus",
+  "defaultThinking": "Standaard denkmode",
+  "defaultPlanMode": "Standaard planmodus",
+  "telemetry": "Telemetrie",
+  "cmd": {
+    "upgrade": "Kimi Code CLI upgraden",
+    "continue": "Ga verder met de meest recente sessie in de huidige map",
+    "sessionSelect": "Selecteer en hervat een sessie",
+    "plan": "Start in planmodus",
+    "yolo": "Gewone toolaanroepen automatisch goedkeuren",
+    "export": "Een sessie exporteren naar ZIP",
+    "vis": "Sessievisualisator openen in browser",
+    "providerList": "Geconfigureerde providers weergeven",
+    "providerAdd": "Providers toevoegen vanuit een register-URL",
+    "providerRemove": "Een provider verwijderen"
+  }
+}

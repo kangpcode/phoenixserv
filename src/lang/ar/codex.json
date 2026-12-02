@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Codex CLI غير مثبت. انقر الزر أدناه لتثبيته باستخدام المثبّت الرسمي.",
+  "officialWebsite": "GitHub الخاص بـ Codex",
+  "officialDocs": "وثائق Codex CLI",
+  "reasoningEffort": "مستوى الاستدلال",
+  "approvalPolicy": "سياسة الموافقة",
+  "sandboxMode": "وضع العزل",
+  "pluginEnabled": "تم تثبيت الإضافة",
+  "uninstallConfirm": "هل أنت متأكد من إزالة الإضافة \"{name}\"؟",
+  "cmd": {
+    "update": "تحديث Codex إلى أحدث إصدار",
+    "continue": "متابعة أحدث جلسة",
+    "resume": "استئناف جلسة سابقة (منتقي)",
+    "exec": "تشغيل Codex بشكل غير تفاعلي",
+    "review": "تشغيل مراجعة كود بشكل غير تفاعلي",
+    "pluginList": "عرض الإضافات المتاحة",
+    "login": "إدارة تسجيل الدخول / المصادقة"
+  }
+}

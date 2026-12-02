@@ -1,0 +1,16 @@
+{
+  "email": "Email",
+  "country": "Paese",
+  "message": "Messaggio",
+  "messagelengthErr": "La lunghezza del messaggio deve essere tra 5 e 1024 caratteri",
+  "sendMessage": "Invia Messaggio",
+  "anythingToSay": "Hai qualcosa da dire?",
+  "noSelected": "Nessuna selezione",
+  "inputFilter": "Inserisci per filtrare",
+  "about": {
+    "thanks": "Grazie per usare PhoeniXServ. Per domande o suggerimenti, partecipa alla community o invia una segnalazione su GitHub.",
+    "starSponsor": "Se PhoeniXServ ti è utile, lascia una stella al progetto e sostienilo. Grazie!",
+    "github": "GitHub:",
+    "sponsor": "Sostieni:"
+  }
+}

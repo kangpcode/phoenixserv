@@ -1,0 +1,21 @@
+{
+  "notInstalled": "Kimi Code CLI nu este instalat. Faceți clic pe butonul de mai jos pentru a rula programul oficial de instalare.",
+  "officialWebsite": "Kimi Code CLI pe GitHub",
+  "officialDocs": "Documentație Kimi Code CLI",
+  "permissionMode": "Mod permisiuni",
+  "defaultThinking": "Mod implicit de gândire",
+  "defaultPlanMode": "Mod implicit de planificare",
+  "telemetry": "Telemetrie",
+  "cmd": {
+    "upgrade": "Actualizează Kimi Code CLI",
+    "continue": "Continuă cea mai recentă sesiune în directorul curent",
+    "sessionSelect": "Selectează și reia o sesiune",
+    "plan": "Pornește în modul de planificare",
+    "yolo": "Aprobă automat apelurile obișnuite de instrumente",
+    "export": "Exportă o sesiune în ZIP",
+    "vis": "Deschide vizualizatorul de sesiuni în browser",
+    "providerList": "Listează furnizorii configurați",
+    "providerAdd": "Adaugă furnizori dintr-un URL de registru",
+    "providerRemove": "Elimină un furnizor"
+  }
+}

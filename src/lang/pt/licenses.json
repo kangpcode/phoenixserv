@@ -1,0 +1,62 @@
+{
+  "description": "A licença do PhoeniXServ apoia o desenvolvimento e a manutenção contínuos do projeto. Seu objetivo não é bloquear o desenvolvimento local essencial — os runtimes principais e os recursos de gerenciamento de ambiente sempre permanecerão acessíveis. Uma licença remove os limites de avaliação das ferramentas premium e ajuda a manter o PhoeniXServ atualizado no macOS, Windows e Linux.",
+  "restrictions": {
+    "title": "O PhoeniXServ permanece funcional sem uma licença, mas os seguintes limites de avaliação se aplicam:",
+    "items": {
+      "0": "O gerenciamento de sites é limitado a um máximo de 3 sites locais.",
+      "1": "O assistente de AI é limitado a um período de avaliação de 3 dias.",
+      "2": "A ferramenta de captura de tela é limitada a um período de avaliação de 3 dias.",
+      "3": "O otimizador de imagens é limitado a um período de avaliação de 3 dias.",
+      "4": "Novos recursos premium podem estar sujeitos a períodos de avaliação ou limites semelhantes."
+    }
+  },
+  "howToObtain": {
+    "title": "Como Obter uma Licença",
+    "description": "O PhoeniXServ oferece as três seguintes maneiras de obter uma licença. As licenças ainda não podem ser emitidas automaticamente, portanto todas as solicitações são revisadas e emitidas manualmente:",
+    "methods": {
+      "0": {
+        "title": "Comprar uma Licença Pessoal",
+        "description": "Uma Licença Pessoal do PhoeniXServ custa $10 USD. Ela cobre um dispositivo ativo (a transferência de dispositivo é suportada por meio do gerenciamento de licenças) e remove todos os limites de avaliação. O pagamento é processado pelo Paddle. Após a compra, envie o ID do seu pedido Paddle no formulário de solicitação abaixo. Página de compra:"
+      },
+      "1": {
+        "title": "Contribuir para o Código",
+        "description": "Envie um Pull Request no GitHub para ajudar a melhorar o PhoeniXServ. Toda contribuição significativa conta — desde grandes recursos até simples correções de documentação."
+      },
+      "2": {
+        "title": "Divulgar o Projeto",
+        "description": "Compartilhe sua experiência com o PhoeniXServ em qualquer plataforma e em qualquer idioma — artigos, vídeos, blogs ou publicações. O conteúdo deve ser original e autêntico; conteúdo publicado há mais de 3 meses pode não ser mais elegível."
+      }
+    }
+  },
+  "submitInfo": "Após concluir qualquer um dos métodos acima, cole sua comprovação na caixa de mensagem abaixo junto com um endereço de e-mail válido e clique no botão 'Solicitar Licença'. As solicitações são processadas manualmente, geralmente em até 24 horas, e você será notificado por e-mail assim que sua licença for emitida.",
+  "messageLabel": "Mensagem",
+  "messagePlaceholder": "Compradores: o ID do seu pedido Paddle ou o e-mail do recibo.\nContribuidores: o link do seu Pull Request no GitHub.\nDivulgadores: o link da sua publicação, vídeo ou artigo.\nPor favor, inclua também um endereço de e-mail válido para que possamos notificá-lo quando a licença for emitida.",
+  "requestButton": "Solicitar Licença",
+  "refreshButton": "Atualizar Estado",
+  "licenseActivated": "Licença ativada",
+  "licenseNoActivated": "Licença não ativada",
+  "licenseInfo": "A licença atual é permanente e segue a política de uma licença por dispositivo. Cada licença está vinculada a um UUID de hardware específico. Se você trocar para um novo computador, faça login com sua conta do GitHub e acesse 'Minhas Licenças' para desvincular o dispositivo antigo e vincular o novo, ou solicite uma nova licença.",
+  "logoutTips": "Tem certeza de que deseja sair?",
+  "delBindTips": "Tem certeza de que deseja desvincular a licença deste UUID?",
+  "addBindTips": "Tem certeza de que deseja vincular a licença a este UUID?",
+  "currentLicenseState": "Status da licença neste dispositivo",
+  "activeState": "Status de Ativação",
+  "myLicense": "Minhas Licenças",
+  "loginTips": "Por favor, faça login primeiro",
+  "logingTips": "Fazendo login via GitHub...",
+  "licenseNo": "Número da Licença",
+  "licenseBindUUID": "UUID Vinculado",
+  "delBind": "Desvincular",
+  "bindCurrentUUID": "Vincular este Dispositivo",
+  "loginFail": "Falha no login",
+  "oauthCanceledTitle": "Autorização Cancelada",
+  "oauthCanceledMessage": "O usuário cancelou o processo de autorização",
+  "oauthFailedTitle": "Autorização Falhou",
+  "oauthFailedMessage": "Autorização falhou. Razão: {error}",
+  "oauthFailedByNoAuthCode": "Código de autorização não recebido",
+  "oauthTimeout": "Tempo de autorização esgotado",
+  "oauthSuccessTitle": "Autorização Bem-sucedida",
+  "oauthSuccessMessage": "Esta página pode ser fechada. Por favor, volte ao PhoeniXServ para ver as informações da licença.\n\n",
+  "trialExpiredTitle": "Licença não ativada",
+  "trialExpiredTips": "Você está usando o PhoeniXServ há {days} dias. Se o PhoeniXServ foi útil para você, considere obter uma licença para apoiar o projeto."
+}

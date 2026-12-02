@@ -1,0 +1,23 @@
+{
+  "about": "Über",
+  "app": "PhoeniXServ",
+  "checkForUpdates": "Nach Updates suchen...",
+  "hide": "PhoeniXServ ausblenden",
+  "hideOthers": "Andere ausblenden",
+  "unhide": "Alle anzeigen",
+  "quit": "PhoeniXServ beenden",
+  "cut": "Zuschneiden",
+  "paste": "Einfügen",
+  "window": "Fenster",
+  "minimize": "Verkleinern",
+  "zoom": "Vergrößern",
+  "fullscreen": "In den Vollbildmodus wechseln",
+  "front": "Bring PhoeniXServ nach vorne",
+  "dev": "Debug-Fenster öffnen",
+  "needInstallHelper": "PhoeniXServ muss ein Hilfsprogramm installieren",
+  "helperInstalling": "Hilfsprogramm wird installiert, bitte warten",
+  "waitHelper": "Hilfsprogramm startet, bitte warten",
+  "helperInstallFailTips": "Installation des Hilfsprogramms fehlgeschlagen.",
+  "helperInstallSuccessTips": "Installation des Hilfsprogramms erfolgreich",
+  "helperInstallTitle": "PhoeniXServ Helfer installieren"
+}

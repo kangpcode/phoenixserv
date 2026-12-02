@@ -1,0 +1,62 @@
+{
+  "description": "Giấy phép PhoeniXServ hỗ trợ việc phát triển và bảo trì dự án một cách liên tục. Nó không nhằm mục đích chặn việc phát triển cục bộ cốt lõi — các runtime cốt lõi và tính năng quản lý môi trường sẽ luôn được truy cập. Giấy phép loại bỏ các giới hạn đánh giá của các công cụ cao cấp và giúp PhoeniXServ được duy trì trên macOS, Windows và Linux.",
+  "restrictions": {
+    "title": "PhoeniXServ vẫn hoạt động mà không cần giấy phép, nhưng các giới hạn đánh giá sau sẽ áp dụng:",
+    "items": {
+      "0": "Quản lý trang web bị giới hạn tối đa 3 trang web cục bộ.",
+      "1": "Trợ lý AI bị giới hạn trong thời gian dùng thử 3 ngày.",
+      "2": "Công cụ chụp màn hình bị giới hạn trong thời gian dùng thử 3 ngày.",
+      "3": "Công cụ tối ưu hóa hình ảnh bị giới hạn trong thời gian dùng thử 3 ngày.",
+      "4": "Các tính năng cao cấp mới có thể áp dụng thời gian dùng thử hoặc giới hạn tương tự."
+    }
+  },
+  "howToObtain": {
+    "title": "Cách Nhận Giấy phép",
+    "description": "PhoeniXServ cung cấp ba cách sau để nhận giấy phép. Giấy phép chưa thể được cấp tự động, vì vậy tất cả các yêu cầu đều được xem xét và cấp thủ công:",
+    "methods": {
+      "0": {
+        "title": "Mua Giấy phép Cá nhân",
+        "description": "Giấy phép Cá nhân PhoeniXServ có giá $10 USD. Nó áp dụng cho một thiết bị đang hoạt động (hỗ trợ chuyển thiết bị thông qua quản lý giấy phép) và loại bỏ tất cả các giới hạn đánh giá. Thanh toán được xử lý bởi Paddle. Sau khi mua, hãy gửi ID đơn hàng Paddle của bạn trong biểu mẫu yêu cầu bên dưới. Trang mua hàng:"
+      },
+      "1": {
+        "title": "Đóng góp cho Mã nguồn",
+        "description": "Gửi một Pull Request trên GitHub để giúp cải thiện PhoeniXServ. Mọi đóng góp có ý nghĩa đều được tính — từ các tính năng lớn đến những sửa đổi tài liệu đơn giản."
+      },
+      "2": {
+        "title": "Quảng bá Dự án",
+        "description": "Chia sẻ trải nghiệm PhoeniXServ của bạn trên bất kỳ nền tảng nào, bằng bất kỳ ngôn ngữ nào — bài viết, video, blog hoặc bài đăng. Nội dung phải nguyên bản và chân thực; nội dung đã xuất bản hơn 3 tháng trước có thể không còn đủ điều kiện."
+      }
+    }
+  },
+  "submitInfo": "Sau khi hoàn thành bất kỳ phương pháp nào ở trên, hãy dán bằng chứng của bạn vào hộp tin nhắn bên dưới cùng với một địa chỉ email hợp lệ, sau đó nhấp vào nút 'Yêu cầu Giấy phép'. Các yêu cầu được xử lý thủ công, thường trong vòng 24 giờ, và bạn sẽ được thông báo qua email khi giấy phép của bạn đã được cấp.",
+  "messageLabel": "Tin nhắn",
+  "messagePlaceholder": "Người mua: ID đơn hàng Paddle hoặc email biên lai của bạn.\nNgười đóng góp: liên kết đến Pull Request GitHub của bạn.\nNgười quảng bá: liên kết đến bài đăng, video hoặc bài viết của bạn.\nVui lòng cung cấp thêm một địa chỉ email hợp lệ để chúng tôi có thể thông báo cho bạn khi giấy phép được cấp.",
+  "requestButton": "Yêu cầu Giấy phép",
+  "refreshButton": "Làm Mới Trạng Thái",
+  "licenseActivated": "Giấy phép được kích hoạt",
+  "licenseNoActivated": "Giấy phép chưa được kích hoạt",
+  "licenseInfo": "Giấy phép hiện tại là giấy phép vĩnh viễn và tuân theo chính sách một giấy phép cho một thiết bị. Mỗi giấy phép được gắn với một UUID phần cứng cụ thể. Nếu bạn chuyển sang máy tính mới, hãy đăng nhập bằng tài khoản GitHub của bạn và vào 'Giấy phép của tôi' để hủy liên kết thiết bị cũ và liên kết thiết bị mới, hoặc yêu cầu giấy phép mới.",
+  "logoutTips": "Bạn có chắc chắn muốn đăng xuất không?",
+  "delBindTips": "Bạn có chắc chắn muốn hủy liên kết giấy phép với UUID này không?",
+  "addBindTips": "Bạn có chắc chắn muốn liên kết giấy phép với UUID này không?",
+  "currentLicenseState": "Trạng thái giấy phép trên thiết bị này",
+  "activeState": "Trạng thái Kích hoạt",
+  "myLicense": "Giấy phép của tôi",
+  "loginTips": "Vui lòng đăng nhập trước",
+  "logingTips": "Đang đăng nhập qua GitHub...",
+  "licenseNo": "Số giấy phép",
+  "licenseBindUUID": "UUID đã liên kết",
+  "delBind": "Hủy liên kết",
+  "bindCurrentUUID": "Liên kết thiết bị này",
+  "loginFail": "Đăng nhập thất bại",
+  "oauthCanceledTitle": "Ủy quyền đã bị hủy",
+  "oauthCanceledMessage": "Người dùng đã hủy quy trình ủy quyền",
+  "oauthFailedTitle": "Ủy quyền thất bại",
+  "oauthFailedMessage": "Ủy quyền thất bại. Lý do: {error}",
+  "oauthFailedByNoAuthCode": "Không nhận được mã ủy quyền",
+  "oauthTimeout": "Ủy quyền đã hết thời gian",
+  "oauthSuccessTitle": "Ủy quyền thành công",
+  "oauthSuccessMessage": "Trang này có thể đóng lại. Vui lòng quay lại PhoeniXServ để xem thông tin giấy phép.",
+  "trialExpiredTitle": "Giấy phép chưa được kích hoạt",
+  "trialExpiredTips": "Bạn đã sử dụng PhoeniXServ được {days} ngày. Nếu PhoeniXServ hữu ích cho bạn, hãy cân nhắc lấy giấy phép để hỗ trợ dự án."
+}

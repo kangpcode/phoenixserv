@@ -1,0 +1,62 @@
+{
+  "description": "La licence PhoeniXServ soutient le développement et la maintenance continus du projet. Elle n'a pas vocation à bloquer le développement local de base : les runtimes essentiels et les fonctionnalités de gestion d'environnement resteront toujours accessibles. Une licence supprime les limites d'évaluation des outils premium et contribue à maintenir PhoeniXServ sur macOS, Windows et Linux.",
+  "restrictions": {
+    "title": "PhoeniXServ reste fonctionnel sans licence, mais les limites d'évaluation suivantes s'appliquent :",
+    "items": {
+      "0": "La gestion des sites est limitée à un maximum de 3 sites locaux.",
+      "1": "L'assistant AI est limité à un essai de 3 jours.",
+      "2": "L'outil de capture d'écran est limité à un essai de 3 jours.",
+      "3": "L'optimiseur d'images est limité à un essai de 3 jours.",
+      "4": "Les nouvelles fonctionnalités premium peuvent être soumises à des périodes d'essai ou des limites similaires."
+    }
+  },
+  "howToObtain": {
+    "title": "Comment obtenir une licence",
+    "description": "PhoeniXServ propose les trois méthodes suivantes pour obtenir une licence. Les licences ne pouvant pas encore être émises automatiquement, toutes les demandes sont examinées et émises manuellement :",
+    "methods": {
+      "0": {
+        "title": "Acheter une licence personnelle",
+        "description": "Une licence personnelle PhoeniXServ coûte $10 USD. Elle couvre un appareil actif (le transfert d'appareil est possible via la gestion des licences) et supprime toutes les limites d'évaluation. Le paiement est traité par Paddle. Après l'achat, soumettez votre identifiant de commande Paddle dans le formulaire de demande ci-dessous. Page d'achat :"
+      },
+      "1": {
+        "title": "Contribuer au code",
+        "description": "Soumettez une Pull Request sur GitHub pour contribuer à l'amélioration de PhoeniXServ. Chaque contribution significative compte, des fonctionnalités majeures aux simples corrections de documentation."
+      },
+      "2": {
+        "title": "Faire connaître le projet",
+        "description": "Partagez votre expérience PhoeniXServ sur n'importe quelle plateforme et dans n'importe quelle langue : articles, vidéos, blogs ou publications. Le contenu doit être original et authentique ; un contenu publié il y a plus de 3 mois peut ne plus être éligible."
+      }
+    }
+  },
+  "submitInfo": "Après avoir complété l'une des méthodes ci-dessus, collez votre preuve dans la zone de message ci-dessous accompagnée d'une adresse e-mail valide, puis cliquez sur le bouton 'Demander une licence'. Les demandes sont traitées manuellement, généralement sous 24 heures, et vous serez notifié par e-mail dès que votre licence aura été émise.",
+  "messageLabel": "Message",
+  "messagePlaceholder": "Acheteurs : votre identifiant de commande Paddle ou l'e-mail de votre reçu.\nContributeurs : le lien vers votre Pull Request GitHub.\nPromoteurs : le lien vers votre publication, vidéo ou article.\nVeuillez également inclure une adresse e-mail valide afin que nous puissions vous notifier une fois la licence émise.",
+  "requestButton": "Demander une licence",
+  "refreshButton": "Actualiser l'état",
+  "licenseActivated": "Licence activée",
+  "licenseNoActivated": "Licence non activée",
+  "licenseInfo": "La licence actuelle est permanente et suit une politique d'une licence par appareil. Chaque licence est liée à un UUID matériel spécifique. Si vous changez d'ordinateur, connectez-vous avec votre compte GitHub et accédez à 'Mes Licences' pour dissocier l'ancien appareil et lier le nouveau, ou demandez une nouvelle licence.",
+  "logoutTips": "Êtes-vous sûr de vouloir vous déconnecter ?",
+  "delBindTips": "Êtes-vous sûr de vouloir dissocier la licence de cet UUID ?",
+  "addBindTips": "Êtes-vous sûr de vouloir lier la licence à cet UUID ?",
+  "currentLicenseState": "État de la licence sur cet appareil",
+  "activeState": "État d'Activation",
+  "myLicense": "Mes Licences",
+  "loginTips": "Veuillez d'abord vous connecter",
+  "logingTips": "Connexion via GitHub en cours...",
+  "licenseNo": "Numéro de Licence",
+  "licenseBindUUID": "UUID lié",
+  "delBind": "Dissocier",
+  "bindCurrentUUID": "Lier cet Appareil",
+  "loginFail": "Échec de la connexion",
+  "oauthCanceledTitle": "Autorisation annulée",
+  "oauthCanceledMessage": "L'utilisateur a annulé le processus d'autorisation",
+  "oauthFailedTitle": "Échec de l'autorisation",
+  "oauthFailedMessage": "L'autorisation a échoué. Raison : {error}",
+  "oauthFailedByNoAuthCode": "Code d'autorisation non reçu",
+  "oauthTimeout": "Délai d'autorisation expiré",
+  "oauthSuccessTitle": "Autorisation réussie",
+  "oauthSuccessMessage": "Cette page peut être fermée. Veuillez retourner dans PhoeniXServ pour consulter les informations de licence.",
+  "trialExpiredTitle": "Licence non activée",
+  "trialExpiredTips": "Vous utilisez PhoeniXServ depuis {days} jours. Si PhoeniXServ vous a été utile, veuillez envisager d'obtenir une licence pour soutenir le projet."
+}

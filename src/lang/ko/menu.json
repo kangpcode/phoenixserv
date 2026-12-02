@@ -1,0 +1,23 @@
+{
+  "about": "정보",
+  "app": "PhoeniXServ",
+  "checkForUpdates": "업데이트 확인...",
+  "hide": "PhoeniXServ 숨기기",
+  "hideOthers": "다른 앱 숨기기",
+  "unhide": "모두 보이기",
+  "quit": "PhoeniXServ 종료",
+  "cut": "잘라내기",
+  "paste": "붙여넣기",
+  "window": "창",
+  "minimize": "최소화",
+  "zoom": "확대/축소",
+  "fullscreen": "전체 화면으로 보기",
+  "front": "PhoeniXServ 앞으로 가져오기",
+  "dev": "디버그 창 열기",
+  "needInstallHelper": "PhoeniXServ에 도우미 프로그램 설치가 필요합니다",
+  "helperInstalling": "도우미 프로그램을 설치 중입니다. 잠시 기다려 주세요",
+  "waitHelper": "도우미 프로그램을 시작 중입니다. 잠시 기다려 주세요",
+  "helperInstallFailTips": "도우미 프로그램 설치에 실패했습니다.",
+  "helperInstallSuccessTips": "도우미 프로그램이 성공적으로 설치되었습니다",
+  "helperInstallTitle": "PhoeniXServ 도우미 설치"
+}

@@ -1,0 +1,21 @@
+{
+  "notInstalled": "Kimi Code CLI non è installato. Fai clic sul pulsante qui sotto per eseguire il programma di installazione ufficiale.",
+  "officialWebsite": "Kimi Code CLI su GitHub",
+  "officialDocs": "Documentazione di Kimi Code CLI",
+  "permissionMode": "Modalità autorizzazioni",
+  "defaultThinking": "Modalità di ragionamento predefinita",
+  "defaultPlanMode": "Modalità piano predefinita",
+  "telemetry": "Telemetria",
+  "cmd": {
+    "upgrade": "Aggiorna Kimi Code CLI",
+    "continue": "Continua la sessione più recente nella directory corrente",
+    "sessionSelect": "Seleziona e riprendi una sessione",
+    "plan": "Avvia in modalità piano",
+    "yolo": "Approva automaticamente le normali chiamate agli strumenti",
+    "export": "Esporta una sessione in ZIP",
+    "vis": "Apri il visualizzatore della sessione nel browser",
+    "providerList": "Elenca i provider configurati",
+    "providerAdd": "Aggiungi provider da un URL di registro",
+    "providerRemove": "Rimuovi un provider"
+  }
+}

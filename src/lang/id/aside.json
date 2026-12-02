@@ -1,0 +1,21 @@
+{
+  "webServer": "Server Web",
+  "dataBaseServer": "Server Basis Data",
+  "emailServer": "Server Surel",
+  "language": "Bahasa & Runtime",
+  "searchEngine": "Mesin Pencari",
+  "dnsServer": "Server DNS",
+  "ftpServer": "Server FTP",
+  "containerRuntime": "Runtime Kontainer",
+  "appLog": "Log Aplikasi",
+  "aiCoding": "Pemrograman AI",
+  "ai": "Kecerdasan Buatan (AI)",
+  "objectStorage": "Penyimpanan Objek",
+  "appExit": "Hentikan semua layanan yang telah dimulai dan keluar dari PhoeniXServ",
+  "groupStart": "Mulai sekaligus semua layanan yang tersedia yang ditampilkan di panel",
+  "networkTunnel": "Tunnel Jaringan",
+  "cacheAndQueue": "Cache & Antrian Pesan",
+  "serviceGovernance": "Tata Kelola Layanan",
+  "other": "Lainnya",
+  "console": "Konsol"
+}

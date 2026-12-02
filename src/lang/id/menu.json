@@ -1,0 +1,23 @@
+{
+  "about": "Tentang",
+  "app": "PhoeniXServ",
+  "checkForUpdates": "Periksa Pembaruan...",
+  "hide": "Sembunyikan PhoeniXServ",
+  "hideOthers": "Sembunyikan Aplikasi Lain",
+  "unhide": "Tampilkan Semua",
+  "quit": "Keluar dari PhoeniXServ",
+  "cut": "Potong",
+  "paste": "Tempel",
+  "window": "Jendela",
+  "minimize": "Minimalkan",
+  "zoom": "Perbesar",
+  "fullscreen": "Masuk ke Layar Penuh",
+  "front": "Tampilkan PhoeniXServ di Depan",
+  "dev": "Buka Jendela Debug",
+  "needInstallHelper": "PhoeniXServ perlu menginstal program pembantu",
+  "helperInstalling": "Program bantu sedang dipasang, mohon tunggu",
+  "waitHelper": "Program pembantu sedang mulai, harap tunggu",
+  "helperInstallFailTips": "Pemasangan program bantu gagal.",
+  "helperInstallSuccessTips": "Pemasangan program bantu berhasil",
+  "helperInstallTitle": "Pasang Program Bantu"
+}

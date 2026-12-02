@@ -1,0 +1,25 @@
+{
+  "setaliase": "별칭 설정",
+  "env": "환경",
+  "alias": "별칭",
+  "envTips": "경로가 환경 변수에 추가되어 있습니까?",
+  "aliasTips": "터미널에서 사용하는 별칭",
+  "useSysPHP": "기본 PHP 버전 사용",
+  "setByApp": "PhoeniXServ에서 설정한 환경 변수",
+  "setByNoApp": "PhoeniXServ에서 설정하지 않은 환경 변수",
+  "bundleinVersionDelTips": "이 버전은 내장된 버전입니다. 표시하지 않겠습니까?",
+  "customDirVersionDelTips": "이 버전은 사용자 지정 경로 버전입니다. 표시하지 않겠습니까?",
+  "ErrorTips": {
+    "VCRuntime": {
+      "title": "이 버전을 실행하려면 필요한 Visual C++ 재배포 가능 패키지(DLL)가 시스템에 없습니다. 아래 링크를 클릭하여 Microsoft 공식 사이트에서 VC 런타임을 다운로드하여 설치해 주세요.",
+      "versionRelation": "버전 호환성 참고:",
+      "software": "소프트웨어",
+      "versionRange": "버전 범위",
+      "msvsVersion": "MSVC 버전"
+    }
+  },
+  "linuxSudoRequiresTerminal": "이 작업을 수동으로 시작하고 터미널에서 권한을 승인하세요. macOS/Linux에서는 백그라운드 자동 sudo를 지원하지 않습니다.",
+  "linuxFtpUnmanagedRoot": "이 root FTP 프로세스는 PhoeniXServ가 관리하는 서비스에서 시작한 것이 아닙니다. 다시 시작하기 전에 관리자 권한으로 중지하세요.",
+  "linuxFtpUsersRefreshFailed": "FTP 계정 변경 사항은 저장되었지만 실행 중인 서비스에 적용하지 못했습니다: {error}",
+  "pathSavedRefreshFailed": "환경 변수는 저장되었지만 목록을 새로 고치지 못했습니다: {error}"
+}

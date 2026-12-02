@@ -1,0 +1,13 @@
+{
+  "apacheLogPathErr": "A konfigurációs fájl naplóútvonala hibás, a váltás sikertelen",
+  "versionError": "A verzió hibás, válassza ki újra",
+  "startFail": "Az indítás sikertelen, ellenőrizze a naplófájlt",
+  "postgresqlInit": "A szolgáltatás sikeresen elindult\nAdatkönyvtár: {dir}\nKezdeti felhasználó: root, jelszó: root",
+  "trialEnd": "A próbaidőszak lejárt. A funkció további használatához szerezzen be licencet.",
+  "binNotFound": "Az indítófájl nem létezik, a művelet sikertelen.",
+  "confNotFound": "A konfigurációs fájl nem létezik, a szerver indítása sikertelen",
+  "hostsFileNotFound": "A hosts fájl nem létezik",
+  "versionNotFound": "A szoftververzió lekérése sikertelen, a művelet megszakadt.",
+  "downloadFileFail": "A fájl letöltése sikertelen!",
+  "noEPMD": "Az epmd folyamat nem található. Kérjük, állítsa vissza az Erlang környezeti változókat"
+}

@@ -1,0 +1,183 @@
+{
+  "label": {
+    "model": "Model",
+    "name": "Ad",
+    "status": "Vəziyyət",
+    "workingDirectory": "İş Qovluğu",
+    "action": "Əməliyyat",
+    "comment": "Açıqlama",
+    "source": "Mənbə",
+    "site": "Sayt",
+    "errorLog": "Xəta Jurnalı",
+    "library": "Kitabxana",
+    "path": "Yol",
+    "description": "Description",
+    "port": "Port",
+    "startCommand": "İşə salma əmri",
+    "licenseDescription": "Lisenziya Təsviri",
+    "password": "Şifrə",
+    "username": "İstifadəçi Adı",
+    "size": "Ölçü",
+    "containerEnvVars": "Konteyner içindəki mühit dəyişənləri",
+    "createdTime": "Yaradılma vaxtı",
+    "image": "Obraz",
+    "state": "Vəziyyət",
+    "grid": "Grid",
+    "gridSpacing": "Şəbəkə aralığı (piksel)",
+    "fontSize": "Şrift Ölçüsü",
+    "code": "Kod"
+  },
+  "action": {
+    "enable": "Aktiv et",
+    "disable": "Deaktiv et",
+    "resume": "Davam et",
+    "uninstall": "Sil",
+    "copy": "Kopyala",
+    "preview": "ön izahat",
+    "search": "Axtar",
+    "clear": "Təmizlə",
+    "resetPassword": "Şifrəni sıfırla",
+    "delete": "Sil",
+    "add": "Əlavə et",
+    "edit": "Redaktə et",
+    "generate": "Yarat",
+    "refresh": "Yenilə",
+    "save": "Yadda saxla",
+    "start": "İşə Sal",
+    "stop": "Dayandır",
+    "close": "Bağla",
+    "selectAll": "Hamısını Seç",
+    "changeName": "Adı dəyiş",
+    "changeOwnerPassword": "Sahib parolunu dəyiş",
+    "changeRole": "Rolu dəyiş"
+  },
+  "state": {
+    "running": "Qaçış",
+    "installed": "Quraşdırılıb",
+    "enabled": "Aktiv",
+    "disabled": "Deaktiv",
+    "available": "Mövcuddur"
+  },
+  "session": {
+    "list": "Sessiyalar",
+    "title": "Başlıq",
+    "id": "Sessiya ID-si",
+    "lastPrompt": "Son sorğu",
+    "search": "Sessiyalarda axtar",
+    "deleted": "Sessiya silindi",
+    "resumed": "Sessiya terminalda bərpa edildi",
+    "newSession": "Yeni sessiya",
+    "lastSession": "Son sessiya"
+  },
+  "mcp": {
+    "type": "Type",
+    "commandOrUrl": "Əmr / URL",
+    "scope": "Scope",
+    "addServer": "Server əlavə et"
+  },
+  "category": {
+    "basic": "Əsas",
+    "mcp": "MCP",
+    "skills": "Bacarıqlar",
+    "basicInfo": "Əsas məlumat",
+    "configuration": "Configuration",
+    "favorites": "Sevimlilər",
+    "plugins": "Plugins",
+    "backupUpdate": "Yedəkləmə və yeniləmə"
+  },
+  "skills": {
+    "openSkillsDir": "Bacarıqlar qovluğunu aç",
+    "openSkillDir": "Bacarıqlar kataloqunu aç",
+    "revealSkillFile": "Bacarıq faylını aşkar et",
+    "noSkills": "Heç bir bacarıq tapılmadı",
+    "skillFileMissing": "Bacarıq faylı tapılmadı",
+    "skillLoadFailed": "Bacarıq faylı yüklənmədi",
+    "builtin": "Daxili"
+  },
+  "cli": {
+    "help": "Kömək məlumatını göstər",
+    "version": "Versiya nömrəsini göstər",
+    "start": "Yeni interaktiv sessiya başladın",
+    "mcpList": "Konfiqurasiya edilmiş MCP serverlərini siyahıla",
+    "doctor": "Sağlamlıq yoxlamalarını işə sal",
+    "doctorFix": "Avtomatik düzəlişlə sağlamlıq yoxlamalarını işə sal",
+    "gatewayStart": "Gateway xidmətini başlat",
+    "gatewayStop": "Gateway xidmətini dayandır",
+    "gatewayRestart": "Gateway xidmətini yenidən başlat",
+    "gatewayStatus": "Gateway vəziyyətini göstər",
+    "gatewayRun": "Gateway-i ön planda işə sal",
+    "gatewayUninstall": "Gateway xidmətini sil",
+    "skillsList": "Mövcud bacarıqları siyahıla"
+  },
+  "gateway": {
+    "category": "Gateway xidməti",
+    "status": "Gateway vəziyyəti",
+    "running": "Gateway işləyir",
+    "stopped": "Gateway dayandırılıb",
+    "startFailed": "Gateway başlatma uğursuz oldu"
+  },
+  "value": {
+    "yes": "Bəli",
+    "no": "Xeyir",
+    "other": "Digər",
+    "default": "Standart",
+    "none": "Heç biri",
+    "local": "Local"
+  },
+  "plugin": {
+    "search": "Pluginləri axtar",
+    "removed": "Plugin silindi"
+  },
+  "schedule": {
+    "everyHour": "Hər saat",
+    "everyMinute": "Hər dəqiqə"
+  },
+  "error": {
+    "phpiniNotFound": "php.ini faylı tapılmadı"
+  },
+  "startupGroup": {
+    "title": "Başlanğıc qrupları",
+    "description": "Xidmətlərin konkret versiyalarını və dil layihələrini idarə olunan ardıcıllıqla başladın və dayandırın.",
+    "add": "Başlanğıc qrupu əlavə et",
+    "edit": "Başlanğıc qrupunu redaktə et",
+    "default": "Standart başlanğıc qrupu",
+    "controlDefaultTooltip": "Standart başlanğıc qrupunu başladın və ya dayandırın: {name}",
+    "controlLegacyTooltip": "Göstərilən bütün xidmətləri başladın və ya dayandırın",
+    "defaultTooltip": "Sol yuxarıdakı bir kliklə idarəetmə və xidmətlərin avtomatik başladılması bu başlanğıc qrupundan istifadə edəcək.",
+    "licenseTips": "Lisenziya olmadan yalnız bir başlanğıc qrupu yaratmaq olar.",
+    "defaultEmptyDisabled": "Boş başlanğıc qrupu standart ola bilməz.",
+    "basicInfo": "Əsas məlumat",
+    "selectServices": "Xidmətləri seçin",
+    "startOrder": "Başlama ardıcıllığı",
+    "previous": "Əvvəlki",
+    "next": "Növbəti",
+    "color": "Rəng",
+    "nameRequired": "Başlanğıc qrupunun adını daxil edin.",
+    "noGroups": "Əlaqəli xidmətləri ardıcıllıqla başlatmaq üçün başlanğıc qrupu yaradın.",
+    "noCandidates": "Müstəqil işlədilə bilən quraşdırılmış xidmət və ya layihə tapılmadı.",
+    "noRemark": "Qeyd yoxdur",
+    "emptyMembers": "Heç bir element seçilməyib",
+    "sameModuleWarning": "Bu modulun bir neçə versiyası ziddiyyət yarada bilər",
+    "samePortWarning": "Seçilmiş xidmətlər eyni məlum portdan istifadə edir",
+    "deleteConfirm": "{name} başlanğıc qrupu silinsin? İşləyən xidmətlər dayandırılmayacaq.",
+    "hideConfirm": "Başlanğıc qruplarını gizlətmək qruplardakı bütün xidmətləri dayandıracaq. Davam edilsin?",
+    "hideFailed": "Bu xidmətləri dayandırmaq mümkün olmadığı üçün Başlanğıc qrupları görünən qalacaq:",
+    "hideBusy": "Cari başlanğıc qrupu əməliyyatının bitməsini gözləyin.",
+    "state":   {
+      "stopped": "Dayandırılıb",
+      "running": "İşləyir",
+      "partial-running": "Qismən işləyir",
+      "executing": "İcra olunur",
+      "invalid": "Konfiqurasiya etibarsızdır"
+    },
+    "outcome":   {
+      "started": "Başladıldı",
+      "stopped": "Dayandırıldı",
+      "skipped": "Buraxıldı",
+      "failed": "Uğursuz oldu",
+      "not-run": "İşə salınmadı",
+      "invalid": "Konfiqurasiya etibarsızdır"
+    },
+    "continueOnFailure": "Üzvlərdən biri başlamasa, qalanlarını başlatmağa davam et"
+  }
+}

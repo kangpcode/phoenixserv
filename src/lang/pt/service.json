@@ -1,0 +1,25 @@
+{
+  "setaliase": "Definir Alias",
+  "env": "Env",
+  "alias": "Alias",
+  "envTips": "O caminho foi adicionado à variável de ambiente",
+  "aliasTips": "Alias usado no terminal",
+  "useSysPHP": "Usar versão PHP padrão",
+  "setByApp": "Variáveis de ambiente definidas pelo PhoeniXServ",
+  "setByNoApp": "Variáveis de ambiente não definidas pelo PhoeniXServ",
+  "bundleinVersionDelTips": "Esta versão é uma versão integrada, confirmar não exibir?",
+  "customDirVersionDelTips": "Esta versão é uma versão de caminho personalizado, confirmar não exibir?",
+  "ErrorTips": {
+    "VCRuntime": {
+      "title": "Seu sistema está faltando o Redistributável Visual C + (DLLs) necessário para executar esta versão. Por favor, clique no link abaixo para baixar e instalar o VC Runtime no site oficial da Microsoft.",
+      "versionRelation": "Referência de compatibilidade de versão:",
+      "software": "Software",
+      "versionRange": "Intervalo de versão",
+      "msvsVersion": "Versão MSVC"
+    }
+  },
+  "linuxSudoRequiresTerminal": "Inicie esta tarefa com privilégios elevados manualmente e conclua a autorização no terminal; o macOS/Linux não suporta sudo automático em segundo plano.",
+  "linuxFtpUnmanagedRoot": "Este processo FTP com privilégios de root não foi iniciado pelo serviço gerido do PhoeniXServ. Pare-o com privilégios de administrador antes de voltar a iniciar.",
+  "linuxFtpUsersRefreshFailed": "As alterações às contas FTP foram guardadas, mas o serviço em execução não conseguiu aplicá-las: {error}",
+  "pathSavedRefreshFailed": "As variáveis de ambiente foram guardadas, mas não foi possível atualizar a lista: {error}"
+}

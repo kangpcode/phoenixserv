@@ -1,0 +1,23 @@
+{
+  "about": "O aplikaci",
+  "app": "PhoeniXServ",
+  "checkForUpdates": "Zkontrolovat aktualizace...",
+  "hide": "Skrýt PhoeniXServ",
+  "hideOthers": "Skrýt ostatní",
+  "unhide": "Zobrazit vše",
+  "quit": "Ukončit PhoeniXServ",
+  "cut": "Vyjmout",
+  "paste": "Vložit",
+  "window": "Okno",
+  "minimize": "Minimalizovat",
+  "zoom": "Přiblížení",
+  "fullscreen": "Přejít na celou obrazovku",
+  "front": "Přenést PhoeniXServ do popředí",
+  "dev": "Otevřít ladící okno",
+  "needInstallHelper": "PhoeniXServ potřebuje nainstalovat pomocný program",
+  "helperInstalling": "Pomocný program se instaluje, čekejte prosím",
+  "waitHelper": "Pomocný program se spustí, čekejte prosím",
+  "helperInstallFailTips": "Instalace pomocného programu se nezdařila.",
+  "helperInstallSuccessTips": "Instalace pomocného programu byla úspěšná",
+  "helperInstallTitle": "Instalovat PhoeniXServ Helper"
+}

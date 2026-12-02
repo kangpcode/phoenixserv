@@ -1,0 +1,25 @@
+{
+  "setaliase": "تعيين الاسم المستعار",
+  "env": "البيئة",
+  "alias": "الاسم المستعار",
+  "envTips": "هل تمت إضافة المسار إلى متغيرات البيئة؟",
+  "aliasTips": "الاسم المستعار المستخدم في الطرفية (Terminal)",
+  "useSysPHP": "استخدام إصدار PHP الافتراضي للنظام",
+  "setByApp": "متغيرات البيئة المعيّنة بواسطة PhoeniXServ",
+  "setByNoApp": "متغيرات البيئة غير المعيّنة بواسطة PhoeniXServ",
+  "bundleinVersionDelTips": "هذا الإصدار هو إصدار مدمج، هل تؤكد عدم عرضه؟",
+  "customDirVersionDelTips": "هذا الإصدار هو إصدار مسار مخصص، هل تؤكد عدم عرضه؟",
+  "ErrorTips": {
+    "VCRuntime": {
+      "title": "النظام الخاص بك مفقود لـ Visual C++ Redistributable (DLLs) المطلوبة لتشغيل هذا الإصدار. الرجاء النقر على الرابط أدناه لتنزيل وتثبيت VC Runtime من موقع مايكروسوفت الرسمي.",
+      "versionRelation": "مرجع توافق الإصدار:",
+      "software": "البرمجيات",
+      "versionRange": "نطاق الإصدار",
+      "msvsVersion": "إصدار MSVC"
+    }
+  },
+  "linuxSudoRequiresTerminal": "ابدأ هذه المهمة يدويًا وأكمل التفويض في الطرفية؛ لا يدعم macOS وLinux تشغيل sudo تلقائيًا في الخلفية.",
+  "linuxFtpUnmanagedRoot": "عملية FTP هذه تعمل بصلاحيات root ولم تبدأها خدمة يديرها PhoeniXServ. أوقفها بصلاحيات المسؤول قبل إعادة التشغيل.",
+  "linuxFtpUsersRefreshFailed": "حُفظت تغييرات حسابات FTP، لكن تعذر تطبيقها على الخدمة قيد التشغيل: {error}",
+  "pathSavedRefreshFailed": "تم حفظ متغيرات البيئة، لكن تعذّر تحديث القائمة: {error}"
+}

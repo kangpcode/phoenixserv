@@ -1,0 +1,23 @@
+{
+  "about": "Despre",
+  "app": "PhoeniXServ",
+  "checkForUpdates": "Verifică pentru actualizări...",
+  "hide": "Ascunde PhoeniXServ",
+  "hideOthers": "Ascunde celelalte",
+  "unhide": "Arată tot",
+  "quit": "Părăsește PhoeniXServ",
+  "cut": "Taie",
+  "paste": "Lipește",
+  "window": "Fereastră",
+  "minimize": "Minimize",
+  "zoom": "Mareste",
+  "fullscreen": "Intră în ecran complet",
+  "front": "Aduceți PhoeniXServ în față",
+  "dev": "Deschide fereastra de depanare",
+  "needInstallHelper": "PhoeniXServ trebuie să instaleze un program de ajutor",
+  "helperInstalling": "Programul de ajutor se instalează, vă rugăm așteptați",
+  "waitHelper": "Programul de ajutor începe, vă rugăm așteptați",
+  "helperInstallFailTips": "Instalarea programului Helper a eșuat.",
+  "helperInstallSuccessTips": "Instalarea programului de ajutor a reușit",
+  "helperInstallTitle": "Instalați PhoeniXServ Helper"
+}

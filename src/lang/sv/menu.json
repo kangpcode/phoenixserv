@@ -1,0 +1,23 @@
+{
+  "about": "Om",
+  "app": "PhoeniXServ",
+  "checkForUpdates": "Sök efter uppdateringar...",
+  "hide": "Dölj PhoeniXServ",
+  "hideOthers": "Dölj andra",
+  "unhide": "Visa alla",
+  "quit": "Avsluta PhoeniXServ",
+  "cut": "Klipp ut",
+  "paste": "Klistra in",
+  "window": "Fönster",
+  "minimize": "Minimera",
+  "zoom": "Zooma",
+  "fullscreen": "Gå till fullskärm",
+  "front": "Ta PhoeniXServ till förgrunden",
+  "dev": "Öppna felsökningsfönster",
+  "needInstallHelper": "PhoeniXServ behöver installera ett hjälpprogram",
+  "helperInstalling": "Hjälpprogrammet installeras, vänta en stund",
+  "waitHelper": "Hjälpprogrammet startar, vänligen vänta",
+  "helperInstallFailTips": "Installationen av hjälpprogrammet misslyckades.",
+  "helperInstallSuccessTips": "Hjälpprogrammet har installerats",
+  "helperInstallTitle": "Installera hjälpprogram"
+}

@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Claude Code CLI není nainstalován. Klikněte na tlačítko níže a spusťte oficiální instalátor.",
+  "officialWebsite": "GitHub Claude Code",
+  "officialDocs": "Dokumentace Claude Code",
+  "includeCoAuthoredBy": "Zahrnout Co-Authored-By",
+  "cleanupPeriodDays": "Uchování chatu (dny)",
+  "pluginEnabled": "Plugin povolen",
+  "pluginDisabled": "Plugin zakázán",
+  "uninstallConfirm": "Opravdu chcete odinstalovat plugin „{name}“?",
+  "cmd": {
+    "update": "Zkontrolovat aktualizace a nainstalovat je, pokud jsou k dispozici",
+    "doctor": "Zkontrolovat stav vaší instalace Claude Code",
+    "continue": "Pokračovat v poslední konverzaci v aktuálním adresáři",
+    "resume": "Vybrat a obnovit předchozí konverzaci",
+    "print": "Spustit jednorázový prompt a vytisknout odpověď",
+    "pluginList": "Vypsat nainstalované pluginy",
+    "setupToken": "Nastavit dlouhodobý autentizační token"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "setaliase": "Ställ in alias",
+  "env": "Miljö",
+  "alias": "Alias",
+  "envTips": "Har sökvägen lagts till i miljövariabeln",
+  "aliasTips": "Alias som används i terminalen",
+  "useSysPHP": "Använd standard PHP-version",
+  "setByApp": "Miljövariabler som ställts in av PhoeniXServ",
+  "setByNoApp": "Miljövariabler som inte ställts in av PhoeniXServ",
+  "bundleinVersionDelTips": "Denna version ar en inbyggd version. Bekrafta att den inte ska visas?",
+  "customDirVersionDelTips": "Denna version ar en version med anpassad sokvag. Bekrafta att den inte ska visas?",
+  "ErrorTips": {
+    "VCRuntime": {
+      "title": "Ditt system saknar det Visual C++ Redistributable (DLLs) som krävs för att köra denna version. Klicka på länken nedan för att ladda ner och installera VC Runtime från Microsofts officiella hemsida.",
+      "versionRelation": "Versionskompatibilitet Referens:",
+      "software": "Programvara",
+      "versionRange": "Version Räckvidd",
+      "msvsVersion": "MSVC version"
+    }
+  },
+  "linuxSudoRequiresTerminal": "Starta denna uppgift som kräver utökad behörighet manuellt och slutför auktoriseringen i terminalen; macOS/Linux stöder inte automatiskt sudo i bakgrunden.",
+  "linuxFtpUnmanagedRoot": "Denna FTP-process som körs som root startades inte av PhoeniXServs hanterade tjänst. Stoppa den med administratörsbehörighet innan du startar den igen.",
+  "linuxFtpUsersRefreshFailed": "Ändringarna i FTP-kontona sparades, men den körande tjänsten kunde inte tillämpa dem: {error}",
+  "pathSavedRefreshFailed": "Miljövariablerna sparades, men listan kunde inte uppdateras: {error}"
+}

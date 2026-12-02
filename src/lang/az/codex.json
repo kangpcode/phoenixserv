@@ -1,0 +1,19 @@
+{
+  "notInstalled": "Codex CLI quraşdırılmayıb. Onu rəsmi quraşdırıcı ilə quraşdırmaq üçün aşağıdakı düyməyə klikləyin.",
+  "officialWebsite": "Codex GitHub səhifəsi",
+  "officialDocs": "Codex CLI sənədləri",
+  "reasoningEffort": "Düşünmə səviyyəsi",
+  "approvalPolicy": "Təsdiq siyasəti",
+  "sandboxMode": "Sandbox rejimi",
+  "pluginEnabled": "Plugin quraşdırıldı",
+  "uninstallConfirm": "\"{name}\" pluginini silmək istədiyinizə əminsiniz?",
+  "cmd": {
+    "update": "Codex-i ən son versiyaya yenilə",
+    "continue": "Ən son sessiyanı davam etdir",
+    "resume": "Əvvəlki sessiyanı bərpa et (seçici)",
+    "exec": "Codex-i interaktiv olmayan rejimdə işə sal",
+    "review": "Kod icmalını interaktiv olmayan rejimdə işə sal",
+    "pluginList": "Mövcud pluginləri siyahıla",
+    "login": "Giriş / autentifikasiyanı idarə et"
+  }
+}

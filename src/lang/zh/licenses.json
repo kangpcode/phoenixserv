@@ -1,0 +1,62 @@
+{
+  "description": "许可证用于支持 PhoeniXServ 的持续开发与维护。其目的并非阻止核心的本地开发功能——核心运行时和环境管理功能将始终可用。许可证可解除高级功能的试用限制，并帮助 PhoeniXServ 在 macOS、Windows 和 Linux 平台上得到长期维护。",
+  "restrictions": {
+    "title": "未激活许可证时 PhoeniXServ 仍可正常使用，但试用版有以下限制:",
+    "items": {
+      "0": "站点管理最多可创建 3 个本地站点。",
+      "1": "AI 助手仅限 3 天试用。",
+      "2": "截图工具仅限 3 天试用。",
+      "3": "图片优化工具仅限 3 天试用。",
+      "4": "后续新增的高级功能可能会有类似的试用期或限制。"
+    }
+  },
+  "howToObtain": {
+    "title": "许可证获取方式",
+    "description": "PhoeniXServ 提供以下三种许可证获取方式。目前许可证无法自动签发，所有申请均由人工审核并手动签发：",
+    "methods": {
+      "0": {
+        "title": "购买个人许可证",
+        "description": "PhoeniXServ 个人许可证售价 10 美元，可绑定一台设备（支持在许可证管理中迁移设备），并解除所有试用限制。支付由 Paddle 处理。购买后请在下方申请表中提交 Paddle 订单号。购买地址:"
+      },
+      "1": {
+        "title": "参与项目开发",
+        "description": "在 GitHub 上提交 Pull Request 帮助改进 PhoeniXServ。无论是重大功能还是简单的文档修复，任何有意义的贡献都符合条件。"
+      },
+      "2": {
+        "title": "帮助推广项目",
+        "description": "在任何平台、以任何语言分享你的 PhoeniXServ 使用体验——文章、视频、博客或帖子均可。内容需为原创且真实客观；发布超过 3 个月的内容可能不再符合条件。"
+      }
+    }
+  },
+  "submitInfo": "完成上述任意一种方式后，请将证明材料和有效的邮箱地址填写到下方输入框，并点击“请求许可证”按钮提交申请。申请为人工处理，通常会在 24 小时内完成，许可证签发后会通过邮件通知你。",
+  "messageLabel": "消息",
+  "messagePlaceholder": "购买用户：请填写 Paddle 订单号或收据邮箱。\n参与开发者：请填写 GitHub Pull Request 链接。\n推广用户：请填写文章、视频或帖子链接。\n请同时提供一个有效的邮箱地址，以便许可证签发后通知你。",
+  "requestButton": "请求许可证",
+  "refreshButton": "刷新状态",
+  "licenseActivated": "许可证已激活",
+  "licenseNoActivated": "许可证未激活",
+  "licenseInfo": "当前许可证为永久许可证，实行一机一证政策，每个许可证绑定特定的硬件 UUID。若更换电脑，请使用 GitHub 账号登录，在“我的许可证”中解绑旧设备并绑定新设备，或重新申请许可证。",
+  "logoutTips": "确定退出登录?",
+  "delBindTips": "确定取消此UUID的许可证绑定?",
+  "addBindTips": "确定将许可证绑定到此UUID?",
+  "currentLicenseState": "本机许可证状态",
+  "activeState": "激活状态",
+  "myLicense": "我的许可证",
+  "loginTips": "请先登录",
+  "logingTips": "GitHub授权登录中...",
+  "licenseNo": "许可证编号",
+  "licenseBindUUID": "已绑定UUID",
+  "delBind": "解除绑定",
+  "bindCurrentUUID": "绑定本机",
+  "loginFail": "登录失败",
+  "oauthCanceledTitle": "授权已取消",
+  "oauthCanceledMessage": "用户取消了授权流程",
+  "oauthFailedTitle": "授权失败",
+  "oauthFailedMessage": "授权失败。原因: {error}",
+  "oauthFailedByNoAuthCode": "未收到授权码",
+  "oauthTimeout": "授权已超时",
+  "oauthSuccessTitle": "授权成功",
+  "oauthSuccessMessage": "此页面可关闭. 请回到PhoeniXServ中查看许可证信息",
+  "trialExpiredTitle": "许可证未激活",
+  "trialExpiredTips": "这是你使用 PhoeniXServ 的第 {days} 天，如果 PhoeniXServ 对你有帮助，请获取许可证支持项目发展。"
+}

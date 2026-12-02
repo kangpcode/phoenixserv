@@ -1,0 +1,23 @@
+{
+  "about": "關於",
+  "app": "應用程式",
+  "checkForUpdates": "偵測更新",
+  "hide": "隱藏當前視窗",
+  "hideOthers": "隱藏其他視窗",
+  "unhide": "顯示所有視窗",
+  "quit": "離開",
+  "cut": "剪下",
+  "paste": "貼上",
+  "window": "視窗",
+  "minimize": "最小化",
+  "zoom": "縮放",
+  "fullscreen": "全螢幕切換",
+  "front": "視窗置頂",
+  "dev": "開啟偵錯視窗",
+  "needInstallHelper": "PhoeniXServ 需要安裝輔助程式",
+  "helperInstalling": "輔助程式正在安裝，請稍候",
+  "waitHelper": "輔助程式正在啟動，請稍候",
+  "helperInstallFailTips": "輔助程式安裝失敗。",
+  "helperInstallSuccessTips": "輔助程式安裝成功",
+  "helperInstallTitle": "安裝輔助程式"
+}

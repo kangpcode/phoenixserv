@@ -1,0 +1,9 @@
+{
+  "checkForUpdates": "Provjeri Ažuriranja",
+  "update-available-message": "Dostupna je novija verzija PhoeniXServ-a, ažurirati sada?",
+  "update-not-available-message": "Imate najnoviju verziju!",
+  "update-downloaded-message": "Spreman za instalaciju...",
+  "update-error-message": "Greška Ažuriranja",
+  "view-update-log": "Pogledaj Log Ažuriranja",
+  "download-new-version": "Preuzmi Novu Verziju"
+}

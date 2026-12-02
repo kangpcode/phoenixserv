@@ -1,0 +1,62 @@
+{
+  "description": "PhoeniXServ-lisenssi tukee projektin jatkuvaa kehittämistä ja ylläpitoa. Sen tarkoituksena ei ole estää paikallista peruskehitystä – perusajonaikaiset ympäristöt ja ympäristönhallintaominaisuudet pysyvät aina käytettävissä. Lisenssi poistaa maksullisten työkalujen arviointirajoitukset ja auttaa pitämään PhoeniXServin ylläpidettynä macOS:ssä, Windowsissa ja Linuxissa.",
+  "restrictions": {
+    "title": "PhoeniXServ toimii myös ilman lisenssiä, mutta seuraavat arviointirajoitukset ovat voimassa:",
+    "items": {
+      "0": "Sivustojen hallinta on rajoitettu enintään kolmeen paikalliseen sivustoon.",
+      "1": "AI-avustaja on rajoitettu kolmen päivän kokeilujaksoon.",
+      "2": "Kuvakaappaustyökalu on rajoitettu kolmen päivän kokeilujaksoon.",
+      "3": "Kuvien optimointityökalu on rajoitettu kolmen päivän kokeilujaksoon.",
+      "4": "Uusiin maksullisiin ominaisuuksiin saatetaan soveltaa vastaavia kokeilujaksoja tai rajoituksia."
+    }
+  },
+  "howToObtain": {
+    "title": "Näin hankit lisenssin",
+    "description": "PhoeniXServ tarjoaa seuraavat kolme tapaa lisenssin hankkimiseen. Lisenssejä ei voida vielä myöntää automaattisesti, joten kaikki pyynnöt tarkistetaan ja käsitellään manuaalisesti:",
+    "methods": {
+      "0": {
+        "title": "Osta henkilökohtainen lisenssi",
+        "description": "PhoeniXServ Personal License maksaa $10 USD. Se kattaa yhden aktiivisen laitteen (laitteen vaihto onnistuu lisenssinhallinnan kautta) ja poistaa kaikki arviointirajoitukset. Kassaprosessista vastaa Paddle. Oston jälkeen lähetä Paddle-tilaustunnuksesi alla olevalla pyyntölomakkeella. Ostosivu:"
+      },
+      "1": {
+        "title": "Osallistu koodipohjan kehittämiseen",
+        "description": "Lähetä Pull Request GitHubissa auttaaksesi PhoeniXServin parantamisessa. Jokainen merkityksellinen panos lasketaan – suurista ominaisuuksista yksinkertaisiin dokumentaatiokorjauksiin."
+      },
+      "2": {
+        "title": "Levitä sanaa",
+        "description": "Jaa PhoeniXServ-kokemuksesi millä tahansa alustalla millä tahansa kielellä – artikkeleina, videoina, blogeina tai julkaisuina. Sisällön on oltava alkuperäistä ja aitoa; yli 3 kuukautta sitten julkaistu sisältö ei välttämättä enää kelpaa."
+      }
+    }
+  },
+  "submitInfo": "Kun olet suorittanut jonkin yllä olevista menetelmistä, liitä todisteesi alla olevaan viestikenttään yhdessä voimassa olevan sähköpostiosoitteen kanssa ja napsauta 'Request License' -painiketta. Pyynnöt käsitellään manuaalisesti, yleensä 24 tunnin kuluessa, ja saat ilmoituksen sähköpostitse, kun lisenssi on myönnetty.",
+  "messageLabel": "Viesti",
+  "messagePlaceholder": "Ostajat: Paddle-tilaustunnuksesi tai kuitin sähköpostiosoite.\nOsallistujat: linkki GitHub Pull Requestiisi.\nEdistäjät: linkki julkaisuusi, videoosi tai artikkeliisi.\nLiitä mukaan myös voimassa oleva sähköpostiosoite, jotta voimme ilmoittaa sinulle, kun lisenssi on myönnetty.",
+  "requestButton": "Pyydä Lisenssiä",
+  "refreshButton": "Päivitä Tila",
+  "licenseActivated": "Lisenssi aktivoitu",
+  "licenseNoActivated": "Lisenssiä ei ole aktivoitu",
+  "licenseInfo": "Nykyinen lisenssi on pysyvä ja noudattaa yhden lisenssin per laite -käytäntöä. Jokainen lisenssi on sidottu tiettyyn laitteiston UUID:hen. Jos vaihdat uuteen tietokoneeseen, kirjaudu sisään GitHub-tililläsi ja siirry kohtaan 'Lisenssini' irrottaaksesi vanhan laitteen ja sitoaksesi uuden, tai pyydä uutta lisenssiä.",
+  "logoutTips": "Haluatko varmasti kirjautua ulos?",
+  "delBindTips": "Haluatko varmasti irrottaa lisenssin tästä UUID:stä?",
+  "addBindTips": "Haluatko varmasti sitoa lisenssin tähän UUID:hen?",
+  "currentLicenseState": "Lisenssin tila tässä laitteessa",
+  "activeState": "Aktivointitila",
+  "myLicense": "Lisenssini",
+  "loginTips": "Kirjaudu sisään ensin",
+  "logingTips": "Kirjaudutaan sisään GitHubin kautta...",
+  "licenseNo": "Lisenssinumero",
+  "licenseBindUUID": "Sidottu UUID",
+  "delBind": "Irrota sidos",
+  "bindCurrentUUID": "Sido tämä laite",
+  "loginFail": "Sisäänkirjautuminen epäonnistui",
+  "oauthCanceledTitle": "Valtuutus peruutettu",
+  "oauthCanceledMessage": "Käyttäjä peruutti valtuutusprosessin",
+  "oauthFailedTitle": "Valtuutus epäonnistui",
+  "oauthFailedMessage": "Valtuutus epäonnistui. Syy: {error}",
+  "oauthFailedByNoAuthCode": "Valtuutuskoodia ei vastaanotettu",
+  "oauthTimeout": "Valtuutuksen aikakatkaisu",
+  "oauthSuccessTitle": "Valtuutus onnistui",
+  "oauthSuccessMessage": "Tämä sivu voidaan sulkea. Palaa PhoeniXServ:n puoleen tarkastellaksesi lisenssitietoja.",
+  "trialExpiredTitle": "Lisenssiä ei ole aktivoitu",
+  "trialExpiredTips": "Olet käyttänyt PhoeniXServ:iä {days} päivää. Jos PhoeniXServ on ollut sinulle hyödyllinen, harkitse lisenssin hankkimista projektin tukemiseksi."
+}

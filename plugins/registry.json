@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "plugins": [
+    {
+      "id": "mailpit-example",
+      "name": "Mailpit Plugin Example",
+      "version": "0.1.2",
+      "description": {
+        "en": "A real FlyEnv plugin example backed by the existing Mailpit service implementation.",
+        "zh": "一个真实的 FlyEnv 插件示例，基于现有的 Mailpit 服务实现。"
+      },
+      "author": "FlyEnv",
+      "module": {
+        "typeFlag": "mailpit-plugin",
+        "moduleType": "emailServer",
+        "label": "Mailpit Plugin",
+        "asideIndex": 14,
+        "isService": true,
+        "isTray": false,
+        "platform": [
+          "Windows",
+          "macOS",
+          "Linux"
+        ]
+      },
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "artifact": {
+        "url": "",
+        "sha256": "63a6412bc4e7da3644949b7be9c8ac5184cd6b3d8cdee4f90309c655e359575e"
+      },
+      "official": true
+    },
+    {
+      "apiVersion": 1,
+      "id": "kafka",
+      "name": "Kafka",
+      "version": "0.1.5",
+      "description": {
+        "en": "Apache Kafka service module. Runs a single-node KRaft Kafka broker and requires a Java 17+ runtime.",
+        "zh": "Apache Kafka 服务模块。以单节点 KRaft 模式运行 Kafka 服务，需要 Java 17+ 运行时。"
+      },
+      "author": "FlyEnv",
+      "module": {
+        "typeFlag": "kafka",
+        "moduleType": "cacheAndQueue",
+        "label": "Kafka",
+        "asideIndex": 49,
+        "isService": true,
+        "isTray": true,
+        "platform": [
+          "Windows",
+          "macOS",
+          "Linux"
+        ]
+      },
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "artifact": {
+        "url": "",
+        "sha256": "6d7b013ec7bd09909db1754b18acb7d5442be5ffbac0f054ef709ffffa3ac625"
+      },
+      "official": true
+    },
+    {
+      "apiVersion": 1,
+      "id": "llama-cpp",
+      "name": "llama.cpp",
+      "version": "0.2.11",
+      "description": {
+        "en": "Manage llama.cpp local inference runtimes and GGUF models.",
+        "zh": "管理 llama.cpp 本地推理运行时和 GGUF 模型。"
+      },
+      "author": "FlyEnv",
+      "module": {
+        "typeFlag": "llama-cpp",
+        "moduleType": "ai",
+        "label": "llama.cpp",
+        "asideIndex": 70,
+        "isService": true,
+        "isTray": false,
+        "platform": [
+          "Windows",
+          "macOS",
+          "Linux"
+        ]
+      },
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "artifact": {
+        "url": "",
+        "sha256": "b143b2a9a209411ebb06ab7ac75ab2bc9e45ff8e89641e2eebc1e6199f0a003d"
+      },
+      "official": true
+    },
+    {
+      "apiVersion": 1,
+      "id": "opensearch",
+      "name": "OpenSearch",
+      "version": "0.1.1",
+      "description": {
+        "en": "OpenSearch search & analytics engine (Apache 2.0 fork of Elasticsearch).",
+        "zh": "OpenSearch 搜索与分析引擎（Elasticsearch 的 Apache 2.0 分支）。"
+      },
+      "author": "FlyEnv",
+      "module": {
+        "typeFlag": "opensearch",
+        "moduleType": "searchEngine",
+        "label": "OpenSearch",
+        "asideIndex": 4,
+        "isService": true,
+        "isTray": true,
+        "platform": [
+          "Windows",
+          "macOS",
+          "Linux"
+        ]
+      },
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "artifact": {
+        "url": "",
+        "sha256": "beede0c4f86b6e2632c46f361e2fa89ca2a5c261cc24a04076797d90355d49bb"
+      },
+      "official": true
+    },
+    {
+      "apiVersion": 1,
+      "id": "mssql",
+      "name": "SQL Server",
+      "version": "0.1.14",
+      "description": {
+        "en": "Microsoft SQL Server for x64 Windows and Ubuntu. Windows installs silently with official Setup and uses manual service startup. Ubuntu runs the unpacked engine with Bubblewrap.",
+        "zh": "适用于 x64 Windows 和 Ubuntu 的 SQL Server。Windows 使用官方 Setup 静默安装，服务按需启动；Ubuntu 通过 Bubblewrap 运行解包后的引擎。"
+      },
+      "author": "FlyEnv",
+      "module": {
+        "typeFlag": "mssql",
+        "moduleType": "dataBaseServer",
+        "label": "SQL Server",
+        "asideIndex": 25,
+        "isService": true,
+        "isTray": false,
+        "platform": [
+          "Windows",
+          "Linux"
+        ]
+      },
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "artifact": {
+        "url": "",
+        "sha256": "5d18d41fad566de13e674a03220e984fa079456dba4bdf59a288f3dbcde60e6e"
+      },
+      "official": true
+    },
+    {
+      "apiVersion": 1,
+      "id": "dameng",
+      "name": "Dameng DM8",
+      "version": "0.1.9",
+      "description": {
+        "en": "Dameng DM8 for x64 Windows and Ubuntu 22.04. Official downloads, database initialization and native service management.",
+        "zh": "适用于 x64 Windows 和 Ubuntu 22.04 的达梦 DM8 插件。官方源下载、数据库初始化及原生服务管理。"
+      },
+      "author": "FlyEnv",
+      "module": {
+        "typeFlag": "dameng",
+        "moduleType": "dataBaseServer",
+        "label": "Dameng DM8",
+        "asideIndex": 26,
+        "isService": true,
+        "isTray": false,
+        "platform": [
+          "Windows",
+          "Linux"
+        ]
+      },
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "artifact": {
+        "url": "",
+        "sha256": "5c0ba202dcf6d84727f1afa8d274b8b0b40eff5900f9a793e3c30b6ea9706659"
+      },
+      "official": true
+    },
+    {
+      "apiVersion": 1,
+      "id": "command-shortcuts",
+      "name": "Command Shortcuts",
+      "version": "0.1.3",
+      "description": {
+        "en": "Organize preset commands by folder and run them in your system terminal.",
+        "zh": "按文件夹管理预设命令，一键在指定目录的系统终端中执行。"
+      },
+      "author": "FlyEnv",
+      "module": {
+        "typeFlag": "command-shortcuts",
+        "moduleType": "console",
+        "label": "Command Shortcuts",
+        "asideIndex": 5,
+        "isService": false,
+        "isTray": false,
+        "platform": [
+          "Windows",
+          "macOS",
+          "Linux"
+        ]
+      },
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "artifact": {
+        "url": "",
+        "sha256": "1b2ebfee18f467f8c2e412b6d3a5fe9cc13ac4f7201fd53fa1c586f6407ba275"
+      },
+      "official": true
+    },
+    {
+      "apiVersion": 1,
+      "id": "mysql-cluster",
+      "name": "MySQL Cluster",
+      "version": "0.1.17",
+      "description": {
+        "en": "MySQL Cluster plugin: run multiple independent MySQL instances simultaneously on different ports, with one-click setup of GTID source/replica groups and single-primary Group Replication.",
+        "zh": "MySQL集群插件, 使用不同的端口号同时运行多个独立 MySQL 实例，一键创建 GTID 主从复制及单主 Group Replication。"
+      },
+      "author": "FlyEnv",
+      "module": {
+        "typeFlag": "mysql-cluster",
+        "moduleType": "dataBaseServer",
+        "label": "MySQL Cluster",
+        "asideIndex": 27,
+        "isService": true,
+        "isTray": false,
+        "platform": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ]
+      },
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "artifact": {
+        "url": "",
+        "sha256": "c5393c2a6e1600e1888852e10f60ccbfb3352a0ed25b927a3ad7490cd0f65926"
+      },
+      "official": true
+    },
+    {
+      "apiVersion": 1,
+      "id": "mariadb-cluster",
+      "name": "MariaDB Cluster",
+      "version": "0.1.2",
+      "description": {
+        "en": "MariaDB Cluster plugin: run multiple independent MariaDB instances simultaneously on different ports, with one-click setup of GTID source/replica groups.",
+        "zh": "MariaDB集群插件, 使用不同的端口号同时运行多个独立 MariaDB 实例，一键创建 GTID 主从复制组。"
+      },
+      "author": "FlyEnv",
+      "module": {
+        "typeFlag": "mariadb-cluster",
+        "moduleType": "dataBaseServer",
+        "label": "MariaDB Cluster",
+        "asideIndex": 28,
+        "isService": true,
+        "isTray": false,
+        "platform": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ]
+      },
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "artifact": {
+        "url": "",
+        "sha256": "489f67c8cc2472f4bb4dcfbfebe299519ed32fce77026cd97f9e72c3ee3dbb50"
+      },
+      "official": true
+    },
+    {
+      "apiVersion": 1,
+      "id": "samwaf",
+      "name": "SamWaf",
+      "version": "0.1.1",
+      "description": {
+        "en": "Open-source lightweight WAF. Sits in front of your local sites as a reverse proxy to block attacks, with a built-in web admin panel.",
+        "zh": "开源轻量级网站防火墙。以反向代理方式前置保护本地站点、拦截攻击，内置 Web 管理面板。"
+      },
+      "author": "FlyEnv",
+      "module": {
+        "typeFlag": "samwaf",
+        "moduleType": "webServer",
+        "label": "SamWaf",
+        "asideIndex": 71,
+        "isService": true,
+        "isTray": true,
+        "platform": [
+          "Windows",
+          "macOS",
+          "Linux"
+        ]
+      },
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "artifact": {
+        "url": "",
+        "sha256": "29233bd91e4c9e83f33b2e3a73871483d9190e5048a201c0326349bed6d21d16"
+      },
+      "official": true
+    },
+    {
+      "apiVersion": 2,
+      "id": "ai-memory",
+      "name": "AI Memory",
+      "version": "0.1.5",
+      "description": {
+        "en": "Persistent local memory for AI coding agents via MCP. Save and retrieve preferences, project knowledge, and development decisions across sessions. Includes global and project-scoped memories, a 3D memory map, search and editing, one-click setup for supported clients, plus backup, restore, and project path reassociation.",
+        "zh": "为 AI 编程助手提供持久化的本地记忆，通过 MCP 保存和检索用户偏好、项目知识及开发决策，减少跨会话重复说明。支持全局记忆与项目隔离、3D 星图浏览、记忆搜索与编辑、主流客户端一键接入，以及备份恢复和项目目录重关联。"
+      },
+      "author": "FlyEnv",
+      "module": {
+        "typeFlag": "ai-memory",
+        "moduleType": "ai",
+        "label": "AI Memory",
+        "isService": false,
+        "isTray": false,
+        "platform": [
+          "Windows",
+          "macOS",
+          "Linux"
+        ]
+      },
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "artifact": {
+        "url": "",
+        "sha256": "1b33ea01564426e03961c21c758a69db02a41516ceafe553d6cd0632a280ccf2"
+      },
+      "official": true
+    },
+    {
+      "apiVersion": 1,
+      "id": "ntp-server",
+      "name": "NTP Server",
+      "version": "0.1.7",
+      "description": {
+        "en": "Run a local NTP server with upstream sync, frozen time, or a running time offset for development and testing.",
+        "zh": "本地 NTP 服务，支持上游校时、冻结时间和持续走时的时间偏移，用于开发与测试。"
+      },
+      "author": "FlyEnv",
+      "module": {
+        "typeFlag": "ntp-server",
+        "moduleType": "other",
+        "label": "NTP Server",
+        "asideIndex": 72,
+        "isService": true,
+        "isTray": true,
+        "platform": [
+          "Windows",
+          "macOS",
+          "Linux"
+        ]
+      },
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "artifact": {
+        "url": "",
+        "sha256": "3f45f4a22ac7b687fc90db070b3df2a7abf32a46b8604bd97d61e938b4d97107"
+      },
+      "official": true
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "setaliase": "Aseta Alias",
+  "env": "Env",
+  "alias": "Alias",
+  "envTips": "On lisätty polku ympäristön muuttujaan",
+  "aliasTips": "Pääteikkunassa käytetty Alias",
+  "useSysPHP": "Käytä PHP oletusversiota",
+  "setByApp": "PhoeniXServin määrittämät ympäristömuuttujat",
+  "setByNoApp": "Ympäristömuuttujat, joita PhoeniXServ ei ole määrittänyt",
+  "bundleinVersionDelTips": "Tämä versio on sisäänrakennettu versio, varmista, että sitä ei näytetä?",
+  "customDirVersionDelTips": "Tämä versio on mukautettu polkuversio, varmista, että sitä ei näytetä?",
+  "ErrorTips": {
+    "VCRuntime": {
+      "title": "Järjestelmästäsi puuttuu Visual C++ Redistributable (DLL), joka vaaditaan tämän version suorittamiseen. Ole hyvä ja klikkaa alla olevaa linkkiä ladata ja asentaa VC Runtime Microsoftin virallisilla verkkosivuilla.",
+      "versionRelation": "Version Yhteensopivuus Viite:",
+      "software": "Ohjelmisto",
+      "versionRange": "Version Vaihteluväli",
+      "msvsVersion": "Msvc Versio"
+    }
+  },
+  "linuxSudoRequiresTerminal": "Käynnistä tämä korotettuja oikeuksia vaativa tehtävä käsin ja suorita valtuutus päätteessä; macOS/Linux ei tue automaattista sudo-toimintoa taustalla.",
+  "linuxFtpUnmanagedRoot": "PhoeniXServin hallittu palvelu ei käynnistänyt tätä root-käyttäjänä toimivaa FTP-prosessia. Pysäytä se järjestelmänvalvojan oikeuksilla ennen uudelleenkäynnistystä.",
+  "linuxFtpUsersRefreshFailed": "FTP-tilien muutokset tallennettiin, mutta käynnissä oleva palvelu ei voinut ottaa niitä käyttöön: {error}",
+  "pathSavedRefreshFailed": "Ympäristömuuttujat tallennettiin, mutta luettelon päivitys epäonnistui: {error}"
+}

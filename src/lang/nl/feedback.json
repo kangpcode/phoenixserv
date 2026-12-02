@@ -1,0 +1,16 @@
+{
+  "email": "E-Mail",
+  "country": "Land",
+  "message": "Bericht",
+  "messagelengthErr": "Bericht lengte is 5 - 1024",
+  "sendMessage": "Verstuur bericht",
+  "anythingToSay": "Alles wat te zeggen",
+  "noSelected": "Geen Geselecteerd",
+  "inputFilter": "Invoeren om te filteren",
+  "about": {
+    "thanks": "Bedankt voor het gebruik van PhoeniXServ. Neem bij vragen of suggesties deel aan de community of dien een GitHub-issue in.",
+    "starSponsor": "Als PhoeniXServ nuttig voor je is, geef het project dan een ster en steun het. Bedankt!",
+    "github": "GitHub:",
+    "sponsor": "Sponsoren:"
+  }
+}

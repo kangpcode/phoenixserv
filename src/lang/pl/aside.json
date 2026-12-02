@@ -1,0 +1,21 @@
+{
+  "webServer": "Serwer WWW",
+  "dataBaseServer": "Serwer bazy danych",
+  "emailServer": "Serwer e-mail",
+  "language": "Język i czas pracy",
+  "searchEngine": "Wyszukiwarka",
+  "dnsServer": "Serwer DNS",
+  "ftpServer": "Serwer FTP",
+  "containerRuntime": "Czas uruchomienia kontenera",
+  "appLog": "Dziennik aplikacji",
+  "aiCoding": "Kodowanie AI",
+  "ai": "AI",
+  "objectStorage": "Przechowywanie obiektów",
+  "appExit": "Zatrzymaj wszystkie uruchomione usługi i wyjdź z PhoeniXServ",
+  "groupStart": "Uruchom wszystkie dostępne usługi wyświetlane w panelu jednym kliknięciem",
+  "networkTunnel": "Tunel sieciowy",
+  "cacheAndQueue": "Pamięć podręczna i kolejka wiadomości",
+  "serviceGovernance": "Zarządzanie usługami",
+  "other": "Inne",
+  "console": "Konsola"
+}

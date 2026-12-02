@@ -1,0 +1,12 @@
+{
+  "checking": "Перевірка встановлення...",
+  "isInstalled": "встановлено",
+  "notInstalled": "mkcert не встановлено",
+  "install": "Встановити mkcert",
+  "checkAgain": "Повторити перевірку",
+  "recheck": "Перевірити знову",
+  "installCA": "Встановити CA",
+  "carootLabel": "Шлях до кореню CA",
+  "certificates": "Сертифікати",
+  "noSSLHosts": "Не включені хости з SSL. Увімкніть SSL для цього хоста."
+}

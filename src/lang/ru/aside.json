@@ -1,0 +1,21 @@
+{
+  "webServer": "Веб-сервер",
+  "dataBaseServer": "Сервер базы данных",
+  "emailServer": "Сервер электронной почты",
+  "language": "Язык и время выполнения",
+  "searchEngine": "Поисковая система",
+  "dnsServer": "DNS-сервер",
+  "ftpServer": "FTP сервер",
+  "containerRuntime": "Время работы контейнера",
+  "appLog": "Журнал приложений",
+  "aiCoding": "AI-кодинг",
+  "ai": "AI",
+  "objectStorage": "Хранилище объектов",
+  "appExit": "Остановить все запущенные сервисы и выйти из PhoeniXServ",
+  "groupStart": "Одним кликом запустить все доступные службы, отображаемые на панели",
+  "networkTunnel": "Сетевой туннель",
+  "cacheAndQueue": "Кэш и очередь сообщений",
+  "serviceGovernance": "Управление услугами",
+  "other": "Прочие вопросы",
+  "console": "Консоль"
+}

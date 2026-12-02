@@ -1,0 +1,23 @@
+{
+  "about": "Informatie",
+  "app": "PhoeniXServ",
+  "checkForUpdates": "Controleren op updates...",
+  "hide": "Verberg PhoeniXServ",
+  "hideOthers": "Andere verbergen",
+  "unhide": "Alles weergeven",
+  "quit": "Sluit PhoeniXServ af",
+  "cut": "Knippen",
+  "paste": "Plakken",
+  "window": "Venster",
+  "minimize": "Minimize",
+  "zoom": "Inzoomen",
+  "fullscreen": "Schermvullende weergave openen",
+  "front": "Breng PhoeniXServ naar voren",
+  "dev": "Open Debug Venster",
+  "needInstallHelper": "PhoeniXServ moet een hulpprogramma installeren",
+  "helperInstalling": "Helper programma wordt geïnstalleerd, even geduld a.u.b.",
+  "waitHelper": "Helper programma wordt opgestart, even geduld a.u.b.",
+  "helperInstallFailTips": "Installatie van het hulpprogramma is mislukt.",
+  "helperInstallSuccessTips": "Installatie van Helper programma gelukt",
+  "helperInstallTitle": "PhoeniXServ Helper installeren"
+}

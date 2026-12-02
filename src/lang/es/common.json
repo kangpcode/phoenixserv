@@ -1,0 +1,183 @@
+{
+  "label": {
+    "model": "Modelo",
+    "name": "Nombre",
+    "status": "Estado",
+    "workingDirectory": "Directorio de trabajo",
+    "action": "Acción",
+    "comment": "Comentario",
+    "source": "Fuente",
+    "site": "Sitio",
+    "errorLog": "Registro de Errores",
+    "library": "Biblioteca",
+    "path": "Ruta",
+    "description": "Descripción",
+    "port": "Puerto",
+    "startCommand": "Comando de inicio",
+    "licenseDescription": "Descripción de la Licencia",
+    "password": "Contraseña",
+    "username": "Nombre de Usuario",
+    "size": "Tamaño",
+    "containerEnvVars": "Variables de entorno del contenedor",
+    "createdTime": "Tiempo de creación",
+    "image": "Imagen",
+    "state": "Estado",
+    "grid": "Rejilla",
+    "gridSpacing": "Espaciado en cuadrícula (píxeles)",
+    "fontSize": "Tamaño Fuente",
+    "code": "Código"
+  },
+  "action": {
+    "enable": "Habilitar",
+    "disable": "Desactivar",
+    "resume": "Reanudar",
+    "uninstall": "Desinstalar",
+    "copy": "Copiar",
+    "preview": "Vista previa",
+    "search": "Buscar",
+    "clear": "Limpiar",
+    "resetPassword": "Restablecer contraseña",
+    "delete": "Eliminar",
+    "add": "Agregar",
+    "edit": "Editar",
+    "generate": "Generar",
+    "refresh": "Actualizar",
+    "save": "Guardar",
+    "start": "Iniciar",
+    "stop": "Detener",
+    "close": "Cerrar",
+    "selectAll": "Seleccionar Todo",
+    "changeName": "Editar nombre",
+    "changeOwnerPassword": "Cambiar contraseña del propietario",
+    "changeRole": "Cambiar rol"
+  },
+  "state": {
+    "running": "En ejecución",
+    "installed": "Instalado",
+    "enabled": "Habilitado",
+    "disabled": "Deshabilitado",
+    "available": "Disponible"
+  },
+  "session": {
+    "list": "Sesiones",
+    "title": "Título",
+    "id": "ID de sesión",
+    "lastPrompt": "Último prompt",
+    "search": "Buscar sesiones",
+    "deleted": "Sesión eliminada",
+    "resumed": "Sesión reanudada en la terminal",
+    "newSession": "Nueva sesión",
+    "lastSession": "Última sesión"
+  },
+  "mcp": {
+    "type": "Type",
+    "commandOrUrl": "Comando / URL",
+    "scope": "Scope",
+    "addServer": "Agregar servidor"
+  },
+  "category": {
+    "basic": "Básico",
+    "mcp": "MCP",
+    "skills": "Habilidades",
+    "basicInfo": "Información básica",
+    "configuration": "Configuración",
+    "favorites": "Favoritos",
+    "plugins": "Plugins",
+    "backupUpdate": "Copia de seguridad y actualización"
+  },
+  "skills": {
+    "openSkillsDir": "Abrir directorio de habilidades",
+    "openSkillDir": "Abrir directorio de habilidades",
+    "revealSkillFile": "Revelar archivo de habilidades",
+    "noSkills": "No se encontraron habilidades",
+    "skillFileMissing": "Archivo de habilidad no encontrado",
+    "skillLoadFailed": "No se ha podido cargar el archivo de habilidades",
+    "builtin": "Integrado"
+  },
+  "cli": {
+    "help": "Mostrar información de ayuda",
+    "version": "Mostrar número de versión",
+    "start": "Iniciar una nueva sesión interactiva",
+    "mcpList": "Listar servidores MCP configurados",
+    "doctor": "Ejecutar cheques de salud",
+    "doctorFix": "Ejecutar cheques de salud con autofix",
+    "gatewayStart": "Iniciar servicio de pasarela",
+    "gatewayStop": "Detener servicio de puerta de enlace",
+    "gatewayRestart": "Reiniciar servicio de pasarela",
+    "gatewayStatus": "Mostrar estado de la pasarela",
+    "gatewayRun": "Ejecutar puerta de enlace en primer plano",
+    "gatewayUninstall": "Desinstalar servicio de gateway",
+    "skillsList": "Listar habilidades disponibles"
+  },
+  "gateway": {
+    "category": "Servicio Gateway",
+    "status": "Estado del Gateway",
+    "running": "Gateway está ejecutándose",
+    "stopped": "Gateway está detenido",
+    "startFailed": "Inicio de puerta de enlace fallido"
+  },
+  "value": {
+    "yes": "Sí",
+    "no": "Nu",
+    "other": "Otro",
+    "default": "Predeterminado",
+    "none": "Ninguno",
+    "local": "Local"
+  },
+  "plugin": {
+    "search": "Buscar complementos",
+    "removed": "Complemento eliminado"
+  },
+  "schedule": {
+    "everyHour": "Cada hora",
+    "everyMinute": "Cada minuto"
+  },
+  "error": {
+    "phpiniNotFound": "No se encontró el archivo php.ini"
+  },
+  "startupGroup": {
+    "title": "Grupos de inicio",
+    "description": "Inicia y detén versiones concretas de servicios y proyectos de lenguajes en un orden controlado.",
+    "add": "Añadir grupo de inicio",
+    "edit": "Editar grupo de inicio",
+    "default": "Grupo de inicio predeterminado",
+    "controlDefaultTooltip": "Iniciar o detener el grupo de inicio predeterminado: {name}",
+    "controlLegacyTooltip": "Iniciar o detener todos los servicios mostrados",
+    "defaultTooltip": "El control con un clic de la esquina superior izquierda y el inicio automático de servicios usarán este grupo.",
+    "licenseTips": "Sin licencia solo se puede crear un grupo de inicio.",
+    "defaultEmptyDisabled": "Un grupo de inicio vacío no puede ser el predeterminado.",
+    "basicInfo": "Información básica",
+    "selectServices": "Seleccionar servicios",
+    "startOrder": "Orden de inicio",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "color": "Color",
+    "nameRequired": "Introduce un nombre para el grupo de inicio.",
+    "noGroups": "Crea un grupo de inicio para iniciar los servicios relacionados en orden.",
+    "noCandidates": "No se encontraron servicios o proyectos instalados que puedan ejecutarse de forma independiente.",
+    "noRemark": "Sin observaciones",
+    "emptyMembers": "No se seleccionaron elementos",
+    "sameModuleWarning": "Varias versiones de este módulo pueden entrar en conflicto",
+    "samePortWarning": "Los servicios seleccionados usan el mismo puerto conocido",
+    "deleteConfirm": "¿Eliminar el grupo de inicio {name}? Los servicios en ejecución no se detendrán.",
+    "hideConfirm": "Al ocultar los grupos de inicio se detendrán todos los servicios que contengan. ¿Continuar?",
+    "hideFailed": "Los grupos de inicio seguirán visibles porque no se pudieron detener estos servicios:",
+    "hideBusy": "Espera a que finalice la operación actual del grupo de inicio.",
+    "state": {
+      "stopped": "Detenido",
+      "running": "En ejecución",
+      "partial-running": "En ejecución parcial",
+      "executing": "Ejecutando",
+      "invalid": "Configuración no válida"
+    },
+    "outcome": {
+      "started": "Iniciado",
+      "stopped": "Detenido",
+      "skipped": "Omitido",
+      "failed": "Fallido",
+      "not-run": "No ejecutado",
+      "invalid": "Configuración no válida"
+    },
+    "continueOnFailure": "Continuar iniciando los demás miembros si uno falla"
+  }
+}
