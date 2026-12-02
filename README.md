@@ -187,6 +187,6 @@ LICENSE text is kept intact and the fork's modifications are attributed in
 
 ## Links
 
-- Repository: <https://github.com/kangpcode/PhoeniXServ>
+- Repository: <https://github.com/kangpcode/phoenixserv>
 - Upstream project: <https://github.com/xpf0000/FlyEnv>
 - Upstream documentation: <https://flyenv.com>

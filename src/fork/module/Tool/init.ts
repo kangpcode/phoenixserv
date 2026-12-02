@@ -15,9 +15,9 @@ export function initAllowDir(json: string) {
 
 export function initFlyEnvSH() {
   return new ForkPromise(async (resolve) => {
-    const shfile = join(global.Server.BaseDir!, 'shell/flyenv.sh')
+    const shfile = join(global.Server.BaseDir!, 'shell/phoenixserv.sh')
     await mkdirp(dirname(shfile))
-    await writeFile(shfile, await readFile(join(global.Server.Static!, 'sh/fly-env.sh'), 'utf8'))
+    await writeFile(shfile, await readFile(join(global.Server.Static!, 'sh/phoenixserv.sh'), 'utf8'))
     const quoted = shfile
       .replace(/\\/g, '\\\\')
       .replace(/"/g, '\\"')

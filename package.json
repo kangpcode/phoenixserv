@@ -6,7 +6,7 @@
     "name": "kangpcode"
   },
   "copyright": "Copyright © 2026 kangpcode. Based on FlyEnv, Copyright © 2023 Pengfei Xu (BSD 3-Clause).",
-  "homepage": "https://github.com/kangpcode/PhoeniXServ",
+  "homepage": "https://github.com/kangpcode/phoenixserv",
   "engines": {
     "node": ">=18.0.0"
   },

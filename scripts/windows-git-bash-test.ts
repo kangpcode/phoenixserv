@@ -11,14 +11,14 @@ import {
 
 const root = await mkdtemp(join(tmpdir(), "FlyEnv Git Bash [路径] ' $ "))
 const scriptContent = await readFile(
-  new URL('../static/sh/Windows/fly-env.sh', import.meta.url),
+  new URL('../static/sh/Windows/phoenixserv.sh', import.meta.url),
   'utf8'
 )
 const shellQuote = (text: string) => `'${text.replaceAll("'", "'\\''")}'`
 try {
   const home = join(root, 'home')
   const bin = join(root, 'bin')
-  const scriptPath = join(bin, 'fly-env.sh')
+  const scriptPath = join(bin, 'phoenixserv.sh')
   await mkdir(home)
   assert.equal(await installGitBashIntegration(home, scriptPath, scriptContent), 'updated')
   const bashrc = await readFile(join(home, '.bashrc'), 'utf8')

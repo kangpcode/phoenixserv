@@ -76,7 +76,7 @@ try {
   const resources = join(app, 'Contents/Resources')
   const binary = join(resources, 'helper/flyenv-helper')
   const installer = join(resources, 'helper/phoenixserv-helper-init.sh')
-  const plist = join(resources, 'plist/com.flyenv.helper.plist')
+  const plist = join(resources, 'plist/com.phoenixserv.helper.plist')
   const stageParent = join(root, 'private-stage')
   const record = join(root, 'record')
   const verify = join(root, 'verify')
@@ -207,7 +207,7 @@ done
     publishBinary,
     `/usr/bin/touch ${quote(policyRecord)}\n/usr/bin/printf '{}' > ${quote(join(helperDir, 'policy.json'))}`
   )
-  writeFileSync(publishPlist, readFileSync('build/plist/com.flyenv.helper.plist'))
+  writeFileSync(publishPlist, readFileSync('build/plist/com.phoenixserv.helper.plist'))
   const launchctl = join(root, 'launchctl')
   executable(
     launchctl,

@@ -3,12 +3,12 @@
 <plist version="1.0">
 <dict>
     <key>Label</key>
-    <string>com.flyenv.helper</string>
+    <string>com.phoenixserv.helper</string>
 
     <key>StandardErrorPath</key>
-    <string>/var/log/com.flyenv.helper.log</string>
+    <string>/var/log/com.phoenixserv.helper.log</string>
     <key>StandardOutPath</key>
-    <string>/var/log/com.flyenv.helper.log</string>
+    <string>/var/log/com.phoenixserv.helper.log</string>
 
     <key>ProgramArguments</key>
     <array>

@@ -18,7 +18,7 @@
       <el-button
         type="primary"
         size="small"
-        @click.stop="openUrl('https://github.com/kangpcode/PhoeniXServ')"
+        @click.stop="openUrl('https://github.com/kangpcode/phoenixserv')"
       >
         Repository
       </el-button>
@@ -47,9 +47,9 @@
         {{ $t('feedback.about.github') }}
         <a
           href="javascript:"
-          @click.prevent="openUrl('https://github.com/kangpcode/PhoeniXServ')"
+          @click.prevent="openUrl('https://github.com/kangpcode/phoenixserv')"
         >
-          https://github.com/kangpcode/PhoeniXServ
+          https://github.com/kangpcode/phoenixserv
         </a>
       </div>
       <div>

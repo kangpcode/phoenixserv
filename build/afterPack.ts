@@ -40,8 +40,8 @@ export default async function after(pack: PackContext) {
       await copyFile(fromBinDir, toBinDir)
     }
 
-    let shFile = join(pack.appOutDir, 'resources/helper/flyenv.sh')
-    let tmplFile = resolve(pack.appOutDir, '../../static/sh/Linux/fly-env.sh')
+    let shFile = join(pack.appOutDir, 'resources/helper/phoenixserv.sh')
+    let tmplFile = resolve(pack.appOutDir, '../../static/sh/Linux/phoenixserv.sh')
     await copyFile(tmplFile, shFile)
 
     shFile = join(pack.appOutDir, 'resources/helper/phoenixserv-helper-init.sh')
@@ -99,8 +99,8 @@ export default async function after(pack: PackContext) {
     cwd: fromBinDir
   })
 
-  let shFile = join(pack.appOutDir, 'PhoeniXServ.app/Contents/Resources/helper/flyenv.sh')
-  let tmplFile = resolve(pack.appOutDir, '../../static/sh/macOS/fly-env.sh')
+  let shFile = join(pack.appOutDir, 'PhoeniXServ.app/Contents/Resources/helper/phoenixserv.sh')
+  let tmplFile = resolve(pack.appOutDir, '../../static/sh/macOS/phoenixserv.sh')
   await copyFile(tmplFile, shFile)
 
   shFile = join(pack.appOutDir, 'PhoeniXServ.app/Contents/Resources/helper/phoenixserv-helper-init.sh')

@@ -6,7 +6,7 @@ export const SITE = {
   tagline: 'Powerfull asal Indonesia oleh kangpcode.',
   locale: 'en',
   author: 'kangpcode',
-  repo: 'https://github.com/kangpcode/PhoeniXServ',
+  repo: 'https://github.com/kangpcode/phoenixserv',
   upstream: 'https://github.com/xpf0000/FlyEnv',
   upstreamSite: 'https://flyenv.com',
   version: '1.3.6',

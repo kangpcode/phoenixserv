@@ -23,14 +23,27 @@ Changes made for this fork (non-exhaustive):
   * New "Creator" page in Settings describing the fork and its maintainer.
   * Upstream auto-update feed disabled so a fork build is never replaced by an
     upstream FlyEnv release. Update checks point at the PhoeniXServ repository.
-  * Version restarted at 1.1.0 for this fork.
+  * Version line: 1.1.0 → 1.2.0 → 1.2.1 → 1.3.0 → 1.3.1 → 1.3.2 → 1.3.3 →
+    1.3.4 → 1.3.5 → 1.3.6 (current).
   * LICENSE reworked into a standalone license document covering both the
     downstream modifications and the retained upstream notice.
+  * Website and documentation (Astro) with dashboard, sitemap.xml, rss.xml,
+    robots.txt and llms.txt.
+  * Files renamed from *flyenv* to *phoenixserv*: helper init and async-exec
+    scripts, auto-start scripts, shell environment loader, MCP stdio bridge,
+     helper launchd plist, helper components, Go tests, docs and skill files.
+  * Legacy FlyEnv marketing images removed.
 
-Internal identifiers (environment variables such as FLYENV_*, configuration
-directory names, helper binaries, API endpoints and plugin identifiers) are
-intentionally unchanged to keep compatibility with existing installations,
-plugins and tooling.
+Internal identifiers are intentionally unchanged where renaming would break
+installed components or existing data:
+
+  * Environment variables (FLYENV_*), IPC channel names and plugin identifiers.
+  * The privileged helper executable name (flyenv-helper / flyenv-helper-linux-*
+    / flyenv-helper-windows-*.exe) and its macOS code-signing identifier.
+  * Launchd labels for managed services (com.flyenv.*).
+  * The local root CA name (FlyEnv-Root-CA) so existing certificates keep
+    working.
+  * The configuration directory handed to plugins and helper scripts.
 
 Trademarks and services:
 

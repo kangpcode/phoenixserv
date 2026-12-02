@@ -15,8 +15,8 @@
         <el-descriptions-item label="Project">PhoeniXServ {{ version }}</el-descriptions-item>
         <el-descriptions-item label="Origin">Indonesia</el-descriptions-item>
         <el-descriptions-item label="Repository">
-          <a href="javascript:" @click.prevent="open('https://github.com/kangpcode/PhoeniXServ')">
-            github.com/kangpcode/PhoeniXServ
+          <a href="javascript:" @click.prevent="open('https://github.com/kangpcode/phoenixserv')">
+            github.com/kangpcode/phoenixserv
           </a>
         </el-descriptions-item>
         <el-descriptions-item label="Profile">

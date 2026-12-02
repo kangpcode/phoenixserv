@@ -7,9 +7,9 @@ BIN="$1"
 PLIST_SRC="$2"
 ROLE="$3"
 DATA_ROOT="$4"
-LABEL='com.flyenv.helper'
+LABEL='com.phoenixserv.helper'
 HELPER_DIR='/Library/Application Support/FlyEnv/Helper'
-PLIST_PATH='/Library/LaunchDaemons/com.flyenv.helper.plist'
+PLIST_PATH='/Library/LaunchDaemons/com.phoenixserv.helper.plist'
 BIN_DEST="$HELPER_DIR/flyenv-helper"
 
 fail() { echo "FlyEnv helper installation failed: $*" >&2; exit 1; }

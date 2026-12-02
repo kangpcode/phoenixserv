@@ -260,7 +260,7 @@
     shell.openExternal(url)
   }
   const openDoc = (doc: 'LICENSE' | 'NOTICE') => {
-    shell.openExternal(`https://github.com/kangpcode/PhoeniXServ/blob/main/${doc}`)
+    shell.openExternal(`https://github.com/kangpcode/phoenixserv/blob/main/${doc}`)
   }
   const doRequest = () => {
     store.postRequest()

@@ -331,14 +331,14 @@ export const AppStore = defineStore('app', {
           message: 'PhoeniXServ ' + (this.appVersion?.version ?? ''),
           detail:
             'PhoeniXServ does not use the FlyEnv update feed. Get new builds from ' +
-            'https://github.com/kangpcode/PhoeniXServ/releases',
+            'https://github.com/kangpcode/phoenixserv/releases',
           buttons: [I18nT('base.cancel'), I18nT('update.view-update-log')],
           cancelId: 0,
           defaultId: 1
         })
         .then(({ response }) => {
           if (response === 1) {
-            shell.openExternal('https://github.com/kangpcode/PhoeniXServ/releases')
+            shell.openExternal('https://github.com/kangpcode/phoenixserv/releases')
           }
         })
         .catch()

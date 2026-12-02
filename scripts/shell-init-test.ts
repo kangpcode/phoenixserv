@@ -32,7 +32,7 @@ async function fixture(macOS: boolean) {
   const baseDir = join(root, 'base')
   await mkdir(home, { recursive: true })
   await mkdir(join(staticDir, 'sh'), { recursive: true })
-  await writeFile(join(staticDir, 'sh/fly-env.sh'), '# test loader\n')
+  await writeFile(join(staticDir, 'sh/phoenixserv.sh'), '# test loader\n')
   const context = createContext({
     global: {
       Server: {

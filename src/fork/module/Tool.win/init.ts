@@ -147,15 +147,15 @@ export function initFlyEnvSH(): ForkPromise<FlyEnvShellInitResult> {
       })
       currentStep = 'read-runtime-script'
       const scriptContent = await measureShellInitStep(timings, currentStep, () =>
-        readFile(join(global.Server.Static!, 'sh/fly-env.ps1'))
+        readFile(join(global.Server.Static!, 'sh/phoenixserv.ps1'))
       )
-      const gitBashScriptPath = join(dirname(global.Server.AppDir!), 'bin/fly-env.sh')
+      const gitBashScriptPath = join(dirname(global.Server.AppDir!), 'bin/phoenixserv.sh')
       let gitBashState: GitBashIntegrationState = 'failed'
       try {
         const gitBashScriptContent = await measureShellInitStep(
           timings,
           'read-git-bash-script',
-          () => readFile(join(global.Server.Static!, 'sh/fly-env.sh'))
+          () => readFile(join(global.Server.Static!, 'sh/phoenixserv.sh'))
         )
         gitBashState = await measureShellInitStep(timings, 'install-git-bash-hook', () =>
           installGitBashIntegration(
