@@ -27,7 +27,7 @@ const token = process.env.FLYENV_MCP_TOKEN
 
 if (!token) {
   console.error('[phoenixserv-mcp-stdio] FLYENV_MCP_TOKEN is not set.')
-  console.error('[phoenixserv-mcp-stdio] Please copy the token from FlyEnv MCP panel.')
+  console.error('[phoenixserv-mcp-stdio] Please copy the token from the PhoeniXServ MCP panel.')
   process.exit(1)
 }
 

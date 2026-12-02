@@ -1,6 +1,6 @@
 # PhoeniXServ
 
-> PhoeniXServ is a native local development environment for Windows, macOS and Linux. It runs PHP, Node.js, Python, Java, Go, Rust, .NET, Flutter, Deno and Bun alongside MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Elasticsearch, Neo4j and RabbitMQ, with Nginx, Apache, Caddy or Tomcat, generated virtual hosts and trusted local HTTPS. It is an independently maintained, BSD 3-Clause fork of FlyEnv 4.21.1, rebranded and maintained by kangpcode in Indonesia. Version 1.1.0.
+> PhoeniXServ is a native local development environment for Windows, macOS and Linux. It runs PHP, Node.js, Python, Java, Go, Rust, .NET, Flutter, Deno and Bun alongside MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Elasticsearch, Neo4j and RabbitMQ, with Nginx, Apache, Caddy or Tomcat, generated virtual hosts and trusted local HTTPS. It is an independently maintained, BSD 3-Clause fork of FlyEnv 4.21.1, rebranded and maintained by kangpcode in Indonesia. Version 1.3.6.
 
 Key facts:
 - License: BSD 3-Clause (app and source). Upstream FlyEnv copyright (Pengfei Xu, 2023) is retained; fork modifications © 2026 kangpcode.
