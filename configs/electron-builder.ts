@@ -4,7 +4,7 @@ import PublishConfig from './publish'
 import AfterPack from '../build/afterPack'
 import Notarize from '../build/notarize'
 
-const pkgVersion = JSON.parse(readFileSync('package.json', 'utf8')).version || '2.1.0'
+const pkgVersion = JSON.parse(readFileSync('package.json', 'utf8')).version || '2.3.5'
 
 // Use the requested macOS target architecture when cross-building; otherwise use the host arch.
 const configuredArch = process.env.FLYENV_MAC_BUILD_ARCH
