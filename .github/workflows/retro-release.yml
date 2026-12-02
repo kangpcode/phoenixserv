@@ -1,0 +1,70 @@
+name: Retro reconstructions
+
+# Builds "-retro-" packages for versions that only exist as changelog entries.
+# They are reconstructions of the current source tree, not historical builds.
+on:
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: 'Space separated versions (default: 1.2.0 1.2.1 1.3.0 1.3.1 1.3.2 1.3.3 1.3.4 1.3.5)'
+        required: false
+        default: '1.2.0 1.2.1 1.3.0 1.3.1 1.3.2 1.3.3 1.3.4 1.3.5'
+      publish:
+        description: 'Create a prerelease with the packages'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: |
+          corepack yarn install --frozen-lockfile \
+            --registry https://registry.npmjs.org \
+            --network-timeout 600000 --network-concurrency 8
+
+      - name: Build helper
+        run: cd src/helper-go && bash build-os.sh
+
+      - name: Build retro packages
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: ./scripts/build-retro.sh ${{ github.event.inputs.versions }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retro-debs
+          path: release/retro/
+
+      - name: Publish prerelease
+        if: ${{ github.event.inputs.publish == 'true' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: retro-reconstructions
+          name: Retro reconstructions (1.2.0 – 1.3.5)
+          prerelease: true
+          files: |
+            release/retro/*.deb
+            release/retro/RETRO-NOTES.txt
+          body: |
+            Reconstructed packages, not historical artifacts.
+
+            These builds use the current 1.3.6 source tree with older version
+            numbers stamped in. See `REBUILDS.md` in the repository for details.
