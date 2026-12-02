@@ -7,10 +7,10 @@
       <el-scrollbar>
         <div class="w-full flex flex-col p-2 pt-4 gap-3">
           <template v-if="AISetup.tab === 'flyenv'">
-            <el-button round type="primary">FlyEnv</el-button>
+            <el-button round type="primary">PhoeniXServ</el-button>
           </template>
           <template v-else>
-            <el-button round @click.stop="toChat(undefined)">FlyEnv</el-button>
+            <el-button round @click.stop="toChat(undefined)">PhoeniXServ</el-button>
           </template>
           <div
             class="pb-1 pl-1 text-sm mb-3 flex items-center justify-between mt-5 text-zinc-600 dark:text-gray-300 border-b border-zinc-200 dark:border-zinc-700"

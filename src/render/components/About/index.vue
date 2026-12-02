@@ -88,7 +88,7 @@
   import { SetupStore } from '@/components/Setup/store'
   import logo from '../../../../build/icons/256x256.png'
 
-  const version = ref('')
+  const version = ref(window.Server?.APPVersion || '')
   const appStore = AppStore()
   const setupStore = SetupStore()
 
@@ -130,9 +130,12 @@
   }
 
   onMounted(() => {
-    app.getVersion().then((v: string) => {
-      version.value = v
-    })
+    app
+      .getVersion()
+      .then((v: string) => {
+        if (v) version.value = v
+      })
+      .catch(() => {})
   })
 </script>
 

@@ -19,12 +19,14 @@
             github.com/kangpcode/phoenixserv
           </a>
         </el-descriptions-item>
-        <el-descriptions-item label="Profile">
-          <a href="javascript:" @click.prevent="open('https://github.com/kangpcode')">
-            github.com/kangpcode
+        <el-descriptions-item label="Portal">
+          <a href="javascript:" @click.prevent="open('https://portal-phxserv.vercel.app')">
+            portal-phxserv.vercel.app
           </a>
         </el-descriptions-item>
-        <el-descriptions-item label="Upstream">FlyEnv by Pengfei Xu (BSD 3-Clause)</el-descriptions-item>
+        <el-descriptions-item label="License">
+          BSD 3-Clause (Native PhoeniXServ Portal &amp; Licensing)
+        </el-descriptions-item>
       </el-descriptions>
     </el-card>
 
@@ -33,17 +35,29 @@
         <span>About this build</span>
       </template>
       <p class="creator-text">
-        PhoeniXServ is an independent, rebranded build of FlyEnv: native local development
-        for Windows, macOS and Linux, with a Liquid Glass interface.
+        PhoeniXServ is a native, full-stack local development environment for Windows, macOS and
+        Linux, crafted with a Liquid Glass interface and maintained by kangpcode in Indonesia.
       </p>
       <p class="creator-text">
-        Branding, icons, translations, packaging and the Liquid Glass theme are maintained
-        by kangpcode. The upstream BSD 3-Clause license and copyright notice are preserved
-        in the LICENSE and NOTICE files shipped with the application.
+        Branding, icons, packaging, Liquid Glass styling, runtime catalogs, auto-update engine, and
+        the centralized Portal &amp; Cloud ecosystem are independently maintained for PhoeniXServ.
+        The BSD 3-Clause license and copyright notices are shipped in the LICENSE and NOTICE files
+        inside the application resources.
       </p>
       <p class="creator-text">
-        License activation remains served by the upstream FlyEnv license service;
-        PhoeniXServ does not issue its own license codes.
+        Device licensing, plans (Community, Pro, Enterprise), and software catalogs are served
+        natively by the PhoeniXServ Portal (
+        <a href="javascript:" @click.prevent="open('https://portal-phxserv.vercel.app')">
+          portal-phxserv.vercel.app
+        </a>
+        ), with documentation at
+        <a
+          href="javascript:"
+          @click.prevent="open('https://kangpcode.github.io/phoenixserv/docs/license/')"
+        >
+          kangpcode.github.io/phoenixserv/docs/license/
+        </a>
+        .
       </p>
     </el-card>
   </div>
@@ -54,13 +68,16 @@
   import { app, shell } from '@/util/NodeFn'
   import logo from '../../../../../build/icons/256x256.png'
 
-  const version = ref('')
+  const version = ref(window.Server?.APPVersion || '')
   const open = (url: string) => shell.openExternal(url)
 
   onMounted(() => {
-    app.getVersion().then((v: string) => {
-      version.value = v
-    })
+    app
+      .getVersion()
+      .then((v: string) => {
+        if (v) version.value = v
+      })
+      .catch(() => {})
   })
 </script>
 
