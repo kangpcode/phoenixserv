@@ -11,7 +11,11 @@ import type { SoftInstalled } from '@shared/app'
 import { isDEB } from '../../util/Linux'
 import { GitHubAccountService } from './GitHubAccount'
 import { getLicensePublicKey } from '@shared/license'
-import { buildInternalApiHeaders, buildInternalApiUrl, resolveInternalApiUrls } from '@shared/InternalApi'
+import {
+  buildInternalApiHeaders,
+  buildInternalApiUrl,
+  resolveInternalApiUrls
+} from '@shared/InternalApi'
 import {
   buildPlatformAssetName,
   pickBestGitHubAsset,

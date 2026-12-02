@@ -6,6 +6,7 @@ All notable releases of **PhoeniXServ** (forked from FlyEnv 4.21.1, maintained b
 
 | Sequence | Version | Date | Milestone | Source State |
 | :--- | :--- | :--- | :--- | :--- |
+| 13 | **2.3.5** | 2026-12-02 | Dual-Endpoint API, Native Licensing & Cloud 1.1.2 | Current `phoenixserv` tree |
 | 12 | **2.1.0** | 2026-12-02 | Auto-Update Popup, Cloud Node Sync & Production Release | Current `phoenixserv` tree |
 | 11 | **2.0.0** | 2026-12-02 | Centralized Internal API Portal (`api-phxserv.pcode.my.id`) & Multi-Platform CI | Reconstructed / pre-2.1.0 milestone |
 | 10 | **1.3.6** | 2026-12-02 | Final Rebrand Pass, Icons & Installer | Tag `v1.3.6` (`7fba546e7`) |
@@ -18,6 +19,26 @@ All notable releases of **PhoeniXServ** (forked from FlyEnv 4.21.1, maintained b
 | 3 | **1.2.1** | 2026-11-30 | Data Migration from FlyEnv Profile | Changelog / retro reconstruction |
 | 2 | **1.2.0** | 2026-11-30 | Liquid Glass Theme Layer | Changelog / retro reconstruction |
 | 1 | **1.1.0** | 2026-11-30 | Initial PhoeniXServ Fork Release (from FlyEnv 4.21.1) | Commit `112bbf13f` |
+
+---
+
+## [2.3.5] — 2026-12-02
+
+### PhoeniXServ 2.3.5 — Dual-Endpoint API, Native Licensing & Cloud 1.1.2
+
+- **Dual-Endpoint API (`src/shared/InternalApi.ts`, `src/fork/module/App/index.ts`)**:
+  - The desktop app now supports two API endpoints: primary `https://portal-phxserv.vercel.app` with automatic fallback to `https://api-phxserv.pcode.my.id`.
+  - Update checks try each endpoint in order before falling back to GitHub Releases.
+- **Native Licensing (`src/render/components/About`, `src/render/components/Setup`)**:
+  - Removed all external FlyEnv license references (`flyenv.com/license.html`, `github.com/xpf0000/FlyEnv`); everything now points to `https://kangpcode.github.io/phoenixserv/docs/license/`.
+  - Renamed internal `flyenv-*` storage keys to `phoenixserv-*`.
+- **Portal (`portal/`)**:
+  - Shows app version `2.3.5` and cloud version `1.1.2` separately (independent versioning).
+  - Added free (Community) and paid (Pro/Enterprise) license plans; the portal takes no payments — all transactions happen inside the app and phxserv-cloud, keeping the portal safe from Vercel suspension/bans.
+- **phxserv-cloud 1.1.2 (`phxserv-cloud/`)**:
+  - Added one-shot `curl` install and update scripts; bumped panel version to `1.1.2`.
+- **Packaging & Docs**:
+  - Updated application version to `2.3.5` across `package.json`, `configs/electron-builder*.ts`, `README.md`, `portal/`, `website/`, and multi-platform CI workflows.
 
 ---
 

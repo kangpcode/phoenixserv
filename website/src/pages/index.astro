@@ -62,15 +62,15 @@ const steps = [
 const faqs = [
   {
     q: 'Is PhoeniXServ free?',
-    a: 'Yes. The source and the built application are distributed under the BSD 3-Clause license. There is no license fee, no account and no telemetry added by this fork.'
+    a: 'Yes. The source and the built application are distributed under the BSD 3-Clause license. A free Community license plan is available, with optional paid Pro and Enterprise plans.'
   },
   {
-    q: 'Do I need a license key from FlyEnv?',
-    a: 'No. PhoeniXServ never issues or requires a license code. Device activation, if you choose to use it, is handled by the upstream FlyEnv service; the fork does not modify or bypass it.'
+    q: 'Do I need a license key?',
+    a: 'Licensing is native to PhoeniXServ. The portal lists free (Community) and paid (Pro, Enterprise) plans and account linking, but all transactions happen inside the PhoeniXServ app and phxserv-cloud. See the License & activation docs.'
   },
   {
-    q: 'Is this the same product as FlyEnv?',
-    a: 'It is an independently maintained fork of FlyEnv 4.21.1. Branding, icons, translations, packaging, the Liquid Glass theme and the Creator page are maintained by kangpcode; the upstream code remains under its original BSD 3-Clause copyright.'
+    q: 'Where do I get the license and docs?',
+    a: 'Everything is native at https://kangpcode.github.io/phoenixserv/docs/license/. No external license service is used.'
   },
   {
     q: 'Which platforms are supported?',
@@ -82,7 +82,7 @@ const faqs = [
   },
   {
     q: 'How do updates work?',
-    a: 'The upstream FlyEnv auto-update feed is disabled, so a FlyEnv release can never replace this build. New PhoeniXServ builds are published on the GitHub releases page.'
+    a: 'Update checks point at the PhoeniXServ repository and portal (portal-phxserv.vercel.app with api-phxserv.pcode.my.id fallback). New builds are published on the GitHub releases page; the app and phxserv-cloud are versioned independently.'
   }
 ]
 
@@ -248,23 +248,23 @@ const faqSchema = {
   <section class="section" id="license">
     <div class="container two-col">
       <div data-reveal>
-        <span class="eyebrow"><span class="dot"></span> Independent build</span>
-        <h2>Open license. <span class="grad-text">Clear provenance.</span></h2>
+        <span class="eyebrow"><span class="dot"></span> Native licensing</span>
+        <h2>Open license. <span class="grad-text">Native activation.</span></h2>
         <p class="lead">
-          PhoeniXServ is distributed under the BSD 3-Clause license. The upstream FlyEnv copyright
-          stays intact, the fork's changes are documented, and the full license ships with every
-          build.
+          PhoeniXServ is distributed under the BSD 3-Clause license. Licensing is fully native:
+          free (Community) and paid (Pro, Enterprise) plans are listed on the portal, and the full
+          license ships with every build.
         </p>
         <ul class="check-list">
           <li>BSD 3-Clause for the app and its source</li>
-          <li>Upstream notice preserved in LICENSE and NOTICE</li>
-          <li>No license codes, accounts or telemetry added</li>
-          <li>Upstream auto-update feed disabled</li>
-          <li>Activation, if used, stays with the upstream service</li>
+          <li>Native license &amp; activation docs</li>
+          <li>Free Community plan + paid Pro/Enterprise</li>
+          <li>Transactions inside the app &amp; phxserv-cloud</li>
+          <li>Portal safe from Vercel suspension</li>
         </ul>
         <div class="hero-cta">
           <a class="btn btn-ghost" href={withBase('/docs/license/')}>Read the license notes</a>
-          <a class="btn btn-ghost" href={`${SITE.repo}/blob/main/LICENSE`} rel="noopener">LICENSE on GitHub</a>
+          <a class="btn btn-ghost" href={SITE.licenseDocs} rel="noopener">License docs</a>
         </div>
       </div>
 
@@ -277,10 +277,10 @@ const faqSchema = {
           </div>
         </div>
         <dl>
-          <div><dt>Upstream</dt><dd>FlyEnv by Pengfei Xu</dd></div>
-          <div><dt>Upstream license</dt><dd>BSD 3-Clause (retained)</dd></div>
+          <div><dt>App version</dt><dd>{SITE.appVersion}</dd></div>
+          <div><dt>Cloud version</dt><dd>{SITE.cloudVersion}</dd></div>
           <div><dt>Maintainer</dt><dd>kangpcode · Indonesia</dd></div>
-          <div><dt>Updates</dt><dd>GitHub releases only</dd></div>
+          <div><dt>Updates</dt><dd>GitHub releases + portal</dd></div>
         </dl>
       </div>
     </div>

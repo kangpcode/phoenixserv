@@ -87,15 +87,16 @@ const channels = [
     <section class="dash-section license-panel glass">
       <div>
         <span class="eyebrow"><span class="dot"></span> License</span>
-        <h2>No license key. No account.</h2>
+        <h2>Native licensing. Free &amp; paid plans.</h2>
         <p>
-          PhoeniXServ is distributed under the BSD 3-Clause license. This dashboard does not issue or
-          validate license keys, and the application does not require one to run. Upstream FlyEnv
-          activation, if you choose to use it, is a separate service and is not modified here.
+          PhoeniXServ is distributed under the BSD 3-Clause license. Licensing is native: the
+          portal lists a free Community plan and paid Pro/Enterprise plans with account linking,
+          while all transactions happen inside the app and phxserv-cloud. This dashboard does not
+          process payments.
         </p>
         <div class="dash-actions">
           <a class="btn btn-primary" href={withBase('/docs/license/')}>License notes</a>
-          <a class="btn btn-ghost" href={`${SITE.repo}/blob/main/LICENSE`} rel="noopener">Read LICENSE</a>
+          <a class="btn btn-ghost" href={SITE.licenseDocs} rel="noopener">License docs</a>
         </div>
       </div>
     </section>

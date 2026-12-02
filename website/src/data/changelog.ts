@@ -8,6 +8,20 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.3.5',
+    date: '2026-12-02',
+    title: 'PhoeniXServ 2.3.5 — Dual-Endpoint API, Native Licensing & Cloud 1.1.2',
+    summary:
+      'App 2.3.5 supports two API endpoints (portal-phxserv.vercel.app + api-phxserv.pcode.my.id fallback), fully native licensing docs, and ships alongside the separately versioned phxserv-cloud 1.1.2 with one-shot curl install & update.',
+    changes: [
+      'Dual-endpoint API support: primary https://portal-phxserv.vercel.app with automatic fallback to https://api-phxserv.pcode.my.id.',
+      'Removed all external license references; licensing is native at https://kangpcode.github.io/phoenixserv/docs/license/.',
+      'Portal now lists app version 2.3.5 and cloud version 1.1.2 separately, plus free (Community) and paid (Pro/Enterprise) license plans with no payment on the portal.',
+      'phxserv-cloud 1.1.2 adds one-shot curl install and update scripts; all transactions stay inside the app and cloud.',
+      'Independent versioning: desktop app 2.3.5, phxserv-cloud 1.1.2.'
+    ]
+  },
+  {
     version: '2.1.0',
     date: '2026-12-02',
     title: 'PhoeniXServ 2.1.0 — Auto-Update Popup & Cloud Panel Integration',

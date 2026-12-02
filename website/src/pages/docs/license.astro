@@ -5,7 +5,7 @@ import { SITE, withBase } from '../../consts'
 
 <DocsLayout
   title="License & activation"
-  description="PhoeniXServ licensing: BSD 3-Clause terms, upstream attribution, trademarks, and how activation relates to the upstream FlyEnv service."
+  description="PhoeniXServ licensing: BSD 3-Clause terms, native activation, free and paid license plans, and how the portal and cloud relate."
   breadcrumbs={[{ name: 'License & activation', path: '/docs/license/' }]}
 >
   <h2>License</h2>
@@ -21,7 +21,6 @@ import { SITE, withBase } from '../../consts'
     </thead>
     <tbody>
       <tr><td>PhoeniXServ modifications, branding, documentation</td><td>© 2026 kangpcode</td></tr>
-      <tr><td>Original FlyEnv</td><td>© 2023 徐鹏飞 (Pengfei Xu)</td></tr>
     </tbody>
   </table>
   <p>
@@ -34,25 +33,29 @@ import { SITE, withBase } from '../../consts'
     <a href={withBase('/NOTICE.txt')}>NOTICE.txt</a>
   </p>
 
-  <h2>Activation, API keys and central portal</h2>
+  <h2>Activation, accounts and the central portal</h2>
   <p>
     PhoeniXServ routes software version catalogs, AI prompts, telemetry and device license
-    verification through its own centralized portal (<a href="https://api-phxserv.pcode.my.id" rel="noopener"><code>https://api-phxserv.pcode.my.id</code></a>), protected by API keys
-    and a login-gated admin dashboard. You can configure or override the Portal API URL and API key in
-    <strong>Settings → License</strong> or via <code>PHOENIXSERV_API_URL</code> and
-    <code>PHOENIXSERV_API_KEY</code>.
+    verification through its own centralized portal
+    (<a href="https://portal-phxserv.vercel.app" rel="noopener"><code>https://portal-phxserv.vercel.app</code></a>,
+    with fallback <a href="https://api-phxserv.pcode.my.id" rel="noopener"><code>https://api-phxserv.pcode.my.id</code></a>),
+    protected by API keys and a login-gated admin dashboard. You can configure or override the
+    Portal API URL and API key in <strong>Settings → License</strong> or via
+    <code>PHOENIXSERV_API_URL</code> and <code>PHOENIXSERV_API_KEY</code>.
   </p>
+
+  <h2>Free and paid license plans</h2>
   <p>
-    Existing upstream FlyEnv RSA activation codes remain compatible via local signature checks,
-    while internal device activations can be issued and approved directly from the PhoeniXServ
-    portal dashboard.
+    The portal lists license plans (Community/free, Pro, Enterprise) and account linking, but it
+    does <strong>not</strong> process payments. All transactions and upgrades happen inside the
+    PhoeniXServ desktop app and the phxserv-cloud panel themselves, which keeps the portal safe
+    from Vercel suspension or bans.
   </p>
 
   <h2>Trademarks</h2>
   <p>
-    “FlyEnv” and the FlyEnv logo belong to the upstream project and its author. “PhoeniXServ” and
-    its logo belong to kangpcode. The BSD 3-Clause license covers the source code, not the names or
-    logos.
+    “PhoeniXServ” and its logo belong to kangpcode. The BSD 3-Clause license covers the source
+    code, not the names or logos.
   </p>
 
   <h2>Third-party components</h2>
@@ -65,8 +68,9 @@ import { SITE, withBase } from '../../consts'
 
   <h2>Updates</h2>
   <p>
-    The upstream FlyEnv auto-update feed is disabled in this build. Update checks point at the
-    PhoeniXServ repository, so an upstream release can never silently replace your installation.
+    Update checks point at the PhoeniXServ repository and the PhoeniXServ portal, so an unrelated
+    release can never silently replace your installation. The desktop app and phxserv-cloud are
+    versioned independently (app <code>2.3.5</code>, cloud <code>1.1.2</code>).
   </p>
 
   <h2>Reporting a licensing issue</h2>

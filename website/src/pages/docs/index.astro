@@ -5,19 +5,18 @@ import { withBase } from '../../consts'
 
 <DocsLayout
   title="Overview"
-  description="What PhoeniXServ is, what it includes, how it differs from FlyEnv, and where to start."
+  description="What PhoeniXServ is, what it includes, how licensing works, and where to start."
 >
   <p>
     PhoeniXServ is a native desktop application that runs a complete local development stack:
     language runtimes, databases, web servers, DNS and HTTPS, project sites, startup groups and
-    AI coding integrations. It is a rebranded, independently maintained build of
-    <a href="https://github.com/xpf0000/FlyEnv" rel="noopener">FlyEnv</a> 4.21.1, distributed
-    under the BSD 3-Clause license.
+    AI coding integrations. It is an independently maintained application by kangpcode,
+    distributed under the BSD 3-Clause license.
   </p>
 
   <blockquote>
-    <strong>Version 2.1.0</strong> — maintained by kangpcode (Indonesia). The upstream copyright
-    is retained and the fork's changes are listed in NOTICE.
+    <strong>Version 2.3.5</strong> — maintained by kangpcode (Indonesia). Native licensing and
+    change notes are listed in NOTICE.
   </blockquote>
 
   <h2>What it includes</h2>
@@ -48,17 +47,16 @@ import { withBase } from '../../consts'
     <li><strong>Plugin market</strong> — extend the app with community modules.</li>
   </ul>
 
-  <h2>How the fork relates to FlyEnv</h2>
+  <h2>Licensing &amp; updates</h2>
   <p>
-    The application is the same codebase, rebranded at the product layer. Branding, icons,
-    translations, packaging, the Liquid Glass theme, the Creator page and the documentation are
-    maintained by kangpcode. Internal identifiers (environment variables, IPC channel names,
-    configuration directories handed to plugins) are intentionally unchanged so existing data,
-    plugins and tooling keep working.
+    Branding, icons, translations, packaging, the Liquid Glass theme, the Creator page and the
+    documentation are maintained by kangpcode. Internal identifiers (environment variables, IPC
+    channel names, configuration directories handed to plugins) are intentionally stable so
+    existing data, plugins and tooling keep working.
   </p>
   <p>
-    The upstream auto-update feed is disabled: a FlyEnv release can never replace this build.
-    License activation is <em>not</em> modified — see
+    Licensing is fully native: free (Community) and paid (Pro, Enterprise) plans are listed on the
+    portal, while all transactions happen inside the app and phxserv-cloud. See
     <a href={withBase('/docs/license/')}>License &amp; activation</a>.
   </p>
 

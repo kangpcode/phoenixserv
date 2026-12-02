@@ -2,15 +2,18 @@ export const SITE = {
   name: 'PhoeniXServ',
   title: 'Native local development environment',
   description:
-    'PhoeniXServ is a native local development environment for Windows, macOS and Linux: PHP, Node.js, Python, Java, Go, databases, web servers and local HTTPS in one fast desktop app. A BSD 3-Clause fork of FlyEnv, made in Indonesia by kangpcode.',
+    'PhoeniXServ is a native local development environment for Windows, macOS and Linux: PHP, Node.js, Python, Java, Go, databases, web servers and local HTTPS in one fast desktop app. Made in Indonesia by kangpcode.',
   tagline: 'Powerfull asal Indonesia oleh kangpcode.',
   locale: 'en',
   author: 'kangpcode',
   repo: 'https://github.com/kangpcode/phoenixserv',
-  upstream: 'https://github.com/xpf0000/FlyEnv',
-  upstreamSite: 'https://flyenv.com',
-  version: '2.1.0',
   license: 'BSD-3-Clause',
+  licenseDocs: 'https://kangpcode.github.io/phoenixserv/docs/license/',
+  portal: 'https://portal-phxserv.vercel.app',
+  portalFallback: 'https://api-phxserv.pcode.my.id',
+  appVersion: '2.3.5',
+  cloudVersion: '1.1.2',
+  version: '2.3.5',
   ogImage: '/og.png',
   themeColor: '#0a0f1c'
 } as const
