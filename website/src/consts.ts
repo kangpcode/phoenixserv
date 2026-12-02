@@ -1,0 +1,42 @@
+export const SITE = {
+  name: 'PhoeniXServ',
+  title: 'PhoeniXServ — native local development environment',
+  description:
+    'PhoeniXServ is a native local development environment for Windows, macOS and Linux: PHP, Node.js, Python, Java, Go, databases, web servers and local HTTPS in one fast desktop app. A BSD 3-Clause fork of FlyEnv, made in Indonesia by kangpcode.',
+  tagline: 'Powerfull asal Indonesia oleh kangpcode.',
+  locale: 'en',
+  author: 'kangpcode',
+  repo: 'https://github.com/kangpcode/PhoeniXServ',
+  upstream: 'https://github.com/xpf0000/FlyEnv',
+  upstreamSite: 'https://flyenv.com',
+  version: '1.1.0',
+  license: 'BSD-3-Clause',
+  ogImage: '/og.png',
+  themeColor: '#0a0f1c'
+} as const
+
+export const NAV = [
+  { label: 'Features', href: '/#features' },
+  { label: 'Interface', href: '/#interface' },
+  { label: 'Docs', href: '/docs/' },
+  { label: 'Changelog', href: '/changelog/' },
+  { label: 'Creator', href: '/#creator' }
+] as const
+
+export const DOCS_NAV = [
+  { label: 'Overview', href: '/docs/' },
+  { label: 'Getting started', href: '/docs/getting-started/' },
+  { label: 'Installation', href: '/docs/installation/' },
+  { label: 'Features', href: '/docs/features/' },
+  { label: 'License & activation', href: '/docs/license/' },
+  { label: 'FAQ', href: '/docs/faq/' }
+] as const
+
+export const withBase = (path: string): string => {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+  if (path === '/') return `${base}/`
+  return `${base}${path.startsWith('/') ? path : `/${path}`}`
+}
+
+export const absolute = (path: string): string =>
+  new URL(withBase(path), 'https://kangpcode.github.io').href

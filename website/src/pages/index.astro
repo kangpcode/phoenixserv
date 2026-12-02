@@ -1,0 +1,760 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { SITE, withBase } from '../consts'
+
+const features = [
+  {
+    title: 'Every runtime, one launcher',
+    body: 'PHP 8.5, Node.js, Python, Java, Go, Rust, .NET, Flutter, Deno and Bun — installed, versioned and switched per project without containers.',
+    icon: 'M4 7h16M4 12h10M4 17h7'
+  },
+  {
+    title: 'Databases that just start',
+    body: 'MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Elasticsearch, Neo4j and RabbitMQ with isolated data directories and one-click lifecycle control.',
+    icon: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6'
+  },
+  {
+    title: 'Web servers + local HTTPS',
+    body: 'Nginx, Apache, Caddy and Tomcat with generated virtual hosts, a trusted local root CA and automatic per-site certificates.',
+    icon: 'M12 3 4 7v6c0 4.4 3.4 7.4 8 8 4.6-.6 8-3.6 8-8V7l-8-4Z'
+  },
+  {
+    title: 'AI-ready by design',
+    body: 'One-click setup for Claude Code, Codex, GitHub Copilot CLI, Antigravity CLI and more — plus an MCP server exposing your local stack to agents.',
+    icon: 'M12 3v4m0 10v4M3 12h4m10 0h4M6.3 6.3l2.8 2.8m5.8 5.8 2.8 2.8m0-11.4-2.8 2.8m-5.8 5.8-2.8 2.8'
+  },
+  {
+    title: 'Startup groups',
+    body: 'Start and stop exact service versions in a controlled order, so a project boots the same way every session.',
+    icon: 'M8 5v14l11-7L8 5Z'
+  },
+  {
+    title: 'Plugin market',
+    body: 'Extend the app with community modules, keep projects isolated and carry your settings between machines.',
+    icon: 'M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z'
+  }
+]
+
+const stack = [
+  'PHP', 'Node.js', 'Python', 'Java', 'Go', 'Rust', '.NET', 'Flutter', 'Deno', 'Bun',
+  'MySQL', 'MariaDB', 'PostgreSQL', 'MongoDB', 'Redis', 'Memcached', 'Elasticsearch',
+  'Neo4j', 'RabbitMQ', 'Nginx', 'Apache', 'Caddy', 'Tomcat', 'MCP'
+]
+
+const steps = [
+  {
+    n: '01',
+    title: 'Install the app',
+    body: 'Grab the .deb, install with the bundled script, and the launcher, icons and desktop entry are registered for you.'
+  },
+  {
+    n: '02',
+    title: 'Add your stack',
+    body: 'Pick runtimes, databases and web servers. PhoeniXServ downloads the exact versions and writes their configs.'
+  },
+  {
+    n: '03',
+    title: 'Point projects at it',
+    body: 'Add a site, choose PHP/Node/Python, enable HTTPS. Hosts file, certificates and vhosts are generated automatically.'
+  }
+]
+
+const faqs = [
+  {
+    q: 'Is PhoeniXServ free?',
+    a: 'Yes. The source and the built application are distributed under the BSD 3-Clause license. There is no license fee, no account and no telemetry added by this fork.'
+  },
+  {
+    q: 'Do I need a license key from FlyEnv?',
+    a: 'No. PhoeniXServ never issues or requires a license code. Device activation, if you choose to use it, is handled by the upstream FlyEnv service; the fork does not modify or bypass it.'
+  },
+  {
+    q: 'Is this the same product as FlyEnv?',
+    a: 'It is an independently maintained fork of FlyEnv 4.21.1. Branding, icons, translations, packaging, the Liquid Glass theme and the Creator page are maintained by kangpcode; the upstream code remains under its original BSD 3-Clause copyright.'
+  },
+  {
+    q: 'Which platforms are supported?',
+    a: 'Windows, macOS and Linux. Linux packages are built as .deb; the app also runs from the unpacked build directory.'
+  },
+  {
+    q: 'Why does the app ask for administrator privileges?',
+    a: 'Editing the hosts file, binding ports below 1024 and changing system environment variables require a privileged helper. The app installs that helper on first launch; nothing else is elevated.'
+  },
+  {
+    q: 'How do updates work?',
+    a: 'The upstream FlyEnv auto-update feed is disabled, so a FlyEnv release can never replace this build. New PhoeniXServ builds are published on the GitHub releases page.'
+  }
+]
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a }
+  }))
+}
+---
+
+<BaseLayout
+  title={SITE.name}
+  description={SITE.description}
+  jsonLd={faqSchema}
+>
+
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span> v{SITE.version} · BSD 3-Clause · Made in Indonesia</span>
+        <h1>
+          Your whole dev stack,<br />
+          <span class="grad-text">forged into one app.</span>
+        </h1>
+        <p class="lead">
+          PhoeniXServ runs PHP, Node.js, Python, Java, Go, databases and web servers natively —
+          with real versions, real configs, local HTTPS and an AI-ready MCP layer. No containers,
+          no dashboards to babysit.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href={withBase('/docs/getting-started/')}>
+            Get started
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href={SITE.repo} rel="noopener">View source</a>
+        </div>
+
+        <div class="code hero-code">
+          <div class="code-bar">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="title">terminal</span>
+            <button class="copy-btn" type="button" data-copy>Copy</button>
+          </div>
+          <pre><code><span class="tok-dim"># install the newest build</span>
+<span class="tok-cmd">sudo</span> ./scripts/install.sh
+<span class="tok-cmd">phoenixserv</span></code></pre>
+        </div>
+
+        <ul class="hero-facts">
+          <li><strong>1.1.0</strong><span>current build</span></li>
+          <li><strong>23+</strong><span>runtimes & services</span></li>
+          <li><strong>3</strong><span>operating systems</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="shot-frame glass">
+          <img
+            src={withBase('/screenshots/startup-groups.png')}
+            alt="PhoeniXServ main window showing startup groups, services and AI coding tools"
+            width="1200"
+            height="800"
+            loading="eager"
+          />
+        </div>
+        <div class="chip chip-a glass"><span class="dot-amber"></span> PHP 8.5</div>
+        <div class="chip chip-b glass"><span class="dot-teal"></span> MySQL 9</div>
+        <div class="chip chip-c glass"><span class="dot-violet"></span> HTTPS on</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="marquee" aria-label="Supported runtimes and services">
+    <div class="marquee-track">
+      {stack.concat(stack).map((item) => <span>{item}</span>)}
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow"><span class="dot"></span> Capabilities</span>
+        <h2>Everything a local stack needs, <span class="grad-text">nothing you have to wire up</span></h2>
+        <p class="lead">
+          Shortcuts in other tools give you one runtime or one database. PhoeniXServ gives you the
+          full matrix — versions, ports, certificates and logs included.
+        </p>
+      </div>
+
+      <div class="grid cols-3">
+        {features.map((feature) => (
+          <article class="card" data-reveal>
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d={feature.icon} stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>{feature.title}</h3>
+            <p>{feature.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="interface">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow"><span class="dot"></span> Interface</span>
+        <h2>Liquid Glass, built for <span class="grad-text">long sessions</span></h2>
+        <p class="lead">
+          Deep ink surfaces, layered gradients and restrained motion. Every screen is designed to
+          stay readable after eight hours, in dark or light mode.
+        </p>
+      </div>
+
+      <div class="interface-grid">
+        <figure class="shot glass" data-reveal>
+          <img src={withBase('/screenshots/settings.png')} alt="PhoeniXServ settings screen with language, proxy and service options" width="1200" height="800" loading="lazy" />
+          <figcaption>Settings, proxy and service controls in one panel.</figcaption>
+        </figure>
+        <figure class="shot glass" data-reveal>
+          <img src={withBase('/screenshots/creator.png')} alt="PhoeniXServ creator page listing maintainer, origin and repository" width="1200" height="800" loading="lazy" />
+          <figcaption>A built-in Creator page, not a hidden credit line.</figcaption>
+        </figure>
+      </div>
+
+      <ul class="interface-list">
+        <li><strong>Startup Groups</strong> — boot an exact set of services in order.</li>
+        <li><strong>Sites &amp; MkCert</strong> — hosts entries, vhosts and trusted certificates.</li>
+        <li><strong>AI Coding</strong> — wire Claude Code, Codex, Copilot CLI and others in one click.</li>
+        <li><strong>License page</strong> — project license first, activation state second.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow"><span class="dot"></span> How it works</span>
+        <h2>Three steps to a <span class="grad-text">running stack</span></h2>
+      </div>
+      <div class="grid cols-3 steps">
+        {steps.map((step) => (
+          <div class="step" data-reveal>
+            <span class="step-n">{step.n}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="license">
+    <div class="container two-col">
+      <div data-reveal>
+        <span class="eyebrow"><span class="dot"></span> Independent build</span>
+        <h2>Open license. <span class="grad-text">Clear provenance.</span></h2>
+        <p class="lead">
+          PhoeniXServ is distributed under the BSD 3-Clause license. The upstream FlyEnv copyright
+          stays intact, the fork's changes are documented, and the full license ships with every
+          build.
+        </p>
+        <ul class="check-list">
+          <li>BSD 3-Clause for the app and its source</li>
+          <li>Upstream notice preserved in LICENSE and NOTICE</li>
+          <li>No license codes, accounts or telemetry added</li>
+          <li>Upstream auto-update feed disabled</li>
+          <li>Activation, if used, stays with the upstream service</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn btn-ghost" href={withBase('/docs/license/')}>Read the license notes</a>
+          <a class="btn btn-ghost" href={`${SITE.repo}/blob/main/LICENSE`} rel="noopener">LICENSE on GitHub</a>
+        </div>
+      </div>
+
+      <div class="license-card glass" data-reveal>
+        <div class="license-head">
+          <img src={withBase('/icon-192.png')} alt="" width="56" height="56" />
+          <div>
+            <div class="license-name">PhoeniXServ {SITE.version}</div>
+            <div class="license-sub">BSD 3-Clause · Copyright © 2026 kangpcode</div>
+          </div>
+        </div>
+        <dl>
+          <div><dt>Upstream</dt><dd>FlyEnv by Pengfei Xu</dd></div>
+          <div><dt>Upstream license</dt><dd>BSD 3-Clause (retained)</dd></div>
+          <div><dt>Maintainer</dt><dd>kangpcode · Indonesia</dd></div>
+          <div><dt>Updates</dt><dd>GitHub releases only</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="creator">
+    <div class="container creator">
+      <div class="creator-card glass" data-reveal>
+        <img class="creator-avatar" src={withBase('/icon-256.png')} alt="PhoeniXServ icon" width="96" height="96" />
+        <div>
+          <span class="eyebrow"><span class="dot"></span> Creator</span>
+          <h2>kangpcode</h2>
+          <p class="lead">
+            Built and maintained in Indonesia. PhoeniXServ exists to make a full local development
+            environment feel like one well-made tool — and to keep that tool openly licensed.
+          </p>
+          <p class="creator-tagline">{SITE.tagline}</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/kangpcode" rel="noopener">GitHub profile</a>
+            <a class="btn btn-ghost" href={SITE.repo} rel="noopener">Project repository</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container faq-wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow"><span class="dot"></span> FAQ</span>
+        <h2>Questions, <span class="grad-text">answered straight</span></h2>
+      </div>
+      <div class="faq">
+        {faqs.map((item) => (
+          <details data-reveal>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-final">
+    <div class="container cta-card glass" data-reveal>
+      <h2>Run your next stack <span class="grad-text">the native way.</span></h2>
+      <p class="lead mx-auto">Download the build, keep your existing data, and cut the container overhead.</p>
+      <div class="hero-cta center-cta">
+        <a class="btn btn-primary" href={withBase('/docs/installation/')}>Install PhoeniXServ</a>
+        <a class="btn btn-ghost" href={`${SITE.repo}/releases`} rel="noopener">All releases</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    padding: clamp(48px, 7vw, 96px) 0 clamp(28px, 4vw, 56px);
+    overflow: clip;
+  }
+
+  .hero-glow {
+    position: absolute;
+    inset: -20% -10% auto;
+    height: 720px;
+    background:
+      radial-gradient(600px 300px at 70% 20%, rgb(255 138 61 / 18%), transparent 70%),
+      radial-gradient(520px 260px at 20% 10%, rgb(55 214 193 / 12%), transparent 70%);
+    pointer-events: none;
+    filter: blur(10px);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+  }
+
+  .hero-code {
+    margin: 26px 0 22px;
+    max-width: 430px;
+  }
+
+  .hero-facts {
+    display: flex;
+    gap: 28px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .hero-facts li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hero-facts strong {
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-facts span {
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero-visual {
+    position: relative;
+    perspective: 1200px;
+  }
+
+  .shot-frame {
+    padding: 8px;
+    border-radius: 22px;
+    transform: rotateY(-4deg) rotateX(2deg);
+    transition: transform 0.6s var(--ease);
+  }
+
+  .shot-frame:hover {
+    transform: rotateY(0) rotateX(0);
+  }
+
+  .shot-frame img {
+    border-radius: 15px;
+    width: 100%;
+    height: auto;
+  }
+
+  .chip {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 550;
+    color: var(--text);
+    box-shadow: 0 18px 40px -22px rgb(0 0 0 / 80%);
+    animation: float 7s var(--ease) infinite;
+  }
+
+  .chip-a { top: 8%; left: -18px; }
+  .chip-b { bottom: 14%; right: -14px; animation-delay: 1.2s; }
+  .chip-c { bottom: -6px; left: 12%; animation-delay: 2.4s; }
+
+  .dot-amber, .dot-teal, .dot-violet {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .dot-amber { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+  .dot-teal { background: var(--teal); box-shadow: 0 0 10px var(--teal); }
+  .dot-violet { background: var(--violet); box-shadow: 0 0 10px var(--violet); }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .marquee {
+    margin: 12px 0 0;
+    padding: 16px 0;
+    border-block: 1px solid var(--line);
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 12px;
+    width: max-content;
+    animation: scroll 42s linear infinite;
+  }
+
+  .marquee-track span {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgb(255 255 255 / 3%);
+    color: var(--text-soft);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  @keyframes scroll {
+    to { transform: translateX(-50%); }
+  }
+
+  .interface-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .shot {
+    margin: 0;
+    padding: 8px;
+    border-radius: 20px;
+  }
+
+  .shot img {
+    border-radius: 14px;
+    width: 100%;
+  }
+
+  .shot figcaption {
+    padding: 12px 8px 4px;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .interface-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 28px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-soft);
+    font-size: 14.5px;
+  }
+
+  .interface-list li::before {
+    content: "▸";
+    color: var(--amber);
+    margin-right: 8px;
+  }
+
+  .steps {
+    counter-reset: step;
+  }
+
+  .step {
+    position: relative;
+    padding: 26px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgb(255 255 255 / 4%), transparent);
+  }
+
+  .step-n {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--amber-soft);
+  }
+
+  .step h3 {
+    margin: 10px 0 8px;
+  }
+
+  .step p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+
+  .check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 26px;
+    display: grid;
+    gap: 10px;
+    color: var(--text-soft);
+  }
+
+  .check-list li {
+    position: relative;
+    padding-left: 30px;
+  }
+
+  .check-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgb(255 138 61 / 16%);
+    border: 1px solid rgb(255 176 102 / 40%);
+  }
+
+  .check-list li::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    width: 6px;
+    height: 10px;
+    border-right: 2px solid var(--amber-soft);
+    border-bottom: 2px solid var(--amber-soft);
+    transform: rotate(40deg);
+  }
+
+  .license-card {
+    padding: 26px;
+  }
+
+  .license-head {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .license-head img {
+    border-radius: 14px;
+  }
+
+  .license-name {
+    font-weight: 650;
+    font-size: 1.05rem;
+  }
+
+  .license-sub {
+    font-size: 12.5px;
+    color: var(--text-dim);
+  }
+
+  .license-card dl {
+    display: grid;
+    gap: 12px;
+    margin: 18px 0 0;
+  }
+
+  .license-card dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13.5px;
+    border-bottom: 1px dashed rgb(255 255 255 / 7%);
+    padding-bottom: 10px;
+  }
+
+  .license-card dt {
+    color: var(--text-dim);
+  }
+
+  .license-card dd {
+    margin: 0;
+    color: var(--text);
+    text-align: right;
+  }
+
+  .creator-card {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    padding: clamp(24px, 4vw, 40px);
+  }
+
+  .creator-avatar {
+    border-radius: 22px;
+    flex: 0 0 auto;
+    box-shadow: 0 20px 50px -25px rgb(255 138 61 / 70%);
+  }
+
+  .creator-tagline {
+    color: var(--amber-soft);
+    font-weight: 500;
+  }
+
+  .faq {
+    display: grid;
+    gap: 10px;
+  }
+
+  .faq details {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgb(255 255 255 / 2.5%);
+    padding: 4px 20px;
+  }
+
+  .faq details[open] {
+    border-color: rgb(255 176 102 / 32%);
+    background: rgb(255 138 61 / 5%);
+  }
+
+  .faq summary {
+    cursor: pointer;
+    padding: 16px 0;
+    font-weight: 550;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq summary::after {
+    content: "+";
+    color: var(--amber-soft);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .faq details[open] summary::after {
+    content: "–";
+  }
+
+  .faq p {
+    margin: 0 0 16px;
+    font-size: 0.95rem;
+  }
+
+  .cta-final {
+    padding-top: 20px;
+  }
+
+  .cta-card {
+    text-align: center;
+    padding: clamp(36px, 6vw, 64px);
+    background:
+      radial-gradient(600px 240px at 50% 0%, rgb(255 138 61 / 16%), transparent 70%),
+      linear-gradient(160deg, rgb(255 255 255 / 5%), rgb(255 255 255 / 2%));
+  }
+
+  .center-cta {
+    justify-content: center;
+  }
+
+  @media (max-width: 980px) {
+    .hero-grid,
+    .two-col {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-visual {
+      order: -1;
+    }
+
+    .shot-frame {
+      transform: none;
+    }
+
+    .interface-grid,
+    .interface-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .chip-a, .chip-b, .chip-c {
+      display: none;
+    }
+
+    .creator-card {
+      flex-direction: column;
+    }
+
+    .hero-facts {
+      gap: 18px;
+    }
+  }
+</style>

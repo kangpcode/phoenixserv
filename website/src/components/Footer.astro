@@ -1,0 +1,158 @@
+---
+import { SITE, withBase } from '../consts'
+const year = new Date().getFullYear()
+---
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href={withBase('/')}>
+        <img src={withBase('/icon-64.png')} alt="" width="32" height="32" />
+        <span>PhoeniXServ</span>
+      </a>
+      <p class="footer-tag">{SITE.tagline}</p>
+      <p class="footer-note">
+        Native local development environment. Independently maintained fork of FlyEnv,
+        distributed under the BSD 3-Clause license.
+      </p>
+    </div>
+
+    <nav class="footer-col" aria-label="Product">
+      <h2>Product</h2>
+      <a href={withBase('/#features')}>Features</a>
+      <a href={withBase('/#interface')}>Interface</a>
+      <a href={withBase('/#creator')}>Creator</a>
+      <a href={withBase('/changelog/')}>Changelog</a>
+    </nav>
+
+    <nav class="footer-col" aria-label="Documentation">
+      <h2>Docs</h2>
+      <a href={withBase('/docs/')}>Overview</a>
+      <a href={withBase('/docs/getting-started/')}>Getting started</a>
+      <a href={withBase('/docs/installation/')}>Installation</a>
+      <a href={withBase('/docs/license/')}>License</a>
+    </nav>
+
+    <nav class="footer-col" aria-label="Project">
+      <h2>Project</h2>
+      <a href={SITE.repo} rel="noopener">GitHub</a>
+      <a href={`${SITE.repo}/releases`} rel="noopener">Releases</a>
+      <a href={`${SITE.repo}/issues`} rel="noopener">Issues</a>
+      <a href={SITE.upstream} rel="noopener">Upstream FlyEnv</a>
+      <a href={withBase('/rss.xml')}>RSS</a>
+    </nav>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>
+      © {year} kangpcode · BSD 3-Clause · Based on FlyEnv by Pengfei Xu.
+      Not affiliated with the upstream project beyond the license.
+    </p>
+    <p class="footer-meta">
+      <a href={withBase('/llms.txt')}>llms.txt</a>
+      <span aria-hidden="true">·</span>
+      <a href={withBase('/sitemap-index.xml')}>Sitemap</a>
+      <span aria-hidden="true">·</span>
+      <a href={withBase('/rss.xml')}>RSS</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+    background: linear-gradient(to bottom, transparent, rgb(3 6 13 / 70%));
+    padding: 56px 0 28px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: 36px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-weight: 650;
+    font-size: 17px;
+  }
+
+  .brand img {
+    border-radius: 9px;
+  }
+
+  .footer-tag {
+    margin: 14px 0 8px;
+    color: var(--amber-soft);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .footer-note {
+    font-size: 13px;
+    color: var(--text-dim);
+    max-width: 34ch;
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .footer-col h2 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--text-dim);
+    margin: 0 0 4px;
+  }
+
+  .footer-col a {
+    color: var(--text-soft);
+    font-size: 14px;
+  }
+
+  .footer-col a:hover {
+    color: var(--text);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--text-dim);
+  }
+
+  .footer-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  @media (max-width: 860px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
