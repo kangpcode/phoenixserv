@@ -43,9 +43,11 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.21'
+          go-version-file: 'src/helper-go/go.mod'
 
       - name: Enable Corepack
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
         run: corepack enable
 
       - name: Verify version matches target
@@ -71,6 +73,7 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=8192
           PHOENIXSERV_LINUX_TARGETS: deb,rpm,AppImage
+          APPIMAGE_EXTRACT_AND_RUN: '1'
         run: |
           export PATH="$PWD/.bin:$PATH"
           corepack yarn build
@@ -98,9 +101,11 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.21'
+          go-version-file: 'src/helper-go/go.mod'
 
       - name: Enable Corepack
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
         run: corepack enable
 
       - name: Verify version matches target
@@ -171,9 +176,11 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.21'
+          go-version-file: 'src/helper-go/go.mod'
 
       - name: Enable Corepack
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
         run: corepack enable
 
       - name: Verify version matches target
