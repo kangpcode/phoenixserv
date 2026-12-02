@@ -3,8 +3,10 @@ import {
   buildInternalApiHeaders,
   buildInternalApiUrl,
   DEFAULT_INTERNAL_API_URL,
+  formatInternalApiError,
   resolveInternalApiKey,
-  resolveInternalApiUrl
+  resolveInternalApiUrl,
+  shouldFallbackInternalApiError
 } from '../src/shared/InternalApi'
 
 function main() {
@@ -12,10 +14,19 @@ function main() {
   delete process.env.PHOENIXSERV_API_KEY
   ;(globalThis as any).Server = {}
 
-  assert.equal(DEFAULT_INTERNAL_API_URL, 'https://api-phxserv.pcode.my.id')
-  assert.equal(resolveInternalApiUrl(), 'https://api-phxserv.pcode.my.id')
+  assert.equal(DEFAULT_INTERNAL_API_URL, 'https://portal-phxserv.vercel.app')
+  assert.equal(resolveInternalApiUrl(), 'https://portal-phxserv.vercel.app')
   assert.equal(resolveInternalApiKey(), '')
   assert.deepEqual(buildInternalApiHeaders(), {})
+
+  const err401 = formatInternalApiError({
+    response: { status: 401, data: { message: 'Invalid, expired, or missing PhoeniXServ API key' } }
+  })
+  assert.ok(err401.message.includes('HTTP 401'))
+  assert.ok(err401.message.includes('Settings → License'))
+  assert.equal(shouldFallbackInternalApiError({ response: { status: 401 } }), false)
+  assert.equal(shouldFallbackInternalApiError({ response: { status: 502 } }), true)
+  assert.equal(shouldFallbackInternalApiError(new Error('ECONNREFUSED')), true)
 
   process.env.PHOENIXSERV_API_URL = 'https://env.example.dev/'
   process.env.PHOENIXSERV_API_KEY = 'phx_env_key'
