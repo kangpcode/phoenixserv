@@ -31,7 +31,10 @@ function main() {
   process.env.PHOENIXSERV_API_URL = 'https://env.example.dev/'
   process.env.PHOENIXSERV_API_KEY = 'phx_env_key'
   assert.equal(resolveInternalApiUrl(), 'https://env.example.dev')
-  assert.equal(buildInternalApiUrl('/api/version/fetch'), 'https://env.example.dev/api/version/fetch')
+  assert.equal(
+    buildInternalApiUrl('/api/version/fetch'),
+    'https://env.example.dev/api/version/fetch'
+  )
   assert.deepEqual(buildInternalApiHeaders(), {
     'X-API-Key': 'phx_env_key',
     Authorization: 'Bearer phx_env_key'

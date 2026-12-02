@@ -63,10 +63,9 @@ class App extends Base {
 
   private verifyOfflineLicense(license: string, uuid: string): boolean {
     try {
-      const uid = publicDecrypt(
-        this.getRSAKey(),
-        Buffer.from(license, 'base64') as any
-      ).toString('utf-8')
+      const uid = publicDecrypt(this.getRSAKey(), Buffer.from(license, 'base64') as any).toString(
+        'utf-8'
+      )
       return uid === uuid
     } catch {
       return false
@@ -457,7 +456,12 @@ class App extends Base {
         rawArch === 'arm64' || global.Server?.Arch === 'arm64' ? 'arm64' : 'x64'
       const platformOS: AppPlatformOS = isMacOS() ? 'mac' : isLinux() ? 'linux' : 'win'
       const deb = platformOS === 'linux' ? await isDEB().catch(() => true) : true
-      const fallbackName = buildPlatformAssetName(version || 'latest', platformOS, platformArch, deb)
+      const fallbackName = buildPlatformAssetName(
+        version || 'latest',
+        platformOS,
+        platformArch,
+        deb
+      )
 
       let filename = fallbackName
       try {
