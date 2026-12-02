@@ -54,7 +54,7 @@ export function TaskAddRandomSite(this: any, version?: SoftInstalled, write = tr
       },
       url: '',
       root: dir,
-      mark: 'FlyEnv AI Created',
+      mark: 'PhoeniXServ AI Created',
       phpVersion: undefined
     }
     if (version?.num) {
@@ -166,7 +166,7 @@ export function TaskAddPhpMyAdminSite(this: any, phpVersion?: number, write = tr
 
       let useSSL = false
       let autoSSL = false
-      const CARoot = join(global.Server.BaseDir!, 'CA/FlyEnv-Root-CA.crt')
+      const CARoot = join(global.Server.BaseDir!, 'CA/PhoeniXServ-Root-CA.crt')
       if (existsSync(CARoot)) {
         useSSL = true
         autoSSL = true
@@ -196,7 +196,7 @@ export function TaskAddPhpMyAdminSite(this: any, phpVersion?: number, write = tr
         },
         url: '',
         root: siteDir,
-        mark: 'PhpMyAdmin (FlyEnv Auto Created)',
+        mark: 'PhpMyAdmin (PhoeniXServ Auto Created)',
         phpVersion: undefined
       }
       if (phpVersion) {

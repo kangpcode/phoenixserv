@@ -112,7 +112,7 @@ export function initAllowDir(json: string) {
       !Array.isArray(allowedDirectories) ||
       allowedDirectories.some((item) => typeof item !== 'string')
     ) {
-      throw new Error('FlyEnv shell directory list must be an array of paths')
+      throw new Error('PhoeniXServ shell directory list must be an array of paths')
     }
     resolve(
       await syncShellDirectories(join(dirname(global.Server.AppDir!), 'bin'), allowedDirectories)
@@ -128,7 +128,7 @@ export function initFlyEnvSH(): ForkPromise<FlyEnvShellInitResult> {
     const startedAt = performanceDiagnosticNow()
     let currentStep = 'preparing'
     try {
-      on('Preparing FlyEnv PowerShell integration')
+      on('Preparing PhoeniXServ PowerShell integration')
       const flyenvScriptPath = join(dirname(global.Server.AppDir!), 'bin/flyenv.ps1')
       const warnings: string[] = []
       currentStep = 'env-sync'
@@ -189,7 +189,7 @@ export function initFlyEnvSH(): ForkPromise<FlyEnvShellInitResult> {
         throw new Error('No supported PowerShell profile could be discovered')
       }
 
-      on('Installing FlyEnv shell hook with Helper or UAC fallback')
+      on('Installing PhoeniXServ shell hook with Helper or UAC fallback')
       currentStep = 'install-shell-hook'
       const integration: any = await measureShellInitStep(timings, currentStep, () =>
         Helper.send('tools', 'installFlyEnvPowerShellIntegration', {
@@ -203,7 +203,7 @@ export function initFlyEnvSH(): ForkPromise<FlyEnvShellInitResult> {
       )
       const resultProfiles = Array.isArray(integration?.profiles) ? integration.profiles : []
       if (integration?.scriptState !== 'updated' && integration?.scriptState !== 'unchanged') {
-        throw new Error('FlyEnv PowerShell integration did not return a script result')
+        throw new Error('PhoeniXServ PowerShell integration did not return a script result')
       }
       for (const profile of profiles) {
         const installed = resultProfiles.find((item: any) => item?.edition === profile.edition)
@@ -211,7 +211,7 @@ export function initFlyEnvSH(): ForkPromise<FlyEnvShellInitResult> {
           profile.state = installed.state
         } else if (profile.path) {
           throw new Error(
-            `FlyEnv PowerShell integration did not return a result for ${profile.edition}`
+            `PhoeniXServ PowerShell integration did not return a result for ${profile.edition}`
           )
         }
       }

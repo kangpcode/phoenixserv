@@ -34,7 +34,7 @@ import {
 } from './mcpToolMetadata'
 
 /**
- * MCPServer —— FlyEnv 作为 MCP Server 的宿主（main 进程内）。
+ * MCPServer —— PhoeniXServ 作为 MCP Server 的宿主（main 进程内）。
  *
  * 设计要点（见方案 §4）：
  *   - 跑在 main 进程，长期持有 ForkManager 句柄
@@ -377,7 +377,7 @@ export default class MCPServer {
             version: {
               type: 'string',
               description:
-                'Optional installed version string to stop. If omitted, FlyEnv stops every running instance currently tracked for that lifecycle-managed service.'
+                'Optional installed version string to stop. If omitted, PhoeniXServ stops every running instance currently tracked for that lifecycle-managed service.'
             }
           },
           required: ['flag']
@@ -417,7 +417,7 @@ export default class MCPServer {
             version: {
               type: 'string',
               description:
-                'Optional installed version string to restart. If omitted, FlyEnv restarts the current enabled version for that lifecycle-managed service.'
+                'Optional installed version string to restart. If omitted, PhoeniXServ restarts the current enabled version for that lifecycle-managed service.'
             }
           },
           required: ['flag']
@@ -498,7 +498,7 @@ export default class MCPServer {
           type: 'object',
           properties: {
             siteName: { type: 'string', description: MCP_PARAM_DESCRIPTIONS.siteName },
-            name: { type: 'string', description: 'New primary FlyEnv site domain name.' },
+            name: { type: 'string', description: 'New primary PhoeniXServ site domain name.' },
             alias: { type: 'string', description: MCP_PARAM_DESCRIPTIONS.siteAlias },
             mark: { type: 'string', description: MCP_PARAM_DESCRIPTIONS.siteMark },
             bookmark: { type: 'string', description: MCP_PARAM_DESCRIPTIONS.siteBookmark },
@@ -508,7 +508,7 @@ export default class MCPServer {
             phpVersion: { type: 'number', description: MCP_PARAM_DESCRIPTIONS.sitePhpVersion },
             phpVersionFull: {
               type: 'string',
-              description: 'Optional full PHP version string stored with the FlyEnv site.'
+              description: 'Optional full PHP version string stored with the PhoeniXServ site.'
             },
             useSSL: { type: 'boolean', description: MCP_PARAM_DESCRIPTIONS.siteUseSsl },
             autoSSL: { type: 'boolean', description: MCP_PARAM_DESCRIPTIONS.siteAutoSsl },
@@ -752,7 +752,7 @@ export default class MCPServer {
         buttons: ['Cancel', 'Confirm'],
         defaultId: 0,
         cancelId: 0,
-        title: 'FlyEnv MCP',
+        title: 'PhoeniXServ MCP',
         message: `Allow MCP tool "${name}"?`,
         detail: detail || undefined
       })

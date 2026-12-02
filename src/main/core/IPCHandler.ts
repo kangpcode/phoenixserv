@@ -876,7 +876,7 @@ export default class IPCHandler extends EventEmitter {
       this.sendToMainWindow(command, key, {
         code: 1,
         reason: 'helper_execution_failed',
-        msg: 'FlyEnv helper installation is already in progress'
+        msg: 'PhoeniXServ helper installation is already in progress'
       })
       return
     }

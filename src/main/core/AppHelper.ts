@@ -79,7 +79,7 @@ export const waitForHelperHealth = async <T>(
       if (isAppHelperError(lastError)) {
         throw new AppHelperError(
           'helper_start_timeout',
-          `Timed out waiting for FlyEnv helper health: ${lastError.message}`,
+          `Timed out waiting for PhoeniXServ helper health: ${lastError.message}`,
           lastError.stderr
         )
       }
@@ -144,8 +144,8 @@ const lazySudo: SudoExec = async (...args) => {
 const quoteLinuxShell = (value: string) => `'${value.replace(/'/g, "'\\''")}'`
 
 function checkLinuxInstallSource(file: string, appRoot: string) {
-  if (!file.startsWith(`${appRoot}/`)) throw new Error('Invalid FlyEnv installer resource path')
-  if (!statSync(file).isFile()) throw new Error(`Invalid FlyEnv installer resource: ${file}`)
+  if (!file.startsWith(`${appRoot}/`)) throw new Error('Invalid PhoeniXServ installer resource path')
+  if (!statSync(file).isFile()) throw new Error(`Invalid PhoeniXServ installer resource: ${file}`)
 }
 
 const linuxInstallCommand = (
@@ -430,7 +430,7 @@ export class AppHelper {
   private startInstallation(run: () => Promise<boolean>, terminal = false): Promise<boolean> {
     if (this.installation) {
       if (!terminal && !this.terminalInstallation) return this.installation
-      return Promise.reject(new Error('FlyEnv helper installation is already in progress'))
+      return Promise.reject(new Error('PhoeniXServ helper installation is already in progress'))
     }
     this.state = 'installing'
     this.terminalInstallation = terminal
@@ -506,7 +506,7 @@ export class AppHelper {
         windowsInstallation = !!windowsScript
         const { stdout, stderr } = windowsScript
           ? await this.deps.installWindows(windowsScript)
-          : await this.deps.sudo(command, { name: 'FlyEnv', ...(icns ? { icns } : {}) })
+          : await this.deps.sudo(command, { name: 'PhoeniXServ', ...(icns ? { icns } : {}) })
         appDebugLog('[AppHelper][install]', `${stdout}\n${stderr}`).catch(() => {})
         installationPerformed = true
         this.state = 'installed'

@@ -110,7 +110,7 @@
                       >
                       <el-tag size="small" type="success" effect="light" round>Official</el-tag>
                     </div>
-                    <div class="text-xs opacity-50 mt-1">{{ item.author || 'FlyEnv' }}</div>
+                    <div class="text-xs opacity-50 mt-1">{{ item.author || 'PhoeniXServ' }}</div>
                     <p class="mt-2 text-[13px] leading-relaxed opacity-60 line-clamp-2">
                       {{ pluginDescription(item) || item.id }}
                     </p>
@@ -336,7 +336,7 @@
                       <el-tag size="small" type="warning" effect="light" round>Third-party</el-tag>
                     </div>
                     <div class="text-xs opacity-50 mt-1">
-                      {{ item.author || 'FlyEnv' }} · v{{ item.version }}
+                      {{ item.author || 'PhoeniXServ' }} · v{{ item.version }}
                     </div>
                     <p class="mt-2 text-[13px] leading-relaxed opacity-60 line-clamp-2">
                       {{ pluginDescription(item) || item.id }}
