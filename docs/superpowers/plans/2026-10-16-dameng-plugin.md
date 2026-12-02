@@ -6,7 +6,7 @@
 
 **Architecture:** Plugin-local renderer singleton owns asynchronous operations and persisted nonsecret settings. Fork owns package verification, cross-worker locks, manifests and processes. Linux reuses `serviceStartSpawn` and Base SIGINT stopping; Windows adapts the existing lifecycle to official service control.
 
-**Tech Stack:** TypeScript, Vue 3, existing FlyEnv plugin builder and runtime, Node native filesystem/process APIs.
+**Tech Stack:** TypeScript, Vue 3, existing PhoeniXServ plugin builder and runtime, Node native filesystem/process APIs.
 
 **Spec:** `docs/deepwiki/dameng.md` (user reviewed and requested implementation).
 
@@ -79,9 +79,9 @@
 
 ## Installation/UI Corrections (2026-10-17)
 
-- User requests removal of the experimental banner and a monochrome icon, and reports installation blocked by the default Windows FlyEnv-Data path. The page alert and unused translations are removed; the existing SVG uses currentColor like other modules. Module descriptions/catalog notes no longer show that banner. Documentation still records actual acceptance evidence.
+- User requests removal of the experimental banner and a monochrome icon, and reports installation blocked by the default Windows PhoeniXServ-Data path. The page alert and unused translations are removed; the existing SVG uses currentColor like other modules. Module descriptions/catalog notes no longer show that banner. Documentation still records actual acceptance evidence.
 - Installer path checking is a required precondition, owned by Fork. Official XML docs and pinned installer bytecode confirm dots/hyphens are rejected. Preserve valid preferred program paths; otherwise derive a stable sibling final directory under the closest vendor-compatible ancestor using the normalized original AppDir hash. Programs are installed directly at this final location; no moving, copying or automatic retries are added. Installation journals/scans/lifecycle/uninstall derive the same location, and existing manifest identity rules remain required.
-- Data and installation records retain their original BaseDir locations. Quoted native dminit paths use separate absolute/length/control-character validation, allowing normal dot/hyphen ancestors. Writeability, ownership, disk-space and failure contracts remain unchanged. A bad ancestor/permission failure stops its dependent installation before downloading/execution and does not change the entire FlyEnv data root.
+- Data and installation records retain their original BaseDir locations. Quoted native dminit paths use separate absolute/length/control-character validation, allowing normal dot/hyphen ancestors. Writeability, ownership, disk-space and failure contracts remain unchanged. A bad ancestor/permission failure stops its dependent installation before downloading/execution and does not change the entire PhoeniXServ data root.
 - No src changes, new shared configuration, Pinia state, IPC channel or lifecycle owner is introduced. Existing operation snapshots/progress/terminal events and duplicate guards remain. Path regressions cover the reported Windows default, valid-layout stability, trailing separators, different-root isolation and Linux .local roots. Plugin version advances to 0.1.3.
 - Verification: 51 focused tests, renderer boundaries, targeted ESLint, plugin contract and build pass. Independent read-only review finds no concrete path/Windows-helper regression. Artifact integrity/digest and removed banner/color literals are checked; src remains identical to HEAD. Real Windows installation remains for the user to retry with the new package.
 
@@ -99,7 +99,7 @@
 
 ## Installation directory dialog refinement (2026-10-17)
 
-- User specifies the design: download first opens a FlyEnv dialog with directory rules, editable input and a browse button on its right. Only browse opens the native picker. Remove the page-level progress text above the cards. No additional approval is needed.
+- User specifies the design: download first opens a PhoeniXServ dialog with directory rules, editable input and a browse button on its right. Only browse opens the native picker. Remove the page-level progress text above the cards. No additional approval is needed.
 - View owns visibility, target, input, validation wait and stale-view guards. DamengPluginManager owns native picker single-flight/cancel/errors and the existing immutable install snapshot, validation, progress, terminal notices and cleanup. Picker cancellation preserves the input; stale picker results cannot update a reopened/unmounted view.
 - Confirm starts the existing controller operation with the captured path; required validation (English letters/digits/underscores in folder names and Fork filesystem/vendor rules) happens before download. Validation success closes the dialog through a one-shot view callback; failure keeps it editable. Duplicate install calls retain the existing shared promise. Registration-only retry skips the dialog and installer. Native process ownership and the authorized custom-version registration exception are unchanged.
 - Extend the consolidated renderer regression for dialog-before-picker, cancel/stale results, path failures, validation close and snapshots; run renderer boundaries, lint and plugin build/package integrity checks. Advance to 0.1.5 without publishing or native DB operations.

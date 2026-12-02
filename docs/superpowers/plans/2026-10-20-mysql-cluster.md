@@ -9,7 +9,7 @@
 
 **Architecture:** `plugins/mysql-cluster` 持有所有实例领域状态与 Fork 运行清单，renderer 本地 singleton 通过 `reactiveBind` 暴露，复用 `ModuleInstalledItem` 生命周期。安装候选和下载继续属于内置 mysql 模块；插件 Fork 通过精确配置身份管理多进程，直接使用 mysql2 配置和检查复制。
 
-**Tech Stack:** TypeScript、Vue 3、Element Plus、FlyEnv 插件 API v1、mysql2、Node child_process、node:test/tsx、现有 Vite/esbuild 插件打包器。
+**Tech Stack:** TypeScript、Vue 3、Element Plus、PhoeniXServ 插件 API v1、mysql2、Node child_process、node:test/tsx、现有 Vite/esbuild 插件打包器。
 
 **Spec:** [已确认设计](../specs/2026-10-20-mysql-cluster-design.md)
 

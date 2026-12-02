@@ -1,9 +1,9 @@
 ---
-name: flyenv-module-boundaries
-description: Use when adding or changing a FlyEnv module, renderer IPC flow, service lifecycle, background operation, download, installation, web panel, or external process.
+name: phoenixserv-module-boundaries
+description: Use when adding or changing a PhoeniXServ module, renderer IPC flow, service lifecycle, background operation, download, installation, web panel, or external process.
 ---
 
-# FlyEnv Module Boundaries
+# PhoeniXServ Module Boundaries
 
 Treat state ownership as an architecture decision. Assign an owner by lifetime, never by the button or page that first triggers the work.
 

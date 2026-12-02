@@ -18,7 +18,7 @@ export const changelog: ChangelogEntry[] = [
     changes: [
       'One-shot install: curl -fsSL https://kangpcode.github.io/phoenixserv/cloud/install.sh | bash.',
       'One-shot update: curl -fsSL https://kangpcode.github.io/phoenixserv/cloud/update.sh | bash.',
-      'Native licensing docs at https://kangpcode.github.io/phoenixserv/docs/license/ (no external FlyEnv references).',
+      'Native licensing docs at https://kangpcode.github.io/phoenixserv/docs/license/.',
       'Manual payments: portal shows static bank/e-wallet/QRIS info; users submit proof from the app or cloud panel; the portal admin verifies and applies the license.',
       'Independent cloud version 1.1.2, separate from desktop app 2.3.5.'
     ]

@@ -1,6 +1,6 @@
 # MariaDB Cluster
 
-FlyEnv 独立插件，提供 **MariaDB 实例 / 服务 / 版本** 三个 Tab。
+PhoeniXServ 独立插件，提供 **MariaDB 实例 / 服务 / 版本** 三个 Tab。
 
 ## 功能
 
@@ -31,7 +31,7 @@ FlyEnv 独立插件，提供 **MariaDB 实例 / 服务 / 版本** 三个 Tab。
 
 安装、卸载、进度、终端输出、取消及清理由插件本地 singleton 持有，切换 Tab 不终止任务。
 MacPorts 卸载不使用 `--follow-dependents`；有其他依赖时由包管理器拒绝卸载，不连带删除。
-下载包卸载只允许 FlyEnv 安装目录内的版本，拒绝含实例数据或仍被进程使用的目录。
+下载包卸载只允许 PhoeniXServ 安装目录内的版本，拒绝含实例数据或仍被进程使用的目录。
 
 插件领域状态始终留在模块本地 singleton，通过 `reactiveBind` 暴露；使用独立
 `StorageGetAsync` / `StorageSetAsync`，不新增 Pinia，不写 `config.setup`。

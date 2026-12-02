@@ -41,7 +41,7 @@
 1. **停止越界**：main 把确认的 root/bin 与登记 generation 绑定，透过通用 ServiceStopContext 传递精确停止范围。升级触发的 PHP 停止只操作该根及已证明的后代；不查共享系列配置或其他 PID 文件。macOS proctitle 不含二进制时读取真实 executable，身份未知则停止更新。根已不存在时仅注销该旧代次。普通停止流程保留原行为。
 2. **较早 raw 启动**：升级前等待已受理的原始生命周期请求及其登记消费者；raw 启动终态按 fork 的 stop contract 登记。worker 退休明确为 unknown，相关启动结果未知时阻止包变更。
 3. **扩展旁路**：PHP Homebrew 扩展安装/卸载接入同一 main/fork 包 owner，UI 只展示持续日志。扩展特有复制在其模块保留，使用实际 prefix 的 active opt/keg，并由控制器等待。命令成功而复制失败明确为部分完成，不重放命令；首次 Homebrew bootstrap 例外不扩张到扩展。
-4. **DNS/FTP**：已知运行于 FlyEnv 自身 worker 的独立服务不归入 Homebrew 安装；未知安装类服务仍保守阻止执行。
+4. **DNS/FTP**：已知运行于 PhoeniXServ 自身 worker 的独立服务不归入 Homebrew 安装；未知安装类服务仍保守阻止执行。
 5. **刷新旧数据**：安装清单和 Homebrew 列表显式要求包结束后的新查询；等待旧 flight 时继续保留禁止改当前选择/备注的策略。迟到旧 catalog 回包不能覆盖新结果。
 
 追加回归命令仍为 `npm run test:homebrew-upgrade`。另运行：

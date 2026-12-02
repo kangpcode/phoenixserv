@@ -1,14 +1,14 @@
 用户:
-关于SQLite我有不同意见。 之前FlyEnv的管理后台，使用的SQLite，但是出现过几次丢失数据的情况。我怀疑是高并发时的写入有问题。用户使用时，也可能会同时运行很多个AI Agent，我不太信任SQLite。 而且FlyEnv已经提供了各种数据库/队列/缓存模块， 为什么不可以用？ 这是一个用户选择问题，而不是FlyEnv没有。 我觉得功能效果还是比较重要的。首先是需要真正有用。
+关于SQLite我有不同意见。 之前PhoeniXServ的管理后台，使用的SQLite，但是出现过几次丢失数据的情况。我怀疑是高并发时的写入有问题。用户使用时，也可能会同时运行很多个AI Agent，我不太信任SQLite。 而且PhoeniXServ已经提供了各种数据库/队列/缓存模块， 为什么不可以用？ 这是一个用户选择问题，而不是PhoeniXServ没有。 我觉得功能效果还是比较重要的。首先是需要真正有用。
 
 chatgpt:
 我觉得你的意见是对的，而且这实际上改变了整个方案的设计出发点。
 
 我上一版过于强调了「降低安装和使用门槛」，为了让插件开箱即用，牺牲了一部分系统能力。对于一个准备长期使用、多个 AI Agent 可能同时访问、不断积累重要数据的记忆系统，这个取舍不一定正确。
 
-我现在更倾向于：把它设计成一个真正的高可靠性、高并发、支持多种存储后端的 Memory Engine，FlyEnv 负责提供和管理基础设施。
+我现在更倾向于：把它设计成一个真正的高可靠性、高并发、支持多种存储后端的 Memory Engine，PhoeniXServ 负责提供和管理基础设施。
 
-FlyEnv 已经有数据库、队列、缓存等模块，没必要为了减少一个数据库服务，就把核心系统限制在 SQLite 上。
+PhoeniXServ 已经有数据库、队列、缓存等模块，没必要为了减少一个数据库服务，就把核心系统限制在 SQLite 上。
 
 而且你说的另一个观点也很重要：
 
@@ -44,7 +44,7 @@ SQLite 并不是不可靠的数据库。它在单机应用、嵌入式系统中�
 - 并发写入限制：SQLite 的确存在，这是它的架构特性。
 - 已经提交的数据丢失：不能简单归因于并发。还需要检查事务管理、WAL 检查点、连接关闭、备份方式、文件系统和异常退出处理。
 
-所以，FlyEnv 之前遇到的数据丢失问题值得单独复盘，但即使不考虑那几次事故，我也不建议把 SQLite 作为这个产品的主存储。
+所以，PhoeniXServ 之前遇到的数据丢失问题值得单独复盘，但即使不考虑那几次事故，我也不建议把 SQLite 作为这个产品的主存储。
 
 参考：[SQLite Isolation](https://www.sqlite.org/isolation.html?utm_source=chatgpt.com)、[SQLite WAL Mode](https://www.sqlite.org/wal.html?utm_source=chatgpt.com)。
 
@@ -108,7 +108,7 @@ PostgreSQL+1
 
 以前 Agent 保存了一条记忆：
 
-> The Ubuntu tray popup stopped responding after upgrading FlyEnv.
+> The Ubuntu tray popup stopped responding after upgrading PhoeniXServ.
 
 现在用户问：
 
@@ -132,7 +132,7 @@ Qdrant+1
 
 还有一个选择：
 
-如果 FlyEnv 对应的 PostgreSQL 版本可以提供 pgvector，也可以允许用户直接用 PostgreSQL 承担向量存储，减少一个服务。
+如果 PhoeniXServ 对应的 PostgreSQL 版本可以提供 pgvector，也可以允许用户直接用 PostgreSQL 承担向量存储，减少一个服务。
 
 因此可以提供两种模式：
 
@@ -248,9 +248,9 @@ PostgreSQL + Qdrant + Redis
 - pgvector 是集成向量后端。
 - Redis/RabbitMQ 作为可切换的异步队列。
 
-FlyEnv 只需要提供服务发现和连接信息，插件负责测试连接、初始化 Schema、检查扩展和验证运行状态。
+PhoeniXServ 只需要提供服务发现和连接信息，插件负责测试连接、初始化 Schema、检查扩展和验证运行状态。
 
-还有一个细节：如果用户已经在 FlyEnv 安装并运行了 PostgreSQL，不应该要求他再创建一个重复的 PostgreSQL 实例。 直接选择已有实例、数据库和独立账号即可。
+还有一个细节：如果用户已经在 PhoeniXServ 安装并运行了 PostgreSQL，不应该要求他再创建一个重复的 PostgreSQL 实例。 直接选择已有实例、数据库和独立账号即可。
 
 ## 四、还有一个关键问题：Agent 已经有模型，记忆插件还需要模型吗？
 
@@ -349,7 +349,7 @@ PostgreSQL 中记忆保存成功，但 Qdrant 更新失败，不会造成数据�
 
 4\. Background Job Recovery
 
-队列中的任务需要有状态、重试次数、失败记录和死信处理。即使 FlyEnv 或 Agent 异常退出，也能够恢复。
+队列中的任务需要有状态、重试次数、失败记录和死信处理。即使 PhoeniXServ 或 Agent 异常退出，也能够恢复。
 
 尤其需要注意：
 
@@ -401,7 +401,7 @@ PostgreSQL 是唯一事实来源，Qdrant 是可以重新构建的检索索引�
 
 ## 七、我建议最终采用的架构
 
-# FlyEnv Memory Plugin
+# PhoeniXServ Memory Plugin
 
 Local-first · Model-independent · Multi-Agent Shared Memory
 
@@ -447,7 +447,7 @@ Redis
 
 任务队列
 
-所有服务都通过 FlyEnv 选择、安装和管理
+所有服务都通过 PhoeniXServ 选择、安装和管理
 
 ## 八、最后，我想确定一个关键方向
 
@@ -459,9 +459,9 @@ Redis
 
 我还有一个产品层面的建议：
 
-不要将它定位成「FlyEnv 的 AI 记忆功能」，而是定位成一个可以独立使用、通过 FlyEnv 安装和管理的通用开源 AI Memory MCP Server。
+不要将它定位成「PhoeniXServ 的 AI 记忆功能」，而是定位成一个可以独立使用、通过 PhoeniXServ 安装和管理的通用开源 AI Memory MCP Server。
 
-以后即使用户不使用 FlyEnv，也应该可以独立部署这个记忆服务；而 FlyEnv 提供最方便的安装、数据库管理、MCP 配置和可视化管理体验。
+以后即使用户不使用 PhoeniXServ，也应该可以独立部署这个记忆服务；而 PhoeniXServ 提供最方便的安装、数据库管理、MCP 配置和可视化管理体验。
 
 这样项目本身也有独立发展的空间。
 

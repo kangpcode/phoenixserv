@@ -1,9 +1,9 @@
 ---
-name: flyenv-failure-boundaries
-description: Use when implementing or reviewing FlyEnv multi-step operations, batch actions, PID candidate filtering, cleanup, supplementary actions, or changes to throw/reject and terminal result handling.
+name: phoenixserv-failure-boundaries
+description: Use when implementing or reviewing PhoeniXServ multi-step operations, batch actions, PID candidate filtering, cleanup, supplementary actions, or changes to throw/reject and terminal result handling.
 ---
 
-# FlyEnv Failure Boundaries
+# PhoeniXServ Failure Boundaries
 
 先确定用户要求完成的结果，再决定一个步骤的失败能影响谁。一次附加动作失败不能
 否定已完成的主操作，一个候选不合格不能阻断其他有效候选；必要依赖的失败仍要如实报告。

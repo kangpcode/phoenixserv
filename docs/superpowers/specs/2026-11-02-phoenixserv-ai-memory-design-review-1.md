@@ -1,4 +1,4 @@
-# FlyEnv AI Memory 插件方案 Review
+# PhoeniXServ AI Memory 插件方案 Review
 
 我认真看了你提供的三份文档：
 
@@ -10,7 +10,7 @@
 
 ## 一、总体评价
 
-我认可这次架构方向的调整，而且认为它比前面几轮方案更适合 FlyEnv 当前的开发阶段。但我不建议直接按现有 V1 文档完整实施，应该再调整一次优先级。
+我认可这次架构方向的调整，而且认为它比前面几轮方案更适合 PhoeniXServ 当前的开发阶段。但我不建议直接按现有 V1 文档完整实施，应该再调整一次优先级。
 
 这里有一个很有意思的现象：
 
@@ -56,7 +56,7 @@ V1 范围控制
 
 功能不多，但底层协议和验收负担重
 
-FlyEnv 集成
+PhoeniXServ 集成
 
 # 8/10
 
@@ -117,7 +117,7 @@ Title:
 Ubuntu 25.04 tray popup not responding
 
 Summary:
-After upgrading FlyEnv, the system tray popup
+After upgrading PhoeniXServ, the system tray popup
 stopped responding. Switching to the classic
 popup style was a temporary workaround.
 
@@ -272,9 +272,9 @@ P1 · 使用体验
 例如：
 
 ```
-/Users/dev/FlyEnv
-/Users/dev/FlyEnv/src
-/Users/dev/FlyEnv/plugins/ai-memory
+/Users/dev/PhoeniXServ
+/Users/dev/PhoeniXServ/src
+/Users/dev/PhoeniXServ/plugins/ai-memory
 ```
 
 Codex 可能在项目根目录工作，而 Claude Code 可能从 `plugins/ai-memory` 子目录启动。
@@ -283,7 +283,7 @@ Codex 可能在项目根目录工作，而 Claude Code 可能从 `plugins/ai-mem
 
 最终用户看到的是：
 
-> 明明已经保存了 FlyEnv 的记忆，为什么换一个 Agent 就找不到了？
+> 明明已经保存了 PhoeniXServ 的记忆，为什么换一个 Agent 就找不到了？
 
 文档明确不允许通过目录前缀自动合并，这是有道理的，因为 monorepo 中的子项目可能确实应该独立管理。
 
@@ -376,7 +376,7 @@ JSON + Markdown 是为了获得开放、易读、容易迁移的数据格式，�
 
 这是多 Agent 并发访问的基础。
 
-特别是 FlyEnv 现有的 worker 池可能同时产生多个执行环境，不能简单依靠某个 JS 单例保证全局一致。
+特别是 PhoeniXServ 现有的 worker 池可能同时产生多个执行环境，不能简单依靠某个 JS 单例保证全局一致。
 
 2\. 原子提交 + revision + request_id。
 
@@ -465,7 +465,7 @@ T5：Agent A 的响应才发送到客户端
 
 尤其是你之前已经遇到过数据丢失问题，我认为数据备份的重要性应该高于复杂的历史浏览界面。
 
-## 七、FlyEnv 集成方案，我基本认可
+## 七、PhoeniXServ 集成方案，我基本认可
 
 这一块是三份文档中我比较认可的部分。
 
@@ -477,7 +477,7 @@ T5：Agent A 的响应才发送到客户端
 4. MCP 与 UI 必须访问同一份状态。
 5. 新老插件版本需要进行兼容性校验。
 
-对应的方案是：保留 FlyEnv 原有 MCP 网关，新增声明式插件 MCP 工具注册和专属 worker 路由。&#x20;
+对应的方案是：保留 PhoeniXServ 原有 MCP 网关，新增声明式插件 MCP 工具注册和专属 worker 路由。&#x20;
 
 2026-11-02-flyenv-ai-memory-design.md
 
@@ -485,9 +485,9 @@ T5：Agent A 的响应才发送到客户端
 
 我认为这是合理的。
 
-它不仅能够服务于 AI Memory，未来其他 FlyEnv 插件也可能需要向 Agent 动态暴露自己的 MCP 工具。
+它不仅能够服务于 AI Memory，未来其他 PhoeniXServ 插件也可能需要向 Agent 动态暴露自己的 MCP 工具。
 
-相比每个插件单独启动一个 HTTP MCP Server，这种方式更符合 FlyEnv 现有产品结构。
+相比每个插件单独启动一个 HTTP MCP Server，这种方式更符合 PhoeniXServ 现有产品结构。
 
 不过需要注意：这些宿主问题是设计文档对现有代码的分析。我没有在本轮完整审计当前仓库所有相关代码，因此不把每个细节都视为已经复现的问题。
 
@@ -530,11 +530,11 @@ P1 · 产品体验
 
 你最初的设想是：
 
-> 用户在 FlyEnv 安装插件后，就可以很方便地让现有 AI Agent 具备长期记忆能力。
+> 用户在 PhoeniXServ 安装插件后，就可以很方便地让现有 AI Agent 具备长期记忆能力。
 
 但 V1 最终设计的是：
 
-- FlyEnv 自动配置 MCP。
+- PhoeniXServ 自动配置 MCP。
 - Memory Rules 需要手动复制。
 - 用户自己找到 Agent 的配置位置。
 - 用户手动安装规则。
@@ -548,7 +548,7 @@ P1 · 产品体验
 
 从开发风险看，这个取舍合理。
 
-但是从产品体验看，它削弱了 FlyEnv 原本最有优势的地方。
+但是从产品体验看，它削弱了 PhoeniXServ 原本最有优势的地方。
 
 我认为至少对于两个优先支持的 Agent：
 
@@ -607,7 +607,7 @@ Configure Memory
 
 这个功能不需要独立的日志服务器。
 
-可以使用 FlyEnv 现有的日志能力，或者为插件维护一个小型滚动诊断日志。
+可以使用 PhoeniXServ 现有的日志能力，或者为插件维护一个小型滚动诊断日志。
 
 默认避免记录敏感正文，必要时允许用户显式开启更详细的诊断。
 
@@ -648,13 +648,13 @@ Memory Diagnostics 对第一版的价值，可能比 Memory Dashboard 更大。
 
    独立实现最小 Memory Engine，包括主题化 JSON/MD、基础搜索、MCP 工具、Memory Rules。
 
-   先不接 FlyEnv 的完整 UI，也不急于实现所有复杂的缓存和游标协议。测试时使用单一写入进程，避免把尚不安全的原型暴露给多个 Agent 同时写入。
+   先不接 PhoeniXServ 的完整 UI，也不急于实现所有复杂的缓存和游标协议。测试时使用单一写入进程，避免把尚不安全的原型暴露给多个 Agent 同时写入。
 2. 第 2 阶段：解决可靠性和并发
 
    统一 worker、排他锁、原子写入、revision、request_id、删除恢复、故障注入。
 
    只有这部分通过验证，才允许多个 Agent 同时正式使用。
-3. 第 3 阶段：接入 FlyEnv 插件体系
+3. 第 3 阶段：接入 PhoeniXServ 插件体系
 
    通用 MCP 工具注册、专属 worker 路由、生命周期管理、基础记忆页面。
 
@@ -706,7 +706,7 @@ Memory Diagnostics 对第一版的价值，可能比 Memory Dashboard 更大。
 
 我还建议增加一个对照组：
 
-直接使用原始 `memory` Skill 和 `MEMORY.md`，与 FlyEnv Memory Plugin 比较。
+直接使用原始 `memory` Skill 和 `MEMORY.md`，与 PhoeniXServ Memory Plugin 比较。
 
 因为你最初就是从这个简单 Skill 得到了启发。
 
@@ -726,7 +726,7 @@ Memory Diagnostics 对第一版的价值，可能比 Memory Dashboard 更大。
 
 我认为这次方案已经找到了比较合适的方向。
 
-JSON + Markdown、主题化记忆、Agent 负责理解、插件负责存储和检索、FlyEnv 统一提供 MCP 接入，这几个核心决策我都支持。
+JSON + Markdown、主题化记忆、Agent 负责理解、插件负责存储和检索、PhoeniXServ 统一提供 MCP 接入，这几个核心决策我都支持。
 
 但是我建议把注意力重新分配一下。
 
@@ -760,7 +760,7 @@ MCP + Memory Rules
 
 还有一个工程上的判断：
 
-现在 V1 文档虽然很详细，但并不等于项目已经准备好直接进入全面开发。跨平台文件锁、原子文件替换和 worker 生命周期，是应该先用小原型验证的三个技术前置条件。如果其中任何一个在 FlyEnv 当前架构下实现成本明显高于预期，就应该及时调整存储或运行方式，不要被已经写好的设计文档束缚。
+现在 V1 文档虽然很详细，但并不等于项目已经准备好直接进入全面开发。跨平台文件锁、原子文件替换和 worker 生命周期，是应该先用小原型验证的三个技术前置条件。如果其中任何一个在 PhoeniXServ 当前架构下实现成本明显高于预期，就应该及时调整存储或运行方式，不要被已经写好的设计文档束缚。
 
 我最核心的建议是：V1 应该优先证明「记得住、找得到、用得上」，再用必要的可靠性机制保证「不会丢、不会乱、不会串项目」。
 

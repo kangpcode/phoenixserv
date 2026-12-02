@@ -1,19 +1,19 @@
 用户:
-整体思路很好。 但是现阶段我想更简单点。 毕竟你方案里明确提到需要PostgreSQL，Python， TypeScript， Redis， Qdrant等服务， 而FlyEnv目前对这些已经天然支持了。 另外这个问题的前提是已经在用本地AI Agent了，肯定是有AI模型可用了。 所以我的想法是， 把这个功能开发成FlyEnv的插件， 做成MCP的形式，FlyEnv是可以一键设置各个AI Agent的MCP配置的。这样用户使用是最简单的。我个人也可以日常使用并持续优化。你觉得哪？
+整体思路很好。 但是现阶段我想更简单点。 毕竟你方案里明确提到需要PostgreSQL，Python， TypeScript， Redis， Qdrant等服务， 而PhoeniXServ目前对这些已经天然支持了。 另外这个问题的前提是已经在用本地AI Agent了，肯定是有AI模型可用了。 所以我的想法是， 把这个功能开发成PhoeniXServ的插件， 做成MCP的形式，PhoeniXServ是可以一键设置各个AI Agent的MCP配置的。这样用户使用是最简单的。我个人也可以日常使用并持续优化。你觉得哪？
 
 chatgpt:
 我非常赞同，而且我认为这个方向比之前设计的独立 Memory Infrastructure 更适合现阶段。
 
-甚至我觉得，这可以成为 FlyEnv 插件市场里一个很有价值的插件。
+甚至我觉得，这可以成为 PhoeniXServ 插件市场里一个很有价值的插件。
 
-FlyEnv 不只是管理本地开发环境，还可以管理本地 AI Agent 的长期记忆。
+PhoeniXServ 不只是管理本地开发环境，还可以管理本地 AI Agent 的长期记忆。
 
 你已经具备几个很好的基础条件：
 
-- FlyEnv 有插件体系，可以独立开发和迭代。
-- FlyEnv 已经具备 MCP Server 相关能力。
-- FlyEnv 可以帮助用户配置不同 AI Agent 的 MCP。
-- FlyEnv 能够提供数据库、运行时和其他基础服务。
+- PhoeniXServ 有插件体系，可以独立开发和迭代。
+- PhoeniXServ 已经具备 MCP Server 相关能力。
+- PhoeniXServ 可以帮助用户配置不同 AI Agent 的 MCP。
+- PhoeniXServ 能够提供数据库、运行时和其他基础服务。
 - 你自己就在日常使用 Codex、Claude Code 等 AI Coding Agent，可以持续拿真实场景测试。
 
 这样就没有必要一开始做一个复杂的云端记忆平台，也没有必要把所有组件设计成必须部署的微服务。
@@ -26,7 +26,7 @@ FlyEnv 不只是管理本地开发环境，还可以管理本地 AI Agent 的长
 
 # Memoria
 
-FlyEnv Plugin · Universal AI Memory
+PhoeniXServ Plugin · Universal AI Memory
 
 # One Memory. Every Agent.
 
@@ -89,7 +89,7 @@ MCP Interface
 
 memory_search · memory_store · memory_update · memory_forget
 
-FlyEnv Memory Plugin
+PhoeniXServ Memory Plugin
 
 Memory Manager
 
@@ -117,7 +117,7 @@ Episodes · Memories · Evidence · Indexes
 
 这里有一个重要调整：
 
-模型的理解、分析和记忆提取，尽量交给正在工作的 Agent；FlyEnv 插件主要负责可靠的数据管理和检索。
+模型的理解、分析和记忆提取，尽量交给正在工作的 Agent；PhoeniXServ 插件主要负责可靠的数据管理和检索。
 
 这样就不需要插件自己再维护一个 LLM 服务，也不需要额外配置一套模型 API。
 
@@ -157,7 +157,7 @@ SQLite 有几个明显优势：
 - 可以使用 FTS5 做全文检索。
 - 对个人记忆的数据规模完全够用。
 
-FlyEnv 已经可以管理 PostgreSQL、Qdrant 等服务，不代表所有用户都应该为了记忆功能再安装和运行这些服务。
+PhoeniXServ 已经可以管理 PostgreSQL、Qdrant 等服务，不代表所有用户都应该为了记忆功能再安装和运行这些服务。
 
 后面可以把存储做成 Provider：
 
@@ -201,7 +201,7 @@ Storage Provider
 {
   "query": "How did we fix the Ubuntu tray issue?",
   "scope": "project",
-  "project_id": "FlyEnv",
+  "project_id": "PhoeniXServ",
   "limit": 10
 }
 ```
@@ -239,9 +239,9 @@ Agent 决定某个信息值得长期记住时调用。
 ```
 {
   "scope": "project",
-  "project_id": "FlyEnv",
+  "project_id": "PhoeniXServ",
   "type": "decision",
-  "content": "FlyEnv is moving toward an independent plugin marketplace architecture.",
+  "content": "PhoeniXServ is moving toward an independent plugin marketplace architecture.",
   "tags": ["architecture", "plugin"],
   "source": {
     "type": "conversation",
@@ -322,7 +322,7 @@ Memory Rules
 - 保存值得长期使用的用户偏好。
 - 不要保存普通闲聊、临时输出和大量原始日志。
 
-这份规则可以由 FlyEnv 根据不同 Agent 生成对应的安装格式。
+这份规则可以由 PhoeniXServ 根据不同 Agent 生成对应的安装格式。
 
 例如：
 
@@ -330,7 +330,7 @@ Memory Rules
 - Claude Code：对应的 Rules / Skills。
 - 其他 Agent：支持的指令或 Skill 机制。
 
-我的建议是，在 FlyEnv 的 Agent 集成里，提供两个独立选项：
+我的建议是，在 PhoeniXServ 的 Agent 集成里，提供两个独立选项：
 
 1. Configure MCP：添加记忆服务器。
 2. Install Memory Rules：安装记忆使用规范。
@@ -420,7 +420,7 @@ observation
 | Scope   | 作用     | 示例             |
 | ------- | ------ | -------------- |
 | Global  | 所有项目通用 | 用户偏好、长期习惯      |
-| Project | 某个具体项目 | FlyEnv 架构、开发决策 |
+| Project | 某个具体项目 | PhoeniXServ 架构、开发决策 |
 | Session | 临时任务   | 当前任务的短期上下文     |
 
 Agent 名称不应该成为记忆隔离条件。
@@ -491,7 +491,7 @@ Agent 名称不应该成为记忆隔离条件。
 ```
 Projects
   |
-  +---- FlyEnv
+  +---- PhoeniXServ
   |       128 Memories
   |
   +---- Website
@@ -520,7 +520,7 @@ Global Memory 则可以被多个项目使用。
 - 最近调用次数。
 - 是否允许读取或写入记忆。
 
-这里可以直接复用 FlyEnv 已有的 Agent MCP 配置管理能力。
+这里可以直接复用 PhoeniXServ 已有的 Agent MCP 配置管理能力。
 
 # 八、用户实际使用流程
 
@@ -528,7 +528,7 @@ Global Memory 则可以被多个项目使用。
 
 ## 第一次安装
 
-1. 在 FlyEnv 插件市场安装 Memory 插件
+1. 在 PhoeniXServ 插件市场安装 Memory 插件
 2. 启用 Memory
 
    插件自动初始化 SQLite 数据库。
@@ -537,7 +537,7 @@ Global Memory 则可以被多个项目使用。
    例如 Codex、Claude Code。
 4. 一键配置 MCP + Memory Rules
 
-   FlyEnv 自动完成配置。
+   PhoeniXServ 自动完成配置。
 5. 开始使用
 
    不需要额外配置数据库、模型 API 或向量服务。
@@ -546,11 +546,11 @@ Global Memory 则可以被多个项目使用。
 
 Codex
 
-"之前 FlyEnv 的 Windows 插件安装流程有什么设计上的考虑？"
+"之前 PhoeniXServ 的 Windows 插件安装流程有什么设计上的考虑？"
 
 Memory
 
-检索 FlyEnv 项目的相关决策、历史事件和经验。
+检索 PhoeniXServ 项目的相关决策、历史事件和经验。
 
 Codex
 
@@ -591,7 +591,7 @@ Codex
 
 我会设计一个非常简单但有效的测试：
 
-1. 使用 Codex 讨论一个 FlyEnv 的架构决策。
+1. 使用 Codex 讨论一个 PhoeniXServ 的架构决策。
 2. 让 Codex 将该决策保存到 Memory。
 3. 关闭 Codex。
 4. 打开 Claude Code。
@@ -609,7 +609,7 @@ Codex
 例如：
 
 ```
-FlyEnv Memory
+PhoeniXServ Memory
     |
     +---- Export
     |       |
@@ -629,7 +629,7 @@ FlyEnv Memory
 - 更换 AI Agent。
 - 更换底层数据库。
 - 备份长期积累的记忆。
-- 将记忆迁移到另一个安装了 FlyEnv 的设备。
+- 将记忆迁移到另一个安装了 PhoeniXServ 的设备。
 
 数据格式应该公开，尽量避免私有格式锁定。
 
@@ -637,7 +637,7 @@ FlyEnv Memory
 
 # 十一、我对这个方向的最终判断
 
-我认为这个方案值得做，而且比之前设计的完整 Memory Engine 更适合 FlyEnv 的产品定位。
+我认为这个方案值得做，而且比之前设计的完整 Memory Engine 更适合 PhoeniXServ 的产品定位。
 
 它有三个很明显的优势。
 
@@ -653,9 +653,9 @@ FlyEnv Memory
 
 用户今天用 Codex，明天用 Claude Code，后天用其他 Agent，不应该每次都重新介绍自己和项目。
 
-第三，FlyEnv 有自己的使用场景。
+第三，PhoeniXServ 有自己的使用场景。
 
-这个插件可以直接接入 FlyEnv 已有的 MCP 生态，而且你自己就是重度 AI Coding Agent 使用者。
+这个插件可以直接接入 PhoeniXServ 已有的 MCP 生态，而且你自己就是重度 AI Coding Agent 使用者。
 
 你可以每天使用它，逐渐发现：
 
@@ -687,4 +687,4 @@ A local-first memory plugin that allows different AI agents to remember, share a
 
 先让多个 Agent 真正共享一份可靠的长期记忆，再逐步增加更聪明的记忆整理和检索能力。
 
-我认为这条路线不仅开发成本可控，而且很适合通过 FlyEnv 插件市场逐步发展成一个独立的开源项目。
+我认为这条路线不仅开发成本可控，而且很适合通过 PhoeniXServ 插件市场逐步发展成一个独立的开源项目。

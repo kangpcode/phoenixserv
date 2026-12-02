@@ -90,7 +90,7 @@ import type { MCPRuntimeTool } from '@shared/mcpRuntimeCatalog'
 export type MCPToolGroup = { id: string; label: string; tools: MCPRuntimeTool[] }
 
 export function groupMcpTools(tools: MCPRuntimeTool[]): MCPToolGroup[] {
-  const groups: MCPToolGroup[] = [{ id: 'builtin', label: 'FlyEnv', tools: [] }]
+  const groups: MCPToolGroup[] = [{ id: 'builtin', label: 'PhoeniXServ', tools: [] }]
   const plugins = new Map<string, MCPToolGroup>()
   for (const tool of tools) {
     if (!tool.pluginId) {

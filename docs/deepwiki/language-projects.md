@@ -6,7 +6,7 @@
 
 ## Overview
 
-LanguageProjects 是 FlyEnv 中用于管理**多语言运行时项目**（Node.js、Python、Go、Rust、Java、PHP、Ruby、Erlang、Deno、Bun、Perl、Zig 等）的模块化基础设施。它不是一个传统意义上的"服务模块"（如 Nginx/MySQL 那样继承 `Base` 类并管理单一二进制守护进程），而是一套**项目级运行时编排系统**：
+LanguageProjects 是 PhoeniXServ 中用于管理**多语言运行时项目**（Node.js、Python、Go、Rust、Java、PHP、Ruby、Erlang、Deno、Bun、Perl、Zig 等）的模块化基础设施。它不是一个传统意义上的"服务模块"（如 Nginx/MySQL 那样继承 `Base` 类并管理单一二进制守护进程），而是一套**项目级运行时编排系统**：
 
 - 每个项目绑定一个独立目录、一个可选的语言版本（`binBin`）、一组环境变量和启动命令
 - 核心痛点解决：在多版本语言环境中，不同项目依赖不同运行时版本，传统全局 PATH 会导致版本冲突
@@ -107,7 +107,7 @@ export type ModuleExecItem = {
 | 前端状态 | 物理进程映射 | 说明 |
 | :-- | :-- | :-- |
 | `ProjectItem.state.isRun` | PID 文件存在且进程存活 | 由 IPC 回调中的 `APP-Service-Start-PID` 设置 |
-| `ProjectItem.state.pid` | 操作系统进程 PID | 从 Shell 输出提取 `FlyEnv-Process-ID${pid}FlyEnv-Process-ID` |
+| `ProjectItem.state.pid` | 操作系统进程 PID | 从 Shell 输出提取 `PhoeniXServ-Process-ID${pid}PhoeniXServ-Process-ID` |
 | `ProjectItem.state.running` | 启动/停止操作进行中 | 纯前端状态，无后端对应 |
 
 Sources: `src/render/components/LanguageProjects/ProjectItem.ts:11-39`, `src/render/core/LanguageProjectRunner.ts:10-24`, `src/shared/app.d.ts:113-124`
@@ -118,11 +118,11 @@ Sources: `src/render/components/LanguageProjects/ProjectItem.ts:11-39`, `src/ren
 
 ### 3.1 项目级环境隔离（Project-Level Environment Isolation）
 
-> **机制概述**: 解决多版本语言运行时在同一系统中的冲突问题。通过"项目目录 `.flyenv` 文件 + Shell 自动加载钩子 + FlyEnv 内部 PATH 注入"的三层防御，确保每个项目在启动时和终端交互时都使用正确的运行时版本。
+> **机制概述**: 解决多版本语言运行时在同一系统中的冲突问题。通过"项目目录 `.flyenv` 文件 + Shell 自动加载钩子 + PhoeniXServ 内部 PATH 注入"的三层防御，确保每个项目在启动时和终端交互时都使用正确的运行时版本。
 
 #### 3.1.1 调用链：环境隔离文件生成
 
-**场景**: 用户为一个项目选择语言版本后，FlyEnv 自动生成/更新项目目录下的 `.flyenv` 文件
+**场景**: 用户为一个项目选择语言版本后，PhoeniXServ 自动生成/更新项目目录下的 `.flyenv` 文件
 
 **路径**: `index.vue` -> `docClick()` 行内编辑版本切换→ `Project.ts` -> `setDirEnv(item)` → `fs.writeFile(join(item.path, '.flyenv'), ...)`
 
@@ -133,24 +133,24 @@ async setDirEnv(item: ProjectItem) {
   // Windows: 生成 PowerShell 语法的 .flyenv 文件
   if (window.Server.isWindows) {
     const envFile = join(item.path, '.flyenv')
-    // 检测已存在的行，按 #FlyEnv-ID-{item.id} 标签过滤旧配置
+    // 检测已存在的行，按 #PhoeniXServ-ID-{item.id} 标签过滤旧配置
     const lines = content
       .trim()
       .split('\n')
       .filter((s: string) => {
         const line = s.trim()
-        return !!line && !line.includes(`#FlyEnv-ID-${item.id}`)
+        return !!line && !line.includes(`#PhoeniXServ-ID-${item.id}`)
       })
     // 将 binPath/bin/sbin 加入 PATH
     const list = [item.binPath, join(item.binPath, 'bin'), join(item.binPath, 'sbin')]
     if (arr.length) {
-      lines.push(`$env:PATH = "${arr.join(';')};" + $env:PATH #FlyEnv-ID-${item.id}`)
+      lines.push(`$env:PATH = "${arr.join(';')};" + $env:PATH #PhoeniXServ-ID-${item.id}`)
     }
     await fs.writeFile(envFile, lines.join('\n'))
   } else {
     // macOS/Linux: 生成 Shell 语法的 .flyenv 文件
     const envFile = join(item.path, '.flyenv')
-    lines.push(`export PATH="${arr.join(':')}:$PATH" #FlyEnv-ID-${item.id}`)
+    lines.push(`export PATH="${arr.join(':')}:$PATH" #PhoeniXServ-ID-${item.id}`)
     await fs.writeFile(envFile, lines.join('\n'))
   }
 }
@@ -158,13 +158,13 @@ async setDirEnv(item: ProjectItem) {
 
 **核心设计点**：
 
-- **ID 标签过滤**：每个项目的 PATH 注入行末尾带有 `#FlyEnv-ID-${item.id}` 注释。当用户切换版本时，`setDirEnv` 先读取现有 `.flyenv`，用正则过滤掉带当前项目 ID 的旧行，再追加新行。实现版本切换的无残留更新。
+- **ID 标签过滤**：每个项目的 PATH 注入行末尾带有 `#PhoeniXServ-ID-${item.id}` 注释。当用户切换版本时，`setDirEnv` 先读取现有 `.flyenv`，用正则过滤掉带当前项目 ID 的旧行，再追加新行。实现版本切换的无残留更新。
 - **路径探测**：不只是 `binPath`，还会探测 `binPath/bin` 和 `binPath/sbin`，确保绝大多数语言安装结构的 PATH 覆盖。
 - **幂等写入**：如果 `binVersion` 为空（使用系统版本），则写入空文件或清空对应 ID 的行。
 
 #### 3.1.2 调用链：Shell 自动加载钩子注入
 
-**场景**: FlyEnv 首次启动或用户点击"环境设置"时，向用户 Shell 配置注入自动加载脚本
+**场景**: PhoeniXServ 首次启动或用户点击"环境设置"时，向用户 Shell 配置注入自动加载脚本
 
 **路径**:
 
@@ -178,10 +178,10 @@ Windows controller 是 module-local 单例，拥有 IPC 监听、进度、错误
 ```typescript
 initFlyEnvSH() {
   const file = join(global.Server.UserHome!, isMacOS() ? '.zshrc' : '.bashrc')
-  // macOS: 将 flyenv.sh 拷贝到 /Applications/FlyEnv.app/Contents/Resources/helper/flyenv.sh
+  // macOS: 将 flyenv.sh 拷贝到 /Applications/PhoeniXServ.app/Contents/Resources/helper/flyenv.sh
   // Linux: 将 flyenv.sh 拷贝到 AppDir/helper/flyenv.sh
   const regex = new RegExp(
-    `^(?!\\s*#)\\s*source\\s*"/Applications/FlyEnv\\.app/Contents/Resources/helper/flyenv\\.sh"`,
+    `^(?!\\s*#)\\s*source\\s*"/Applications/PhoeniXServ\\.app/Contents/Resources/helper/flyenv\\.sh"`,
     'gmu'
   )
   if (!content.match(regex) && existsSync(file)) {
@@ -196,7 +196,7 @@ initFlyEnvSH() {
 ```bash
 _flyenv_reload() {
   # 读取 ~/.flyenv.dir（白名单目录列表，由 initAllowDir 生成）
-  config_file="$HOME/Library/FlyEnv/bin/.flyenv.dir"
+  config_file="$HOME/Library/PhoeniXServ/bin/.flyenv.dir"
   new_hash=$(_flyenv_hash "$config_file") || return
   [[ "$new_hash" == "$_flyenv_config_hash" ]] && return
   # 缓存目录列表到数组 _flyenv_allowed_paths
@@ -251,15 +251,15 @@ initFlyEnvSH() {
 
 `tools/installFlyEnvPowerShellIntegration` 是独立 Helper 合约。它只允许 `<allowed-root>\\bin\\flyenv.ps1` 与 Electron `app.getPath('documents')` 派生的两个固定 Profile 目标；Go Helper 与 UAC 回退都会拒绝 reparse point、路径遍历、重复 edition 和超过 1 MiB 的脚本，但不检查 Profile 或祖先目录 Owner，也不要求 Documents 位于用户 home 内。UAC 回退把校验后的 payload 直接嵌入提升进程参数，不复用通用临时 data-file；提升后还会复验 allowed-roots 文件及父目录的 owner/DACL。返回的 JSON 状态由 renderer 保留，不会以文件存在与否猜测成功。
 
-Profile block 由固定 marker 管理。旧的 `# FlyEnv Auto-Load` 两行 block 会迁移；不完整、重复或歧义 marker 会失败而不是覆盖用户 Profile：
+Profile block 由固定 marker 管理。旧的 `# PhoeniXServ Auto-Load` 两行 block 会迁移；不完整、重复或歧义 marker 会失败而不是覆盖用户 Profile：
 
 ```powershell
-# >>> FlyEnv shell integration >>>
+# >>> PhoeniXServ shell integration >>>
 $flyenvScript = '...\\bin\\flyenv.ps1'
 if (Test-Path -LiteralPath $flyenvScript) {
   . $flyenvScript
 }
-# <<< FlyEnv shell integration <<<
+# <<< PhoeniXServ shell integration <<<
 ```
 
 **`fly-env.ps1` 核心逻辑**（`static/sh/Windows/fly-env.ps1:1-45`）：
@@ -297,8 +297,8 @@ function Get-FlyEnvAllowedPaths {
 
 | 平台    | 白名单文件路径                     | 格式                               |
 | :------ | :--------------------------------- | :--------------------------------- |
-| macOS   | `~/Library/FlyEnv/bin/.flyenv.dir` | 每行一个绝对路径（`\n` 分隔）      |
-| Linux   | `~/.config/FlyEnv/bin/.flyenv.dir` | 每行一个绝对路径（`\n` 分隔）      |
+| macOS   | `~/Library/PhoeniXServ/bin/.flyenv.dir` | 每行一个绝对路径（`\n` 分隔）      |
+| Linux   | `~/.config/PhoenixServ/bin/.flyenv.dir` | 每行一个绝对路径（`\n` 分隔）      |
 | Windows | `{AppDir}/bin/.flyenv.dir`         | JSON 数组（`JSON.stringify(res)`） |
 
 **边缘情况处理**：
@@ -422,14 +422,14 @@ export async function customerServiceStartExec(version: ModuleExecItem, isServic
 #ENV#
 cd "#CWD#"
 nohup "#BIN#" #ARGS# > "#OUTLOG#" 2>"#ERRLOG#" &
-echo "##FlyEnv-Process-ID$!FlyEnv-Process-ID##"
+echo "##PhoeniXServ-Process-ID$!PhoeniXServ-Process-ID##"
 ```
 
 **数据清洗点 - PID 提取**：
 
 ```typescript
 const stdout = res.stdout.trim() + '\n' + res.stderr.trim()
-const regex = /FlyEnv-Process-ID(.*?)FlyEnv-Process-ID/g
+const regex = /PhoeniXServ-Process-ID(.*?)PhoeniXServ-Process-ID/g
 const match = regex.exec(stdout)
 if (match) {
   pid = match[1]
@@ -469,7 +469,7 @@ $process = Start-Process -FilePath "powershell.exe" `
     -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "`"$BIN`"" `
     -WindowStyle Hidden -PassThru `
     -RedirectStandardOutput "$OUTLOG" -RedirectStandardError "$ERRLOG"
-Write-Host "##FlyEnv-Process-ID$($process.Id)FlyEnv-Process-ID##"
+Write-Host "##PhoeniXServ-Process-ID$($process.Id)PhoeniXServ-Process-ID##"
 ```
 
 #### 3.2.2 调用链：终端模式启动
@@ -638,7 +638,7 @@ if (version.binBin && existsSync(version.binBin)) {
 psScript = psScript.replace('#ENV#', env)
 
 // L2: 项目目录 .flyenv 文件注入（macOS/Linux）
-lines.push(`export PATH="${arr.join(':')}:$PATH" #FlyEnv-ID-${item.id}`)
+lines.push(`export PATH="${arr.join(':')}:$PATH" #PhoeniXServ-ID-${item.id}`)
 
 // L3: 终端模式直接前缀命令
 command = `export PATH="${dirname(project.binBin)}:$PATH"\n${command}`
@@ -781,11 +781,11 @@ Sources: `src/fork/module/LanguageProject/index.ts:20-313`, `src/fork/module/Too
 | :-- | :-- | :-- | :-- | :-- |
 | **.flyenv 文件语法** | `export PATH="..."` | `export PATH="..."` | `$env:PATH = "..."` | `Project.ts:192-268` |
 | **Shell 钩子机制** | `add-zsh-hook chpwd` | 覆盖 `cd` 内置命令 | 重写 `global:Prompt` | `fly-env.sh`, `fly-env.ps1` |
-| **白名单文件路径** | `~/Library/FlyEnv/bin/.flyenv.dir` | `~/.config/FlyEnv/bin/.flyenv.dir` | `{AppDir}/bin/.flyenv.dir` | `Tool/index.ts:635`, `Tool.win/index.ts:972` |
+| **白名单文件路径** | `~/Library/PhoeniXServ/bin/.flyenv.dir` | `~/.config/PhoenixServ/bin/.flyenv.dir` | `{AppDir}/bin/.flyenv.dir` | `Tool/index.ts:635`, `Tool.win/index.ts:972` |
 | **白名单文件格式** | 换行分隔 | 换行分隔 | JSON 数组 | `Project.ts:127`, `fly-env.ps1:35` |
 | **标准启动脚本模板** | `flyenv-async-exec.sh` (zsh) | `flyenv-async-exec.sh` (bash) | `flyenv-customer-exec.ps1` | `static/sh/macOS/`, `static/sh/Linux/`, `static/sh/Windows/` |
 | **终端打开方式** | `osascript` + `Terminal.app` | `exec-by-terminal.sh` 遍历桌面终端 | `exec-by-terminal.ps1` 打开 WT/PowerShell | `LanguageProject/index.ts:127-293` |
-| **PID 提取正则** | `FlyEnv-Process-ID(.*?)FlyEnv-Process-ID` | 同上 | 同上 | `ServiceStart.ts:128`, `ServiceStart.win.ts:397` |
+| **PID 提取正则** | `PhoeniXServ-Process-ID(.*?)PhoeniXServ-Process-ID` | 同上 | 同上 | `ServiceStart.ts:128`, `ServiceStart.win.ts:397` |
 | **进程停止信号** | `SIGTERM` → 500ms → `SIGINT` | 同上 | `ProcessKill('-INT', pids)` | `LanguageProject/index.ts:34-69` |
 | **ENV 注入方式** | `spawnPromiseWithEnv({ env })` | 同上 | 同上 | `ServiceStart.ts:266`, `ServiceStart.win.ts:369` |
 | **sudo 支持** | `execPromiseSudo` | 同上 | 无（Windows 无 sudo 概念） | `ServiceStart.ts:260` |

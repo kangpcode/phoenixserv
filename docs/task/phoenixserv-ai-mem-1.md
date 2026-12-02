@@ -33,10 +33,10 @@
 
 你今天告诉 Agent：
 
-- 我正在开发 FlyEnv。
-- FlyEnv 不打算替代 Docker。
+- 我正在开发 PhoeniXServ。
+- PhoeniXServ 不打算替代 Docker。
 - 我希望优先发展插件市场。
-- 以后回答 FlyEnv 用户邮件时，尽量使用第一人称 I，而不是 We。
+- 以后回答 PhoeniXServ 用户邮件时，尽量使用第一人称 I，而不是 We。
 
 今天的对话中，模型当然能够理解这些信息。
 
@@ -180,14 +180,14 @@ Mem0 是我认为最值得先研究的项目之一。
 
 用户说：
 
-> 我正在使用 FlyEnv 开发本地 PHP 环境，主要使用 PostgreSQL。我不打算用 Docker，因为我希望直接管理本机服务。
+> 我正在使用 PhoeniXServ 开发本地 PHP 环境，主要使用 PostgreSQL。我不打算用 Docker，因为我希望直接管理本机服务。
 
 Mem0 可以提取出：
 
 ```
 [
   {
-    "memory": "User is developing FlyEnv",
+    "memory": "User is developing PhoeniXServ",
     "category": "project"
   },
   {
@@ -260,18 +260,18 @@ Graphiti 的设计理念和 Mem0 不太一样。
 
 用户先说：
 
-> FlyEnv 使用 MySQL。
+> PhoeniXServ 使用 MySQL。
 
 过了一段时间又说：
 
-> FlyEnv 的某个项目已经迁移到 PostgreSQL。
+> PhoeniXServ 的某个项目已经迁移到 PostgreSQL。
 
 如果只是简单的向量检索，可能会同时检索到两条信息，却不知道哪个是最新状态。
 
 Graphiti 会尝试建立类似这样的关系：
 
 ```
-Project: FlyEnv
+Project: PhoeniXServ
     |
     | uses_database
     |
@@ -346,12 +346,12 @@ Letta 将类似思想应用于 Agent：
 
 ```
 User:
-- FlyEnv author
+- PhoeniXServ author
 - Prefers native development
 - Focuses on plugin ecosystem
 
 Current Project:
-- FlyEnv plugin marketplace
+- PhoeniXServ plugin marketplace
 - Current priority: plugin architecture
 ```
 
@@ -386,7 +386,7 @@ Hindsight 是我认为技术思路非常值得关注的一个项目。
 
 | 记忆类型        | 主要内容      | 示例                            |
 | ----------- | --------- | ----------------------------- |
-| World       | 客观世界事实    | FlyEnv 支持 Windows、macOS、Linux |
+| World       | 客观世界事实    | PhoeniXServ 支持 Windows、macOS、Linux |
 | Experience  | 经历和历史事件   | 曾经处理过 Ubuntu 托盘无法点击的问题        |
 | Observation | 从经历中总结的观察 | 某些 Linux 桌面环境存在托盘兼容性问题        |
 | Opinion     | 根据证据形成的判断 | 应优先保持 Linux 托盘兼容性             |
@@ -775,7 +775,7 @@ Letta Docs+1
 
 假设用户问：
 
-> FlyEnv 上次那个 Ubuntu 托盘问题，最后是怎么解决的？
+> PhoeniXServ 上次那个 Ubuntu 托盘问题，最后是怎么解决的？
 
 如果仅依靠 Embedding，可能会找到很多关于 Ubuntu、Tray、Linux 的资料。
 
@@ -916,13 +916,13 @@ Letta Docs+1
 
 另外，个人和企业记忆涉及隐私。生产环境还需要做好用户隔离、访问控制、数据加密、删除传播和敏感信息过滤。特别是多 Agent 共享记忆时，不能默认所有 Agent 都有权读取所有内容。
 
-## 十、结合 FlyEnv，我觉得还有一个值得探索的应用场景
+## 十、结合 PhoeniXServ，我觉得还有一个值得探索的应用场景
 
-FlyEnv 已经有 MCP Server，可以让 Codex、Claude Code 等 AI Coding Agent 操作本地软件、服务、网站和数据库。
+PhoeniXServ 已经有 MCP Server，可以让 Codex、Claude Code 等 AI Coding Agent 操作本地软件、服务、网站和数据库。
 
 这其实是一个很好的长期记忆应用场景。
 
-例如，一个 Coding Agent 第一次操作 FlyEnv：
+例如，一个 Coding Agent 第一次操作 PhoeniXServ：
 
 - 安装 PHP 8.4。
 - 创建 Laravel 项目。
@@ -947,7 +947,7 @@ Services:
 
 Decisions:
   - Uses native PHP, not Docker
-  - Uses FlyEnv managed MySQL
+  - Uses PhoeniXServ managed MySQL
 
 Previous Issues:
   - PHP extension intl was missing

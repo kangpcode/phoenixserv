@@ -6,7 +6,7 @@
 
 使用固定版本 fs-native-extensions 1.5.3 的 tryLock/unlock，锁对象为数据根下固定 .flyenv-owner.lock。独立文件描述符持有排他锁，不删除锁文件，不使用 PID/心跳超时接管；正常释放关闭句柄，崩溃由内核释放。上游为 Apache-2.0，包包含原生预构建产物；当前实测 macOS arm64 的 Electron utilityProcess 可加载。
 
-依据：[上游 API 与源码](https://github.com/holepunchto/fs-native-extensions)。其他平台存在预构建文件不代表 FlyEnv 已完成验收。
+依据：[上游 API 与源码](https://github.com/holepunchto/fs-native-extensions)。其他平台存在预构建文件不代表 PhoeniXServ 已完成验收。
 
 AtomicFile 先写同目录临时文件、文件 sync/关闭、rename，再同步目录；替换前失败保留旧版，替换后同步失败返回 unknown。Windows 目录同步路径尚待原生验收，不用 macOS 结果代替。
 
@@ -63,7 +63,7 @@ AtomicFile 先写同目录临时文件、文件 sync/关闭、rename，再同步
 
 相关自动测试 49 项通过，另有既有 MCP 工具元数据及 HTTP stop 回归通过。诊断测试覆盖成功、失败、异常、取消、未知、停用、伪 ID、嵌套内容、原生错误 report，确认声明路径不写 `audit.log`/`fork.error.txt`，易失白名单记录第 201 条淘汰最旧一条。异步初始化后的真实派发边界再次检查工具开关，诊断失败不改变主操作结果。
 
-这是生产宿主组件在独立最小 Electron 容器中的集成验证；不等同于完整 FlyEnv 应用 UI、Windows/Linux 或正式记忆插件验收。原生锁/ASAR 探针在 Task 4 重跑通过。
+这是生产宿主组件在独立最小 Electron 容器中的集成验证；不等同于完整 PhoeniXServ 应用 UI、Windows/Linux 或正式记忆插件验收。原生锁/ASAR 探针在 Task 4 重跑通过。
 
 ## 正式插件与完整页面
 

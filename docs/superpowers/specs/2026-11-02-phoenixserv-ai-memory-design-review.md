@@ -1,4 +1,4 @@
-# FlyEnv AI Memory 插件设计审查
+# PhoeniXServ AI Memory 插件设计审查
 
 日期：2026-11-02。
 
@@ -8,7 +8,7 @@
 
 ## 1. 总体结论
 
-方案方向正确，任务要求基本全部覆盖，可以作为目标设计；建议补充以下契约并收敛第一版范围后再进入开发。JSON 保存元数据、Markdown 保存正文、按项目懒加载、Agent 自主决定记忆内容的主线合理。现有 FlyEnv 的 MCP 工具表为静态构建，普通 Fork worker 池也不能保证插件单例，因此宿主扩展确有必要。
+方案方向正确，任务要求基本全部覆盖，可以作为目标设计；建议补充以下契约并收敛第一版范围后再进入开发。JSON 保存元数据、Markdown 保存正文、按项目懒加载、Agent 自主决定记忆内容的主线合理。现有 PhoeniXServ 的 MCP 工具表为静态构建，普通 Fork worker 池也不能保证插件单例，因此宿主扩展确有必要。
 
 ## 2. 详情分页必须绑定固定版本
 
@@ -36,7 +36,7 @@ tombstone 应明确至少永久保留 `id`、`deleted_revision`、`operation=for
 - worker 注册键至少包含规范化的 `dataRoot + pluginId + generation`。
 - 关闭顺序为：拒绝新请求 → 排空已接受操作 → 等待 worker 真正 exit → 才允许新代次启动。
 - 请求全部结算但进程尚未退出时，不能启动替代 worker。
-- 异常退出后如何取得数据根所有权，不能只依赖 FlyEnv 的单实例锁。
+- 异常退出后如何取得数据根所有权，不能只依赖 PhoeniXServ 的单实例锁。
 - 每次 tools/call 同时校验启用状态、安装代次和当前 worker 代次。
 
 ## 5. 动态工具目录和 Agent 规则接入承诺需要收窄

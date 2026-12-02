@@ -9,7 +9,7 @@
 
 ## Overview
 
-MailPit 是 FlyEnv 集成的电子邮件测试服务器模块，提供 SMTP 服务器、Web UI 和 POP3 服务器功能。它允许开发者在本地环境中捕获、查看和测试电子邮件，而无需发送到真实的邮件服务器。
+MailPit 是 PhoeniXServ 集成的电子邮件测试服务器模块，提供 SMTP 服务器、Web UI 和 POP3 服务器功能。它允许开发者在本地环境中捕获、查看和测试电子邮件，而无需发送到真实的邮件服务器。
 
 相关文档链接:
 - [Base Module](./base.md) - 所有服务模块的基类

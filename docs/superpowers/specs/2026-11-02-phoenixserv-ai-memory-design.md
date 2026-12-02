@@ -1,4 +1,4 @@
-# FlyEnv AI Memory 插件：JSON + Markdown 轻量方案
+# PhoeniXServ AI Memory 插件：JSON + Markdown 轻量方案
 
 初稿：2026-11-02；修订：2026-11-03。状态：V1 开发者预览已实现；完成范围与验证局限见[验收报告](../reports/2026-11-03-flyenv-ai-memory-acceptance.md)。
 
@@ -10,9 +10,9 @@
 
 这个想法可行，而且适合作为第一版：**Agent 决定记什么，插件负责可靠保存和按需取回；JSON 保存可检索元数据，Markdown 保存详情和来源片段，内存负责检索。**
 
-用户已明确选择：文件集中保存在 FlyEnv 的插件数据目录，按项目隔离，不写入项目代码仓库。跨 Agent 共享同一项目记忆，Agent 名称只是来源字段。
+用户已明确选择：文件集中保存在 PhoeniXServ 的插件数据目录，按项目隔离，不写入项目代码仓库。跨 Agent 共享同一项目记忆，Agent 名称只是来源字段。
 
-其余默认值均是本方案建议，不代表用户已经逐项确认。目标场景是单用户、单机、多个 Agent 同时连接一个 FlyEnv；FlyEnv 退出后服务不可用。第一版不支持多个服务进程直接写同一数据目录、网络共享盘、网盘实时同步目录或多机器协作。
+其余默认值均是本方案建议，不代表用户已经逐项确认。目标场景是单用户、单机、多个 Agent 同时连接一个 PhoeniXServ；PhoeniXServ 退出后服务不可用。第一版不支持多个服务进程直接写同一数据目录、网络共享盘、网盘实时同步目录或多机器协作。
 
 第一版默认不需要数据库、向量库、队列、独立模型或 Embedding，不做知识图谱、自动反思、全量聊天采集、独立 REST/SDK 产品和存储 Provider 框架。检索效果必须先验证；如果关键词方案无法满足关键场景，按失败样例评估正文回退或可选语义检索，再调整范围，不能以“不使用 Embedding”为理由跳过效果验收。JSON/MD 仍是用户指定的数据介质。
 
@@ -22,7 +22,7 @@
 
 `flyenv-ai-mem-1.md` 的分层读取、来源和生命周期，`-2.md` 的类型、范围、原文与摘要分离，`-3.md` 的 Agent 自主提取及 Memory Rules，`-4.md` 的并发、幂等、版本冲突值得保留；不沿用这些能力所对应的重型基础设施。
 
-原稿中“FlyEnv 使用 Flutter”等例子与本仓库 Electron + Vue 事实不符，不能导入为真实项目记忆。原稿中的产品性能数字、协议弃用断言也不作为本方案依据。
+原稿中“PhoeniXServ 使用 Flutter”等例子与本仓库 Electron + Vue 事实不符，不能导入为真实项目记忆。原稿中的产品性能数字、协议弃用断言也不作为本方案依据。
 
 参考 memory skill 的价值在于：明确什么时候读、什么时候写、哪些内容值得保留；它本身只有 Markdown 读写行为指令，没有实现多 Agent 写入协调、项目隔离和检索服务。[原始 skill](https://github.com/lokikill123/codex-token-skills/blob/main/skills/memory/SKILL.md)
 
@@ -109,7 +109,7 @@
 {
   "type": "decision", "topic": "memory/storage",
   "title": "记忆集中存放并按项目隔离",
-  "summary": "JSON保存元数据，Markdown保存内容；数据集中保存在FlyEnv插件数据目录，不写入项目仓库。",
+  "summary": "JSON保存元数据，Markdown保存内容；数据集中保存在PhoeniXServ插件数据目录，不写入项目仓库。",
   "tags": ["memory", "存储", "json", "markdown"],
   "source": {"kind": "user_statement", "agent": "example-agent", "description": "用户明确选择集中存储"}
 }
@@ -181,7 +181,7 @@ project 范围必须传项目路径，global 范围不接受 project_path；读�
 
 唯一写入者由两层约束保证：宿主使用规范化的实际记忆数据目录作为稳定互斥键，登记 owner 的 pluginId、安装代次、worker 代次和进程句柄；worker 打开数据前还必须持有同一目录的进程级排他锁。**generation 只标识所有者，不能参与互斥键**，否则新旧代次会各自“成功加锁”。
 
-数据目录锁必须由持有者实际进程退出后由操作系统释放；可通过目录内固定的独立锁文件承载内核锁，其存在与否不是锁状态，不能用被原子替换的记录 JSON 充当锁对象。单独的 PID 文件、心跳超时、JavaScript Map 和 FlyEnv 单实例锁均不够。在宿主最小验证阶段核实可在 Electron utilityProcess 使用的跨平台文件锁原语/小型依赖：正常退出、worker 崩溃、宿主崩溃但 worker 尚存、两个进程竞争同目录。锁仍被占用时返回 owner_busy，不能超时抢锁或删除锁文件强行接管；异常重启先取得锁再加载数据。该验证是正式共享写入的前置，不阻止此前用临时样例做效果实验；不新增系统服务或提权流程，也不因此支持多实例协作。
+数据目录锁必须由持有者实际进程退出后由操作系统释放；可通过目录内固定的独立锁文件承载内核锁，其存在与否不是锁状态，不能用被原子替换的记录 JSON 充当锁对象。单独的 PID 文件、心跳超时、JavaScript Map 和 PhoeniXServ 单实例锁均不够。在宿主最小验证阶段核实可在 Electron utilityProcess 使用的跨平台文件锁原语/小型依赖：正常退出、worker 崩溃、宿主崩溃但 worker 尚存、两个进程竞争同目录。锁仍被占用时返回 owner_busy，不能超时抢锁或删除锁文件强行接管；异常重启先取得锁再加载数据。该验证是正式共享写入的前置，不阻止此前用临时样例做效果实验；不新增系统服务或提权流程，也不因此支持多实例协作。
 
 原语选型留给实现阶段，但其上述行为和三平台验证不能后置；不满足时不能以“单实例通常足够”替代。旧 worker 未确认实际退出时，正常升级/重启路径不能创建替代者。关闭窗口不终止 worker。外部手工同时编辑文件不属于在线协议：编辑/恢复需先停用插件，不依赖 fs.watch 实现多进程一致性。
 
@@ -234,7 +234,7 @@ forget 对活动记录校验 expected_revision 后，将原 JSON 原子替换为
 
 删除成功表示受管理正文、历史内容和检索项已清除，仅留无内容回执；不表示 SSD 安全擦除，也不覆盖外部备份或其他 Agent 已读入的上下文。V1 诊断不保存正文或查询原文（§12.1），避免在普通审计日志留下另一份记忆。MCP 不提供批量删除，整项目删除以后如增加，需列明范围并逐项汇总。
 
-## 10. FlyEnv 的实际接入点
+## 10. PhoeniXServ 的实际接入点
 
 现有可复用部分：插件 render/fork 打包与加载；主进程 MCP 的 Streamable HTTP、回环监听、Bearer token、工具开关；Agent MCP 配置编辑；renderer 的 StorageGetAsync/StorageSetAsync 与 reactiveBind。
 
@@ -322,7 +322,7 @@ V1 提供打开数据目录和离线备份/恢复步骤入口：停用、排空�
 
 必要验收场景：
 
-- Agent A 写决策，关闭会话，Agent B 找到摘要并按需取回原文；重启 FlyEnv 后结果仍在。
+- Agent A 写决策，关闭会话，Agent B 找到摘要并按需取回原文；重启 PhoeniXServ 后结果仍在。
 - 同名不同项目不串库；global 必须显式读取；软链接、Windows junction、大小写、空格/中文路径；V1 移动路径不自动关联、旧数据仍可通过 UI 访问。
 - 多 Agent 并发创建不丢记录；相同请求重试不重复；同版本并发修改仅一方成功。
 - get 一次返回一版完整正文，UTF-8 字节上限对中文/emoji 同样正确；超过 16 KiB 的写入拒绝且旧版保留，get 不截断也不接受正文游标。

@@ -1,8 +1,8 @@
-# FlyEnv AI Memory Implementation Plan
+# PhoeniXServ AI Memory Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 实现经效果与数据可靠性验证的 AI Memory 开发者预览，让 Codex、Kimi 通过 FlyEnv 按项目共享、更新和删除记忆。
+**Goal:** 实现经效果与数据可靠性验证的 AI Memory 开发者预览，让 Codex、Kimi 通过 PhoeniXServ 按项目共享、更新和删除记忆。
 
 **Architecture:** 记忆业务集中在 `plugins/ai-memory/`，以每条 JSON 元数据和不可变 Markdown 正文持久化。宿主提供声明式 MCP 注册、专属 worker 路由、数据目录排他所有权和退出等待；UI/MCP 使用同一个 MemoryEngine。按“效果实验 → 宿主最小验证 → 可靠闭环 → 日常预览”的顺序交付。
 
@@ -106,7 +106,7 @@
 | forget 受管理文件清理、complete 回执 | 必要依赖 | 未完成不能返回完整删除成功；已 tombstone 的数据继续不可读，保留已清理事实 |
 | 通知、诊断、配置后的规则复制 | 附加或独立动作 | 只影响自身，不拒绝或重试已完成主操作；后台失败必须被接收 |
 
-实现与最终 review 均按 `docs/skills/flyenv-failure-boundaries/SKILL.md` 逐项检查新增 throw/reject/return、批次汇总与调用层传播。
+实现与最终 review 均按 `docs/skills/phoenixserv-failure-boundaries/SKILL.md` 逐项检查新增 throw/reject/return、批次汇总与调用层传播。
 
 ## Task 1：协议、检索与记忆规则的效果实验（阶段 A）
 
@@ -252,7 +252,7 @@
 - [ ] 实现 controller/manager 依赖与模块局部 Storage 偏好。页面只拥有筛选、选中项、对话框、输入草稿，不注册操作 IPC/终态通知；变更归档也走 update + revision/reason。
 - [ ] 完成一页范围切换、摘要检索/过滤/分页、正文和来源、编辑/归档/删除、当前版本与原因；项目路径失效仍列旧 ID；映射异常给出明确诊断，不把空列表冒充无记忆。Markdown 展示关闭原始 HTML，不自动加载 source URI。
 - [ ] 同页加入现有 MCP 配置入口、Memory Rules 复制/下载/手工说明、最近诊断、打开数据目录和离线备份恢复步骤。配置写入复用提取后的通用函数；规则使用已打包 asset，保持中英文文本和错误状态一致。
-- [ ] 明确备份需停用插件并等实际 worker 退出后复制整个数据根；恢复前保留当前目录，再检查 projects/previous 与未映射目录。说明搬家路径为新项目、FlyEnv 退出服务不可用、删除不覆盖外部备份；不实现备份向导或一键规则安装。
+- [ ] 明确备份需停用插件并等实际 worker 退出后复制整个数据根；恢复前保留当前目录，再检查 projects/previous 与未映射目录。说明搬家路径为新项目、PhoeniXServ 退出服务不可用、删除不覆盖外部备份；不实现备份向导或一键规则安装。
 - [ ] 给边界脚本添加 memory 页不得直连操作 IPC 的断言，不扩大允许名单；运行 controller 测试、`yarn test:renderer-operation-boundaries`、`yarn plugin:test ai-memory`。开发态人工检查编辑、分页、深浅色、离页重入、配置与诊断展示。
 - [ ] 仅暂存本任务文件，提交 `feat(ai-memory): add management and manual agent onboarding`。
 
@@ -264,7 +264,7 @@
 
 - [ ] 先定义完整集成断言并运行确认尚缺端到端覆盖：HTTP 写/UI 读及反向，跨两个项目/global 隔离，重启恢复，响应丢失后原请求确认，同 revision 竞争，pending 删除恢复，工具停用/审批/升级与真实 exit 竞争。
 - [ ] 实现验收 harness，用 Task 2 故障点在临时库重放关键提交阶段；检查完整旧版/新版/unknown、映射 previous 失败、坏记录隔离、容量边界、诊断无内容。运行 `yarn tsx scripts/ai-memory-acceptance.ts` 和 `yarn tsx --test plugins/ai-memory/tests/acceptance.test.ts`。
-- [ ] 执行真实 Codex 保存→Kimi 新会话检索/get，以及反向；重启 FlyEnv 后再读；包含从子目录启动、独立子项目、Explicit 成功/失败/unknown、Automatic 长任务/上下文变化。记录实际工具调用、ID/revision、客户端版本与自报身份来源，不把连接成功当规则生效。
+- [ ] 执行真实 Codex 保存→Kimi 新会话检索/get，以及反向；重启 PhoeniXServ 后再读；包含从子目录启动、独立子项目、Explicit 成功/失败/unknown、Automatic 长任务/上下文变化。记录实际工具调用、ID/revision、客户端版本与自报身份来源，不把连接成功当规则生效。
 - [ ] 使用冻结验收问题重跑 Task 1 对照，原始查询/扩词/端到端分别统计；报告 Automatic 机会覆盖率与误存，不承诺每次执行。关键问题失败先修根因再验证，不靠调低标准过关。
 - [ ] 在每个拟声明平台运行原生 probe、完整集成与打包冒烟；记录同步/锁/退出的实际边界。当前机器不能执行的平台留未验收，manifest/README 只声明已验证支持，不能把杀进程恢复写成断电绝对可靠。
 - [ ] 执行最终相关检查：`yarn tsx --test plugins/ai-memory/tests/*.test.ts`、本计划新增宿主测试、`yarn plugin:test ai-memory`、`yarn test:renderer-operation-boundaries`；对改动文件运行 ESLint/Prettier，执行 `yarn vue-tsc --noEmit` 并与执行前基线比对，只能声称新引入诊断已消除或如实说明残留。已通过且无相关修改的原生慢测试不无故重复。

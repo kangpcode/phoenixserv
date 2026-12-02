@@ -9,7 +9,7 @@
 
 ## Overview
 
-Python 模块为 FlyEnv 提供 Python 语言环境管理能力，支持多版本 Python 的安装、版本切换以及基于主流 Web 框架的项目创建。该模块采用语言模块架构，不同于传统服务模块，Python 主要作为项目运行环境而非常驻服务。
+Python 模块为 PhoeniXServ 提供 Python 语言环境管理能力，支持多版本 Python 的安装、版本切换以及基于主流 Web 框架的项目创建。该模块采用语言模块架构，不同于传统服务模块，Python 主要作为项目运行环境而非常驻服务。
 
 相关文档链接:
 - [Node.js](nodejs.md) - 类似的编程语言模块实现
@@ -408,7 +408,7 @@ const showConfig = (item: ProjectItem) => {
 
 **Windows**:
 - 用户自定义目录 (通过 `setup?.python?.dirs`)
-- FlyEnv AppDir: `{AppDir}/python-{version}/python.exe`
+- PhoeniXServ AppDir: `{AppDir}/python-{version}/python.exe`
 
 **Linux**:
 - 系统标准路径
@@ -560,7 +560,7 @@ Sources: src/fork/module/Python/index.ts135-137
 | Issue | Cause | Solution |
 |-------|-------|----------|
 | Python 命令未找到 | PATH 未正确设置 | 检查 `.flyenv` 中 PATH 配置 |
-| pip 安装失败 | Windows 权限问题 | 以管理员身份运行 FlyEnv |
+| pip 安装失败 | Windows 权限问题 | 以管理员身份运行 PhoeniXServ |
 | 项目启动失败 | 端口占用 | 检查 projectPort 是否冲突 |
 | 版本检测失败 | 非标准安装路径 | 在 Setup 中添加自定义目录 |
 

@@ -1,6 +1,6 @@
-# FlyEnv 记忆规则 — 开发者预览
+# PhoeniXServ 记忆规则 — 开发者预览
 
-仅在启用五个 memory 工具后使用。数据集中存放并按项目隔离，FlyEnv 运行时可用。复制本文件不等于安装规则。
+仅在启用五个 memory 工具后使用。数据集中存放并按项目隔离，PhoeniXServ 运行时可用。复制本文件不等于安装规则。
 
 ## 读取
 
@@ -9,8 +9,8 @@
 调用 `flyenv_memory_search` 时按范围选择一组参数，将示例路径换成实际项目根目录。
 
 - 仅查全局 `{"scope":"global","queries":["复用已有实现"]}`
-- 仅查项目 `{"scope":"project","project_path":"E:/Github/FlyEnv","queries":["构建"]}`
-- 同时查项目和全局 `{"scope":"project","project_path":"E:/Github/FlyEnv","queries":["构建"],"include_global":true}`
+- 仅查项目 `{"scope":"project","project_path":"E:/Github/PhoeniXServ","queries":["构建"]}`
+- 同时查项目和全局 `{"scope":"project","project_path":"E:/Github/PhoeniXServ","queries":["构建"],"include_global":true}`
 
 全局搜索须省略 `project_path` 和 `include_global`。浏览置顶和最近摘要时，省略 `queries` 或传 `[]`。只对相关结果调用 `flyenv_memory_get`，使用该结果的 `scope`。从项目搜索检索到的全局结果也用 `scope="global"` 读取。
 

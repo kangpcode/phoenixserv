@@ -2,11 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Write simplified AI Memory MCP calls to FlyEnv's persistent audit file and expose detailed, content-redacted in-memory calls in a dedicated AI Memory tab.
+**Goal:** Write simplified AI Memory MCP calls to PhoeniXServ's persistent audit file and expose detailed, content-redacted in-memory calls in a dedicated AI Memory tab.
 
 **Architecture:** `MCPServer` owns the supplementary file-audit call and delegates persistent writes to `MCPAudit.logPlugin()`. `PluginMCPAudit` remains the bounded in-memory owner and adds whitelisted request plus content-redacted response snapshots. The existing `MemoryController` owns call-record IPC; a new view component renders the records.
 
-**Tech Stack:** TypeScript, Vue 3, Element Plus, Node.js test runner, FlyEnv MCP.
+**Tech Stack:** TypeScript, Vue 3, Element Plus, Node.js test runner, PhoeniXServ MCP.
 
 ---
 
@@ -42,7 +42,7 @@ test('detailed calls retain queries and summaries but recursively exclude conten
   audit.register('ai-memory', ['flyenv_memory_search'])
   audit.log('flyenv_memory_search', {
     args: {
-      scope: 'project', project_path: '/work/FlyEnv', queries: ['没有命中', 'MCP'],
+      scope: 'project', project_path: '/work/PhoeniXServ', queries: ['没有命中', 'MCP'],
       topic: 'audit', tags: ['mcp'], limit: 8
     },
     result: {
@@ -245,7 +245,7 @@ git commit -m "feat: add AI memory call records tab"
 
 **Files:**
 - Modify only if required by existing smoke selectors: `test/fixtures/ai-memory-app-smoke-host.ts`
-- Review: `docs/skills/flyenv-failure-boundaries/SKILL.md`
+- Review: `docs/skills/phoenixserv-failure-boundaries/SKILL.md`
 
 - [ ] **Step 1: Run static checks**
 
@@ -263,7 +263,7 @@ Expected: all tests pass and the production plugin contract succeeds.
 
 - [ ] **Step 3: Exercise real MCP calls and inspect both logs**
 
-Run the existing AI Memory app smoke/acceptance path against the modified host, or perform a real `flyenv_memory_search` through a configured FlyEnv MCP client. Confirm the simplified file row exists without queries/summary/content and the calls tab shows the same search with queries, filters, hit summaries and no content. Verify a no-hit query has `queries` plus `hit_count: 0` and a successful write retains its receipt metadata.
+Run the existing AI Memory app smoke/acceptance path against the modified host, or perform a real `flyenv_memory_search` through a configured PhoeniXServ MCP client. Confirm the simplified file row exists without queries/summary/content and the calls tab shows the same search with queries, filters, hit summaries and no content. Verify a no-hit query has `queries` plus `hit_count: 0` and a successful write retains its receipt metadata.
 
 - [ ] **Step 4: Review failure boundaries and clean artifacts**
 

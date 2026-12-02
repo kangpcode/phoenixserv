@@ -20,7 +20,7 @@
 - 服务生命周期：复用 `ModuleInstalledItem.start/stop/restart`，参数经 `startExtParam/stopExtParam`（aside/manager 注册）
 - 模块自有类型、helper、策略全部留在 `plugins/mariadb-cluster/` 内，不改宿主通用代码（宿主无需任何改动：`src/` 中对 `mysql-cluster` 零引用，插件经 PluginManager 自发现）
 
-**失败边界契约**（遵循 flyenv-failure-boundaries）：逐实例操作互不影响，部分失败要区分 skipped/failed/completed；补充动作（如 DbGate 面板关闭）失败不得覆盖主操作结果。
+**失败边界契约**（遵循 phoenixserv-failure-boundaries）：逐实例操作互不影响，部分失败要区分 skipped/failed/completed；补充动作（如 DbGate 面板关闭）失败不得覆盖主操作结果。
 
 ## 方案选择
 

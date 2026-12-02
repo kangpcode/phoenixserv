@@ -3,7 +3,7 @@
 The user authorized native Linux acceptance on the running VM on 2026-10-25.
 Target: Parallels Debian GNU/Linux 12 ARM64, systemd 252, ordinary account
 `parallels` UID/GID 1000. `/tmp` is ext4; `/run` and `/dev/shm` are tmpfs.
-Initial inspection found no installed FlyEnv helper binary, unit, policy or runtime
+Initial inspection found no installed PhoeniXServ helper binary, unit, policy or runtime
 directory. This supersedes the previous audit's unavailable-Linux limitation.
 
 ## Contract and plan
@@ -70,7 +70,7 @@ The normal installed unit removes its runtime directory on stop. This run does
 not introduce new shutdown behavior.
 
 Final inspection found no helper binary, policy/runtime directory, installed or
-transient FlyEnv unit, test process or `/opt` fixture. Only the preexisting CUPS
+transient PhoeniXServ unit, test process or `/opt` fixture. Only the preexisting CUPS
 listener remained. The VM stays running; host-installed helper, hosts, CA trust
 and user databases were not changed. Guest test fixtures were removed after
 exporting logs.

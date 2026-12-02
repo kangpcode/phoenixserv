@@ -1,10 +1,10 @@
 # OpenSearch
 
-## Local TLS with FlyEnv certificates
+## Local TLS with PhoeniXServ certificates
 
 Stop OpenSearch, then open **Configuration → opensearch.yml → Common → Local TLS certificates**.
-The default CA is `<FlyEnv server directory>/CA/FlyEnv-Root-CA.crt` with its matching `.key`.
-You can also select a CA created by FlyEnv's SSL certificate tool, or mkcert's
+The default CA is `<PhoeniXServ server directory>/CA/PhoeniXServ-Root-CA.crt` with its matching `.key`.
+You can also select a CA created by PhoeniXServ's SSL certificate tool, or mkcert's
 `rootCA.pem` and `rootCA-key.pem`. The CA must use an unencrypted RSA private key.
 
 **Generate and configure TLS** signs separate node and administrator certificates.

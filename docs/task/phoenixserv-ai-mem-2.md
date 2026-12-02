@@ -35,10 +35,10 @@
 
 假设用户告诉系统：
 
-- 我正在开发 FlyEnv。
-- FlyEnv 使用 Flutter。
-- FlyEnv 支持 Windows、macOS 和 Linux。
-- FlyEnv 不打算替代 Docker。
+- 我正在开发 PhoeniXServ。
+- PhoeniXServ 使用 Flutter。
+- PhoeniXServ 支持 Windows、macOS 和 Linux。
+- PhoeniXServ 不打算替代 Docker。
 - 我希望未来重点发展插件市场。
 
 这五条信息都可以称为记忆，但它们不是同一种东西。
@@ -47,7 +47,7 @@
 
 | 内容           | 记忆类型      |
 | ------------ | --------- |
-| 正在开发 FlyEnv  | 项目事实      |
+| 正在开发 PhoeniXServ  | 项目事实      |
 | 使用 Flutter   | 技术事实      |
 | 支持三个操作系统     | 项目事实      |
 | 不打算替代 Docker | 产品战略 / 决策 |
@@ -227,14 +227,14 @@ Provider & Adapter Layer
 例如：
 
 ```
-FlyEnv is an open-source local development tool.
+PhoeniXServ is an open-source local development tool.
 
-FlyEnv supports:
+PhoeniXServ supports:
 - macOS
 - Windows
 - Linux
 
-FlyEnv uses Flutter for its desktop application.
+PhoeniXServ uses Flutter for its desktop application.
 ```
 
 这类记忆的重点是准确性和可追溯性。
@@ -276,7 +276,7 @@ Cause:
 Python runtime was missing.
 
 Solution:
-Install Python 3.12 through FlyEnv
+Install Python 3.12 through PhoeniXServ
 and add it to the system environment.
 ```
 
@@ -291,7 +291,7 @@ and add it to the system environment.
 例如：
 
 ```
-Project: FlyEnv
+Project: PhoeniXServ
 
 Architecture:
 - Desktop application
@@ -379,7 +379,7 @@ Episode 不限于聊天消息，也可以是：
     "session_id": "session_123"
   },
   "event_type": "user_message",
-  "content": "FlyEnv未来会重点发展插件市场。",
+  "content": "PhoeniXServ未来会重点发展插件市场。",
   "occurred_at": "2026-11-02T09:30:00Z",
   "recorded_at": "2026-11-02T09:30:01Z",
   "metadata": {}
@@ -414,10 +414,10 @@ Episode 是原始信息，Memory Record 则是从中提取出来的记忆。
 
   "type": "decision",
 
-  "content": "FlyEnv未来重点发展插件市场",
+  "content": "PhoeniXServ未来重点发展插件市场",
 
   "structured_data": {
-    "subject": "FlyEnv",
+    "subject": "PhoeniXServ",
     "predicate": "future_focus",
     "object": "plugin_market"
   },
@@ -533,19 +533,19 @@ Subject + Predicate + Object
 例如：
 
 ```
-FlyEnv
+PhoeniXServ
   |
   | supports
   |
   +---- Windows
 
-FlyEnv
+PhoeniXServ
   |
   | uses_framework
   |
   +---- Flutter
 
-FlyEnv
+PhoeniXServ
   |
   | has_feature
   |
@@ -800,13 +800,13 @@ Extractor 可以有很多实现：
 第一次：
 
 ```
-FlyEnv 的重点是本地开发环境。
+PhoeniXServ 的重点是本地开发环境。
 ```
 
 第二次：
 
 ```
-FlyEnv 的未来重点是插件市场。
+PhoeniXServ 的未来重点是插件市场。
 ```
 
 这并不一定冲突。
@@ -851,11 +851,11 @@ Hybrid Retrieval + Query Planning + Temporal Filtering + Context Assembly。
 
 比如用户问：
 
-> 之前 FlyEnv 在 Ubuntu 25.04 上的托盘问题，是怎么修复的？
+> 之前 PhoeniXServ 在 Ubuntu 25.04 上的托盘问题，是怎么修复的？
 
 可能需要：
 
-1. Entity Search 找到 FlyEnv。
+1. Entity Search 找到 PhoeniXServ。
 2. Entity Search 找到 Ubuntu 25.04。
 3. Vector Search 找到托盘故障相关记忆。
 4. Temporal Search 找到事件发生时间。
@@ -873,7 +873,7 @@ Hybrid Retrieval + Query Planning + Temporal Filtering + Context Assembly。
 | 用户问题                | 检索策略           |
 | ------------------- | -------------- |
 | 我喜欢使用什么数据库？         | 用户偏好 + 事实      |
-| FlyEnv 之前为什么调整插件架构？ | 项目事件 + 决策 + 证据 |
+| PhoeniXServ 之前为什么调整插件架构？ | 项目事件 + 决策 + 证据 |
 | 上个月遇到的 Linux 问题     | 时间 + 项目 + 事件   |
 | 之前是怎么解决 PHP 安装问题的？  | 情景记忆 + 程序记忆    |
 | 项目现在使用什么技术？         | 当前有效项目事实       |
@@ -981,23 +981,23 @@ Memory Engine 提供证据和背景，不替 Agent 做最终推理。
 
 ```
 Episode 1:
-FlyEnv supports Windows.
+PhoeniXServ supports Windows.
 
 Episode 2:
-FlyEnv now works on Windows and macOS.
+PhoeniXServ now works on Windows and macOS.
 
 Episode 3:
 Linux support was added.
 
 Episode 4:
-FlyEnv supports all three major desktop platforms.
+PhoeniXServ supports all three major desktop platforms.
 ```
 
 系统可以将其整合为：
 
 ```
 Fact:
-FlyEnv supports Windows, macOS and Linux.
+PhoeniXServ supports Windows, macOS and Linux.
 
 Evidence:
 - Episode 1
@@ -1554,7 +1554,7 @@ Cloud Service
 例如：
 
 ```
-FlyEnv
+PhoeniXServ
   |
   +---- has_feature ----> Plugin Marketplace
   |
