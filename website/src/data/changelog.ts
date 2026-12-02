@@ -8,6 +8,31 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.1.0',
+    date: '2026-12-02',
+    title: 'PhoeniXServ 2.1.0 — Auto-Update Popup & Cloud Panel Integration',
+    summary:
+      'Multi-source auto-update engine with upgrade popup notifications, centralized Portal Cloud Node & Plugin Marketplace management, and full 2.1.0 multi-platform builds.',
+    changes: [
+      'Multi-source version update checker (GitHub Releases + internal API Portal) with platform asset resolution (.deb, .rpm, .exe, .dmg).',
+      'Interactive upgrade popup notification when an older installed version detects a newer PhoeniXServ release.',
+      'Portal Cloud Nodes & aaPanel-style Plugin Catalog APIs integrated for standalone phxserv-cloud hosting clusters.',
+      'Updated app metadata, installer scripts, documentation, and changelogs cleanly in sequence to v2.1.0.'
+    ]
+  },
+  {
+    version: '2.0.0',
+    date: '2026-12-02',
+    title: 'PhoeniXServ 2.0.0 — Centralized Internal API Portal & Multi-Platform CI',
+    summary:
+      'Replaces upstream api.one-env.com with PhoeniXServ own centralized Portal (api-phxserv.pcode.my.id) and overhauled Linux, Windows, and macOS release workflows.',
+    changes: [
+      'Login-gated Portal Admin Dashboard for API keys, runtime catalogs (Caddy, Apache, Nginx, PHP, MySQL, Redis, Go, Python), AI prompts, and licenses.',
+      'Multi-platform GitHub Actions workflows for Linux (.deb, .rpm, .AppImage), Windows (.exe installer & portable), and macOS (.dmg & .zip).',
+      'Synchronized domain configuration to https://api-phxserv.pcode.my.id across desktop app and Portal.'
+    ]
+  },
+  {
     version: '1.3.6',
     date: '2026-12-02',
     title: 'PhoeniXServ 1.3.6 — final rebrand pass',

@@ -3,14 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import { changelog } from '../data/changelog'
 import { withBase } from '../consts'
 
-// Only 1.1.0 and 1.3.6 correspond to real source states. Versions in between
-// were written as changelog entries and can only be rebuilt as retro packages.
+// 1.1.0, 1.3.6, and 2.1.0 correspond to recorded source states; intermediate entries
+// are documented in release sequence order (with retro reconstructions supported for pre-1.3.6 builds).
 const RECONSTRUCTED = new Set(['1.2.0', '1.2.1', '1.3.0', '1.3.1', '1.3.2', '1.3.3', '1.3.4', '1.3.5'])
 ---
 
 <BaseLayout
   title="Changelog"
-  description="Release notes for PhoeniXServ: releases up to 1.3.6, Liquid Glass theme, Creator page, standalone license and installer."
+  description="Complete ordered release notes for PhoeniXServ from 1.1.0 through 2.1.0: auto-update popup, centralized API portal, Liquid Glass theme, Creator page and installer."
   type="article"
 >
   <section class="container page">

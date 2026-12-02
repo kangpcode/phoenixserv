@@ -2,7 +2,7 @@ import type { Configuration } from 'electron-builder'
 import { readFileSync } from 'node:fs'
 import AfterSign from '../build/afterSign'
 
-const pkgVersion = JSON.parse(readFileSync('package.json', 'utf8')).version || '1.3.6'
+const pkgVersion = JSON.parse(readFileSync('package.json', 'utf8')).version || '2.1.0'
 
 const conf: Configuration = {
   productName: 'PhoeniXServ',

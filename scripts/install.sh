@@ -4,7 +4,7 @@
 #
 #   sudo ./scripts/install.sh                 # newest build in release/
 #   sudo ./scripts/install.sh path/to.deb     # install a specific package
-#   sudo ./scripts/install.sh --version 1.3.6 # download that release from GitHub
+#   sudo ./scripts/install.sh --version 2.1.0 # download that release from GitHub
 #   sudo ./scripts/install.sh --uninstall     # remove the app (keeps user data)
 #   sudo ./scripts/install.sh --purge         # remove the app and user data
 #        ./scripts/install.sh --dry-run       # only print what would happen
@@ -46,7 +46,7 @@ PhoeniXServ installer (Debian / Ubuntu based distributions)
 
   sudo ./scripts/install.sh                  # newest build in release/
   sudo ./scripts/install.sh path/to.deb      # install a specific package
-  sudo ./scripts/install.sh --version 1.3.6  # download that release from GitHub
+  sudo ./scripts/install.sh --version 2.1.0  # download that release from GitHub
   sudo ./scripts/install.sh --uninstall      # remove the app (keeps user data)
   sudo ./scripts/install.sh --purge          # remove the app and user data
        ./scripts/install.sh --dry-run        # only print what would happen
@@ -55,7 +55,7 @@ One command from the internet:
   curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/phoenixserv/scripts/install.sh | sudo bash
 
   # a specific version
-  curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/phoenixserv/scripts/install.sh | sudo bash -s -- --version 1.3.6
+  curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/phoenixserv/scripts/install.sh | sudo bash -s -- --version 2.1.0
 EOF
   exit 0
 }

@@ -8,12 +8,12 @@
   <p><strong>PhoeniXServ is a rebranded, independently maintained build of FlyEnv</strong> — a native local development environment for Windows, macOS, and Linux, wrapped in a Liquid Glass interface, with a dedicated Creator page.</p>
 
   <p>
-    <img src="https://img.shields.io/badge/version-1.3.6-blue" alt="Version 1.3.6">
+    <img src="https://img.shields.io/badge/version-2.1.0-blue" alt="Version 2.1.0">
     <img src="https://img.shields.io/badge/license-BSD--3--Clause-blue" alt="BSD 3-Clause">
     <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey" alt="Platforms">
   </p>
 
-  <p><sub>Version <strong>1.3.6</strong> · Maintainer <strong>kangpcode</strong> · Upstream <a href="https://github.com/xpf0000/FlyEnv">FlyEnv</a> by Pengfei Xu</sub></p>
+  <p><sub>Version <strong>2.1.0</strong> · Maintainer <strong>kangpcode</strong> · Upstream <a href="https://github.com/xpf0000/FlyEnv">FlyEnv</a> by Pengfei Xu</sub></p>
 </div>
 
 ![PhoeniXServ startup groups](docs/screenshots/startup-groups.png)
@@ -59,7 +59,7 @@ curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/phoenixserv/s
   | sudo bash
 ```
 
-Pin a release: add `-s -- --version 1.3.6` after `sudo bash`.
+Pin a release: add `-s -- --version 2.1.0` after `sudo bash`.
 
 From a checkout:
 
@@ -68,7 +68,7 @@ From a checkout:
 sudo ./scripts/install.sh
 
 # or point it at a specific package
-sudo ./scripts/install.sh release/PhoeniXServ-1.3.6-x64.deb
+sudo ./scripts/install.sh release/PhoeniXServ-2.1.0-x64.deb
 
 # inspect the plan without changing anything
 ./scripts/install.sh --dry-run
@@ -81,7 +81,7 @@ sudo ./scripts/install.sh --purge
 Plain `dpkg`/`apt` works too:
 
 ```bash
-sudo apt install ./PhoeniXServ-1.3.6-x64.deb
+sudo apt install ./PhoeniXServ-2.1.0-x64.deb
 phoenixserv
 ```
 
@@ -122,7 +122,7 @@ NODE_OPTIONS=--max-old-space-size=8192 corepack yarn build
 
 Artifacts:
 
-- `release/PhoeniXServ-1.3.6-x64.deb`
+- `release/PhoeniXServ-2.1.0-x64.deb`
 - `release/linux-unpacked/` — run directly with `--no-sandbox` when testing as root
 
 The `build` script expects `yarn` on `PATH`. If Yarn is provided through Corepack,
@@ -173,7 +173,7 @@ PhoeniXServ replaces `api.one-env.com` with its own centralized API and login-ga
 
 ## Differences from upstream FlyEnv
 
-- Product name, version (`1.3.6`), icons, window title, installer metadata and desktop
+- Product name, version (`2.1.0`), icons, window title, installer metadata and desktop
   entry are PhoeniXServ-branded.
 - New Liquid Glass theme layer (`src/render/style/liquid-glass.scss`).
 - New **Creator** page in Settings (maintainer, origin, repository, license).

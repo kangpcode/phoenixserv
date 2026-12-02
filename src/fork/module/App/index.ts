@@ -272,7 +272,7 @@ class App extends Base {
 
   checkAppVersionUpdate() {
     return new ForkPromise(async (resolve, reject) => {
-      const currentVersion = global.Server?.APPVersion || '1.3.6'
+      const currentVersion = global.Server?.APPVersion || '2.1.0'
       const rawArch = arch()
       const platformArch: AppPlatformArch =
         rawArch === 'arm64' || global.Server?.Arch === 'arm64' ? 'arm64' : 'x64'
