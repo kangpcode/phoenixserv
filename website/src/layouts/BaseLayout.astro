@@ -1,7 +1,7 @@
 ---
 import Nav from '../components/Nav.astro'
 import Footer from '../components/Footer.astro'
-import { SITE, absolute } from '../consts'
+import { SITE, absolute, withBase } from '../consts'
 import '../styles/global.css'
 
 interface Props {
@@ -26,7 +26,7 @@ const {
 
 const pageTitle = title === SITE.name ? `${SITE.name} — ${SITE.title}` : `${title} · ${SITE.name}`
 const canonical = new URL(Astro.url.pathname, Astro.site).href
-const ogImage = new URL(image, Astro.site).href
+const ogImage = new URL(withBase(image), Astro.site).href
 
 const graph: Record<string, unknown>[] = [
   {
@@ -109,7 +109,7 @@ const extra = Array.isArray(jsonLd) ? jsonLd : [jsonLd]
     <link rel="apple-touch-icon" href={absolute('/icon-192.png')} />
     <link rel="manifest" href={absolute('/site.webmanifest')} />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} changelog`} href={absolute('/rss.xml')} />
-    <link rel="sitemap" type="application/xml" href={absolute('/sitemap-index.xml')} />
+    <link rel="sitemap" type="application/xml" href={absolute('/sitemap.xml')} />
 
     {graph.concat(extra).map((item) => (
       <script type="application/ld+json" set:html={JSON.stringify(item)} />

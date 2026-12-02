@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'PhoeniXServ',
-  title: 'PhoeniXServ — native local development environment',
+  title: 'Native local development environment',
   description:
     'PhoeniXServ is a native local development environment for Windows, macOS and Linux: PHP, Node.js, Python, Java, Go, databases, web servers and local HTTPS in one fast desktop app. A BSD 3-Clause fork of FlyEnv, made in Indonesia by kangpcode.',
   tagline: 'Powerfull asal Indonesia oleh kangpcode.',
