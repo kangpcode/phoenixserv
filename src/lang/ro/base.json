@@ -50,6 +50,7 @@
   "vhostConTitle": "Fisier de configurare Vhost",
   "gettingVersion": "Se obțin versiunile disponibile...",
   "about": "Despre",
+  "creator": "Creator",
   "success": "Succes",
   "fail": "Eșec",
   "configNotFound": "Nu a fost găsit niciun fișier de configurare, te rugăm să realegi versiunea",

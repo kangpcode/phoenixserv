@@ -50,6 +50,7 @@
   "vhostConTitle": "Αρχείο Ρυθμίσεων Vhost",
   "gettingVersion": "Λήψη διαθέσιμων εκδόσεων...",
   "about": "Σχετικά",
+  "creator": "Creator",
   "success": "Επιτυχία",
   "fail": "Αποτυχία",
   "configNotFound": "Δεν βρέθηκε αρχείο ρυθμίσεων, παρακαλώ επανεπιλέξτε την έκδοση",

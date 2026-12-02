@@ -50,6 +50,7 @@
   "vhostConTitle": "Vhost konfigurasjonsfil",
   "gettingVersion": "Henter tilgjengelige versjoner...",
   "about": "Om",
+  "creator": "Creator",
   "success": "Vellykket",
   "fail": "Mislykkes",
   "configNotFound": "Ingen konfigurasjonsfil funnet, vennligst velg igjen versjonen",

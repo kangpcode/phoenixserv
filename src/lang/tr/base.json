@@ -50,6 +50,7 @@
   "vhostConTitle": "Vhost Yapılandırma Dosyası",
   "gettingVersion": "Mevcut sürümler alınıyor...",
   "about": "Hakkında",
+  "creator": "Creator",
   "success": "Başarılı",
   "fail": "Başarısız",
   "configNotFound": "Yapılandırma dosyası bulunamadı, lütfen sürümü tekrar seçin",

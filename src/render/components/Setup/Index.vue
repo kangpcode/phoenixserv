@@ -28,6 +28,7 @@
       <Plugins v-else-if="store.tab === 'plugins'" />
       <UIConfig v-else-if="store.tab === 'editor'"></UIConfig>
       <Licenses v-else-if="store.tab === 'licenses'" />
+      <Creator v-else-if="store.tab === 'creator'" />
       <About v-else-if="store.tab === 'about'" />
     </div>
   </div>
@@ -40,6 +41,7 @@
   import { I18nT } from '@lang/index'
   import { SetupStore } from '@/components/Setup/store'
   import Licenses from './Licenses/index.vue'
+  import Creator from './Creator/index.vue'
   import About from './About/index.vue'
   import ModuleVM from './Module/index.vue'
   import Plugins from './Plugins/index.vue'
@@ -63,6 +65,10 @@
       {
         value: 'licenses',
         label: I18nT('setup.Licenses')
+      },
+      {
+        value: 'creator',
+        label: I18nT('base.creator')
       },
       {
         value: 'about',

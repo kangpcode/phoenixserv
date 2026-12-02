@@ -2,6 +2,33 @@
   <div class="h-full overflow-hidden">
     <el-scrollbar>
       <div class="p-3 flex flex-col gap-4">
+        <el-card>
+          <template #header>
+            <div class="w-full flex items-center justify-between">
+              <span>PhoeniXServ License — BSD 3-Clause</span>
+              <div class="flex items-center gap-1">
+                <el-button link @click="openDoc('LICENSE')">LICENSE</el-button>
+                <el-button link @click="openDoc('NOTICE')">NOTICE</el-button>
+              </div>
+            </div>
+          </template>
+          <div class="text-xs leading-6">
+            <div>
+              PhoeniXServ modifications and branding — Copyright © 2026
+              <strong>kangpcode</strong>.
+            </div>
+            <div>
+              Original FlyEnv — Copyright © 2023 徐鹏飞 (Pengfei Xu). Distributed under the
+              BSD 3-Clause License; the upstream notice and disclaimer are retained in full.
+            </div>
+            <div class="mt-2 opacity-70">
+              This program is free software: you may use, modify and redistribute it as long
+              as the copyright notice, the list of conditions and the disclaimer are kept.
+              "FlyEnv" and "PhoeniXServ" are the names of their respective projects and are
+              not covered by the source license.
+            </div>
+          </div>
+        </el-card>
         <el-alert
           type="info"
           :closable="false"
@@ -231,6 +258,9 @@
 
   const toUrl = (url: string) => {
     shell.openExternal(url)
+  }
+  const openDoc = (doc: 'LICENSE' | 'NOTICE') => {
+    shell.openExternal(`https://github.com/kangpcode/PhoeniXServ/blob/main/${doc}`)
   }
   const doRequest = () => {
     store.postRequest()

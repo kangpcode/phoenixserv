@@ -50,6 +50,7 @@
   "vhostConTitle": "Vhost設定ファイル",
   "gettingVersion": "利用可能なバージョンを取得中...",
   "about": "について",
+  "creator": "Creator",
   "success": "成功",
   "fail": "失敗",
   "configNotFound": "設定ファイルが見つかりません。バージョンを再選択してください",

@@ -50,6 +50,7 @@
   "vhostConTitle": "Vhost Konfiqurasiya Faylı",
   "gettingVersion": "Mövcud versiyalar alınır...",
   "about": "Haqqında",
+  "creator": "Creator",
   "success": "Uğurlu",
   "fail": "Uğursuz",
   "configNotFound": "Konfiqurasiya faylı tapılmadı, zəhmət olmasa versiyanı yenidən seçin",

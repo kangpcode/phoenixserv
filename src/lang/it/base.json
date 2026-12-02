@@ -50,6 +50,7 @@
   "vhostConTitle": "File di configurazione Vhost",
   "gettingVersion": "Recupero versioni disponibili...",
   "about": "Informazioni",
+  "creator": "Creator",
   "success": "Successo",
   "fail": "Errore",
   "configNotFound": "Nessun file di configurazione trovato, seleziona di nuovo la versione",

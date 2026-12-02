@@ -5,7 +5,7 @@
 
   <h3>Powerfull asal Indonesia oleh kangpcode.</h3>
 
-  <p><strong>PhoeniXServ is a rebranded, independently maintained build of FlyEnv</strong> — a native local development environment for Windows, macOS, and Linux, wrapped in a Liquid Glass interface.</p>
+  <p><strong>PhoeniXServ is a rebranded, independently maintained build of FlyEnv</strong> — a native local development environment for Windows, macOS, and Linux, wrapped in a Liquid Glass interface, with a dedicated Creator page.</p>
 
   <p>
     <img src="https://img.shields.io/badge/version-1.1.0-blue" alt="Version 1.1.0">
@@ -34,19 +34,21 @@ separate control panel:
 - **AI Coding helpers** — one-click setup for Claude Code, Codex, GitHub Copilot CLI,
   Antigravity CLI, Kimi, OpenCode, plus MCP access to the local environment.
 - **Plugin Market** — extend the app with additional modules.
+- **Creator page** — Settings → Creator documents the maintainer, project origin and
+  license of this build.
 
 ## Interface
 
 Liquid Glass theme layer: translucent surfaces, layered ambient gradients, refined
 controls, and full light/dark support.
 
-| Settings | About |
+| Settings | Creator |
 | --- | --- |
-| ![Settings](docs/screenshots/settings.png) | ![About](docs/screenshots/about.png) |
+| ![Settings](docs/screenshots/settings.png) | ![Creator](docs/screenshots/creator.png) |
 
-| License | Startup Groups |
+| License | About |
 | --- | --- |
-| ![License](docs/screenshots/license.png) | ![Startup Groups](docs/screenshots/startup-groups.png) |
+| ![License](docs/screenshots/license.png) | ![About](docs/screenshots/about.png) |
 
 ## Install
 
@@ -117,6 +119,9 @@ docs/screenshots/   screenshots used by this README
 - Product name, version (`1.1.0`), icons, window title, installer metadata and desktop
   entry are PhoeniXServ-branded.
 - New Liquid Glass theme layer (`src/render/style/liquid-glass.scss`).
+- New **Creator** page in Settings (maintainer, origin, repository, license).
+- Standalone LICENSE/NOTICE shipped inside the application resources
+  (`resources/LICENSE`, `resources/NOTICE`) and summarised on the License page.
 - User-facing strings rebranded across all 528 translation files; translation keys and
   internal identifiers are unchanged for compatibility.
 - The upstream auto-update feed is disabled: a FlyEnv release must never replace this

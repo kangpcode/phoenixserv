@@ -50,6 +50,7 @@
   "vhostConTitle": "فایل پیکربندی Vhost",
   "gettingVersion": "در حال دریافت نسخه‌های در دسترس...",
   "about": "درباره ما",
+  "creator": "Creator",
   "success": "موفقیت‌آمیز",
   "fail": "شکست",
   "configNotFound": "فایل پیکربندی پیدا نشد، لطفاً نسخه را دوباره انتخاب کنید",

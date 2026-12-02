@@ -50,6 +50,7 @@
   "vhostConTitle": "ملف إعداد Vhost",
   "gettingVersion": "جارٍ جلب الإصدارات المتوفرة...",
   "about": "حول",
+  "creator": "Creator",
   "success": "نجاح",
   "fail": "فشل",
   "configNotFound": "لم يتم العثور على ملف الإعداد، الرجاء إعادة تحديد الإصدار",

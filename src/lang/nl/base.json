@@ -50,6 +50,7 @@
   "vhostConTitle": "Vhost Configuratiebestand",
   "gettingVersion": "Beschikbare versies worden opgehaald...",
   "about": "Informatie",
+  "creator": "Creator",
   "success": "Geslaagd",
   "fail": "Mislukt",
   "configNotFound": "Geen configuratiebestand gevonden, selecteer de versie opnieuw",

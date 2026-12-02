@@ -50,6 +50,7 @@
   "vhostConTitle": "File Konfigurasi Vhost",
   "gettingVersion": "Mengambil daftar versi...",
   "about": "Tentang",
+  "creator": "Kreator",
   "success": "Berhasil",
   "fail": "Gagal",
   "configNotFound": "File konfigurasi tidak ditemukan, silakan pilih ulang versinya",

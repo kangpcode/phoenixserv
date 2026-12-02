@@ -50,6 +50,7 @@
   "vhostConTitle": "Plik konfiguracyjny Vhost",
   "gettingVersion": "Pobieranie dostępnych wersji...",
   "about": "O programie",
+  "creator": "Creator",
   "success": "Sukces",
   "fail": "Nieudane",
   "configNotFound": "Nie znaleziono pliku konfiguracyjnego, proszę zresetować wersję",

@@ -50,6 +50,7 @@
   "vhostConTitle": "Vhost কনফিগ ফাইল",
   "gettingVersion": "উপলব্ধ সংস্করণ লোড করা হচ্ছে...",
   "about": "সম্পর্কে",
+  "creator": "Creator",
   "success": "সফল",
   "fail": "ব্যর্থ",
   "configNotFound": "কোনো কনফিগ ফাইল পাওয়া যায়নি, অনুগ্রহ করে সংস্করণ পুনরায় নির্বাচন করুন",

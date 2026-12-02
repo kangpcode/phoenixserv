@@ -66,6 +66,12 @@ const conf: Configuration = {
     packageCategory: 'Development'
   },
   artifactName: `\${productName}-\${version}-${archName}.\${ext}`, // 自定义打包文件名格式
+  // Ship the license/attribution files inside the installed application so every
+  // binary distribution carries the notices required by BSD 3-Clause clause 2.
+  extraResources: [
+    { from: 'LICENSE', to: 'LICENSE' },
+    { from: 'NOTICE', to: 'NOTICE' }
+  ],
   linux: {
     maintainer: 'kangpcode <kangpcode@users.noreply.github.com>',
     vendor: 'kangpcode',

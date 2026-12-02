@@ -50,6 +50,7 @@
   "vhostConTitle": "Vhost Asetustiedosto",
   "gettingVersion": "Haetaan saatavilla olevia versioita...",
   "about": "Tietoja",
+  "creator": "Creator",
   "success": "Onnistui",
   "fail": "Epäonnistui",
   "configNotFound": "Asetustiedostoa ei löytynyt, valitse versio uudelleen",

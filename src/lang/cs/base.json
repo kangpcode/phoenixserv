@@ -50,6 +50,7 @@
   "vhostConTitle": "Konfigurační soubor Vhost",
   "gettingVersion": "Získávání dostupných verzí...",
   "about": "O aplikaci",
+  "creator": "Creator",
   "success": "Úspěch",
   "fail": "Neúspěch",
   "configNotFound": "Nebyl nalezen žádný konfigurační soubor, prosím znovu vyberte verzi",

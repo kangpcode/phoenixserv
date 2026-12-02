@@ -50,6 +50,7 @@
   "vhostConTitle": "Vhost konfigurációs fájl",
   "gettingVersion": "Elérhető verziók lekérése...",
   "about": "Névjegy",
+  "creator": "Creator",
   "success": "Sikeres",
   "fail": "Sikertelen",
   "configNotFound": "Nem található konfigurációs fájl, válassza ki újra a verziót",

@@ -50,6 +50,7 @@
   "vhostConTitle": "Vhost配置文件",
   "gettingVersion": "可用版本获取中...",
   "about": "关于我们",
+  "creator": "Creator",
   "success": "操作成功",
   "fail": "操作失败",
   "configNotFound": "未找到配置文件, 请重新选择版本",

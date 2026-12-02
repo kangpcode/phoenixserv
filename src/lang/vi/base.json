@@ -50,6 +50,7 @@
   "vhostConTitle": "Tệp cấu hình Vhost",
   "gettingVersion": "Đang lấy các phiên bản khả dụng...",
   "about": "Giới thiệu",
+  "creator": "Creator",
   "success": "Thành công",
   "fail": "Thất bại",
   "configNotFound": "Không tìm thấy tệp cấu hình, vui lòng chọn lại phiên bản",

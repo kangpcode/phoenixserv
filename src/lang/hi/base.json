@@ -50,6 +50,7 @@
   "vhostConTitle": "Vhost कॉन्फ़िगरेशन फ़ाइल",
   "gettingVersion": "उपलब्ध संस्करण प्राप्त किए जा रहे हैं...",
   "about": "के बारे में",
+  "creator": "Creator",
   "success": "सफल",
   "fail": "विफल",
   "configNotFound": "कोई कॉन्फ़िग फ़ाइल नहीं मिली, कृपया संस्करण पुनः चुनें",

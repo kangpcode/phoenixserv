@@ -50,6 +50,7 @@
   "vhostConTitle": "Vhost Konfiguracijska Datoteka",
   "gettingVersion": "Dohvaćanje dostupnih verzija...",
   "about": "O aplikaciji",
+  "creator": "Creator",
   "success": "Uspjeh",
   "fail": "Neuspjeh",
   "configNotFound": "Nije pronađen konfiguracijski fajl, molimo ponovo odaberite verziju",

@@ -50,6 +50,7 @@
   "vhostConTitle": "Vhost 設定檔",
   "gettingVersion": "可用版本取得中...",
   "about": "關於我們",
+  "creator": "Creator",
   "success": "操作成功",
   "fail": "操作失敗",
   "configNotFound": "未找到設定檔，請重新選擇版本",

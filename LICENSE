@@ -1,18 +1,38 @@
 PhoeniXServ
 ===========
 
-PhoeniXServ is an independent, rebranded build of FlyEnv, maintained by kangpcode
-(Indonesia). "Powerful local development environment, made in Indonesia."
+SPDX-License-Identifier: BSD-3-Clause
 
-This project is distributed under the BSD 3-Clause License, the same license as
-the upstream FlyEnv project. The original copyright notice is retained below, as
-required by clause 1 of that license.
+PhoeniXServ is an independent, rebranded build of FlyEnv, created and maintained
+by kangpcode (Indonesia). "Powerfull asal Indonesia oleh kangpcode."
 
-  PhoeniXServ modifications and branding:
+This license file is self-contained: it covers the PhoeniXServ project as a whole,
+including all branding, translations, packaging, the Liquid Glass theme layer and
+every change made for this fork, together with the unmodified upstream FlyEnv code
+it is based on. The project is distributed under the BSD 3-Clause License. The
+original copyright notice and disclaimer are retained in full below, as required by
+clause 1 and clause 2 of that license.
+
+  PhoeniXServ modifications, branding and documentation:
     Copyright (c) 2026 kangpcode
+    https://github.com/kangpcode/PhoeniXServ
 
   Original FlyEnv:
     Copyright (c) 2023, 徐鹏飞 (Pengfei Xu)
+    https://github.com/xpf0000/FlyEnv
+
+Scope notes:
+
+  * This license grants rights to the software only. The names "FlyEnv" and
+    "PhoeniXServ", their logos, and the upstream license/activation service are
+    not licensed under it (BSD 3-Clause, clause 3).
+  * Device activation, purchase and license codes remain provided by the upstream
+    FlyEnv service; PhoeniXServ does not issue license codes of its own.
+  * Third-party components bundled with this software (Electron, Chromium, npm
+    packages, bundled runtimes) keep their own licenses; see
+    LICENSES.chromium.html, LICENSE.electron.txt and the dependency list in
+    Settings -> License.
+  * A plain-language summary of the changes made for this fork is kept in NOTICE.
 
 ------------------------------------------------------------------------------
 BSD 3-Clause License
