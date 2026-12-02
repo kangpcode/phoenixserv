@@ -93,7 +93,7 @@ jobs:
 
   build-windows:
     name: Windows (x64)
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -110,6 +110,12 @@ jobs:
         env:
           COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
         run: corepack enable
+
+      - name: Install Windows build tools
+        shell: pwsh
+        run: |
+          npm install -g node-gyp
+          python -m pip install --upgrade pip setuptools
 
       - name: Verify version matches target
         shell: bash

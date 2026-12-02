@@ -74,16 +74,21 @@ for version in "${VERSIONS[@]}"; do
   cp "$PKG_BACKUP" package.json
 
   shopt -s nullglob
-  matched=(
+  candidates=(
     release/PhoeniXServ-"${version}"-*.deb
     release/PhoeniXServ-"${version}"-*.rpm
     release/PhoeniXServ-"${version}"-*.AppImage
-    release/PhoeniXServ-Setup-"${version}".exe
-    release/PhoeniXServ-Portable-"${version}".exe
+    release/PhoeniXServ-Setup-"${version}"*.exe
+    release/PhoeniXServ-Portable-"${version}"*.exe
     release/PhoeniXServ-"${version}"-mac-*.dmg
     release/PhoeniXServ-"${version}"-mac-*.zip
   )
   shopt -u nullglob
+
+  matched=()
+  for f in "${candidates[@]}"; do
+    [ -e "$f" ] && matched+=("$f")
+  done
 
   if [[ ${#matched[@]} -eq 0 ]]; then
     echo "Package for ${version} (${PLATFORM_TAG}) not found" >&2
