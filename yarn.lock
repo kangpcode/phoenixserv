@@ -1099,6 +1099,11 @@
     "@babel/helper-string-parser" "^7.29.15"
     "@babel/helper-validator-identifier" "^7.29.7"
 
+"@chainsafe/is-ip@^2.0.1":
+  version "2.1.0"
+  resolved "https://registry.npmjs.org/@chainsafe/is-ip/-/is-ip-2.1.0.tgz"
+  integrity sha512-KIjt+6IfysQ4GCv66xihEitBjvhU/bixbbbFxdJ1sqCp4uJ0wuZiYBPhksZoy4lfaF0k9cwNzY5upEW/VWdw3w==
+
 "@ctrl/tinycolor@^4.2.0":
   version "4.2.0"
   resolved "https://registry.npmmirror.com/@ctrl/tinycolor/-/tinycolor-4.2.0.tgz"
@@ -2219,7 +2224,7 @@
     "@typescript-eslint/types" "8.74.0"
     eslint-visitor-keys "^5.0.0"
 
-"@ungap/structured-clone@^1.0.0", "@ungap/structured-clone@^1.0.2":
+"@ungap/structured-clone@^1.0.0":
   version "1.3.3"
   resolved "https://registry.npmmirror.com/@ungap/structured-clone/-/structured-clone-1.3.3.tgz"
   integrity sha512-60YRaenCQcVjYEKOcG824+DRGGIQ3VKErcBoAEDJZz5bKIs2ZG+X/H9Nk+Q6EVkwJk5QNApxbrc5QtBSwtrXAg==
@@ -4357,7 +4362,7 @@ dmg-builder@24.13.3:
   optionalDependencies:
     dmg-license "^1.0.11"
 
-dns-packet@^5.3.0, dns-packet@^5.4.0:
+dns-packet@^5.3.0, dns-packet@^5.6.1:
   version "5.6.1"
   resolved "https://registry.npmmirror.com/dns-packet/-/dns-packet-5.6.1.tgz"
   integrity sha512-l4gcSouhcgIKRvyy99RNVOgxXiicE+2jZoNmaNmZ6JXiGajBOJAesk1OBlJuM5k2c+eudGdLxDqXuPCKIj6kpw==
@@ -6049,7 +6054,7 @@ hosted-git-info@^4.1.0:
   dependencies:
     lru-cache "^6.0.0"
 
-hostile@^1.3.3:
+hostile@^1.4.0:
   version "1.4.0"
   resolved "https://registry.npmmirror.com/hostile/-/hostile-1.4.0.tgz"
   integrity sha512-q5eniv6NnjeQ2S1Wh3/knyl4UE2FAQ9xz7yT0f6y5FK2j3fFHBI2jyaUVwAiAU20G6LQMAkRGM1WbTMXoeUwMg==
@@ -6059,13 +6064,6 @@ hostile@^1.3.3:
     minimist "^1.2.8"
     once "^1.4.0"
     split "^1.0.1"
-
-hosts-parser@^0.3.2:
-  version "0.3.2"
-  resolved "https://registry.npmjs.org/hosts-parser/-/hosts-parser-0.3.2.tgz"
-  integrity sha512-tRZs4cXvah0K7fLDmNuWS5u1t7ovIigoKS3ncgvapxqcDOdx30PUMHTbnPv6El5bBOO7kJsLOSAsijCT72SKow==
-  dependencies:
-    lodash "^3.0.1"
 
 hpagent@^1.2.0:
   version "1.2.0"
@@ -6328,6 +6326,11 @@ ip-address@^10.2.0:
   resolved "https://registry.npmjs.org/ip-address/-/ip-address-10.7.7.tgz"
   integrity sha512-He15rAs4jip5AEAz7XM9L+S6Y8LBMIDj6YewbYuJfmDnOCKWb+3TLOGnHFBTAIW7wpm5ohtZ+Xyo5PEaG+O2vQ==
 
+ip-regex@^5.0.0:
+  version "5.0.0"
+  resolved "https://registry.npmjs.org/ip-regex/-/ip-regex-5.0.0.tgz"
+  integrity sha512-fOCG6lhoKKakwv+C6KdsOnGvgXnmgfmp0myi3bcNwj3qfwPAxRKWEuFhvEFF7ceYIz6+1jRZ+yguLFAmUNPEfw==
+
 ip@^1.1.4:
   version "1.1.5"
 
@@ -6336,7 +6339,7 @@ ip@^1.1.5:
   resolved "https://registry.npmmirror.com/ip/-/ip-1.1.9.tgz"
   integrity sha512-cyRxvOEpNHNtchU3Ln9KC/auJgup87llfQpQ+t5ghoC/UhL16SWzbueiCsdTnWmqAWl7LadfuwhlqmtOaqMHdQ==
 
-ipaddr.js@^2.0.1:
+ipaddr.js@^2.1.0, ipaddr.js@^2.2.0:
   version "2.5.0"
   resolved "https://registry.npmjs.org/ipaddr.js/-/ipaddr.js-2.5.0.tgz"
   integrity sha512-aq+t5NAc+cS6rZQQVWC2x98CPqGtKKTMDd4Gaodv0wShnItdKg/51djkGJ1hqH+Oy0ivDftCbSLCQob8zso01w==
@@ -6634,7 +6637,7 @@ is-stream@^1.0.0:
 is-stream@^1.1.0:
   version "1.1.0"
 
-is-stream@^2.0.0:
+is-stream@^2.0.0, is-stream@2.0.1:
   version "2.0.1"
   resolved "https://registry.npmmirror.com/is-stream/-/is-stream-2.0.1.tgz"
   integrity sha512-hFoiJiTl63nn+kstHGBtewWSKnQLpyb155KHheA1l39uvtO9nWIop1p3udqPcUd/xbF1VLMO4n7OI6p7RbngDg==
@@ -7237,11 +7240,6 @@ lodash@*, lodash@^4.17.15, lodash@^4.17.4, lodash@^4.18.1:
   version "4.18.1"
   resolved "https://registry.npmmirror.com/lodash/-/lodash-4.18.1.tgz"
   integrity sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==
-
-lodash@^3.0.1:
-  version "3.10.1"
-  resolved "https://registry.npmjs.org/lodash/-/lodash-3.10.1.tgz"
-  integrity sha512-9mDDwqVIma6OZX79ZlDACZl8sBm0TEnkf99zV3iMA4GzkIT/9hiqP5mY0HoT1iNLCrKc/R1HByV+yJfRWVJryQ==
 
 lodash@^3.10.1:
   version "3.10.1"
@@ -7931,6 +7929,11 @@ neoip@^3.0.1:
   resolved "https://registry.npmmirror.com/neoip/-/neoip-3.1.0.tgz"
   integrity sha512-KtkXRRp1XK2BzJpLF7PRHyndphWn/bU5XkQFUJtAdm6rdUenkJZwQDpxifG+Q/7PLpxhc+wdcZiE15L/cZhnXA==
 
+netmask@^2.0.2:
+  version "2.1.2"
+  resolved "https://registry.npmjs.org/netmask/-/netmask-2.1.2.tgz"
+  integrity sha512-In/qjEgPWP3EEKRBrATKSHRCcempKN/gUl97rrB1mTreVQfvPGthTJVwNXwbQHtIzzLf1bYyh8M50xpeYk0r6Q==
+
 node-addon-api@^7.0.0, node-addon-api@^7.1.0:
   version "7.1.1"
   resolved "https://registry.npmmirror.com/node-addon-api/-/node-addon-api-7.1.1.tgz"
@@ -8540,11 +8543,6 @@ p-timeout@^3.0.0:
   dependencies:
     p-finally "^1.0.0"
 
-p-timeout@4:
-  version "4.1.0"
-  resolved "https://registry.npmjs.org/p-timeout/-/p-timeout-4.1.0.tgz"
-  integrity sha512-+/wmHtzJuWii1sXn3HCuH/FTwGhrp4tmJTxSKJbfS+vkipci6osxXM5mY0jUiRzWKMTgUT8l7HFbeSwZAynqHw==
-
 p-try@^1.0.0:
   version "1.0.0"
 
@@ -8830,7 +8828,7 @@ pngjs@^5.0.0:
   resolved "https://registry.npmmirror.com/pngjs/-/pngjs-5.0.0.tgz"
   integrity sha512-40QW5YalBNfQo5yRYmiw7Yz6TKKVr3h6970B2YE+3fQpsWcrbj1PzJgxeJ19DRQjhMbKPIuMY8rFaXc8moolVw==
 
-port-numbers@^6.0.1:
+port-numbers@6.0.1:
   version "6.0.1"
   resolved "https://registry.npmmirror.com/port-numbers/-/port-numbers-6.0.1.tgz"
   integrity sha512-NPlVMRf0c/3TaeVM5TnX9J0Cyha+BalBVe9x+S7i7/hDC7bAXlQOItey4jTYi3h3P1VTIULWRuyIxd0kPjZYoA==
@@ -8917,6 +8915,16 @@ prettier@^3.0.0, prettier@^3.6.1, "prettier@>= 3.0.0", prettier@>=3.0.0:
   version "3.9.6"
   resolved "https://registry.npmmirror.com/prettier/-/prettier-3.9.6.tgz"
   integrity sha512-OpN0zzVdiaiAhxpuuj5efpIS4sY9j7bY6uR5mnj5yPzGkdkjNKSJeUThPb60Jw29QuAZgA4o+/iB49kFiaBX6g==
+
+private-ip@^3.0.2:
+  version "3.0.2"
+  resolved "https://registry.npmjs.org/private-ip/-/private-ip-3.0.2.tgz"
+  integrity sha512-2pkOVPGYD/4QyAg95c6E/4bLYXPthT5Xw4ocXYzIIsMBhskOMn6IwkWXmg6ZiA6K58+O6VD/n02r1hDhk7vDPw==
+  dependencies:
+    "@chainsafe/is-ip" "^2.0.1"
+    ip-regex "^5.0.0"
+    ipaddr.js "^2.1.0"
+    netmask "^2.0.2"
 
 process-nextick-args@~2.0.0:
   version "2.0.1"
@@ -9017,7 +9025,7 @@ punycode.js@^2.3.1:
 punycode@^1.4.1:
   version "1.4.1"
 
-punycode@^2.1.0, punycode@^2.3.0:
+punycode@^2.1.0, punycode@^2.3.1:
   version "2.3.1"
   resolved "https://registry.npmmirror.com/punycode/-/punycode-2.3.1.tgz"
   integrity sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==
@@ -10434,25 +10442,24 @@ tailwindcss@^3.4.17, "tailwindcss@>=3.0.0 || insiders":
     sucrase "^3.35.0"
 
 tangerine@^1.4.6:
-  version "1.4.6"
-  resolved "https://registry.npmjs.org/tangerine/-/tangerine-1.4.6.tgz"
-  integrity sha512-dJYG85vfDEXV5QFWTY6NkGMp57Jbit7T7sFmXgaOprI1w9YsEBLqVR04lVuIUGahBWyq5Cf2sA2DWwM4H5EX4A==
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/tangerine/-/tangerine-1.6.0.tgz"
+  integrity sha512-ApItpWpFkFmIyOYCAZHp8Bn2oAnReWfxGEX+jVzZG9bnXw8anIlMTggsKtx4xoDlg9yqVi+jgASQOTaFWkgF/w==
   dependencies:
-    "@ungap/structured-clone" "^1.0.2"
     auto-bind "4"
-    dns-packet "^5.4.0"
+    dns-packet "^5.6.1"
     dohdec "^5.0.3"
     get-stream "6"
-    hostile "^1.3.3"
-    hosts-parser "^0.3.2"
-    ipaddr.js "^2.0.1"
+    hostile "^1.4.0"
+    ipaddr.js "^2.2.0"
+    is-stream "2.0.1"
     merge-options "3.0.4"
     p-map "4"
-    p-timeout "4"
     p-wait-for "3"
-    port-numbers "^6.0.1"
-    punycode "^2.3.0"
-    semver "^7.3.8"
+    port-numbers "6.0.1"
+    private-ip "^3.0.2"
+    punycode "^2.3.1"
+    semver "^7.6.3"
 
 tar-stream@^1.5.2:
   version "1.6.2"
