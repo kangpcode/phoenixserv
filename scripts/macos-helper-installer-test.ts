@@ -75,7 +75,7 @@ try {
   const app = join(root, "FlyEnv's 中文 $literal.app")
   const resources = join(app, 'Contents/Resources')
   const binary = join(resources, 'helper/flyenv-helper')
-  const installer = join(resources, 'helper/flyenv-helper-init.sh')
+  const installer = join(resources, 'helper/phoenixserv-helper-init.sh')
   const plist = join(resources, 'plist/com.flyenv.helper.plist')
   const stageParent = join(root, 'private-stage')
   const record = join(root, 'record')
@@ -233,7 +233,7 @@ esac`
   )
   writeFileSync(
     publishScript,
-    readFileSync('static/sh/macOS/flyenv-helper-init.sh', 'utf8')
+    readFileSync('static/sh/macOS/phoenixserv-helper-init.sh', 'utf8')
       .replaceAll('/private/var/root', stageParent)
       .replaceAll('/Library/', `${library}/`)
       .replaceAll('/bin/launchctl', launchctl)

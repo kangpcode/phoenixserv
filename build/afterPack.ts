@@ -44,8 +44,8 @@ export default async function after(pack: PackContext) {
     let tmplFile = resolve(pack.appOutDir, '../../static/sh/Linux/fly-env.sh')
     await copyFile(tmplFile, shFile)
 
-    shFile = join(pack.appOutDir, 'resources/helper/flyenv-helper-init.sh')
-    tmplFile = resolve(pack.appOutDir, '../../static/sh/Linux/flyenv-helper-init.sh')
+    shFile = join(pack.appOutDir, 'resources/helper/phoenixserv-helper-init.sh')
+    tmplFile = resolve(pack.appOutDir, '../../static/sh/Linux/phoenixserv-helper-init.sh')
     await copyFile(tmplFile, shFile)
 
     shFile = join(pack.appOutDir, 'resources/helper/512x512.png')
@@ -74,7 +74,7 @@ export default async function after(pack: PackContext) {
   }
   if (pack.arch === 1) {
     const fromBinDir = resolve(pack.appOutDir, '../../src/helper-go/dist/flyenv-helper-darwin-amd64')
-    const toBinDir = join(pack.appOutDir, 'FlyEnv.app/Contents/Resources/helper/flyenv-helper')
+    const toBinDir = join(pack.appOutDir, 'PhoeniXServ.app/Contents/Resources/helper/flyenv-helper')
     await mkdirp(dirname(toBinDir))
     const command = `cp "${fromBinDir}" "${toBinDir}" && xattr -dr "com.apple.quarantine" "${toBinDir}" && chmod 755 "${toBinDir}"`
     console.log('command: ', command)
@@ -83,7 +83,7 @@ export default async function after(pack: PackContext) {
   // arm64
   else if (pack.arch === 3) {
     const fromBinDir = resolve(pack.appOutDir, '../../src/helper-go/dist/flyenv-helper-darwin-arm64')
-    const toBinDir = join(pack.appOutDir, 'FlyEnv.app/Contents/Resources/helper/flyenv-helper')
+    const toBinDir = join(pack.appOutDir, 'PhoeniXServ.app/Contents/Resources/helper/flyenv-helper')
     await mkdirp(dirname(toBinDir))
     const command = `cp "${fromBinDir}" "${toBinDir}" && xattr -dr "com.apple.quarantine" "${toBinDir}" && chmod 755 "${toBinDir}"`
     console.log('command: ', command)
@@ -91,7 +91,7 @@ export default async function after(pack: PackContext) {
   }
 
   let fromBinDir = resolve(pack.appOutDir, '../../build/plist')
-  let toBinDir = join(pack.appOutDir, 'FlyEnv.app/Contents/Resources/plist/')
+  let toBinDir = join(pack.appOutDir, 'PhoeniXServ.app/Contents/Resources/plist/')
   await mkdirp(toBinDir)
   let command = `cp ./* "${toBinDir}"`
   console.log('command: ', command)
@@ -99,12 +99,12 @@ export default async function after(pack: PackContext) {
     cwd: fromBinDir
   })
 
-  let shFile = join(pack.appOutDir, 'FlyEnv.app/Contents/Resources/helper/flyenv.sh')
+  let shFile = join(pack.appOutDir, 'PhoeniXServ.app/Contents/Resources/helper/flyenv.sh')
   let tmplFile = resolve(pack.appOutDir, '../../static/sh/macOS/fly-env.sh')
   await copyFile(tmplFile, shFile)
 
-  shFile = join(pack.appOutDir, 'FlyEnv.app/Contents/Resources/helper/flyenv-helper-init.sh')
-  tmplFile = resolve(pack.appOutDir, '../../static/sh/macOS/flyenv-helper-init.sh')
+  shFile = join(pack.appOutDir, 'PhoeniXServ.app/Contents/Resources/helper/phoenixserv-helper-init.sh')
+  tmplFile = resolve(pack.appOutDir, '../../static/sh/macOS/phoenixserv-helper-init.sh')
   await copyFile(tmplFile, shFile)
 
   console.log('afterPack handle end !!!!!!')
