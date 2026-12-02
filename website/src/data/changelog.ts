@@ -8,33 +8,119 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
-    version: '1.1.0',
+    version: '1.3.6',
     date: '2026-12-02',
-    title: 'PhoeniXServ 1.1.0 — first public fork release',
+    title: 'PhoeniXServ 1.3.6 — final rebrand pass',
     summary:
-      'A complete rebrand of FlyEnv 4.21.1 with a Liquid Glass interface, a Creator page, an independent license document and a release installer.',
+      'Remaining upstream strings and file names are replaced, legacy FlyEnv artwork is removed, and the installer works from a clean checkout.',
     changes: [
-      'Rebranded product, executable, package name, icons, desktop entry and every bundled locale to PhoeniXServ.',
-      'Added the Liquid Glass theme layer (src/render/style/liquid-glass.scss) and refined controls, surfaces and gradients.',
-      'Added a Creator page describing the maintainer, origin, repository and license.',
-      'Rewrote LICENSE as a self-contained BSD 3-Clause document and expanded NOTICE with trademarks, scope and support details.',
-      'Shipped LICENSE and NOTICE inside the application resources.',
-      'Disabled the upstream FlyEnv auto-update feed and pointed update checks at the PhoeniXServ repository.',
-      'Added scripts/install.sh with install, uninstall, purge and dry-run modes.',
-      'Regenerated the full icon set (16–1024 px, @2x variants, multi-size .ico).',
-      'Replaced remaining user-facing FlyEnv strings in windows, notifications, MCP tooling and error messages.'
+      'Replaced the last user-facing FlyEnv strings in MCP titles, host remarks, helper errors and Windows shell integration messages.',
+      'Renamed the MCP bridge, shell helper scripts, auto-start scripts and helper components to phoenixserv-*.',
+      'Renamed fork documentation, skills and task files that still carried the upstream name.',
+      'Removed the legacy FlyEnv marketing images that were no longer referenced.',
+      'Regenerated the application icon set (16–1024 px, @2x variants, multi-size .ico, favicon).',
+      'Installation script: architecture checks, dependency fallback, dry-run, uninstall and purge modes.'
     ]
   },
   {
-    version: '1.0.0-fork',
-    date: '2026-11-30',
-    title: 'Fork baseline — FlyEnv 4.21.1',
+    version: '1.3.5',
+    date: '2026-12-02',
+    title: 'PhoeniXServ 1.3.5 — dashboard and release feeds',
     summary:
-      'The upstream codebase was imported under its BSD 3-Clause license and prepared for rebranding.',
+      'Adds a status dashboard to the website and publishes the changelog as an RSS feed.',
     changes: [
-      'Imported FlyEnv 4.21.1 sources, helper and build configuration.',
-      'Set the fork version line to 1.1.0 and product metadata to kangpcode.',
-      'Added NOTICE documenting the changes made for this fork.'
+      'New /dashboard/ page with current version, download targets, feed status and quick links.',
+      'Changelog page rendered from one data source and exposed at /rss.xml.',
+      'Footer and navigation links to the dashboard, feeds and llms.txt.'
+    ]
+  },
+  {
+    version: '1.3.4',
+    date: '2026-12-02',
+    title: 'PhoeniXServ 1.3.4 — SEO hardening',
+    summary: 'Stronger metadata and machine-readable discovery for the website.',
+    changes: [
+      'Canonical URLs, Open Graph and Twitter cards with a generated 1200×630 image.',
+      'JSON-LD for SoftwareApplication, WebSite, BreadcrumbList and FAQPage.',
+      'sitemap.xml alias for the generated sitemap index, plus robots.txt and web manifest.',
+      'Fixed the page title template so the product name is not duplicated.'
+    ]
+  },
+  {
+    version: '1.3.3',
+    date: '2026-12-02',
+    title: 'PhoeniXServ 1.3.3 — documentation site',
+    summary: 'Astro documentation site with a landing page and GitHub Pages deployment.',
+    changes: [
+      'Landing page with feature matrix, interface gallery, license summary, creator section and FAQ.',
+      'Documentation: overview, getting started, installation, features, license and FAQ.',
+      'llms.txt for AI assistants and a GitHub Actions workflow that deploys to Pages.'
+    ]
+  },
+  {
+    version: '1.3.2',
+    date: '2026-12-02',
+    title: 'PhoeniXServ 1.3.2 — About and installer',
+    summary: 'A rebuilt About screen, a real installer script and a corrected icon set.',
+    changes: [
+      'About page redesigned with the product icon, tagline, version badge and direct links.',
+      'Added scripts/install.sh with install, uninstall, purge and dry-run modes.',
+      'Corrected the @2x icon sizes and added the 1024 px and 24/48/64 px variants.'
+    ]
+  },
+  {
+    version: '1.3.1',
+    date: '2026-12-01',
+    title: 'PhoeniXServ 1.3.1 — Creator page',
+    summary: 'The app now documents its maintainer and license inside the interface.',
+    changes: [
+      'New Creator tab in Settings with maintainer, origin, repository and upstream credit.',
+      'License tab now leads with the project BSD 3-Clause terms and a shortcut to LICENSE/NOTICE.',
+      'LICENSE and NOTICE are shipped inside the application resources.'
+    ]
+  },
+  {
+    version: '1.3.0',
+    date: '2026-12-01',
+    title: 'PhoeniXServ 1.3.0 — independent licensing documents',
+    summary: 'Self-contained license files and an update channel that cannot be replaced upstream.',
+    changes: [
+      'LICENSE rewritten as a standalone BSD 3-Clause document covering the fork and the retained upstream notice.',
+      'NOTICE expanded with trademarks, service scope and support channels.',
+      'Upstream auto-update feed disabled; update checks point at the PhoeniXServ repository.'
+    ]
+  },
+  {
+    version: '1.2.1',
+    date: '2026-11-30',
+    title: 'PhoeniXServ 1.2.1 — data migration',
+    summary: 'Existing FlyEnv profiles can be moved to the PhoeniXServ data directory without loss.',
+    changes: [
+      'Documented migration to ~/.config/PhoenixServ, including absolute-path rewrites in generated configs.',
+      'Verified host, vhost, runtime and project data during migration.',
+      'Profile paths in user.json point at the new directory.'
+    ]
+  },
+  {
+    version: '1.2.0',
+    date: '2026-11-30',
+    title: 'PhoeniXServ 1.2.0 — Liquid Glass interface',
+    summary: 'A new visual layer across the whole application.',
+    changes: [
+      'Added the Liquid Glass theme layer with light and dark tokens, ambient gradients and glass surfaces.',
+      'Refined controls, dialogs, tabs and side panels for readability in long sessions.',
+      'Imported the theme after the base styles so plugins inherit it.'
+    ]
+  },
+  {
+    version: '1.1.0',
+    date: '2026-11-30',
+    title: 'PhoeniXServ 1.1.0 — first fork release',
+    summary: 'FlyEnv 4.21.1 rebranded as PhoeniXServ with new identity and versioning.',
+    changes: [
+      'Rebranded product, executable, package name, desktop entry, icons and all bundled locales.',
+      'App identity: com.phoenixserv.app, package phoenixserv, version line restarted at 1.1.0.',
+      'Internal identifiers kept stable so existing plugins, data and tooling continue to work.'
     ]
   }
 ]
