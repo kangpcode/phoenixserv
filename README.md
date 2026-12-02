@@ -55,12 +55,30 @@ controls, and full light/dark support.
 ### Debian / Ubuntu
 
 ```bash
+# installer script (installs the newest build in release/)
+sudo ./scripts/install.sh
+
+# or point it at a specific package
+sudo ./scripts/install.sh release/PhoeniXServ-1.1.0-x64.deb
+
+# inspect the plan without changing anything
+./scripts/install.sh --dry-run
+
+# remove the app (keeps user data) / remove everything
+sudo ./scripts/install.sh --uninstall
+sudo ./scripts/install.sh --purge
+```
+
+Plain `dpkg`/`apt` works too:
+
+```bash
 sudo apt install ./PhoeniXServ-1.1.0-x64.deb
 phoenixserv
 ```
 
 The package installs to `/opt/PhoeniXServ` and registers the `phoenixserv` command,
-desktop entry and icons.
+desktop entry and icons (16, 24, 32, 48, 64, 128, 256, 512 and 1024 px; `@2x`
+variants included, plus a multi-size `icon.ico`).
 
 > Linux builds require the privileged helper for hosts-file edits, ports below 1024
 > and system environment changes. On first launch PhoeniXServ offers to install it.
@@ -110,7 +128,8 @@ src/render/         Vue 3 renderer (components, store, style)
 src/render/style/   liquid-glass.scss — PhoeniXServ theme layer
 src/helper-go/      privileged helper written in Go
 src/lang/           translations (branding rebranded in values only)
-build/              icons and packaging resources
+build/icons/        application icons (16–1024 px, @2x variants, multi-size .ico)
+scripts/install.sh  install / uninstall / purge helper for deb-based systems
 docs/screenshots/   screenshots used by this README
 ```
 

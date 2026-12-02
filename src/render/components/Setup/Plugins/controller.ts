@@ -152,7 +152,7 @@ class PluginMarketControllerState {
 
   async install(item: PluginCatalogItem, acknowledged = false) {
     if (!isPluginApiSupported(item.apiVersion))
-      throw new Error('Update FlyEnv to install this plugin')
+      throw new Error('Update PhoeniXServ to install this plugin')
     if (
       this.isThirdParty(item) &&
       !acknowledged &&

@@ -14,7 +14,7 @@ const store = reactive({
     clipboard.writeText(this.encodeOutput)
     MessageSuccess(I18nT('base.success'))
   },
-  decodeInput: '&lt;title&gt;FlyEnv&lt;/title&gt;',
+  decodeInput: '&lt;title&gt;PhoeniXServ&lt;/title&gt;',
   decodeOutput: '',
   doDecode() {
     this.decodeOutput = unescape(this.decodeInput)

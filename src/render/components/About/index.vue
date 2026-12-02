@@ -1,90 +1,91 @@
 <template>
-  <el-card>
-    <template #header>
-      <div class="flex items-baseline gap-3">
-        <span class="text-2xl">PhoeniXServ</span>
-        <span>Version {{ version }}</span>
-        <el-button type="primary" size="small" @click.stop="checkUpdate">{{
-          I18nT('update.checkForUpdates')
-        }}</el-button>
+  <el-card class="about-card">
+    <div class="about-hero">
+      <div class="about-icon" @click.stop="onIconClick">
+        <img :src="logo" alt="PhoeniXServ" />
       </div>
-    </template>
-    <div class="about-panel">
-      <div class="app-info">
-        <div class="flex justify-center">
-          <div class="app-icon" @click.stop="onIconClick"></div>
+      <div class="about-heading">
+        <div class="about-title">
+          PhoeniXServ
+          <span class="about-version">v{{ version }}</span>
         </div>
-        <div class="mt-5">
-          <a target="_blank" href="javascript:" rel="noopener noreferrer" @click="toHome($event)">
-            PhoeniXServ - based on FlyEnv (https://flyenv.com)
-          </a>
-        </div>
-        <div class="mt-2">
-          Powerful local development environment — made in Indonesia by kangpcode
-        </div>
-        <div class="mt-1">
-          License: BSD 3-Clause — PhoeniXServ modifications © kangpcode · original FlyEnv © Pengfei Xu
-        </div>
+        <div class="about-tagline">Powerfull asal Indonesia oleh kangpcode</div>
+        <div class="about-sub">Native local development environment · Windows · macOS · Linux</div>
       </div>
-      <el-row style="padding: 0 20px; margin-top: 30px">
-        <el-col>
-          {{ $t('feedback.about.thanks') }}
-        </el-col>
-        <el-col style="margin-top: 12px">
-          {{ $t('feedback.about.starSponsor') }}
-        </el-col>
-        <el-col style="margin-top: 12px">
-          {{ $t('feedback.about.github') }}
-          <a
-            target="_blank"
-            href="javascript:"
-            rel="noopener noreferrer"
-            @click="openUrl($event, 'https://github.com/kangpcode/PhoeniXServ')"
-          >
-            https://github.com/kangpcode/PhoeniXServ
-          </a>
-        </el-col>
-        <el-col style="margin-top: 12px">
-          Upstream project:
-          <a
-            target="_blank"
-            href="javascript:"
-            rel="noopener noreferrer"
-            @click="openUrl($event, 'https://github.com/xpf0000/FlyEnv')"
-          >
-            https://github.com/xpf0000/FlyEnv
-          </a>
-        </el-col>
-      </el-row>
-      <div style="margin: 20px 20px 0">
-        <span style="margin-right: 12px">{{ $t('feedback.anythingToSay') }}</span>
-        <el-button type="primary" @click.stop="toFeedback">{{
-          $t('feedback.sendMessage')
-        }}</el-button>
+    </div>
+
+    <div class="about-actions">
+      <el-button
+        type="primary"
+        size="small"
+        @click.stop="openUrl('https://github.com/kangpcode/PhoeniXServ')"
+      >
+        Repository
+      </el-button>
+      <el-button size="small" @click.stop="toCreator">Creator</el-button>
+      <el-button size="small" @click.stop="openUrl('https://github.com/xpf0000/FlyEnv')">
+        Upstream
+      </el-button>
+      <el-button size="small" @click.stop="checkUpdate">Check for Updates</el-button>
+    </div>
+
+    <el-descriptions :column="1" border class="about-info">
+      <el-descriptions-item label="Maintainer">kangpcode · Indonesia</el-descriptions-item>
+      <el-descriptions-item label="License">
+        BSD 3-Clause — modifications © 2026 kangpcode · original FlyEnv © Pengfei Xu
+      </el-descriptions-item>
+      <el-descriptions-item label="Based on">FlyEnv (https://flyenv.com)</el-descriptions-item>
+      <el-descriptions-item label="Activation">
+        Served by the upstream FlyEnv license service; PhoeniXServ issues no license codes.
+      </el-descriptions-item>
+    </el-descriptions>
+
+    <div class="about-links">
+      <div>{{ $t('feedback.about.thanks') }}</div>
+      <div>{{ $t('feedback.about.starSponsor') }}</div>
+      <div>
+        {{ $t('feedback.about.github') }}
+        <a
+          href="javascript:"
+          @click.prevent="openUrl('https://github.com/kangpcode/PhoeniXServ')"
+        >
+          https://github.com/kangpcode/PhoeniXServ
+        </a>
       </div>
+      <div>
+        Upstream project:
+        <a href="javascript:" @click.prevent="openUrl('https://github.com/xpf0000/FlyEnv')">
+          https://github.com/xpf0000/FlyEnv
+        </a>
+      </div>
+    </div>
+
+    <div class="about-feedback">
+      <span>{{ $t('feedback.anythingToSay') }}</span>
+      <el-button type="primary" size="small" @click.stop="toFeedback">
+        {{ $t('feedback.sendMessage') }}
+      </el-button>
     </div>
   </el-card>
 </template>
 
 <script setup lang="ts">
-  import { ref, onMounted, onUnmounted } from 'vue'
+  import { ref, onMounted } from 'vue'
   import { AppStore } from '@/store/app'
   import { AsyncComponentShow } from '@/util/AsyncComponent'
   import { app, shell } from '@/util/NodeFn'
   import IPC from '@/util/IPC'
-  import { I18nT } from '@lang/index'
+  import { SetupStore } from '@/components/Setup/store'
+  import logo from '../../../../build/icons/256x256.png'
 
   const version = ref('')
   const appStore = AppStore()
+  const setupStore = SetupStore()
 
-  const openUrl = (e: Event, url: string) => {
-    e.preventDefault()
-    shell.openExternal(url)
-  }
+  const openUrl = (url: string) => shell.openExternal(url)
 
-  const toHome = (e: Event) => {
-    e.preventDefault()
-    shell.openExternal('https://flyenv.com')
+  const toCreator = () => {
+    setupStore.tab = 'creator'
   }
 
   const checkUpdate = () => {
@@ -96,6 +97,7 @@
       AsyncComponentShow(res.default).then()
     })
   }
+
   let times = 0
   let timer: any
   const onIconClick = () => {
@@ -117,8 +119,93 @@
       version.value = v
     })
   })
-
-  onUnmounted(() => {
-    console.log('about unmounted !!!')
-  })
 </script>
+
+<style lang="scss" scoped>
+  .about-card {
+    border-radius: 14px;
+  }
+
+  .about-hero {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 4px 4px 16px;
+    border-bottom: 1px solid var(--el-border-color-lighter);
+  }
+
+  .about-icon {
+    width: 84px;
+    height: 84px;
+    flex: 0 0 auto;
+    cursor: pointer;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgb(0 0 0 / 28%);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .about-title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .about-version {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: var(--el-color-primary);
+    background: var(--el-color-primary-light-9);
+  }
+
+  .about-tagline {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--el-color-primary);
+  }
+
+  .about-sub {
+    margin-top: 4px;
+    font-size: 12px;
+    opacity: 0.65;
+  }
+
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 4px;
+  }
+
+  .about-info {
+    margin: 0 0 16px;
+  }
+
+  .about-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 4px 16px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .about-feedback {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--el-border-color-lighter);
+  }
+</style>

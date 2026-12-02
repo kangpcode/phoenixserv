@@ -86,7 +86,7 @@ export class ShellInitController {
             resolve()
             return
           }
-          reject(new Error(response?.msg ?? 'FlyEnv shell directory sync failed'))
+          reject(new Error(response?.msg ?? 'PhoeniXServ shell directory sync failed'))
         })
       })
     } catch (error) {
