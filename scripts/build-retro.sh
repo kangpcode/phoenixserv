@@ -12,7 +12,7 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-ALL_VERSIONS=(1.1.0 1.2.0 1.2.1 1.3.0 1.3.1 1.3.2 1.3.3 1.3.4 1.3.5)
+ALL_VERSIONS=(1.1.0 1.2.0 1.2.1 1.3.0 1.3.1 1.3.2 1.3.3 1.3.4 1.3.5 1.3.6 2.0.0 2.1.0)
 VERSIONS=("$@")
 [[ ${#VERSIONS[@]} -eq 0 ]] && VERSIONS=("${ALL_VERSIONS[@]}")
 
@@ -48,12 +48,13 @@ restore_package() {
 }
 trap restore_package EXIT
 
+BASE_VERSION="$(node -p "require('./package.json').version")"
 NOTES_FILE="$OUT_DIR/RETRO-NOTES-${PLATFORM_TAG}.txt"
 {
   echo "Retro reconstruction build (${PLATFORM_TAG})"
   echo "Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "Base source: PhoeniXServ 1.3.6 (commit $(git rev-parse --short HEAD))"
-  echo "These packages differ from 1.3.6 only in package metadata (version string)."
+  echo "Base source: PhoeniXServ ${BASE_VERSION} (commit $(git rev-parse --short HEAD))"
+  echo "These packages differ from ${BASE_VERSION} only in package metadata (version string)."
   echo
 } > "$NOTES_FILE"
 
@@ -62,11 +63,12 @@ for version in "${VERSIONS[@]}"; do
   node -e '
     const fs = require("fs")
     const version = process.argv[1]
+    const baseVersion = process.argv[2]
     const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"))
     pkg.version = version
-    pkg.description = `PhoeniXServ ${version} (retro reconstruction of the 1.3.6 source tree)`
+    pkg.description = `PhoeniXServ ${version} (retro reconstruction of the ${baseVersion} source tree)`
     fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n")
-  ' "$version"
+  ' "$version" "$BASE_VERSION"
 
   corepack yarn build
   cp "$PKG_BACKUP" package.json

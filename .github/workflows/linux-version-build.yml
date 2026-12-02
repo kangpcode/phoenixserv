@@ -1,6 +1,8 @@
 name: Build FlyEnv Linux Packages
 on:
   push:
+    branches:
+      - master
     paths:
       - 'build/linux.build.yml'
 
