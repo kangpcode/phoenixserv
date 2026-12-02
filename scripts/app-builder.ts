@@ -81,6 +81,25 @@ async function packElectron() {
     options.config = (await import('../configs/electron-builder.linux')).default
   }
 
+  // Retro rebuilds reuse the current source tree but stamp an older version into
+  // the package metadata. They are reconstructions, not historical artifacts.
+  const retroVersion = process.env.PHOENIX_RETRO_VERSION?.trim()
+  if (retroVersion) {
+    if (!/^\d+\.\d+\.\d+$/.test(retroVersion)) {
+      throw new Error(`Invalid PHOENIX_RETRO_VERSION: ${retroVersion}`)
+    }
+    console.log(`Retro rebuild: stamping version ${retroVersion}`)
+    options.config = {
+      ...options.config,
+      extraMetadata: {
+        ...(options.config.extraMetadata || {}),
+        version: retroVersion,
+        description: `PhoeniXServ ${retroVersion} (retro reconstruction of the 1.3.6 source tree)`
+      },
+      artifactName: '${productName}-${version}-retro-${arch}.${ext}'
+    }
+  }
+
   await electronBuild(options)
 }
 
