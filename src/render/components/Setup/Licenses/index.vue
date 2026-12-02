@@ -139,7 +139,12 @@
                   <div class="opacity-80">{{ acc.accountName }}</div>
                   <div class="flex items-center justify-between gap-2 mt-1">
                     <code class="select-all">{{ acc.accountNumber }}</code>
-                    <el-button size="small" link type="primary" @click="copyText(acc.accountNumber)">
+                    <el-button
+                      size="small"
+                      link
+                      type="primary"
+                      @click="copyText(acc.accountNumber)"
+                    >
                       Salin
                     </el-button>
                   </div>
@@ -176,7 +181,10 @@
                     <el-input v-model.trim="paymentForm.amount" placeholder="Contoh: Rp 150.000" />
                   </el-form-item>
                   <el-form-item label="Nama Pengirim">
-                    <el-input v-model.trim="paymentForm.sender_name" placeholder="Nama rekening/pengirim" />
+                    <el-input
+                      v-model.trim="paymentForm.sender_name"
+                      placeholder="Nama rekening/pengirim"
+                    />
                   </el-form-item>
                   <el-form-item label="Tautan Bukti (opsional)">
                     <el-input
@@ -196,7 +204,9 @@
                     <el-button
                       type="primary"
                       :loading="submittingPayment"
-                      :disabled="submittingPayment || (!paymentForm.amount && !paymentForm.sender_name)"
+                      :disabled="
+                        submittingPayment || (!paymentForm.amount && !paymentForm.sender_name)
+                      "
                       @click="submitPayment"
                     >
                       Kirim Bukti Pembayaran
@@ -224,7 +234,9 @@
               <p>5. {{ I18nT('licenses.restrictions.items.4') }}</p>
               <p class="opacity-80">{{ I18nT('licenses.licenseInfo') }}</p>
 
-              <div class="text-lg font-semibold mt-2">{{ I18nT('licenses.howToObtain.title') }}</div>
+              <div class="text-lg font-semibold mt-2">{{
+                I18nT('licenses.howToObtain.title')
+              }}</div>
               <p>{{ I18nT('licenses.howToObtain.description') }}</p>
               <p class="font-medium">1. {{ I18nT('licenses.howToObtain.methods.0.title') }}</p>
               <p>

@@ -238,20 +238,26 @@ export function pickLatestGitHubAppRelease(releases: any[]): any | null {
 
 export function parseLatestAppFromRss(xml: string): UpdateCandidate | null {
   if (!xml || typeof xml !== 'string') return null
-  const items = xml.match(/<item>[\s\S]*?<\/item>/gi) || []
+  const items = xml.match(/<(?:item|entry)\b[\s\S]*?<\/(?:item|entry)>/gi) || []
   for (const item of items) {
     if (/<category>cloud<\/category>/i.test(item)) continue
     const catVer = item.match(/<category>v?(\d+\.\d+\.\d+(?:[-+][^<]+)?)<\/category>/i)?.[1]
     const title =
       item.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i)?.[1]?.trim() || ''
+    if (/phxserv-cloud/i.test(title) || /retro/i.test(title)) continue
+    const linkAttr = item.match(/<link\b[^>]*href=["']([^"']+)["']/i)?.[1]?.trim() || ''
+    if (/phxserv-cloud/i.test(linkAttr) || /retro/i.test(linkAttr)) continue
     const titleVer = title.match(/(\d+\.\d+\.\d+)/)?.[1]
     const version = normalizeVersionTag(catVer || titleVer)
     if (!version) continue
     const desc =
       item
-        .match(/<description>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/description>/i)?.[1]
+        .match(
+          /<(?:description|content|summary)\b[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/(?:description|content|summary)>/i
+        )?.[1]
         ?.trim() || ''
-    const link = item.match(/<link>([\s\S]*?)<\/link>/i)?.[1]?.trim() || PHOENIXSERV_CHANGELOG_URL
+    const link =
+      linkAttr || item.match(/<link>([\s\S]*?)<\/link>/i)?.[1]?.trim() || PHOENIXSERV_CHANGELOG_URL
     return {
       version,
       changelogUrl: link,
@@ -269,13 +275,15 @@ export function parseLatestCloudFromRss(xml: string): CloudUpdateCandidate | nul
   for (const item of items) {
     if (!/<category>cloud<\/category>/i.test(item)) continue
     const catVer = item.match(/<category>v?(\d+\.\d+\.\d+(?:[-+][^<]+)?)<\/category>/i)?.[1]
-    const title = item.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i)?.[1]?.trim() || ''
+    const title =
+      item.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i)?.[1]?.trim() || ''
     const titleVer = title.match(/(\d+\.\d+\.\d+)/)?.[1]
     const version = normalizeVersionTag(catVer || titleVer)
     if (!version) continue
     const desc =
-      item.match(/<description>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/description>/i)?.[1]?.trim() ||
-      ''
+      item
+        .match(/<description>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/description>/i)?.[1]
+        ?.trim() || ''
     const link = item.match(/<link>([\s\S]*?)<\/link>/i)?.[1]?.trim() || CLOUD_CHANGELOG_URL
     return {
       version,

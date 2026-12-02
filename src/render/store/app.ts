@@ -502,8 +502,7 @@ export const AppStore = defineStore('app', {
       this.updatingCloudPanel = true
       this.cloudUpdateLogs = ''
       this.cloudUpdateError = ''
-      const targetDir =
-        (cloudDir ?? this.cloudVersion?.dir ?? '').trim() || CLOUD_DEFAULT_DIR
+      const targetDir = (cloudDir ?? this.cloudVersion?.dir ?? '').trim() || CLOUD_DEFAULT_DIR
       IPC.send('app-fork:app', 'updateCloudPanel', targetDir).then((key: string, res?: any) => {
         if (res?.code === 200) {
           const line = String(res?.msg?.log || '')

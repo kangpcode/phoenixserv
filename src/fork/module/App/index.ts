@@ -677,8 +677,7 @@ class App extends Base {
   checkCloudVersionUpdate(currentCloudVersion?: string, cloudDir?: string) {
     return new ForkPromise(async (resolve, reject) => {
       const local = this.detectLocalCloudPanel(cloudDir)
-      const currentVersion =
-        local.version || normalizeVersionTag(currentCloudVersion) || '1.1.2'
+      const currentVersion = local.version || normalizeVersionTag(currentCloudVersion) || '1.1.2'
       const proxy = this.getAxiosProxy()
 
       const appVer = this.getInstalledAppVersion()
@@ -707,7 +706,8 @@ class App extends Base {
             allowAnonymousFallback: true
           })
           const d = fallbackRes?.data?.data
-          const cloudObj = d?.cloud || (d?.latestCloudVersion ? { version: d.latestCloudVersion } : null)
+          const cloudObj =
+            d?.cloud || (d?.latestCloudVersion ? { version: d.latestCloudVersion } : null)
           return { data: { data: cloudObj } }
         }
       })()

@@ -23,7 +23,13 @@
         Repository
       </el-button>
       <el-button size="small" @click.stop="toCreator">Creator</el-button>
-      <el-button size="small" type="primary" plain :loading="checkingUpdate" @click.stop="checkUpdate">
+      <el-button
+        size="small"
+        type="primary"
+        plain
+        :loading="checkingUpdate"
+        @click.stop="checkUpdate"
+      >
         Cek Update Aplikasi
       </el-button>
       <el-button

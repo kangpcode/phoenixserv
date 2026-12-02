@@ -285,10 +285,7 @@ export default class Application extends EventEmitter {
     if (electronVer && electronVer !== process.versions.electron) {
       return electronVer
     }
-    const candidates = [
-      join(app.getAppPath(), 'package.json'),
-      join(process.cwd(), 'package.json')
-    ]
+    const candidates = [join(app.getAppPath(), 'package.json'), join(process.cwd(), 'package.json')]
     for (const file of candidates) {
       try {
         if (!existsSync(file)) continue
