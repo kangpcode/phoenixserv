@@ -71,9 +71,16 @@ const channels = [
           ))
         }
       </div>
+      <div class="code install-code">
+        <div class="code-bar">
+          <span class="title">one command install</span>
+          <button class="copy-btn" type="button" data-copy>Copy</button>
+        </div>
+        <pre><code>curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/main/scripts/install.sh | sudo bash</code></pre>
+      </div>
       <p class="muted small">
-        Builds are published on the GitHub releases page. The Linux package is also installable with
-        <code>sudo ./scripts/install.sh</code> from the repository.
+        Builds are published on the GitHub releases page. The installer also accepts
+        <code>--version 1.3.6</code>, <code>--uninstall</code> and <code>--purge</code>.
       </p>
     </section>
 
@@ -251,6 +258,10 @@ const channels = [
 
   .small {
     font-size: 13px;
+  }
+
+  .install-code {
+    margin: 18px 0 10px;
   }
 
   :global(.assets) {

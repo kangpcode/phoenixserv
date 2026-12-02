@@ -2,11 +2,15 @@
 #
 # PhoeniXServ installer (Debian / Ubuntu based distributions)
 #
-#   sudo ./scripts/install.sh                 # install the newest build in release/
+#   sudo ./scripts/install.sh                 # newest build in release/
 #   sudo ./scripts/install.sh path/to.deb     # install a specific package
-#   sudo ./scripts/install.sh --uninstall     # remove the application (keeps user data)
-#   sudo ./scripts/install.sh --purge         # remove the application and ~/.config/PhoenixServ
+#   sudo ./scripts/install.sh --version 1.3.6 # download that release from GitHub
+#   sudo ./scripts/install.sh --uninstall     # remove the app (keeps user data)
+#   sudo ./scripts/install.sh --purge         # remove the app and user data
 #        ./scripts/install.sh --dry-run       # only print what would happen
+#
+# One command from the internet:
+#   curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/main/scripts/install.sh | sudo bash
 #
 set -euo pipefail
 
@@ -16,16 +20,43 @@ INSTALL_DIR="/opt/PhoeniXServ"
 PACKAGE_NAME="phoenixserv"
 DATA_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/PhoenixServ"
 DESKTOP_FILE="/usr/share/applications/phoenixserv.desktop"
-
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+REPO="kangpcode/phoenixserv"
+RELEASES="https://github.com/${REPO}/releases"
+API="https://api.github.com/repos/${REPO}/releases"
 
 MODE="install"
 DEB=""
+VERSION=""
 DRY_RUN=0
+FORCE_REMOTE=0
+
+# The script is normally executed from a checkout, but it also has to work when
+# piped straight from curl (there is no script file on disk in that case).
+if [[ -n "${BASH_SOURCE[0]:-}" && -f "${BASH_SOURCE[0]}" ]]; then
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+else
+  SCRIPT_DIR=""
+  REPO_DIR=""
+fi
 
 usage() {
-  sed -n '3,10p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  cat <<'EOF'
+PhoeniXServ installer (Debian / Ubuntu based distributions)
+
+  sudo ./scripts/install.sh                  # newest build in release/
+  sudo ./scripts/install.sh path/to.deb      # install a specific package
+  sudo ./scripts/install.sh --version 1.3.6  # download that release from GitHub
+  sudo ./scripts/install.sh --uninstall      # remove the app (keeps user data)
+  sudo ./scripts/install.sh --purge          # remove the app and user data
+       ./scripts/install.sh --dry-run        # only print what would happen
+
+One command from the internet:
+  curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/main/scripts/install.sh | sudo bash
+
+  # a specific version
+  curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/main/scripts/install.sh | sudo bash -s -- --version 1.3.6
+EOF
   exit 0
 }
 
@@ -35,6 +66,8 @@ while [[ $# -gt 0 ]]; do
     --uninstall) MODE="uninstall"; shift ;;
     --purge) MODE="purge"; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
+    --version) VERSION="${2:-}"; [[ -n "$VERSION" ]] || { echo "--version needs a value" >&2; exit 2; }; shift 2 ;;
+    --remote) FORCE_REMOTE=1; shift ;;
     -*) echo "Unknown option: $1" >&2; usage ;;
     *) DEB="$1"; shift ;;
   esac
@@ -68,7 +101,7 @@ uninstall() {
     run rm -rf "$INSTALL_DIR"
     run rm -f "/usr/bin/$BIN_NAME" "$DESKTOP_FILE"
   fi
-  run update-desktop-database /usr/share/applications || true
+  command -v update-desktop-database >/dev/null 2>&1 && run update-desktop-database /usr/share/applications || true
   log "Application removed."
 
   if [[ "$MODE" == "purge" ]]; then
@@ -79,15 +112,42 @@ uninstall() {
   fi
 }
 
+latest_version() {
+  command -v curl >/dev/null 2>&1 || die "curl is required to resolve the latest release."
+  local tag
+  tag="$(curl -fsSL "$API/latest" | sed -n 's/.*"tag_name": *"v\?\([^"]*\)".*/\1/p' | head -n1)" || true
+  [[ -n "$tag" ]] || die "Could not read the latest release from GitHub."
+  printf '%s' "$tag"
+}
+
 resolve_deb() {
   if [[ -n "$DEB" ]]; then
     [[ -f "$DEB" ]] || die "Package not found: $DEB"
     return
   fi
-  local newest
-  newest="$(ls -1t "$REPO_DIR"/release/"${APP_NAME}"-*.deb 2>/dev/null | head -n1 || true)"
-  [[ -n "$newest" ]] || die "No package in $REPO_DIR/release. Build it first: yarn build"
-  DEB="$newest"
+
+  if [[ -n "$REPO_DIR" && $FORCE_REMOTE -eq 0 ]]; then
+    local newest
+    newest="$(ls -1t "$REPO_DIR"/release/"${APP_NAME}"-*.deb 2>/dev/null | head -n1 || true)"
+    if [[ -n "$newest" ]]; then
+      DEB="$newest"
+      return
+    fi
+  fi
+
+  # No local build: download the requested (or latest) release.
+  [[ -n "$VERSION" ]] || VERSION="$(latest_version)"
+  local arch
+  arch="$(dpkg --print-architecture)"
+  local file="${APP_NAME}-${VERSION}-${arch/x86_64/x64}.deb"
+  [[ "$arch" == "amd64" ]] && file="${APP_NAME}-${VERSION}-x64.deb"
+  local url="${RELEASES}/download/v${VERSION}/${file}"
+
+  log "Downloading ${file}"
+  [[ $DRY_RUN -eq 1 ]] && { DEB="/tmp/${file}"; return; }
+  command -v curl >/dev/null 2>&1 || die "curl is required to download the release."
+  DEB="$(mktemp --suffix=.deb)"
+  curl -fL --retry 3 --connect-timeout 20 -o "$DEB" "$url" || die "Download failed: $url"
 }
 
 install_app() {
@@ -95,7 +155,7 @@ install_app() {
   [[ $DRY_RUN -eq 1 ]] || need_root
 
   log "Package : $DEB"
-  if command -v dpkg-deb >/dev/null 2>&1; then
+  if command -v dpkg-deb >/dev/null 2>&1 && [[ -f "$DEB" ]]; then
     local pkg_ver arch
     pkg_ver="$(dpkg-deb -f "$DEB" Version)"
     arch="$(dpkg-deb -f "$DEB" Architecture)"
@@ -110,15 +170,13 @@ install_app() {
     run apt-get install -f -y
   }
 
-  command -v update-desktop-database >/dev/null 2>&1 && \
-    run update-desktop-database /usr/share/applications || true
+  command -v update-desktop-database >/dev/null 2>&1 && run update-desktop-database /usr/share/applications || true
 
   if [[ $DRY_RUN -eq 0 ]]; then
     [[ -x "$INSTALL_DIR/$BIN_NAME" ]] || die "Installation failed: $INSTALL_DIR/$BIN_NAME is missing"
     log "Installed: $INSTALL_DIR/$BIN_NAME"
     log "Launcher : $BIN_NAME  (desktop entry: $DESKTOP_FILE)"
     log "Data dir : $DATA_DIR"
-    log "Start the app with: $BIN_NAME"
     warn "The privileged helper is installed by the app on first launch (hosts file, ports < 1024)."
   fi
 }

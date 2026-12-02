@@ -14,9 +14,10 @@ import { SITE, withBase } from '../../consts'
   </p>
 
   <h2>1. Install the application</h2>
-  <p>Download the latest <code>.deb</code> from the releases page, then run the installer script:</p>
-  <pre><code>sudo ./scripts/install.sh
+  <p>Install the latest release with one command:</p>
+  <pre><code>curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/main/scripts/install.sh | sudo bash
 phoenixserv</code></pre>
+  <p>Or use the installer from a checkout: <code>sudo ./scripts/install.sh</code>.</p>
   <p>
     On first launch the app offers to install a small privileged helper. It is required for the
     hosts file, ports below 1024 and system environment variables. Approve it once; the app does
