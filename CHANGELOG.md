@@ -144,3 +144,4 @@ All notable releases of **PhoeniXServ** (forked from FlyEnv 4.21.1, maintained b
 
 - Rebranded upstream FlyEnv 4.21.1 into PhoeniXServ (`com.phoenixserv.app`, package `phoenixserv`, restarted versioning at `1.1.0`).
 - Kept internal identifiers stable so existing plugins, configurations and tooling remain compatible.
+
