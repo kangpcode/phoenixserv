@@ -11,7 +11,7 @@ import type { SoftInstalled } from '@shared/app'
 import { isDEB } from '../../util/Linux'
 import { GitHubAccountService } from './GitHubAccount'
 import { getLicensePublicKey } from '@shared/license'
-import { buildInternalApiHeaders, buildInternalApiUrl } from '@shared/InternalApi'
+import { buildInternalApiHeaders, buildInternalApiUrl, resolveInternalApiUrls } from '@shared/InternalApi'
 import {
   buildPlatformAssetName,
   pickBestGitHubAsset,
@@ -272,7 +272,7 @@ class App extends Base {
 
   checkAppVersionUpdate() {
     return new ForkPromise(async (resolve, reject) => {
-      const currentVersion = global.Server?.APPVersion || '2.1.0'
+      const currentVersion = global.Server?.APPVersion || '2.3.5'
       const rawArch = arch()
       const platformArch: AppPlatformArch =
         rawArch === 'arm64' || global.Server?.Arch === 'arm64' ? 'arm64' : 'x64'
@@ -280,20 +280,30 @@ class App extends Base {
       const deb = platformOS === 'linux' ? await isDEB().catch(() => true) : true
       const proxy = this.getAxiosProxy()
 
-      const portalCheck = axios({
-        url: buildInternalApiUrl('/api/app/check_update'),
-        method: 'post',
-        headers: buildInternalApiHeaders(),
-        data: {
-          currentVersion,
-          os: platformOS,
-          arch: platformArch,
-          pkgFormat: deb ? 'deb' : 'rpm',
-          channel: 'stable'
-        },
-        timeout: 8000,
-        proxy
-      })
+      const portalCheck = (async () => {
+        let lastErr: any = null
+        for (const base of resolveInternalApiUrls()) {
+          try {
+            return await axios({
+              url: `${base}/api/app/check_update`,
+              method: 'post',
+              headers: buildInternalApiHeaders(),
+              data: {
+                currentVersion,
+                os: platformOS,
+                arch: platformArch,
+                pkgFormat: deb ? 'deb' : 'rpm',
+                channel: 'stable'
+              },
+              timeout: 8000,
+              proxy
+            })
+          } catch (e: any) {
+            lastErr = e
+          }
+        }
+        throw lastErr || new Error('Portal unreachable')
+      })()
 
       const githubCheck = axios({
         url: 'https://api.github.com/repos/kangpcode/phoenixserv/releases/latest',

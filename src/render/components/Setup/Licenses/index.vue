@@ -46,7 +46,7 @@
             <el-form-item label="Portal API URL">
               <el-input
                 v-model.trim="apiUrl"
-                placeholder="https://api-phxserv.pcode.my.id (atau http://localhost:8787)"
+                placeholder="https://portal-phxserv.vercel.app (fallback: https://api-phxserv.pcode.my.id)"
                 clearable
               />
             </el-form-item>
@@ -217,8 +217,8 @@
                 <el-button
                   type="primary"
                   link
-                  @click.stop="toUrl('https://flyenv.com/license.html')"
-                  >https://flyenv.com/license.html</el-button
+                  @click.stop="toUrl('https://kangpcode.github.io/phoenixserv/docs/license/')"
+                  >https://kangpcode.github.io/phoenixserv/docs/license/</el-button
                 >
               </p>
               <p>2. {{ I18nT('licenses.howToObtain.methods.1.title') }} </p>
@@ -227,8 +227,8 @@
                 <el-button
                   type="primary"
                   link
-                  @click.stop="toUrl('https://github.com/xpf0000/FlyEnv')"
-                  >https://github.com/xpf0000/FlyEnv</el-button
+                  @click.stop="toUrl('https://github.com/kangpcode/phoenixserv')"
+                  >https://github.com/kangpcode/phoenixserv</el-button
                 ></p
               >
               <p> 3. {{ I18nT('licenses.howToObtain.methods.2.title') }} </p>
@@ -237,8 +237,8 @@
                 <el-button
                   type="primary"
                   link
-                  @click.stop="toUrl('https://flyenv.com/license.html')"
-                  >https://flyenv.com/license.html</el-button
+                  @click.stop="toUrl('https://kangpcode.github.io/phoenixserv/docs/license/')"
+                  >https://kangpcode.github.io/phoenixserv/docs/license/</el-button
                 >
               </p>
               <p>{{ I18nT('licenses.submitInfo') }}</p>

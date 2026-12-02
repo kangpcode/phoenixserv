@@ -23,9 +23,6 @@
         Repository
       </el-button>
       <el-button size="small" @click.stop="toCreator">Creator</el-button>
-      <el-button size="small" @click.stop="openUrl('https://github.com/xpf0000/FlyEnv')">
-        Upstream
-      </el-button>
       <el-button size="small" :loading="checkingUpdate" @click.stop="checkUpdate">
         {{ $t('update.checkForUpdates') }}
       </el-button>
@@ -34,11 +31,13 @@
     <el-descriptions :column="1" border class="about-info">
       <el-descriptions-item label="Maintainer">kangpcode · Indonesia</el-descriptions-item>
       <el-descriptions-item label="License">
-        BSD 3-Clause — modifications © 2026 kangpcode · original FlyEnv © Pengfei Xu
+        BSD 3-Clause — modifications © 2026 kangpcode
       </el-descriptions-item>
-      <el-descriptions-item label="Based on">FlyEnv (https://flyenv.com)</el-descriptions-item>
+      <el-descriptions-item label="License &amp; Docs">
+        Native · https://kangpcode.github.io/phoenixserv/docs/license/
+      </el-descriptions-item>
       <el-descriptions-item label="Portal &amp; Activation">
-        Centralized via PhoeniXServ Internal Portal (https://api-phxserv.pcode.my.id).
+        Centralized via PhoeniXServ Portal (https://portal-phxserv.vercel.app).
       </el-descriptions-item>
     </el-descriptions>
 
@@ -52,9 +51,12 @@
         </a>
       </div>
       <div>
-        Upstream project:
-        <a href="javascript:" @click.prevent="openUrl('https://github.com/xpf0000/FlyEnv')">
-          https://github.com/xpf0000/FlyEnv
+        License &amp; activation docs:
+        <a
+          href="javascript:"
+          @click.prevent="openUrl('https://kangpcode.github.io/phoenixserv/docs/license/')"
+        >
+          https://kangpcode.github.io/phoenixserv/docs/license/
         </a>
       </div>
     </div>

@@ -1,4 +1,5 @@
-export const DEFAULT_INTERNAL_API_URL = 'https://api-phxserv.pcode.my.id'
+export const DEFAULT_INTERNAL_API_URL = 'https://portal-phxserv.vercel.app'
+export const DEFAULT_INTERNAL_API_FALLBACK_URL = 'https://api-phxserv.pcode.my.id'
 
 export interface InternalApiConfig {
   baseUrl?: string
@@ -33,6 +34,21 @@ export function resolveInternalApiUrl(overrideUrl?: string): string {
   if (fromEnv) return fromEnv
 
   return DEFAULT_INTERNAL_API_URL
+}
+
+export function resolveInternalApiFallbackUrl(): string {
+  const fromEnv = normalizeInternalApiUrl(
+    readProcessEnv('PHOENIXSERV_API_FALLBACK_URL') ||
+      readProcessEnv('VITE_PHOENIXSERV_API_FALLBACK_URL')
+  )
+  return fromEnv || DEFAULT_INTERNAL_API_FALLBACK_URL
+}
+
+export function resolveInternalApiUrls(overrideUrl?: string): string[] {
+  const primary = resolveInternalApiUrl(overrideUrl)
+  const fallback = resolveInternalApiFallbackUrl()
+  const urls = [primary, fallback].filter(Boolean)
+  return Array.from(new Set(urls.map((u) => u.replace(/\/+$/, ''))))
 }
 
 export function resolveInternalApiKey(overrideKey?: string): string {
