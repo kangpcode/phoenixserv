@@ -4,13 +4,30 @@ export interface ChangelogEntry {
   title: string
   summary: string
   changes: string[]
+  component?: 'app' | 'cloud'
 }
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '1.1.2',
+    date: '2026-12-02',
+    title: 'PhoeniXServ Cloud Panel 1.1.2 — One-Shot Install, Native Licensing & Manual Payment',
+    component: 'cloud',
+    summary:
+      'The phxserv-cloud panel is versioned independently from the desktop app. 1.1.2 ships one-shot curl install & update, native licensing docs, and a manual payment flow (rekening / e-wallet / QRIS statis) verified by the portal admin.',
+    changes: [
+      'One-shot install: curl -fsSL https://kangpcode.github.io/phoenixserv/cloud/install.sh | bash.',
+      'One-shot update: curl -fsSL https://kangpcode.github.io/phoenixserv/cloud/update.sh | bash.',
+      'Native licensing docs at https://kangpcode.github.io/phoenixserv/docs/license/ (no external FlyEnv references).',
+      'Manual payments: portal shows static bank/e-wallet/QRIS info; users submit proof from the app or cloud panel; the portal admin verifies and applies the license.',
+      'Independent cloud version 1.1.2, separate from desktop app 2.3.5.'
+    ]
+  },
+  {
     version: '2.3.5',
     date: '2026-12-02',
     title: 'PhoeniXServ 2.3.5 — Dual-Endpoint API, Native Licensing & Cloud 1.1.2',
+    component: 'app',
     summary:
       'App 2.3.5 supports two API endpoints (portal-phxserv.vercel.app + api-phxserv.pcode.my.id fallback), fully native licensing docs, and ships alongside the separately versioned phxserv-cloud 1.1.2 with one-shot curl install & update.',
     changes: [

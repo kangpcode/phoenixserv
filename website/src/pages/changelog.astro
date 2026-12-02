@@ -30,10 +30,11 @@ const RECONSTRUCTED = new Set(['1.2.0', '1.2.1', '1.3.0', '1.3.1', '1.3.2', '1.3
     <div class="entries">
       {
         changelog.map((entry) => (
-          <article class="entry glass" id={`v${entry.version}`}>
+          <article class="entry glass" id={entry.component === 'cloud' ? `cloud-v${entry.version}` : `v${entry.version}`}>
             <header>
               <h2>
-                v{entry.version}
+                {entry.component === 'cloud' ? 'Cloud Panel ' : ''}v{entry.version}
+                {entry.component === 'cloud' && <span class="cloud-badge">panel cloud</span>}
                 {RECONSTRUCTED.has(entry.version) && <span class="retro-badge">retro reconstruction</span>}
               </h2>
               <time datetime={entry.date}>{entry.date}</time>
@@ -94,6 +95,18 @@ const RECONSTRUCTED = new Set(['1.2.0', '1.2.1', '1.3.0', '1.3.1', '1.3.2', '1.3
     border: 1px solid rgba(255, 176, 0, 0.45);
     color: var(--warn, #ffb000);
     background: rgba(255, 176, 0, 0.08);
+  }
+
+  .cloud-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(88, 166, 255, 0.45);
+    color: var(--blue, #58a6ff);
+    background: rgba(88, 166, 255, 0.08);
   }
 
   .recon-note {

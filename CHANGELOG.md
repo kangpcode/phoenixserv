@@ -7,6 +7,7 @@ All notable releases of **PhoeniXServ** (forked from FlyEnv 4.21.1, maintained b
 | Sequence | Version | Date | Milestone | Source State |
 | :--- | :--- | :--- | :--- | :--- |
 | 13 | **2.3.5** | 2026-12-02 | Dual-Endpoint API, Native Licensing & Cloud 1.1.2 | Current `phoenixserv` tree |
+| — | **cloud 1.1.2** | 2026-12-02 | Cloud Panel: One-Shot Install, Native Licensing & Manual Payment | Current `phxserv-cloud` tree (independent version line) |
 | 12 | **2.1.0** | 2026-12-02 | Auto-Update Popup, Cloud Node Sync & Production Release | Current `phoenixserv` tree |
 | 11 | **2.0.0** | 2026-12-02 | Centralized Internal API Portal (`api-phxserv.pcode.my.id`) & Multi-Platform CI | Reconstructed / pre-2.1.0 milestone |
 | 10 | **1.3.6** | 2026-12-02 | Final Rebrand Pass, Icons & Installer | Tag `v1.3.6` (`7fba546e7`) |
@@ -39,6 +40,24 @@ All notable releases of **PhoeniXServ** (forked from FlyEnv 4.21.1, maintained b
   - Added one-shot `curl` install and update scripts; bumped panel version to `1.1.2`.
 - **Packaging & Docs**:
   - Updated application version to `2.3.5` across `package.json`, `configs/electron-builder*.ts`, `README.md`, `portal/`, `website/`, and multi-platform CI workflows.
+
+---
+
+## [cloud 1.1.2] — 2026-12-02
+
+### PhoeniXServ Cloud Panel 1.1.2 — One-Shot Install, Native Licensing & Manual Payment
+
+The Cloud Panel is versioned independently from the desktop app (current panel line `1.1.2`, app line `2.3.5`).
+
+- **One-Shot Install & Update (`phxserv-cloud/scripts/`)**:
+  - Install: `curl -fsSL https://kangpcode.github.io/phoenixserv/cloud/install.sh | bash`.
+  - Update: `curl -fsSL https://kangpcode.github.io/phoenixserv/cloud/update.sh | bash`.
+- **Native Licensing**:
+  - All license references point to `https://kangpcode.github.io/phoenixserv/docs/license/` (no external FlyEnv URLs).
+- **Manual Payment Flow (`portal/`, `phxserv-cloud/`)**:
+  - The portal only displays static bank / e-wallet / QRIS info — no payment gateway, keeping the portal safe from Vercel suspension.
+  - Users submit payment proof from the app or cloud panel (`/api/app/payment_request`, `/api/cloud/payment_request`); the portal admin reviews the proof and applies the license (`/api/admin/payment-submissions/:id/decision`).
+  - The changelog now tracks the cloud panel version separately from the app version.
 
 ---
 

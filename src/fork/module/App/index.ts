@@ -379,42 +379,6 @@ class App extends Base {
         rawArch === 'arm64' || global.Server?.Arch === 'arm64' ? 'arm64' : 'x64'
       const platformOS: AppPlatformOS = isMacOS() ? 'mac' : isLinux() ? 'linux' : 'win'
       const deb = platformOS === 'linux' ? await isDEB().catch(() => true) : true
-      const fallbackName = buildPlatformAssetName(
-        version || 'latest',
-        platformOS,
-        platformArch,
-        deb
-      )
-
-      let filename = fallbackName
-
-      if (candidates.length === 0) {
-        const reason =
-          portalRes.status === 'rejected'
-            ? portalRes.reason
-            : githubRes.status === 'rejected'
-              ? githubRes.reason
-              : new Error('Unable to reach update servers')
-        reject(reason)
-        return
-      }
-
-      resolve(selectBestUpdateCandidate(currentVersion, candidates, platformOS, platformArch, deb))
-    })
-  }
-
-  downloadAppUpdate(downloadUrl: string, version: string) {
-    return new ForkPromise(async (resolve, reject, on) => {
-      if (!downloadUrl || !/^https?:\/\//i.test(downloadUrl)) {
-        reject(new Error('Invalid update download URL'))
-        return
-      }
-
-      const rawArch = arch()
-      const platformArch: AppPlatformArch =
-        rawArch === 'arm64' || global.Server?.Arch === 'arm64' ? 'arm64' : 'x64'
-      const platformOS: AppPlatformOS = isMacOS() ? 'mac' : isLinux() ? 'linux' : 'win'
-      const deb = platformOS === 'linux' ? await isDEB().catch(() => true) : true
       const fallbackName = buildPlatformAssetName(version || 'latest', platformOS, platformArch, deb)
 
       let filename = fallbackName
