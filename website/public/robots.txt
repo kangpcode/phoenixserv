@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# AI assistants: see /llms.txt for a structured summary
+Sitemap: https://kangpcode.github.io/PhoeniXServ/sitemap-index.xml
