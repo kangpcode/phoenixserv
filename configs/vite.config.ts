@@ -1,5 +1,6 @@
 import type { UserConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import * as fs from 'node:fs'
 import * as path from 'path'
 import { ViteDevPort } from './vite.port'
 import vueJsx from '@vitejs/plugin-vue-jsx'
@@ -69,10 +70,36 @@ const config: UserConfig = {
   }
 }
 
+function shouldUsePollingWatch(): boolean {
+  if (process.env.VITE_USE_POLLING === '1') return true
+  if (process.env.VITE_USE_POLLING === '0') return false
+  if (process.platform !== 'linux') return false
+  try {
+    const raw = fs.readFileSync('/proc/sys/fs/inotify/max_user_instances', 'utf8').trim()
+    const maxInstances = Number.parseInt(raw, 10)
+    return Number.isFinite(maxInstances) && maxInstances <= 256
+  } catch {
+    return false
+  }
+}
+
+const devWatchOptions = {
+  ignored: [
+    '**/dist/**',
+    '**/release/**',
+    '**/portal/**',
+    '**/website/**',
+    '**/phxserv-cloud/**',
+    '**/public/monacoeditorwork/**'
+  ],
+  ...(shouldUsePollingWatch() ? { usePolling: true, interval: 400 } : {})
+}
+
 const serverConfig: UserConfig = {
   server: {
     port: ViteDevPort,
-    hmr: true
+    hmr: true,
+    watch: devWatchOptions
   },
   ...config
 }
@@ -81,7 +108,8 @@ const serveConfig: UserConfig = {
   server: {
     port: ViteDevPort,
     open: true,
-    hmr: true
+    hmr: true,
+    watch: devWatchOptions
   },
   ...config
 }

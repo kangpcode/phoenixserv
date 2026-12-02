@@ -31,6 +31,11 @@ async function launchViteDevServer(openInBrowser = false) {
     ...config,
     configFile: false
   })
+  server.watcher?.on?.('error', (err: NodeJS.ErrnoException) => {
+    console.warn(
+      `[vite] watcher error (${err.code || err.message}); set VITE_USE_POLLING=1 if HMR stalls`
+    )
+  })
   await server.listen()
 }
 
@@ -194,61 +199,115 @@ const next = (base: string, file?: string | null) => {
     }, 500)
   }
 }
-const mainPath = _path.resolve(__dirname, '../src/main/')
-_fs.watch(
-  mainPath,
-  {
-    recursive: true
-  },
-  (event, filename) => {
-    next(mainPath, filename)
+/**
+ * Watch a source tree safely. Uses polling when inotify instances are constrained
+ * or when native fs.watch hits EMFILE/ENOSPC so dev mode never aborts on Linux.
+ */
+function watchDirectoryChanges(dirPath: string, onFileChange: (relativeFile: string) => void) {
+  let pollingStarted = false
+  const startPolling = () => {
+    if (pollingStarted) return
+    pollingStarted = true
+    const snapshot = new Map<string, string>()
+
+    const scanDir = (currentDir: string, initialize: boolean) => {
+      let entries: _fs.Dirent[]
+      try {
+        entries = _fs.readdirSync(currentDir, { withFileTypes: true })
+      } catch {
+        return
+      }
+      for (const entry of entries) {
+        const fullPath = _path.join(currentDir, entry.name)
+        if (entry.isDirectory()) {
+          scanDir(fullPath, initialize)
+        } else if (entry.isFile()) {
+          try {
+            const stat = _fs.statSync(fullPath)
+            const rel = _path.relative(dirPath, fullPath)
+            const sig = `${stat.mtimeMs}:${stat.size}`
+            const prev = snapshot.get(rel)
+            snapshot.set(rel, sig)
+            if (!initialize && prev !== sig) {
+              onFileChange(rel)
+            }
+          } catch {
+            // Ignore transient file states during saves
+          }
+        }
+      }
+    }
+
+    scanDir(dirPath, true)
+    const timer = setInterval(() => scanDir(dirPath, false), 1000)
+    timer.unref?.()
   }
-)
+
+  if (viteConfig.serverConfig.server?.watch?.usePolling) {
+    startPolling()
+    return
+  }
+
+  try {
+    const watcher = _fs.watch(dirPath, { recursive: true }, (_event, filename) => {
+      if (filename) onFileChange(filename)
+    })
+    watcher.on('error', (err: NodeJS.ErrnoException) => {
+      console.warn(
+        `[dev-runner] fs.watch fallback to polling on ${dirPath}: ${err.code || err.message}`
+      )
+      try {
+        watcher.close()
+      } catch {
+        // Ignore close error
+      }
+      startPolling()
+    })
+  } catch (err: any) {
+    console.warn(
+      `[dev-runner] fs.watch failed on ${dirPath}, using polling: ${err?.code || err?.message}`
+    )
+    startPolling()
+  }
+}
+
+const mainPath = _path.resolve(__dirname, '../src/main/')
+watchDirectoryChanges(mainPath, (filename) => {
+  next(mainPath, filename)
+})
 
 const forkPath = _path.resolve(__dirname, '../src/fork/')
-_fs.watch(
-  forkPath,
-  {
-    recursive: true
-  },
-  (event, filename) => {
-    next(forkPath, filename)
-  }
-)
+watchDirectoryChanges(forkPath, (filename) => {
+  next(forkPath, filename)
+})
 
 const langPath = _path.resolve(__dirname, '../src/lang/')
-_fs.watch(langPath, { recursive: true }, (event, filename) => {
+watchDirectoryChanges(langPath, (filename) => {
   next(langPath, filename)
 })
 
 const staticPath = _path.resolve(__dirname, '../static/')
-_fs.watch(
-  staticPath,
-  {
-    recursive: true
-  },
-  (event, filename) => {
-    if (filename) {
-      if (fsWait) return
-      const from = _path.join(staticPath, filename)
-      try {
-        if (!_fs.statSync(from).isFile()) return
-      } catch {
-        return
-      }
-      const currentMd5 = _md5(_fs.readFileSync(from)) as string
-      if (currentMd5 == preveMd5) {
-        return
-      }
-      fsWait = true
-      preveMd5 = currentMd5
-      const to = _path.resolve(__dirname, '../dist/electron/static/', filename)
-      console.log(`${filename} file has been updated`)
-      console.log('Copying file: ', from, to)
-      copySync(from, to)
-      setTimeout(() => {
-        fsWait = false
-      }, 500)
+watchDirectoryChanges(staticPath, (filename) => {
+  if (filename) {
+    if (fsWait) return
+    const from = _path.join(staticPath, filename)
+    try {
+      if (!_fs.statSync(from).isFile()) return
+    } catch {
+      return
     }
+    const currentMd5 = _md5(_fs.readFileSync(from)) as string
+    if (currentMd5 == preveMd5) {
+      return
+    }
+    fsWait = true
+    preveMd5 = currentMd5
+    const to = _path.resolve(__dirname, '../dist/electron/static/', filename)
+    console.log(`${filename} file has been updated`)
+    console.log('Copying file: ', from, to)
+    copySync(from, to)
+    setTimeout(() => {
+      fsWait = false
+    }, 500)
   }
-)
+})
