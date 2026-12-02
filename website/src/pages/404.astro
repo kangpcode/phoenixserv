@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { withBase } from '../consts'
+---
+
+<BaseLayout title="Page not found" description="The page you are looking for does not exist." noindex>
+  <section class="container notfound">
+    <p class="code-404">404</p>
+    <h1>This page flew off.</h1>
+    <p class="lead">The link may be outdated, or the page moved during the rebrand.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href={withBase('/')}>Back to the overview</a>
+      <a class="btn btn-ghost" href={withBase('/docs/')}>Read the docs</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding: clamp(64px, 12vw, 140px) 0;
+    text-align: center;
+  }
+
+  .code-404 {
+    font-family: var(--font-mono);
+    font-size: clamp(4rem, 12vw, 8rem);
+    line-height: 1;
+    margin: 0 0 8px;
+    background: var(--grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+</style>

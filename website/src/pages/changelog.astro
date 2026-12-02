@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { changelog } from '../data/changelog'
+import { withBase } from '../consts'
+---
+
+<BaseLayout
+  title="Changelog"
+  description="Release notes for PhoeniXServ: version 1.1.0 rebrand, Liquid Glass theme, Creator page, standalone license and installer."
+  type="article"
+>
+  <section class="container page">
+    <span class="eyebrow"><span class="dot"></span> Releases</span>
+    <h1>Changelog</h1>
+    <p class="lead">
+      Every PhoeniXServ release, newest first. An RSS feed is available at
+      <a href={withBase('/rss.xml')}>/rss.xml</a>.
+    </p>
+
+    <div class="entries">
+      {
+        changelog.map((entry) => (
+          <article class="entry glass" id={`v${entry.version}`}>
+            <header>
+              <h2>v{entry.version}</h2>
+              <time datetime={entry.date}>{entry.date}</time>
+            </header>
+            <p class="entry-title">{entry.title}</p>
+            <p>{entry.summary}</p>
+            <ul>
+              {entry.changes.map((change) => (
+                <li>{change}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page {
+    padding: clamp(40px, 6vw, 72px) 0 20px;
+  }
+
+  .entries {
+    display: grid;
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .entry {
+    padding: 28px;
+  }
+
+  .entry header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .entry h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .entry time {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+  }
+
+  .entry-title {
+    color: var(--amber-soft);
+    font-weight: 550;
+    margin: 8px 0 10px;
+  }
+
+  .entry ul {
+    margin: 0;
+    padding-left: 1.2em;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+  }
+
+  .entry li {
+    margin: 0.35em 0;
+  }
+</style>

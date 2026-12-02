@@ -1,0 +1,82 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro'
+import { SITE } from '../../consts'
+
+const faqs = [
+  {
+    q: 'Is PhoeniXServ a different product from FlyEnv?',
+    a: 'It is an independently maintained fork of FlyEnv 4.21.1. Branding, icons, translations, packaging, the Liquid Glass theme and the Creator page are maintained by kangpcode; the upstream code remains under its original BSD 3-Clause copyright.'
+  },
+  {
+    q: 'Do I need Docker?',
+    a: 'No. Every runtime, database and web server runs natively. There is no container layer and no virtualization overhead.'
+  },
+  {
+    q: 'Does it require an account or a license key?',
+    a: 'No. PhoeniXServ does not issue license codes and does not add accounts or telemetry. Upstream activation, if you use it, is optional and handled by the FlyEnv service.'
+  },
+  {
+    q: 'Where is my data stored?',
+    a: 'In a per-user configuration directory: ~/.config/PhoenixServ on Linux, ~/Library/Application Support/PhoenixServ on macOS, %APPDATA%\\PhoenixServ on Windows.'
+  },
+  {
+    q: 'Can I migrate an existing FlyEnv installation?',
+    a: 'Yes. Stop both apps, copy ~/.config/FlyEnv into ~/.config/PhoenixServ, then update absolute paths inside generated service configs to the new directory.'
+  },
+  {
+    q: 'Why does the app ask for administrator privileges?',
+    a: 'The hosts file, ports below 1024 and system environment variables require a privileged helper. It is installed once and is the only elevated component.'
+  },
+  {
+    q: 'How are updates delivered?',
+    a: 'Through GitHub releases for this repository. The upstream FlyEnv update feed is disabled so the fork is never replaced by an upstream build.'
+  },
+  {
+    q: 'Is the interface available in Indonesian?',
+    a: 'Yes. Every bundled locale is rebranded, and the language selector works as before. The site documentation itself is written in English.'
+  },
+  {
+    q: 'Can I redistribute a build?',
+    a: 'Yes. The BSD 3-Clause license allows redistribution of source or binaries as long as the copyright notice, conditions and disclaimer are kept, and the upstream attribution stays intact.'
+  },
+  {
+    q: 'Where do I report a bug?',
+    a: 'Open an issue on the PhoeniXServ repository and include the app version, operating system and the relevant log lines from ~/.config/PhoenixServ/logs.'
+  }
+]
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a }
+  }))
+}
+---
+
+<DocsLayout
+  title="FAQ"
+  description="Frequently asked questions about PhoeniXServ: licensing, installation, data location, activation and updates."
+  breadcrumbs={[{ name: 'FAQ', path: '/docs/faq/' }]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <p>Short answers to the questions that come up most often.</p>
+
+  {
+    faqs.map((item) => (
+      <>
+        <h2>{item.q}</h2>
+        <p>{item.a}</p>
+      </>
+    ))
+  }
+
+  <h2>Still stuck?</h2>
+  <p>
+    Search the <a href={`${SITE.repo}/issues`} rel="noopener">issue tracker</a> or open a new
+    issue with your version and logs.
+  </p>
+</DocsLayout>
