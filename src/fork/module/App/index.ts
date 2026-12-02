@@ -1,17 +1,25 @@
 import { Base } from '../Base'
-import { machineId } from '../../Fn'
+import { machineId, mkdirp } from '../../Fn'
 import { ForkPromise } from '@shared/ForkPromise'
 import { arch } from 'os'
+import { createWriteStream, existsSync, renameSync, unlinkSync } from 'node:fs'
+import { basename, join } from 'node:path'
 import axios from 'axios'
 import { publicDecrypt } from 'crypto'
 import { appDebugLog, isLinux, isMacOS, isWindows } from '@shared/utils'
-import YAML from 'yamljs'
-import { compareVersions } from '@shared/compare-versions'
 import type { SoftInstalled } from '@shared/app'
 import { isDEB } from '../../util/Linux'
 import { GitHubAccountService } from './GitHubAccount'
 import { getLicensePublicKey } from '@shared/license'
 import { buildInternalApiHeaders, buildInternalApiUrl } from '@shared/InternalApi'
+import {
+  buildPlatformAssetName,
+  pickBestGitHubAsset,
+  selectBestUpdateCandidate,
+  type AppPlatformArch,
+  type AppPlatformOS,
+  type UpdateCandidate
+} from '@shared/AppUpdate'
 
 class App extends Base {
   private readonly githubAccount = new GitHubAccountService()
@@ -264,57 +272,195 @@ class App extends Base {
 
   checkAppVersionUpdate() {
     return new ForkPromise(async (resolve, reject) => {
-      let file = 'latest.yml'
-      const a = arch()
-      if (isMacOS()) {
-        if (a === 'x64') {
-          file = 'latest-mac.yml'
-        } else {
-          file = 'latest-mac-arm64.yml'
-        }
-      } else if (isLinux()) {
-        if (a === 'x64') {
-          file = 'latest-linux.yml'
-        } else {
-          file = 'latest-linux-arm64.yml'
+      const currentVersion = global.Server?.APPVersion || '1.3.6'
+      const rawArch = arch()
+      const platformArch: AppPlatformArch =
+        rawArch === 'arm64' || global.Server?.Arch === 'arm64' ? 'arm64' : 'x64'
+      const platformOS: AppPlatformOS = isMacOS() ? 'mac' : isLinux() ? 'linux' : 'win'
+      const deb = platformOS === 'linux' ? await isDEB().catch(() => true) : true
+      const proxy = this.getAxiosProxy()
+
+      const portalCheck = axios({
+        url: buildInternalApiUrl('/api/app/check_update'),
+        method: 'post',
+        headers: buildInternalApiHeaders(),
+        data: {
+          currentVersion,
+          os: platformOS,
+          arch: platformArch,
+          pkgFormat: deb ? 'deb' : 'rpm',
+          channel: 'stable'
+        },
+        timeout: 8000,
+        proxy
+      })
+
+      const githubCheck = axios({
+        url: 'https://api.github.com/repos/kangpcode/phoenixserv/releases/latest',
+        method: 'get',
+        headers: {
+          Accept: 'application/vnd.github+json',
+          'User-Agent': `PhoeniXServ/${currentVersion}`
+        },
+        timeout: 8000,
+        proxy
+      })
+
+      const [portalRes, githubRes] = await Promise.allSettled([portalCheck, githubCheck])
+      const candidates: UpdateCandidate[] = []
+
+      if (portalRes.status === 'fulfilled') {
+        const payload = portalRes.value?.data?.data
+        if (payload?.version) {
+          candidates.push({
+            version: String(payload.version),
+            url: payload.downloadUrl || undefined,
+            releaseUrl: payload.releaseUrl || undefined,
+            changelogUrl: payload.changelogUrl || undefined,
+            notes: payload.notes || '',
+            source: 'portal'
+          })
         }
       }
-      try {
-        const res = await axios({
-          url: `https://raw.githubusercontent.com/xpf0000/FlyEnv/refs/heads/master/${file}`,
-          method: 'get',
-          proxy: this.getAxiosProxy()
-        })
-        const content = res.data
-        const json = YAML.parse(content)
-        const version = json['version']
-        const check = compareVersions(version, global.Server.APPVersion)
-        let name = ''
-        if (isMacOS()) {
-          if (a === 'x64') {
-            name = `FlyEnv-${version}.dmg`
-          } else {
-            name = `FlyEnv-${version}-arm64.dmg`
-          }
-        } else if (isLinux()) {
-          const isdeb = await isDEB()
-          const ext = isdeb ? '.deb' : '.rpm'
-          if (a === 'x64') {
-            name = `FlyEnv-${version}-x64${ext}`
-          } else {
-            name = `FlyEnv-${version}-arm64${ext}`
-          }
-        } else {
-          name = `FlyEnv-Setup-${version}.exe`
+
+      if (githubRes.status === 'fulfilled') {
+        const gh = githubRes.value?.data
+        const ghVersion = String(gh?.tag_name || gh?.name || '').trim()
+        if (ghVersion) {
+          const assetUrl = pickBestGitHubAsset(gh?.assets, platformOS, platformArch, deb)
+          candidates.push({
+            version: ghVersion,
+            url: assetUrl,
+            releaseUrl: gh?.html_url || undefined,
+            notes: typeof gh?.body === 'string' ? gh.body.slice(0, 600) : '',
+            source: 'github'
+          })
         }
-        const url = `https://github.com/xpf0000/FlyEnv/releases/download/v${version}/${name}`
-        resolve({
-          app: global.Server.APPVersion,
-          online: version,
-          check,
-          url
+      }
+
+      if (candidates.length === 0) {
+        const reason =
+          portalRes.status === 'rejected'
+            ? portalRes.reason
+            : githubRes.status === 'rejected'
+              ? githubRes.reason
+              : new Error('Unable to reach update servers')
+        reject(reason)
+        return
+      }
+
+      resolve(selectBestUpdateCandidate(currentVersion, candidates, platformOS, platformArch, deb))
+    })
+  }
+
+  downloadAppUpdate(downloadUrl: string, version: string) {
+    return new ForkPromise(async (resolve, reject, on) => {
+      if (!downloadUrl || !/^https?:\/\//i.test(downloadUrl)) {
+        reject(new Error('Invalid update download URL'))
+        return
+      }
+
+      const rawArch = arch()
+      const platformArch: AppPlatformArch =
+        rawArch === 'arm64' || global.Server?.Arch === 'arm64' ? 'arm64' : 'x64'
+      const platformOS: AppPlatformOS = isMacOS() ? 'mac' : isLinux() ? 'linux' : 'win'
+      const deb = platformOS === 'linux' ? await isDEB().catch(() => true) : true
+      const fallbackName = buildPlatformAssetName(
+        version || 'latest',
+        platformOS,
+        platformArch,
+        deb
+      )
+
+      let filename = fallbackName
+
+      if (candidates.length === 0) {
+        const reason =
+          portalRes.status === 'rejected'
+            ? portalRes.reason
+            : githubRes.status === 'rejected'
+              ? githubRes.reason
+              : new Error('Unable to reach update servers')
+        reject(reason)
+        return
+      }
+
+      resolve(selectBestUpdateCandidate(currentVersion, candidates, platformOS, platformArch, deb))
+    })
+  }
+
+  downloadAppUpdate(downloadUrl: string, version: string) {
+    return new ForkPromise(async (resolve, reject, on) => {
+      if (!downloadUrl || !/^https?:\/\//i.test(downloadUrl)) {
+        reject(new Error('Invalid update download URL'))
+        return
+      }
+
+      const rawArch = arch()
+      const platformArch: AppPlatformArch =
+        rawArch === 'arm64' || global.Server?.Arch === 'arm64' ? 'arm64' : 'x64'
+      const platformOS: AppPlatformOS = isMacOS() ? 'mac' : isLinux() ? 'linux' : 'win'
+      const deb = platformOS === 'linux' ? await isDEB().catch(() => true) : true
+      const fallbackName = buildPlatformAssetName(version || 'latest', platformOS, platformArch, deb)
+
+      let filename = fallbackName
+      try {
+        const parsed = new URL(downloadUrl)
+        const base = basename(parsed.pathname)
+        if (base && /\.(deb|rpm|appimage|exe|dmg|zip)$/i.test(base)) {
+          filename = base
+        }
+      } catch {}
+
+      const cacheDir = global.Server?.Cache || '/tmp'
+      await mkdirp(cacheDir)
+      const destPath = join(cacheDir, filename)
+      const tmpPath = `${destPath}.part`
+
+      if (existsSync(destPath)) {
+        on({ progress: 100, filePath: destPath })
+        resolve({ filePath: destPath, cached: true })
+        return
+      }
+
+      try {
+        if (existsSync(tmpPath)) unlinkSync(tmpPath)
+      } catch {}
+
+      try {
+        const response = await axios({
+          method: 'get',
+          url: downloadUrl,
+          proxy: this.getAxiosProxy(),
+          responseType: 'stream',
+          timeout: 60000
         })
+        const totalHeader = Number(response.headers?.['content-length'] || 0)
+        let loaded = 0
+        const writer = createWriteStream(tmpPath)
+
+        response.data.on('data', (chunk: Buffer) => {
+          loaded += chunk.length
+          if (totalHeader > 0) {
+            const progress = Math.min(99, Math.round((loaded * 100) / totalHeader))
+            on({ progress, loaded, total: totalHeader, filePath: destPath })
+          }
+        })
+
+        await new Promise<void>((resStream, rejStream) => {
+          writer.on('finish', () => resStream())
+          writer.on('error', (err) => rejStream(err))
+          response.data.on('error', (err: any) => rejStream(err))
+          response.data.pipe(writer)
+        })
+
+        renameSync(tmpPath, destPath)
+        on({ progress: 100, loaded, total: totalHeader || loaded, filePath: destPath })
+        resolve({ filePath: destPath, cached: false })
       } catch (e) {
+        try {
+          if (existsSync(tmpPath)) unlinkSync(tmpPath)
+        } catch {}
         reject(e)
       }
     })

@@ -7,7 +7,9 @@ import { MessageError } from '@/util/Element'
 import type { AllAppModule } from '@/core/type'
 import { HostStore } from '@/components/Host/store'
 import type { AppServiceAliasItem } from '@shared/app'
-import { shell, app, dialog } from '@/util/NodeFn'
+import { shell, app } from '@/util/NodeFn'
+import { AsyncComponentShow } from '@/util/AsyncComponent'
+import { PHOENIXSERV_CHANGELOG_URL, PHOENIXSERV_RELEASES_PAGE } from '@shared/AppUpdate'
 import {
   DEFAULT_WINDOWS_ELEVATION_METHOD,
   type WindowsElevationMethod
@@ -149,11 +151,22 @@ interface State {
   }
   currentPage: string
   floatBtnShow: boolean
+  checkingUpdate: boolean
+  downloadingUpdate: boolean
+  updateDownloadProgress: number
+  updateDownloadedFile: string
+  updateDownloadError: string
+  updatePopupOpen: boolean
   appVersion: {
     app: string
     online: string
     check: number
     url: string
+    releaseUrl?: string
+    changelogUrl?: string
+    notes?: string
+    source?: string
+    error?: string
   }
 }
 
@@ -195,11 +208,22 @@ const state: State = {
   httpServeService: {},
   currentPage: '/startup-group',
   floatBtnShow: true,
+  checkingUpdate: false,
+  downloadingUpdate: false,
+  updateDownloadProgress: 0,
+  updateDownloadedFile: '',
+  updateDownloadError: '',
+  updatePopupOpen: false,
   appVersion: {
     app: '',
     online: '',
     check: 0,
-    url: ''
+    url: '',
+    releaseUrl: PHOENIXSERV_RELEASES_PAGE,
+    changelogUrl: PHOENIXSERV_CHANGELOG_URL,
+    notes: '',
+    source: 'none',
+    error: ''
   }
 }
 
@@ -321,29 +345,107 @@ export const AppStore = defineStore('app', {
       }
     },
     checkUpdate(isAutoCheck?: boolean) {
-      // PhoeniXServ is an independent fork: the upstream FlyEnv update service must
-      // never be queried, otherwise it reports FlyEnv releases as "available".
-      if (isAutoCheck) {
+      if (this.checkingUpdate) {
         return
       }
-      dialog
-        .showMessageBox({
-          type: 'info',
-          title: I18nT('update.checkForUpdates'),
-          message: 'PhoeniXServ ' + (this.appVersion?.version ?? ''),
-          detail:
-            'PhoeniXServ does not use the FlyEnv update feed. Get new builds from ' +
-            'https://github.com/kangpcode/phoenixserv/releases',
-          buttons: [I18nT('base.cancel'), I18nT('update.view-update-log')],
-          cancelId: 0,
-          defaultId: 1
-        })
-        .then(({ response }) => {
-          if (response === 1) {
-            shell.openExternal('https://github.com/kangpcode/phoenixserv/releases')
+      this.checkingUpdate = true
+      IPC.send('app-fork:app', 'checkAppVersionUpdate').then((key: string, res?: any) => {
+        IPC.off(key)
+        this.checkingUpdate = false
+        if (res?.code === 0 && res?.data) {
+          this.appVersion = {
+            ...res.data,
+            error: ''
           }
+          const skipped = localStorage.getItem('phoenixserv-skip-update-version') || ''
+          if (isAutoCheck) {
+            if (
+              this.appVersion.check > 0 &&
+              this.appVersion.online &&
+              this.appVersion.online !== skipped &&
+              !this.updatePopupOpen
+            ) {
+              this.openUpdateDialog()
+            }
+            return
+          }
+          this.openUpdateDialog()
+        } else {
+          const errMsg = res?.msg || I18nT('base.fail')
+          this.appVersion = {
+            app: window.Server?.APPVersion || this.appVersion?.app || '',
+            online: this.appVersion?.online || '',
+            check: 0,
+            url: PHOENIXSERV_RELEASES_PAGE,
+            releaseUrl: PHOENIXSERV_RELEASES_PAGE,
+            changelogUrl: PHOENIXSERV_CHANGELOG_URL,
+            notes: '',
+            source: 'none',
+            error: errMsg
+          }
+          if (!isAutoCheck) {
+            this.openUpdateDialog()
+          }
+        }
+      })
+    },
+    openUpdateDialog() {
+      if (this.updatePopupOpen) return
+      this.updatePopupOpen = true
+      import('@/components/About/update.vue')
+        .then((res) => AsyncComponentShow(res.default))
+        .catch(() => {
+          this.updatePopupOpen = false
         })
-        .catch()
+    },
+    skipUpdateVersion(version?: string) {
+      const target = version || this.appVersion?.online
+      if (target) {
+        localStorage.setItem('phoenixserv-skip-update-version', target)
+      }
+    },
+    downloadAndInstallUpdate() {
+      if (this.downloadingUpdate || !this.appVersion?.url) {
+        return
+      }
+      this.downloadingUpdate = true
+      this.updateDownloadProgress = 0
+      this.updateDownloadError = ''
+      this.updateDownloadedFile = ''
+      IPC.send(
+        'app-fork:app',
+        'downloadAppUpdate',
+        this.appVersion.url,
+        this.appVersion.online
+      ).then((key: string, res?: any) => {
+        if (res?.code === 200) {
+          const pct = Number(res?.msg?.progress ?? 0)
+          if (!Number.isNaN(pct)) {
+            this.updateDownloadProgress = pct
+          }
+          return
+        }
+        IPC.off(key)
+        this.downloadingUpdate = false
+        if (res?.code === 0 && res?.data?.filePath) {
+          this.updateDownloadProgress = 100
+          this.updateDownloadedFile = res.data.filePath
+          shell
+            .openPath(res.data.filePath)
+            .then((openErr) => {
+              if (openErr) {
+                shell.showItemInFolder(res.data.filePath)
+              }
+            })
+            .catch(() => {
+              shell.showItemInFolder(res.data.filePath)
+            })
+        } else {
+          const errMsg = res?.msg || I18nT('base.fail')
+          this.updateDownloadError = errMsg
+          MessageError(errMsg)
+        }
+      })
     }
   }
 })

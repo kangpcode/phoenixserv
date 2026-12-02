@@ -26,7 +26,9 @@
       <el-button size="small" @click.stop="openUrl('https://github.com/xpf0000/FlyEnv')">
         Upstream
       </el-button>
-      <el-button size="small" @click.stop="checkUpdate">Check for Updates</el-button>
+      <el-button size="small" :loading="checkingUpdate" @click.stop="checkUpdate">
+        {{ $t('update.checkForUpdates') }}
+      </el-button>
     </div>
 
     <el-descriptions :column="1" border class="about-info">
@@ -35,8 +37,8 @@
         BSD 3-Clause — modifications © 2026 kangpcode · original FlyEnv © Pengfei Xu
       </el-descriptions-item>
       <el-descriptions-item label="Based on">FlyEnv (https://flyenv.com)</el-descriptions-item>
-      <el-descriptions-item label="Activation">
-        Served by the upstream FlyEnv license service; PhoeniXServ issues no license codes.
+      <el-descriptions-item label="Portal &amp; Activation">
+        Centralized via PhoeniXServ Internal Portal (https://api-phxserv.pcode.my.id).
       </el-descriptions-item>
     </el-descriptions>
 
@@ -45,10 +47,7 @@
       <div>{{ $t('feedback.about.starSponsor') }}</div>
       <div>
         {{ $t('feedback.about.github') }}
-        <a
-          href="javascript:"
-          @click.prevent="openUrl('https://github.com/kangpcode/phoenixserv')"
-        >
+        <a href="javascript:" @click.prevent="openUrl('https://github.com/kangpcode/phoenixserv')">
           https://github.com/kangpcode/phoenixserv
         </a>
       </div>
@@ -70,7 +69,7 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, onMounted } from 'vue'
+  import { computed, ref, onMounted } from 'vue'
   import { AppStore } from '@/store/app'
   import { AsyncComponentShow } from '@/util/AsyncComponent'
   import { app, shell } from '@/util/NodeFn'
@@ -88,6 +87,7 @@
     setupStore.tab = 'creator'
   }
 
+  const checkingUpdate = computed(() => appStore.checkingUpdate)
   const checkUpdate = () => {
     appStore.checkUpdate(false)
   }
