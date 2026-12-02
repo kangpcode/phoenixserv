@@ -36,7 +36,7 @@ package-lock.json
 src/helper-go/rsrc_windows_amd64.syso
 src/helper-go/rsrc_windows_386.syso
 .tmp_video_tools
-.AGENTS.md
+AGENTS.md
 
 # yarn cache state
 /.yarn/install-state.gz
