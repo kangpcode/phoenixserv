@@ -16,6 +16,9 @@ on:
 permissions:
   contents: write
 
+env:
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+
 jobs:
   build-linux:
     name: Linux (${{ matrix.arch }})
