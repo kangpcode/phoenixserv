@@ -160,22 +160,16 @@ src/helper-go/      privileged helper written in Go
 src/lang/           translations (branding rebranded in values only)
 build/icons/        application icons (16–1024 px, @2x variants, multi-size .ico)
 scripts/install.sh  install / uninstall / purge helper for deb-based systems
-portal/             Cloudflare Workers / Vercel Serverless API + login dashboard
 website/            Astro landing page, docs and SEO feeds (GitHub Pages)
 docs/screenshots/   screenshots used by this README
 ```
 
-## Internal API Portal & Dashboard (`portal/`)
+## Internal API Portal & Dashboard
 
-PhoeniXServ replaces `api.one-env.com` with a self-hosted API and login-gated admin dashboard in `portal/` (deployable to Cloudflare Workers or Vercel Serverless, or locally via Node.js):
+PhoeniXServ replaces `api.one-env.com` with its own centralized API and login-gated admin dashboard at `https://api.phxserv.pcode.my.id`:
 
-- **Login-protected Dashboard** (`/login` → `/dashboard`) for managing internal API keys, software version catalogs (Caddy, Apache, PHP, Nginx, MySQL, PostgreSQL, Redis, Ollama, etc.), AI languages/prompts, device licenses, activation requests, and telemetry.
-- **Desktop Configuration**: set `PHOENIXSERV_API_URL` and `PHOENIXSERV_API_KEY` as environment variables or configure them inside **Settings → License**.
-
-```bash
-cd portal
-ADMIN_PASSWORD=your-password BOOTSTRAP_API_KEY=phx_dev_key npm run dev
-```
+- **Login-protected Dashboard** (`https://api.phxserv.pcode.my.id/login` → `/dashboard`) for managing internal API keys, software version catalogs (Caddy, Apache, PHP, Nginx, MySQL, PostgreSQL, Redis, Ollama, etc.), AI languages/prompts, device licenses, activation requests, and telemetry.
+- **Desktop Configuration**: defaults to `https://api.phxserv.pcode.my.id`; override with `PHOENIXSERV_API_URL` / `PHOENIXSERV_API_KEY` or inside **Settings → License**.
 
 ## Differences from upstream FlyEnv
 
@@ -189,8 +183,9 @@ ADMIN_PASSWORD=your-password BOOTSTRAP_API_KEY=phx_dev_key npm run dev
   internal identifiers are unchanged for compatibility.
 - The upstream auto-update feed is disabled: a FlyEnv release must never replace this
   build. Update checks point at the PhoeniXServ repository instead.
-- License and activation are **not** modified: activation, purchase and device binding
-  are still served by the upstream FlyEnv license service.
+- Internal API portal (`https://api.phxserv.pcode.my.id`) replaces
+  upstream `api.one-env.com` for software versions, AI prompts, telemetry and internal
+  device licenses (while retaining compatibility with existing FlyEnv RSA license codes).
 - Internal identifiers (`FLYENV_*`, IPC channel names, config paths passed to plugins)
   are intentionally unchanged so plugins and existing data keep working.
 

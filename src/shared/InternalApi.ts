@@ -1,4 +1,4 @@
-export const DEFAULT_INTERNAL_API_URL = 'https://api.phoenixserv.dev'
+export const DEFAULT_INTERNAL_API_URL = 'https://api.phxserv.pcode.my.id'
 
 export interface InternalApiConfig {
   baseUrl?: string

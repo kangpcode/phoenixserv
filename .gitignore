@@ -39,3 +39,6 @@ src/helper-go/rsrc_windows_386.syso
 
 # yarn cache state
 /.yarn/install-state.gz
+
+# Private centralized API & dashboard portal (not pushed to GitHub)
+/portal/

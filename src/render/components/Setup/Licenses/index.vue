@@ -46,7 +46,7 @@
             <el-form-item label="Portal API URL">
               <el-input
                 v-model.trim="apiUrl"
-                placeholder="https://api.phoenixserv.dev (atau http://localhost:8787)"
+                placeholder="https://api.phxserv.pcode.my.id (atau http://localhost:8787)"
                 clearable
               />
             </el-form-item>
