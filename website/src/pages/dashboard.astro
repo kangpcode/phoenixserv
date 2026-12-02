@@ -3,22 +3,34 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import { SITE, withBase } from '../consts'
 
 const targets = [
-  { name: 'Linux · .deb / .rpm / AppImage', detail: 'x64 & arm64', asset: `PhoeniXServ-${SITE.appVersion}-x64.deb` },
-  { name: 'Windows · .exe', detail: 'Setup & Portable (x64)', asset: `PhoeniXServ-Setup-${SITE.appVersion}.exe` },
-  { name: 'macOS · .dmg / .zip', detail: 'Apple silicon (arm64) & Intel (x64)', asset: `PhoeniXServ-${SITE.appVersion}-mac-arm64.dmg` }
+  {
+    name: 'Linux · .deb / .rpm / AppImage',
+    detail: 'x64 & arm64 packages',
+    asset: `PhoeniXServ-${SITE.appVersion}-x64.deb`
+  },
+  {
+    name: 'Windows · .exe',
+    detail: 'Setup Installer & Portable (x64)',
+    asset: `PhoeniXServ-Setup-${SITE.appVersion}.exe`
+  },
+  {
+    name: 'macOS · .dmg / .zip',
+    detail: 'Apple Silicon (arm64) & Intel (x64)',
+    asset: `PhoeniXServ-${SITE.appVersion}-mac-arm64.dmg`
+  }
 ]
 
 const channels = [
   { name: 'Desktop app', value: `v${SITE.appVersion}`, note: 'Windows · macOS · Linux' },
-  { name: 'Cloud panel', value: `v${SITE.cloudVersion}`, note: 'phxserv-cloud · independent version line' },
-  { name: 'Source', value: 'main', note: 'git clone from GitHub' },
-  { name: 'Docs', value: 'static', note: 'Deployed with GitHub Pages' }
+  { name: 'Cloud panel', value: `v${SITE.cloudVersion}`, note: 'phxserv-cloud · independent line' },
+  { name: 'Source branch', value: 'phoenixserv', note: 'github.com/kangpcode/phoenixserv' },
+  { name: 'Portal API', value: 'Dual-endpoint', note: 'Vercel primary + pcode.my.id fallback' }
 ]
 ---
 
 <BaseLayout
   title="Dashboard"
-  description="PhoeniXServ release dashboard: current version, download targets, documentation and feed status. No license key or account required."
+  description="PhoeniXServ release dashboard: desktop app v2.3.5, phxserv-cloud v1.1.2, platform download targets, Portal API status, native licensing and feeds."
 >
   <section class="container page">
     <div class="dash-head">
@@ -26,8 +38,9 @@ const channels = [
         <span class="eyebrow"><span class="dot"></span> Dashboard</span>
         <h1>Release &amp; system status</h1>
         <p class="lead">
-          One place for the current build, download targets and documentation feeds. Everything is
-          served statically — the page itself reads release metadata directly from GitHub.
+          Current build status for the PhoeniXServ desktop app and phxserv-cloud, platform download
+          targets, Portal API endpoints and documentation feeds. Desktop release metadata is fetched
+          live from GitHub Releases.
         </p>
       </div>
       <div class="dash-version glass">
@@ -37,7 +50,7 @@ const channels = [
       </div>
     </div>
 
-    <div class="grid cols-3 dash-cards">
+    <div class="grid cols-4 dash-cards">
       {
         channels.map((channel) => (
           <div class="card">
@@ -52,20 +65,76 @@ const channels = [
     <section class="dash-section glass">
       <div class="dash-section-head">
         <h2>Latest releases</h2>
-        <a class="btn btn-ghost" href={`${SITE.repo}/releases`} rel="noopener">All releases</a>
+        <div class="dash-actions-inline">
+          <a class="btn btn-ghost" href={withBase('/changelog/')}>Changelog</a>
+          <a class="btn btn-ghost" href={`${SITE.repo}/releases`} rel="noopener">All releases</a>
+        </div>
       </div>
       <div class="release-grid">
-        <div>
+        <div class="release-col">
           <span class="dash-label">Desktop app</span>
-          <div id="app-release" data-fallback={`v${SITE.appVersion}`}>
+          <div
+            id="app-release"
+            data-repo="kangpcode/phoenixserv"
+            data-version={SITE.appVersion}
+            data-changelog={withBase(`/changelog/#v${SITE.appVersion}`)}
+          >
             <p class="muted">Loading app release from GitHub…</p>
           </div>
         </div>
-        <div>
-          <span class="dash-label">Cloud panel</span>
-          <div id="cloud-release" data-fallback={`phxserv-cloud-v${SITE.cloudVersion}`} data-changelog={withBase(`/changelog/#cloud-v${SITE.cloudVersion}`)}>
-            <p class="muted">Loading cloud panel release from GitHub…</p>
+        <div class="release-col">
+          <span class="dash-label">Cloud panel (phxserv-cloud)</span>
+          <div
+            id="cloud-release"
+            data-version={SITE.cloudVersion}
+            data-changelog={withBase(`/changelog/#cloud-v${SITE.cloudVersion}`)}
+          >
+            <div class="release-top">
+              <div>
+                <span class="dash-label">Independent release</span>
+                <h3>v{SITE.cloudVersion}</h3>
+                <p class="muted">
+                  Standalone hosting panel in its own repository, installed via one-shot curl
+                  scripts.
+                </p>
+              </div>
+              <a class="btn btn-ghost" href={withBase(`/changelog/#cloud-v${SITE.cloudVersion}`)}>
+                Cloud notes
+              </a>
+            </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dash-section glass">
+      <div class="dash-section-head">
+        <h2>Portal &amp; API endpoints</h2>
+        <a class="btn btn-ghost" href={`${SITE.portal}/login`} rel="noopener">Portal login</a>
+      </div>
+      <p class="muted small">
+        Software version catalogs, AI prompts, update checks and device licenses use the primary
+        Portal with automatic fallback. Override in <strong>Settings → License</strong> or via
+        <code>PHOENIXSERV_API_URL</code> and <code>PHOENIXSERV_API_KEY</code>.
+      </p>
+      <div class="grid cols-2 portal-grid">
+        <div class="card portal-card">
+          <div class="portal-row">
+            <span class="dash-label">Primary endpoint</span>
+            <span class="status-badge" id="portal-primary-status" data-url={SITE.portal}>
+              Checking…
+            </span>
+          </div>
+          <code>{SITE.portal}</code>
+        </div>
+        <div class="card portal-card">
+          <div class="portal-row">
+            <span class="dash-label">Fallback endpoint</span>
+            <span class="status-badge" id="portal-fallback-status" data-url={SITE.portalFallback}>
+              Checking…
+            </span>
+          </div>
+          <code>{SITE.portalFallback}</code>
         </div>
       </div>
     </section>
@@ -85,37 +154,43 @@ const channels = [
       </div>
       <div class="code install-code">
         <div class="code-bar">
-          <span class="title">one command install</span>
+          <span class="title">Debian / Ubuntu · one command install</span>
           <button class="copy-btn" type="button" data-copy>Copy</button>
         </div>
         <pre><code>curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/phoenixserv/scripts/install.sh | sudo bash</code></pre>
       </div>
       <p class="muted small">
-        Builds are published on the GitHub releases page. The installer also accepts
-        <code>--version {SITE.appVersion}</code>, <code>--uninstall</code> and <code>--purge</code>.
+        Desktop builds are published on the GitHub releases page. The Debian/Ubuntu installer also
+        accepts <code>--version {SITE.appVersion}</code>, <code>--uninstall</code>,
+        <code>--purge</code> and <code>--dry-run</code>.
       </p>
     </section>
 
     <section class="dash-section license-panel glass">
       <div>
-        <span class="eyebrow"><span class="dot"></span> License</span>
-        <h2>Native licensing. Free &amp; paid plans.</h2>
+        <span class="eyebrow"><span class="dot"></span> Native licensing</span>
+        <h2>BSD 3-Clause source. Free &amp; paid plans.</h2>
         <p>
-          PhoeniXServ is distributed under the BSD 3-Clause license. Licensing is native: the
-          portal lists a free Community plan and paid Pro/Enterprise plans with account linking,
-          while all transactions happen inside the app and phxserv-cloud. This dashboard does not
-          process payments.
+          PhoeniXServ source code and desktop builds are distributed under the BSD 3-Clause license
+          (<code>LICENSE</code> and <code>NOTICE</code> ship in <code>resources/</code>). The
+          centralized Portal lists a free <strong>Community</strong> plan and paid
+          <strong>Pro / Enterprise</strong> plans with manual payment verification (bank transfer,
+          e-wallet, static QRIS) submitted from inside the app or <code>phxserv-cloud</code>. This
+          website dashboard does not process payments or store license keys.
         </p>
         <div class="dash-actions">
-          <a class="btn btn-primary" href={withBase('/docs/license/')}>License notes</a>
-          <a class="btn btn-ghost" href={SITE.licenseDocs} rel="noopener">License docs</a>
+          <a class="btn btn-primary" href={withBase('/docs/license/')}>License &amp; activation</a>
+          <a class="btn btn-ghost" href={SITE.portal} rel="noopener">Open Portal</a>
+          <a class="btn btn-ghost" href={`${SITE.repo}/blob/phoenixserv/LICENSE`} rel="noopener">
+            Read LICENSE
+          </a>
         </div>
       </div>
     </section>
 
     <section class="dash-section">
       <h2>Documentation &amp; feeds</h2>
-      <div class="grid cols-4">
+      <div class="grid cols-3">
         <a class="card link-card" href={withBase('/docs/')}><strong>Docs</strong><span>Guides and reference</span></a>
         <a class="card link-card" href={withBase('/changelog/')}><strong>Changelog</strong><span>Release notes</span></a>
         <a class="card link-card" href={withBase('/rss.xml')}><strong>RSS</strong><span>application/rss+xml</span></a>
@@ -128,75 +203,217 @@ const channels = [
 </BaseLayout>
 
 <script>
-  const repo = 'kangpcode/PhoeniXServ'
   const appBox = document.getElementById('app-release')
   const cloudBox = document.getElementById('cloud-release')
 
-  const fmt = (value?: string) =>
-    value ? new Date(value).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '—'
+  const esc = (value: string) =>
+    value
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;')
 
-  const renderRelease = (box: HTMLElement | null, release: any, fallback: string, changelog?: string) => {
+  const fmtDate = (value?: string) =>
+    value
+      ? new Date(value).toLocaleDateString(undefined, {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        })
+      : '—'
+
+  const fmtSize = (bytes: number) => {
+    if (!Number.isFinite(bytes) || bytes <= 0) return '—'
+    const mb = bytes / 1024 / 1024
+    if (mb >= 1) return `${mb.toFixed(1)} MB`
+    return `${Math.max(1, Math.round(bytes / 1024))} KB`
+  }
+
+  const normalizeTag = (tag?: string) => (tag || '').trim().replace(/^v/i, '')
+
+  const parseSemver = (ver: string): [number, number, number] | null => {
+    const match = ver.trim().match(/^(\d+)\.(\d+)\.(\d+)$/)
+    if (!match) return null
+    return [Number(match[1]), Number(match[2]), Number(match[3])]
+  }
+
+  const compareSemver = (a: string, b: string) => {
+    const pa = parseSemver(normalizeTag(a))
+    const pb = parseSemver(normalizeTag(b))
+    if (!pa && !pb) return 0
+    if (!pa) return -1
+    if (!pb) return 1
+    for (let i = 0; i < 3; i++) {
+      if (pa[i] !== pb[i]) return pa[i] - pb[i]
+    }
+    return 0
+  }
+
+  const isCloudTag = (tag?: string) => /^phxserv-cloud-v/i.test((tag || '').trim())
+  const isRetroRelease = (rel: any) => {
+    const tag = String(rel?.tag_name || '')
+    const name = String(rel?.name || '')
+    return /retro/i.test(tag) || /retro/i.test(name)
+  }
+
+  const pickLatestAppRelease = (list: any[]) => {
+    const candidates = list.filter((r) => {
+      if (!r || r.draft) return false
+      const tag = String(r.tag_name || '').trim()
+      if (!tag || isCloudTag(tag) || isRetroRelease(r)) return false
+      return Boolean(parseSemver(normalizeTag(tag)))
+    })
+    const stable = candidates.filter((r) => !r.prerelease)
+    const pool = stable.length > 0 ? stable : candidates
+    pool.sort((a, b) => compareSemver(b.tag_name, a.tag_name))
+    return pool[0] ?? null
+  }
+
+  const pickLatestCloudRelease = (list: any[]) => {
+    const candidates = list.filter((r) => !r?.draft && isCloudTag(r?.tag_name))
+    candidates.sort((a, b) =>
+      compareSemver(
+        String(b.tag_name || '').replace(/^phxserv-cloud-/i, ''),
+        String(a.tag_name || '').replace(/^phxserv-cloud-/i, '')
+      )
+    )
+    return candidates[0] ?? null
+  }
+
+  const renderRelease = (
+    box: HTMLElement | null,
+    release: any,
+    options: {
+      expectedVersion: string
+      changelog: string
+      repo: string
+      emptyReason?: string
+    }
+  ) => {
     if (!box) return
     if (!release) {
       box.innerHTML = `
         <div class="release-top">
           <div>
-            <span class="dash-label">Fallback</span>
-            <h3>${fallback}</h3>
-            <p class="muted">GitHub metadata is unavailable right now (rate limit or offline).</p>
+            <span class="dash-label">Current build</span>
+            <h3>v${esc(options.expectedVersion)}</h3>
+            <p class="muted">${esc(options.emptyReason || 'No matching GitHub release entry found yet.')}</p>
           </div>
-          ${
-            changelog
-              ? `<a class="btn btn-ghost" href="${changelog}">Changelog</a>`
-              : `<a class="btn btn-ghost" href="https://github.com/${repo}/releases" rel="noopener">Releases</a>`
-          }
+          <div class="dash-actions-inline">
+            <a class="btn btn-ghost" href="${esc(options.changelog)}">Changelog</a>
+            <a class="btn btn-ghost" href="https://github.com/${esc(options.repo)}/releases" rel="noopener">Releases</a>
+          </div>
         </div>`
       return
     }
-    const assets: { name: string; size: number; browser_download_url: string }[] = release.assets ?? []
+
+    const assets: { name: string; size: number; browser_download_url: string }[] = Array.isArray(
+      release.assets
+    )
+      ? release.assets
+      : []
+
     const rows = assets
       .map(
-        (asset) => `<li><a href="${asset.browser_download_url}" rel="noopener">${asset.name}</a>
-        <span class="muted">${(asset.size / 1024 / 1024).toFixed(1)} MB</span></li>`
+        (asset) => `<li><a href="${esc(asset.browser_download_url)}" rel="noopener">${esc(asset.name)}</a>
+        <span class="muted">${esc(fmtSize(asset.size))}</span></li>`
       )
       .join('')
+
+    const tag = String(release.tag_name || `v${options.expectedVersion}`)
+    const cmp = compareSemver(tag, options.expectedVersion)
+    const versionNote =
+      cmp < 0
+        ? `<p class="muted small">Published GitHub release is ${esc(tag)}; current source version is v${esc(options.expectedVersion)}.</p>`
+        : ''
+
     box.innerHTML = `
       <div class="release-top">
         <div>
-          <span class="dash-label">Tag</span>
-          <h3>${release.tag_name ?? fallback}</h3>
-          <p class="muted">Published ${fmt(release.published_at)}</p>
+          <span class="dash-label">${release.prerelease ? 'Prerelease' : 'Release tag'}</span>
+          <h3>${esc(tag)}</h3>
+          <p class="muted">Published ${esc(fmtDate(release.published_at))}</p>
         </div>
-        <a class="btn btn-primary" href="${release.html_url}" rel="noopener">Open release</a>
+        <a class="btn btn-primary" href="${esc(release.html_url || `https://github.com/${options.repo}/releases`)}" rel="noopener">Open release</a>
       </div>
-      ${rows ? `<ul class="assets">${rows}</ul>` : '<p class="muted">No binary assets on this release yet.</p>'}`
+      ${versionNote}
+      ${rows ? `<ul class="assets">${rows}</ul>` : '<p class="muted">No binary assets attached to this release yet.</p>'}`
   }
 
-  if (appBox || cloudBox) {
-    const appFallback = appBox?.dataset.fallback ?? ''
-    const cloudFallback = cloudBox?.dataset.fallback ?? ''
-    const cloudChangelog = cloudBox?.dataset.changelog ?? ''
+  if (appBox) {
+    const repo = appBox.dataset.repo || 'kangpcode/phoenixserv'
+    const expectedApp = appBox.dataset.version || ''
+    const appChangelog = appBox.dataset.changelog || ''
+    const expectedCloud = cloudBox?.dataset.version || ''
+    const cloudChangelog = cloudBox?.dataset.changelog || ''
 
     fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, {
       headers: { Accept: 'application/vnd.github+json' }
     })
       .then((res) => {
-        if (!res.ok) throw new Error(String(res.status))
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
         return res.json()
       })
       .then((list: Array<any>) => {
-        const isCloud = (tag?: string) => /^phxserv-cloud-v/i.test(tag || '')
-        const isApp = (tag?: string) => /^v?\d+\.\d+\.\d+/.test(tag || '') && !isCloud(tag)
-        const appRel = list.find((r) => isApp(r.tag_name))
-        const cloudRel = list.find((r) => isCloud(r.tag_name))
-        renderRelease(appBox, appRel, appFallback)
-        renderRelease(cloudBox, cloudRel, cloudFallback, cloudChangelog)
+        const items = Array.isArray(list) ? list : []
+        const appRel = pickLatestAppRelease(items)
+        renderRelease(appBox, appRel, {
+          expectedVersion: expectedApp,
+          changelog: appChangelog,
+          repo,
+          emptyReason: `GitHub Releases does not have a published desktop binary for v${expectedApp} yet.`
+        })
+
+        const cloudRel = pickLatestCloudRelease(items)
+        if (cloudRel && cloudBox) {
+          renderRelease(cloudBox, cloudRel, {
+            expectedVersion: expectedCloud,
+            changelog: cloudChangelog,
+            repo
+          })
+        }
       })
-      .catch(() => {
-        renderRelease(appBox, null, appFallback)
-        renderRelease(cloudBox, null, cloudFallback, cloudChangelog)
+      .catch((err) => {
+        const msg =
+          err?.message === 'HTTP 403'
+            ? 'GitHub API rate limit reached right now. Open GitHub Releases directly.'
+            : 'Unable to reach GitHub Releases from this browser right now.'
+        renderRelease(appBox, null, {
+          expectedVersion: expectedApp,
+          changelog: appChangelog,
+          repo,
+          emptyReason: msg
+        })
       })
   }
+
+  const probeHealth = (el: HTMLElement | null) => {
+    if (!el) return
+    const base = el.dataset.url
+    if (!base) return
+    fetch(`${base}/health`, { headers: { Accept: 'application/json' } })
+      .then((res) => {
+        if (!res.ok) throw new Error(String(res.status))
+        return res.json()
+      })
+      .then((data) => {
+        if (data?.ok) {
+          el.textContent = data?.version ? `Online · v${data.version}` : 'Online'
+          el.classList.add('is-ok')
+        } else {
+          el.textContent = 'Degraded'
+          el.classList.add('is-warn')
+        }
+      })
+      .catch(() => {
+        el.textContent = 'Unreachable'
+        el.classList.add('is-warn')
+      })
+  }
+
+  probeHealth(document.getElementById('portal-primary-status'))
+  probeHealth(document.getElementById('portal-fallback-status'))
 </script>
 
 <style>
@@ -215,7 +432,7 @@ const channels = [
 
   .dash-version {
     padding: 20px 24px;
-    min-width: 210px;
+    min-width: 220px;
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -259,18 +476,77 @@ const channels = [
     justify-content: space-between;
     gap: 16px;
     flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .dash-section-head h2 {
+    margin-bottom: 0;
+  }
+
+  .dash-actions-inline {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
   }
 
   .release-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 20px;
     margin-top: 10px;
   }
 
-  .release-grid > div > .dash-label {
+  .release-col {
+    padding: 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: rgb(255 255 255 / 2%);
+  }
+
+  .release-col > .dash-label {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+  }
+
+  .portal-grid {
+    margin-top: 14px;
+  }
+
+  .portal-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 20px;
+  }
+
+  .portal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .status-badge {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    color: var(--text-soft);
+    background: rgb(255 255 255 / 4%);
+  }
+
+  .status-badge.is-ok {
+    border-color: rgb(55 214 193 / 45%);
+    color: var(--teal);
+    background: rgb(55 214 193 / 10%);
+  }
+
+  .status-badge.is-warn {
+    border-color: rgb(255 176 102 / 45%);
+    color: var(--amber-soft);
+    background: rgb(255 176 102 / 10%);
   }
 
   .license-panel {
