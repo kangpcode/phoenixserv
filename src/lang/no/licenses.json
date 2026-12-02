@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "Kjøp en personlig lisens",
-        "description": "En personlig PhoeniXServ-lisens koster $10 USD. Den dekker én aktiv enhet (overføring til annen enhet støttes via lisensadministrasjon) og fjerner alle prøvebegrensninger. Betalingen behandles av Paddle. Etter kjøp sender du inn din Paddle-ordre-ID i forespørselskjemaet nedenfor. Kjøpsside:"
+        "description": "En personlig PhoeniXServ-lisens koster $10 USD. Den dekker én aktiv enhet (overføring til annen enhet støttes via lisensadministrasjon) og fjerner alle prøvebegrensninger. Betalingen behandles av PhoeniXServ Portal. Etter kjøp sender du inn din PhoeniXServ Portal-ordre-ID i forespørselskjemaet nedenfor. Kjøpsside:"
       },
       "1": {
         "title": "Bidra til kodebasen",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "Etter å ha fullført en av metodene ovenfor, lim inn beviset ditt i meldingsboksen nedenfor sammen med en gyldig e-postadresse, og klikk deretter på knappen \"Be om lisens\". Forespørsler behandles manuelt, vanligvis innen 24 timer, og du vil bli varslet på e-post når lisensen din er utstedt.",
   "messageLabel": "Melding",
-  "messagePlaceholder": "Kjøpere: din Paddle-ordre-ID eller kvitterings-e-post.\nBidragsytere: lenken til din Pull Request på GitHub.\nPromotører: lenken til innlegget, videoen eller artikkelen din.\nVennligst oppgi også en gyldig e-postadresse, slik at vi kan varsle deg når lisensen er utstedt.",
+  "messagePlaceholder": "Kjøpere: din PhoeniXServ Portal-ordre-ID eller kvitterings-e-post.\nBidragsytere: lenken til din Pull Request på GitHub.\nPromotører: lenken til innlegget, videoen eller artikkelen din.\nVennligst oppgi også en gyldig e-postadresse, slik at vi kan varsle deg når lisensen er utstedt.",
   "requestButton": "Forespørsel Lisens",
   "refreshButton": "Oppdater tilstand",
   "licenseActivated": "Lisensen er aktivert",

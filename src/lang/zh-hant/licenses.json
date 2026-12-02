@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "購買個人許可證",
-        "description": "PhoeniXServ 個人許可證售價為 $10 USD。一個許可證對應一台使用中的設備（可透過許可證管理轉移設備），並移除所有試用限制。結帳由 Paddle 處理。購買後，請在下方申請表單中提交您的 Paddle 訂單 ID。購買頁面："
+        "description": "PhoeniXServ 個人許可證售價為 $10 USD。一個許可證對應一台使用中的設備（可透過許可證管理轉移設備），並移除所有試用限制。結帳由 PhoeniXServ Portal 處理。購買後，請在下方申請表單中提交您的 PhoeniXServ Portal 訂單 ID。購買頁面："
       },
       "1": {
         "title": "參與程式碼貢獻",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "完成上述任意一種方式後，請將您的證明連同有效的電子郵件地址貼到下方訊息框中，然後點擊「請求許可證」按鈕。申請為人工處理，通常會在 24 小時內完成，許可證發放後將以電子郵件通知您。",
   "messageLabel": "訊息",
-  "messagePlaceholder": "購買者：您的 Paddle 訂單 ID 或購買收據郵件。\n貢獻者：您的 GitHub Pull Request 連結。\n推廣者：您的貼文、影片或文章連結。\n請同時附上有效的電子郵件地址，以便許可證發放後通知您。",
+  "messagePlaceholder": "購買者：您的 PhoeniXServ Portal 訂單 ID 或購買收據郵件。\n貢獻者：您的 GitHub Pull Request 連結。\n推廣者：您的貼文、影片或文章連結。\n請同時附上有效的電子郵件地址，以便許可證發放後通知您。",
   "requestButton": "請求許可證",
   "refreshButton": "重新整理狀態",
   "licenseActivated": "許可證已啟用",

@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "Kişisel Lisans Satın Alın",
-        "description": "PhoeniXServ Kişisel Lisansı 10 USD'dir. Bir aktif cihazı kapsar (lisans yönetimi aracılığıyla cihaz aktarımı desteklenir) ve tüm deneme sınırlarını kaldırır. Ödeme işlemi Paddle tarafından gerçekleştirilir. Satın aldıktan sonra, aşağıdaki talep formuna Paddle sipariş numaranızı girin. Satın alma sayfası:"
+        "description": "PhoeniXServ Kişisel Lisansı 10 USD'dir. Bir aktif cihazı kapsar (lisans yönetimi aracılığıyla cihaz aktarımı desteklenir) ve tüm deneme sınırlarını kaldırır. Ödeme işlemi PhoeniXServ Portal tarafından gerçekleştirilir. Satın aldıktan sonra, aşağıdaki talep formuna PhoeniXServ Portal sipariş numaranızı girin. Satın alma sayfası:"
       },
       "1": {
         "title": "Kod Tabanına Katkıda Bulunun",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "Yukarıdaki yöntemlerden herhangi birini tamamladıktan sonra, kanıtınızı geçerli bir e-posta adresiyle birlikte aşağıdaki mesaj kutusuna yapıştırın ve ardından 'Lisans Talep Et' butonuna tıklayın. Talepler manuel olarak işlenir, genellikle 24 saat içinde tamamlanır ve lisansınız düzenlendiğinde e-posta ile bilgilendirilirsiniz.",
   "messageLabel": "Mesaj",
-  "messagePlaceholder": "Satın alanlar: Paddle sipariş numaranız veya makbuz e-postanız.\nKatkıda bulunanlar: GitHub Pull Request bağlantınız.\nTanıtanlar: Gönderinizin, videonuzun veya makalenizin bağlantısı.\nLütfen lisans düzenlendiğinde sizi bilgilendirebilmemiz için geçerli bir e-posta adresi de ekleyin.",
+  "messagePlaceholder": "Satın alanlar: PhoeniXServ Portal sipariş numaranız veya makbuz e-postanız.\nKatkıda bulunanlar: GitHub Pull Request bağlantınız.\nTanıtanlar: Gönderinizin, videonuzun veya makalenizin bağlantısı.\nLütfen lisans düzenlendiğinde sizi bilgilendirebilmemiz için geçerli bir e-posta adresi de ekleyin.",
   "requestButton": "Lisans Talep Et",
   "refreshButton": "Durumu Yenile",
   "licenseActivated": "Lisans etkinleştirildi",

@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "Osta henkilökohtainen lisenssi",
-        "description": "PhoeniXServ Personal License maksaa $10 USD. Se kattaa yhden aktiivisen laitteen (laitteen vaihto onnistuu lisenssinhallinnan kautta) ja poistaa kaikki arviointirajoitukset. Kassaprosessista vastaa Paddle. Oston jälkeen lähetä Paddle-tilaustunnuksesi alla olevalla pyyntölomakkeella. Ostosivu:"
+        "description": "PhoeniXServ Personal License maksaa $10 USD. Se kattaa yhden aktiivisen laitteen (laitteen vaihto onnistuu lisenssinhallinnan kautta) ja poistaa kaikki arviointirajoitukset. Kassaprosessista vastaa PhoeniXServ Portal. Oston jälkeen lähetä PhoeniXServ Portal-tilaustunnuksesi alla olevalla pyyntölomakkeella. Ostosivu:"
       },
       "1": {
         "title": "Osallistu koodipohjan kehittämiseen",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "Kun olet suorittanut jonkin yllä olevista menetelmistä, liitä todisteesi alla olevaan viestikenttään yhdessä voimassa olevan sähköpostiosoitteen kanssa ja napsauta 'Request License' -painiketta. Pyynnöt käsitellään manuaalisesti, yleensä 24 tunnin kuluessa, ja saat ilmoituksen sähköpostitse, kun lisenssi on myönnetty.",
   "messageLabel": "Viesti",
-  "messagePlaceholder": "Ostajat: Paddle-tilaustunnuksesi tai kuitin sähköpostiosoite.\nOsallistujat: linkki GitHub Pull Requestiisi.\nEdistäjät: linkki julkaisuusi, videoosi tai artikkeliisi.\nLiitä mukaan myös voimassa oleva sähköpostiosoite, jotta voimme ilmoittaa sinulle, kun lisenssi on myönnetty.",
+  "messagePlaceholder": "Ostajat: PhoeniXServ Portal-tilaustunnuksesi tai kuitin sähköpostiosoite.\nOsallistujat: linkki GitHub Pull Requestiisi.\nEdistäjät: linkki julkaisuusi, videoosi tai artikkeliisi.\nLiitä mukaan myös voimassa oleva sähköpostiosoite, jotta voimme ilmoittaa sinulle, kun lisenssi on myönnetty.",
   "requestButton": "Pyydä Lisenssiä",
   "refreshButton": "Päivitä Tila",
   "licenseActivated": "Lisenssi aktivoitu",

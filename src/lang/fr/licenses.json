@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "Acheter une licence personnelle",
-        "description": "Une licence personnelle PhoeniXServ coûte $10 USD. Elle couvre un appareil actif (le transfert d'appareil est possible via la gestion des licences) et supprime toutes les limites d'évaluation. Le paiement est traité par Paddle. Après l'achat, soumettez votre identifiant de commande Paddle dans le formulaire de demande ci-dessous. Page d'achat :"
+        "description": "Une licence personnelle PhoeniXServ coûte $10 USD. Elle couvre un appareil actif (le transfert d'appareil est possible via la gestion des licences) et supprime toutes les limites d'évaluation. Le paiement est traité par PhoeniXServ Portal. Après l'achat, soumettez votre identifiant de commande PhoeniXServ Portal dans le formulaire de demande ci-dessous. Page d'achat :"
       },
       "1": {
         "title": "Contribuer au code",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "Après avoir complété l'une des méthodes ci-dessus, collez votre preuve dans la zone de message ci-dessous accompagnée d'une adresse e-mail valide, puis cliquez sur le bouton 'Demander une licence'. Les demandes sont traitées manuellement, généralement sous 24 heures, et vous serez notifié par e-mail dès que votre licence aura été émise.",
   "messageLabel": "Message",
-  "messagePlaceholder": "Acheteurs : votre identifiant de commande Paddle ou l'e-mail de votre reçu.\nContributeurs : le lien vers votre Pull Request GitHub.\nPromoteurs : le lien vers votre publication, vidéo ou article.\nVeuillez également inclure une adresse e-mail valide afin que nous puissions vous notifier une fois la licence émise.",
+  "messagePlaceholder": "Acheteurs : votre identifiant de commande PhoeniXServ Portal ou l'e-mail de votre reçu.\nContributeurs : le lien vers votre Pull Request GitHub.\nPromoteurs : le lien vers votre publication, vidéo ou article.\nVeuillez également inclure une adresse e-mail valide afin que nous puissions vous notifier une fois la licence émise.",
   "requestButton": "Demander une licence",
   "refreshButton": "Actualiser l'état",
   "licenseActivated": "Licence activée",

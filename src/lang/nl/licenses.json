@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "Koop een persoonlijke licentie",
-        "description": "Een persoonlijke PhoeniXServ-licentie kost $10 USD. Ze dekt één actief apparaat (overdracht naar een ander apparaat wordt ondersteund via licentiebeheer) en verwijdert alle evaluatiebeperkingen. De afrekening wordt verwerkt door Paddle. Dien na aankoop uw Paddle-order-ID in via het onderstaande aanvraagformulier. Aankooppagina:"
+        "description": "Een persoonlijke PhoeniXServ-licentie kost $10 USD. Ze dekt één actief apparaat (overdracht naar een ander apparaat wordt ondersteund via licentiebeheer) en verwijdert alle evaluatiebeperkingen. De afrekening wordt verwerkt door PhoeniXServ Portal. Dien na aankoop uw PhoeniXServ Portal-order-ID in via het onderstaande aanvraagformulier. Aankooppagina:"
       },
       "1": {
         "title": "Draag bij aan de codebase",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "Nadat u een van de bovenstaande methoden hebt voltooid, plakt u uw bewijs in het onderstaande berichtenvak samen met een geldig e-mailadres en klikt u op de knop 'Licentie aanvragen'. Aanvragen worden handmatig verwerkt, meestal binnen 24 uur, en u ontvangt een e-mail zodra uw licentie is uitgegeven.",
   "messageLabel": "Bericht",
-  "messagePlaceholder": "Kopers: uw Paddle-order-ID of ontvangstbevestigings-e-mail.\nBijdragers: de link naar uw GitHub Pull Request.\nPromotors: de link naar uw bericht, video of artikel.\nVermeld ook een geldig e-mailadres zodat we u kunnen informeren zodra de licentie is uitgegeven.",
+  "messagePlaceholder": "Kopers: uw PhoeniXServ Portal-order-ID of ontvangstbevestigings-e-mail.\nBijdragers: de link naar uw GitHub Pull Request.\nPromotors: de link naar uw bericht, video of artikel.\nVermeld ook een geldig e-mailadres zodat we u kunnen informeren zodra de licentie is uitgegeven.",
   "requestButton": "Licentie aanvragen",
   "refreshButton": "Ververs status",
   "licenseActivated": "Licentie geactiveerd",

@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "Mua Giấy phép Cá nhân",
-        "description": "Giấy phép Cá nhân PhoeniXServ có giá $10 USD. Nó áp dụng cho một thiết bị đang hoạt động (hỗ trợ chuyển thiết bị thông qua quản lý giấy phép) và loại bỏ tất cả các giới hạn đánh giá. Thanh toán được xử lý bởi Paddle. Sau khi mua, hãy gửi ID đơn hàng Paddle của bạn trong biểu mẫu yêu cầu bên dưới. Trang mua hàng:"
+        "description": "Giấy phép Cá nhân PhoeniXServ có giá $10 USD. Nó áp dụng cho một thiết bị đang hoạt động (hỗ trợ chuyển thiết bị thông qua quản lý giấy phép) và loại bỏ tất cả các giới hạn đánh giá. Thanh toán được xử lý bởi PhoeniXServ Portal. Sau khi mua, hãy gửi ID đơn hàng PhoeniXServ Portal của bạn trong biểu mẫu yêu cầu bên dưới. Trang mua hàng:"
       },
       "1": {
         "title": "Đóng góp cho Mã nguồn",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "Sau khi hoàn thành bất kỳ phương pháp nào ở trên, hãy dán bằng chứng của bạn vào hộp tin nhắn bên dưới cùng với một địa chỉ email hợp lệ, sau đó nhấp vào nút 'Yêu cầu Giấy phép'. Các yêu cầu được xử lý thủ công, thường trong vòng 24 giờ, và bạn sẽ được thông báo qua email khi giấy phép của bạn đã được cấp.",
   "messageLabel": "Tin nhắn",
-  "messagePlaceholder": "Người mua: ID đơn hàng Paddle hoặc email biên lai của bạn.\nNgười đóng góp: liên kết đến Pull Request GitHub của bạn.\nNgười quảng bá: liên kết đến bài đăng, video hoặc bài viết của bạn.\nVui lòng cung cấp thêm một địa chỉ email hợp lệ để chúng tôi có thể thông báo cho bạn khi giấy phép được cấp.",
+  "messagePlaceholder": "Người mua: ID đơn hàng PhoeniXServ Portal hoặc email biên lai của bạn.\nNgười đóng góp: liên kết đến Pull Request GitHub của bạn.\nNgười quảng bá: liên kết đến bài đăng, video hoặc bài viết của bạn.\nVui lòng cung cấp thêm một địa chỉ email hợp lệ để chúng tôi có thể thông báo cho bạn khi giấy phép được cấp.",
   "requestButton": "Yêu cầu Giấy phép",
   "refreshButton": "Làm Mới Trạng Thái",
   "licenseActivated": "Giấy phép được kích hoạt",

@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "Achiziționează o licență personală",
-        "description": "O licență personală PhoeniXServ costă $10 USD. Aceasta acoperă un dispozitiv activ (transferul pe alt dispozitiv este acceptat prin gestionarea licenței) și elimină toate limitele de evaluare. Plata este procesată de Paddle. După achiziție, trimite ID-ul comenzii Paddle în formularul de cerere de mai jos. Pagina de achiziție:"
+        "description": "O licență personală PhoeniXServ costă $10 USD. Aceasta acoperă un dispozitiv activ (transferul pe alt dispozitiv este acceptat prin gestionarea licenței) și elimină toate limitele de evaluare. Plata este procesată de PhoeniXServ Portal. După achiziție, trimite ID-ul comenzii PhoeniXServ Portal în formularul de cerere de mai jos. Pagina de achiziție:"
       },
       "1": {
         "title": "Contribuie la codul sursă",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "După finalizarea oricăreia dintre metodele de mai sus, lipește dovada în caseta de mesaj de mai jos împreună cu o adresă de e-mail validă, apoi apasă butonul 'Solicită licență'. Cererile sunt procesate manual, de obicei în 24 de ore, și vei fi notificat prin e-mail după emiterea licenței.",
   "messageLabel": "Mesaj",
-  "messagePlaceholder": "Cumpărători: ID-ul comenzii Paddle sau e-mailul de confirmare a plății.\nContribuitori: link-ul către Pull Request-ul tău de pe GitHub.\nPromotori: link-ul către postarea, videoclipul sau articolul tău.\nTe rugăm să incluzi și o adresă de e-mail validă, pentru a te putea notifica după emiterea licenței.",
+  "messagePlaceholder": "Cumpărători: ID-ul comenzii PhoeniXServ Portal sau e-mailul de confirmare a plății.\nContribuitori: link-ul către Pull Request-ul tău de pe GitHub.\nPromotori: link-ul către postarea, videoclipul sau articolul tău.\nTe rugăm să incluzi și o adresă de e-mail validă, pentru a te putea notifica după emiterea licenței.",
   "requestButton": "Solicită licență",
   "refreshButton": "Reîmprospătare stare",
   "licenseActivated": "Licență activată",

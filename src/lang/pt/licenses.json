@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "Comprar uma Licença Pessoal",
-        "description": "Uma Licença Pessoal do PhoeniXServ custa $10 USD. Ela cobre um dispositivo ativo (a transferência de dispositivo é suportada por meio do gerenciamento de licenças) e remove todos os limites de avaliação. O pagamento é processado pelo Paddle. Após a compra, envie o ID do seu pedido Paddle no formulário de solicitação abaixo. Página de compra:"
+        "description": "Uma Licença Pessoal do PhoeniXServ custa $10 USD. Ela cobre um dispositivo ativo (a transferência de dispositivo é suportada por meio do gerenciamento de licenças) e remove todos os limites de avaliação. O pagamento é processado pelo PhoeniXServ Portal. Após a compra, envie o ID do seu pedido PhoeniXServ Portal no formulário de solicitação abaixo. Página de compra:"
       },
       "1": {
         "title": "Contribuir para o Código",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "Após concluir qualquer um dos métodos acima, cole sua comprovação na caixa de mensagem abaixo junto com um endereço de e-mail válido e clique no botão 'Solicitar Licença'. As solicitações são processadas manualmente, geralmente em até 24 horas, e você será notificado por e-mail assim que sua licença for emitida.",
   "messageLabel": "Mensagem",
-  "messagePlaceholder": "Compradores: o ID do seu pedido Paddle ou o e-mail do recibo.\nContribuidores: o link do seu Pull Request no GitHub.\nDivulgadores: o link da sua publicação, vídeo ou artigo.\nPor favor, inclua também um endereço de e-mail válido para que possamos notificá-lo quando a licença for emitida.",
+  "messagePlaceholder": "Compradores: o ID do seu pedido PhoeniXServ Portal ou o e-mail do recibo.\nContribuidores: o link do seu Pull Request no GitHub.\nDivulgadores: o link da sua publicação, vídeo ou artigo.\nPor favor, inclua também um endereço de e-mail válido para que possamos notificá-lo quando a licença for emitida.",
   "requestButton": "Solicitar Licença",
   "refreshButton": "Atualizar Estado",
   "licenseActivated": "Licença ativada",

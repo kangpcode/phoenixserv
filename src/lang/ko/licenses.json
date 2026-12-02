@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "개인 라이선스 구매",
-        "description": "PhoeniXServ 개인 라이선스의 가격은 $10 USD입니다. 한 대의 활성 기기에 적용되며(라이선스 관리를 통해 기기 이전 지원), 모든 체험 제한이 해제됩니다. 결제는 Paddle에서 처리됩니다. 구매 후 아래 요청 양식에 Paddle 주문 ID를 제출해 주세요. 구매 페이지:"
+        "description": "PhoeniXServ 개인 라이선스의 가격은 $10 USD입니다. 한 대의 활성 기기에 적용되며(라이선스 관리를 통해 기기 이전 지원), 모든 체험 제한이 해제됩니다. 결제는 PhoeniXServ Portal에서 처리됩니다. 구매 후 아래 요청 양식에 PhoeniXServ Portal 주문 ID를 제출해 주세요. 구매 페이지:"
       },
       "1": {
         "title": "코드베이스에 기여하기",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "위 방법 중 하나를 완료한 후, 증빙 자료를 유효한 이메일 주소와 함께 아래 입력란에 붙여넣고 '라이선스 요청' 버튼을 눌러 주세요. 요청은 수동으로 처리되며 보통 24시간 이내에 완료되고, 라이선스가 발급되면 이메일로 알려드립니다.",
   "messageLabel": "내용",
-  "messagePlaceholder": "구매자: Paddle 주문 ID 또는 영수증 이메일을 제출해 주세요.\n기여자: GitHub Pull Request 링크를 제출해 주세요.\n홍보자: 게시글, 동영상 또는 기사의 링크를 제출해 주세요.\n라이선스 발급 시 알림을 받을 수 있도록 유효한 이메일 주소도 함께 기재해 주세요.",
+  "messagePlaceholder": "구매자: PhoeniXServ Portal 주문 ID 또는 영수증 이메일을 제출해 주세요.\n기여자: GitHub Pull Request 링크를 제출해 주세요.\n홍보자: 게시글, 동영상 또는 기사의 링크를 제출해 주세요.\n라이선스 발급 시 알림을 받을 수 있도록 유효한 이메일 주소도 함께 기재해 주세요.",
   "requestButton": "라이선스 요청",
   "refreshButton": "상태 새로고침",
   "licenseActivated": "라이선스 활성화됨",

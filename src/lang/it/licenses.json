@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "Acquista una Licenza Personale",
-        "description": "Una Licenza Personale di PhoeniXServ costa $10 USD. Copre un dispositivo attivo (il trasferimento del dispositivo è supportato tramite la gestione della licenza) e rimuove tutti i limiti di valutazione. Il pagamento è gestito da Paddle. Dopo l'acquisto, invia l'ID del tuo ordine Paddle nel modulo di richiesta qui sotto. Pagina di acquisto:"
+        "description": "Una Licenza Personale di PhoeniXServ costa $10 USD. Copre un dispositivo attivo (il trasferimento del dispositivo è supportato tramite la gestione della licenza) e rimuove tutti i limiti di valutazione. Il pagamento è gestito da PhoeniXServ Portal. Dopo l'acquisto, invia l'ID del tuo ordine PhoeniXServ Portal nel modulo di richiesta qui sotto. Pagina di acquisto:"
       },
       "1": {
         "title": "Contribuisci al Codice",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "Dopo aver completato uno dei metodi sopra elencati, incolla la tua prova nel campo messaggio qui sotto insieme a un indirizzo email valido, quindi clicca sul pulsante 'Richiedi Licenza'. Le richieste vengono elaborate manualmente, di solito entro 24 ore, e riceverai una notifica via email una volta emessa la licenza.",
   "messageLabel": "Messaggio",
-  "messagePlaceholder": "Acquirenti: l'ID del tuo ordine Paddle o l'email della ricevuta.\nContributori: il link alla tua Pull Request su GitHub.\nPromotori: il link al tuo post, video o articolo.\nIncludi anche un indirizzo email valido, così potremo avvisarti quando la licenza sarà emessa.",
+  "messagePlaceholder": "Acquirenti: l'ID del tuo ordine PhoeniXServ Portal o l'email della ricevuta.\nContributori: il link alla tua Pull Request su GitHub.\nPromotori: il link al tuo post, video o articolo.\nIncludi anche un indirizzo email valido, così potremo avvisarti quando la licenza sarà emessa.",
   "requestButton": "Richiedi Licenza",
   "refreshButton": "Aggiorna Stato",
   "licenseActivated": "Licenza attivata",

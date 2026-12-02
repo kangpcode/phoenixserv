@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "Zakoupit osobní licenci",
-        "description": "Osobní licence PhoeniXServ stojí $10 USD. Vztahuje se na jedno aktivní zařízení (přenos na jiné zařízení je podporován prostřednictvím správy licencí) a odstraňuje všechna zkušební omezení. Platba je zpracovávána službou Paddle. Po zakoupení zadejte ID své objednávky Paddle do formuláře žádosti níže. Stránka nákupu:"
+        "description": "Osobní licence PhoeniXServ stojí $10 USD. Vztahuje se na jedno aktivní zařízení (přenos na jiné zařízení je podporován prostřednictvím správy licencí) a odstraňuje všechna zkušební omezení. Platba je zpracovávána službou PhoeniXServ Portal. Po zakoupení zadejte ID své objednávky PhoeniXServ Portal do formuláře žádosti níže. Stránka nákupu:"
       },
       "1": {
         "title": "Přispět do kódu projektu",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "Po dokončení některé z výše uvedených metod vložte svůj důkaz do pole pro zprávu níže spolu s platnou e-mailovou adresou a poté klikněte na tlačítko 'Požádat o licenci'. Žádosti jsou zpracovávány ručně, obvykle do 24 hodin, a po vydání licence budete informováni e-mailem.",
   "messageLabel": "Zpráva",
-  "messagePlaceholder": "Kupující: ID vaší objednávky Paddle nebo e-mail s potvrzením.\nPřispěvatelé: odkaz na váš GitHub Pull Request.\nPropagátoři: odkaz na váš příspěvek, video nebo článek.\nUveďte prosím také platnou e-mailovou adresu, abychom vás mohli po vydání licence informovat.",
+  "messagePlaceholder": "Kupující: ID vaší objednávky PhoeniXServ Portal nebo e-mail s potvrzením.\nPřispěvatelé: odkaz na váš GitHub Pull Request.\nPropagátoři: odkaz na váš příspěvek, video nebo článek.\nUveďte prosím také platnou e-mailovou adresu, abychom vás mohli po vydání licence informovat.",
   "requestButton": "Žádost o licenci",
   "refreshButton": "Obnovit stav",
   "licenseActivated": "Licence aktivována",

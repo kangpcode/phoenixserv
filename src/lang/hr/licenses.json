@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "Kupnja Osobne Licence",
-        "description": "Osobna licenca za PhoeniXServ košta $10 USD. Pokriva jedan aktivni uređaj (prijenos uređaja podržan je putem upravljanja licencama) i uklanja sva probna ograničenja. Plaćanje obrađuje Paddle. Nakon kupnje, unesite svoj Paddle ID narudžbe u obrazac za zahtjev u nastavku. Stranica za kupnju:"
+        "description": "Osobna licenca za PhoeniXServ košta $10 USD. Pokriva jedan aktivni uređaj (prijenos uređaja podržan je putem upravljanja licencama) i uklanja sva probna ograničenja. Plaćanje obrađuje PhoeniXServ Portal. Nakon kupnje, unesite svoj PhoeniXServ Portal ID narudžbe u obrazac za zahtjev u nastavku. Stranica za kupnju:"
       },
       "1": {
         "title": "Doprinos Kôdu",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "Nakon dovršetka bilo koje od gore navedenih metoda, zalijepite svoj dokaz u polje za poruku u nastavku zajedno s valjanom adresom e-pošte, a zatim kliknite gumb 'Zatraži Licencu'. Zahtjevi se obrađuju ručno, obično u roku od 24 sata, a bit ćete obaviješteni e-poštom kada vaša licenca bude izdana.",
   "messageLabel": "Poruka",
-  "messagePlaceholder": "Kupci: vaš Paddle ID narudžbe ili e-pošta s potvrdom narudžbe.\nSuradnici: veza na vaš GitHub Pull Request.\nPromicatelji: veza na vašu objavu, video ili članak.\nMolimo priložite i valjanu adresu e-pošte kako bismo vas mogli obavijestiti kada licenca bude izdana.",
+  "messagePlaceholder": "Kupci: vaš PhoeniXServ Portal ID narudžbe ili e-pošta s potvrdom narudžbe.\nSuradnici: veza na vaš GitHub Pull Request.\nPromicatelji: veza na vašu objavu, video ili članak.\nMolimo priložite i valjanu adresu e-pošte kako bismo vas mogli obavijestiti kada licenca bude izdana.",
   "requestButton": "Zatraži Licencu",
   "refreshButton": "Osvježi Stanje",
   "licenseActivated": "Licenca aktivirana",

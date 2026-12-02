@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "Kúpa osobnej licencie",
-        "description": "Osobná licencia PhoeniXServ stojí 10 USD. Platí pre jedno aktívne zariadenie (prenos na iné zariadenie je podporovaný cez správu licencií) a odstráni všetky hodnotiace obmedzenia. Platbu spracúva Paddle. Po nákupe odošlite svoje číslo objednávky Paddle v tomto formulári. Stránka na nákup:"
+        "description": "Osobná licencia PhoeniXServ stojí 10 USD. Platí pre jedno aktívne zariadenie (prenos na iné zariadenie je podporovaný cez správu licencií) a odstráni všetky hodnotiace obmedzenia. Platbu spracúva PhoeniXServ Portal. Po nákupe odošlite svoje číslo objednávky PhoeniXServ Portal v tomto formulári. Stránka na nákup:"
       },
       "1": {
         "title": "Prispejte do kódu",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "Po dokončení ktoréhokoľvek z uvedených spôsobov vložte svoj dôkaz do poľa správy nižšie spolu s platnou e-mailovou adresou a potom kliknite na tlačidlo „Požiadať o licenciu“. Žiadosti sa spracúvajú ručne, zvyčajne do 24 hodín, a po vydaní licencie vás budeme informovať e-mailom.",
   "messageLabel": "Správa",
-  "messagePlaceholder": "Kupujúci: číslo objednávky Paddle alebo e-mail s potvrdením.\nPrispievatelia: odkaz na váš Pull Request na GitHub.\nPropagátori: odkaz na váš príspevok, video alebo článok.\nUveďte prosím aj platnú e-mailovú adresu, aby sme vás mohli informovať o vydaní licencie.",
+  "messagePlaceholder": "Kupujúci: číslo objednávky PhoeniXServ Portal alebo e-mail s potvrdením.\nPrispievatelia: odkaz na váš Pull Request na GitHub.\nPropagátori: odkaz na váš príspevok, video alebo článok.\nUveďte prosím aj platnú e-mailovú adresu, aby sme vás mohli informovať o vydaní licencie.",
   "requestButton": "Požiadať o licenciu",
   "refreshButton": "Obnoviť stav",
   "licenseActivated": "Licencia je aktivovaná",

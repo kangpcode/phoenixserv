@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "Comprar una Licencia Personal",
-        "description": "Una Licencia Personal de PhoeniXServ cuesta $10 USD. Cubre un dispositivo activo (la transferencia de dispositivo es posible mediante la gestión de licencias) y elimina todos los límites de evaluación. El pago se procesa a través de Paddle. Después de la compra, envía tu ID de pedido de Paddle en el formulario de solicitud a continuación. Página de compra:"
+        "description": "Una Licencia Personal de PhoeniXServ cuesta $10 USD. Cubre un dispositivo activo (la transferencia de dispositivo es posible mediante la gestión de licencias) y elimina todos los límites de evaluación. El pago se procesa a través de PhoeniXServ Portal. Después de la compra, envía tu ID de pedido de PhoeniXServ Portal en el formulario de solicitud a continuación. Página de compra:"
       },
       "1": {
         "title": "Contribuir al Código",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "Después de completar cualquiera de los métodos anteriores, pega tu comprobante en el cuadro de mensaje a continuación junto con una dirección de correo electrónico válida y haz clic en el botón 'Solicitar Licencia'. Las solicitudes se procesan manualmente, normalmente en un plazo de 24 horas, y se te notificará por correo electrónico una vez que tu licencia haya sido emitida.",
   "messageLabel": "Mensaje",
-  "messagePlaceholder": "Compradores: tu ID de pedido de Paddle o correo electrónico de recibo.\nColaboradores: el enlace a tu Pull Request de GitHub.\nPromotores: el enlace a tu publicación, video o artículo.\nIncluye también una dirección de correo electrónico válida para que podamos notificarte una vez emitida la licencia.",
+  "messagePlaceholder": "Compradores: tu ID de pedido de PhoeniXServ Portal o correo electrónico de recibo.\nColaboradores: el enlace a tu Pull Request de GitHub.\nPromotores: el enlace a tu publicación, video o artículo.\nIncluye también una dirección de correo electrónico válida para que podamos notificarte una vez emitida la licencia.",
   "requestButton": "Solicitar Licencia",
   "refreshButton": "Actualizar Estado",
   "licenseActivated": "Licencia activada",

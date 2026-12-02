@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "Şəxsi Lisenziya Alın",
-        "description": "PhoeniXServ Şəxsi Lisenziyası $10 USD dəyərindədir. O, bir aktiv cihazı əhatə edir (lisenziya idarəetməsi vasitəsilə cihaz köçürülməsi dəstəklənir) və bütün sınaq məhdudiyyətlərini aradan qaldırır. Ödəniş Paddle vasitəsilə həyata keçirilir. Aldıqdan sonra Paddle sifariş ID-nizi aşağıdakı müraciət formasında göndərin. Satınalma səhifəsi:"
+        "description": "PhoeniXServ Şəxsi Lisenziyası $10 USD dəyərindədir. O, bir aktiv cihazı əhatə edir (lisenziya idarəetməsi vasitəsilə cihaz köçürülməsi dəstəklənir) və bütün sınaq məhdudiyyətlərini aradan qaldırır. Ödəniş PhoeniXServ Portal vasitəsilə həyata keçirilir. Aldıqdan sonra PhoeniXServ Portal sifariş ID-nizi aşağıdakı müraciət formasında göndərin. Satınalma səhifəsi:"
       },
       "1": {
         "title": "Kod Bazasına Töhfə Verin",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "Yuxarıdakı üsullardan birini tamamladıqdan sonra sübutunuzu etibarlı e-poçt ünvanı ilə birlikdə aşağıdakı mesaj qutusuna yapışdırın və 'Lisenziya Tələb Et' düyməsinə klikləyin. Müraciətlər əl ilə işlənir, adətən 24 saat ərzində, lisenziyanız verildikdən sonra e-poçtla xəbər veriləcək.",
   "messageLabel": "Mesaj",
-  "messagePlaceholder": "Alıcılar: Paddle sifariş ID-niz və ya qəbz e-poçtunuz.\nTöhfə verənlər: GitHub Pull Request bağlantınız.\nTanıtım edənlər: postunuzun, videonuzun və ya məqalənizin bağlantısı.\nLisenziya verildikdən sonra sizə xəbər verə bilməyimiz üçün etibarlı e-poçt ünvanını da əlavə edin.",
+  "messagePlaceholder": "Alıcılar: PhoeniXServ Portal sifariş ID-niz və ya qəbz e-poçtunuz.\nTöhfə verənlər: GitHub Pull Request bağlantınız.\nTanıtım edənlər: postunuzun, videonuzun və ya məqalənizin bağlantısı.\nLisenziya verildikdən sonra sizə xəbər verə bilməyimiz üçün etibarlı e-poçt ünvanını da əlavə edin.",
   "requestButton": "Lisenziya Tələb Et",
   "refreshButton": "Vəziyyəti Yenilə",
   "licenseActivated": "Lisenziya aktiv edildi",

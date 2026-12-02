@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "Personal License vásárlása",
-        "description": "A PhoeniXServ Personal License ára $10 USD. Egy aktív eszközre vonatkozik (az eszköz átvitele a licenckezelésen keresztül támogatott), és megszünteti az összes próbaidőszaki korlátozást. A fizetést a Paddle dolgozza fel. A vásárlás után adja meg a Paddle rendelésazonosítóját az alábbi űrlapon. Vásárlási oldal:"
+        "description": "A PhoeniXServ Personal License ára $10 USD. Egy aktív eszközre vonatkozik (az eszköz átvitele a licenckezelésen keresztül támogatott), és megszünteti az összes próbaidőszaki korlátozást. A fizetést a PhoeniXServ Portal dolgozza fel. A vásárlás után adja meg a PhoeniXServ Portal rendelésazonosítóját az alábbi űrlapon. Vásárlási oldal:"
       },
       "1": {
         "title": "Hozzájárulás a kódbázishoz",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "Miután a fenti módszerek bármelyikét elvégezte, illessze be a bizonyítékot az alábbi üzenetmezőbe egy érvényes e-mail-címmel együtt, majd kattintson a „Licenc igénylése” gombra. A kérelmeket manuálisan dolgozzuk fel, általában 24 órán belül, és a licenc kiállításáról e-mailben értesítjük.",
   "messageLabel": "Üzenet",
-  "messagePlaceholder": "Vásárlók: a Paddle rendelésazonosítója vagy a vásárláshoz használt e-mail-cím.\nKözreműködők: a GitHub Pull Request hivatkozása.\nNépszerűsítők: a bejegyzés, videó vagy cikk hivatkozása.\nKérjük, adjon meg egy érvényes e-mail-címet is, hogy a licenc kiállításáról értesíthessük.",
+  "messagePlaceholder": "Vásárlók: a PhoeniXServ Portal rendelésazonosítója vagy a vásárláshoz használt e-mail-cím.\nKözreműködők: a GitHub Pull Request hivatkozása.\nNépszerűsítők: a bejegyzés, videó vagy cikk hivatkozása.\nKérjük, adjon meg egy érvényes e-mail-címet is, hogy a licenc kiállításáról értesíthessük.",
   "requestButton": "Licenc igénylése",
   "refreshButton": "Állapot frissítése",
   "licenseActivated": "Licenc aktiválva",

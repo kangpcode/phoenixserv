@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "购买个人许可证",
-        "description": "PhoeniXServ 个人许可证售价 10 美元，可绑定一台设备（支持在许可证管理中迁移设备），并解除所有试用限制。支付由 Paddle 处理。购买后请在下方申请表中提交 Paddle 订单号。购买地址:"
+        "description": "PhoeniXServ 个人许可证售价 10 美元，可绑定一台设备（支持在许可证管理中迁移设备），并解除所有试用限制。支付由 PhoeniXServ Portal 处理。购买后请在下方申请表中提交 PhoeniXServ Portal 订单号。购买地址:"
       },
       "1": {
         "title": "参与项目开发",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "完成上述任意一种方式后，请将证明材料和有效的邮箱地址填写到下方输入框，并点击“请求许可证”按钮提交申请。申请为人工处理，通常会在 24 小时内完成，许可证签发后会通过邮件通知你。",
   "messageLabel": "消息",
-  "messagePlaceholder": "购买用户：请填写 Paddle 订单号或收据邮箱。\n参与开发者：请填写 GitHub Pull Request 链接。\n推广用户：请填写文章、视频或帖子链接。\n请同时提供一个有效的邮箱地址，以便许可证签发后通知你。",
+  "messagePlaceholder": "购买用户：请填写 PhoeniXServ Portal 订单号或收据邮箱。\n参与开发者：请填写 GitHub Pull Request 链接。\n推广用户：请填写文章、视频或帖子链接。\n请同时提供一个有效的邮箱地址，以便许可证签发后通知你。",
   "requestButton": "请求许可证",
   "refreshButton": "刷新状态",
   "licenseActivated": "许可证已激活",

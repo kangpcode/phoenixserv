@@ -16,7 +16,7 @@
     "methods": {
       "0": {
         "title": "Eine persönliche Lizenz erwerben",
-        "description": "Eine persönliche PhoeniXServ-Lizenz kostet $10 USD. Sie deckt ein aktives Gerät ab (der Gerätewechsel wird über die Lizenzverwaltung unterstützt) und hebt alle Evaluierungsbeschränkungen auf. Der Kauf wird über Paddle abgewickelt. Gib nach dem Kauf deine Paddle-Bestellnummer im untenstehenden Anfrageformular ein. Kaufseite:"
+        "description": "Eine persönliche PhoeniXServ-Lizenz kostet $10 USD. Sie deckt ein aktives Gerät ab (der Gerätewechsel wird über die Lizenzverwaltung unterstützt) und hebt alle Evaluierungsbeschränkungen auf. Der Kauf wird über PhoeniXServ Portal abgewickelt. Gib nach dem Kauf deine PhoeniXServ Portal-Bestellnummer im untenstehenden Anfrageformular ein. Kaufseite:"
       },
       "1": {
         "title": "Zum Code beitragen",
@@ -30,7 +30,7 @@
   },
   "submitInfo": "Füge nach Abschluss einer der oben genannten Methoden deinen Nachweis zusammen mit einer gültigen E-Mail-Adresse in das Nachrichtenfeld unten ein und klicke anschließend auf die Schaltfläche „Lizenz anfordern“. Anfragen werden manuell bearbeitet, in der Regel innerhalb von 24 Stunden, und du wirst per E-Mail benachrichtigt, sobald deine Lizenz ausgestellt wurde.",
   "messageLabel": "Nachricht",
-  "messagePlaceholder": "Käufer: deine Paddle-Bestellnummer oder die Quittungs-E-Mail.\nMitwirkende: der Link zu deinem GitHub-Pull-Request.\nWerber: der Link zu deinem Beitrag, Video oder Artikel.\nBitte gib außerdem eine gültige E-Mail-Adresse an, damit wir dich benachrichtigen können, sobald die Lizenz ausgestellt wurde.",
+  "messagePlaceholder": "Käufer: deine PhoeniXServ Portal-Bestellnummer oder die Quittungs-E-Mail.\nMitwirkende: der Link zu deinem GitHub-Pull-Request.\nWerber: der Link zu deinem Beitrag, Video oder Artikel.\nBitte gib außerdem eine gültige E-Mail-Adresse an, damit wir dich benachrichtigen können, sobald die Lizenz ausgestellt wurde.",
   "requestButton": "Lizenz anfordern",
   "refreshButton": "Aktualisiere Status",
   "licenseActivated": "Lizenz aktiviert",
