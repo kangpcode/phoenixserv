@@ -1,7 +1,7 @@
 import { setupMcpIpc } from '@/util/MCP'
 import IPC from '@/util/IPC'
 import { MessageError, MessageSuccess, MessageWarning } from '@/util/Element'
-import { FlyEnvHelperSetup } from '@/components/FlyEnvHelper/setup'
+import { FlyEnvHelperSetup } from '@/components/PhoenixServHelper/setup'
 import HelperStore from '@/store/helper'
 import { nativeTheme } from '@/util/NodeFn'
 import { isEqual } from 'lodash-es'

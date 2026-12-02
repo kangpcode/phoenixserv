@@ -178,13 +178,13 @@ trap '/bin/rm -rf "$stage"' EXIT HUP INT TERM
 /bin/chmod -N "$stage"
 if [ "$mode" = production ]; then
   resources="$source/Contents/Resources"
-  for path in "$source" "$source/Contents" "$resources" "$resources/helper" "$resources/plist" "$resources/helper/flyenv-helper-init.sh" "$resources/helper/flyenv-helper" "$resources/plist/com.flyenv.helper.plist"; do
+  for path in "$source" "$source/Contents" "$resources" "$resources/helper" "$resources/plist" "$resources/helper/phoenixserv-helper-init.sh" "$resources/helper/flyenv-helper" "$resources/plist/com.flyenv.helper.plist"; do
     [ ! -L "$path" ] || { echo 'FLYENV_HELPER_INSTALL_ERROR:helper_signature_invalid:Symlink in installer resource path' >&2; exit 1; }
   done
   /usr/bin/codesign --verify --deep --strict --all-architectures -R '=identifier "phpstudy.xpfme.com" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] and certificate leaf[field.1.2.840.113635.100.6.1.13] and certificate leaf[subject.OU] = "956BZQ2F2P"' "$source" || { echo 'FLYENV_HELPER_INSTALL_ERROR:helper_signature_invalid:FlyEnv application signature or resources are invalid. Use an officially signed build.' >&2; exit 1; }
   [ "$(/usr/libexec/PlistBuddy -c 'Print :FlyEnvHelperProtocolVersion' "$source/Contents/Info.plist")" = ${HelperVersion} ] || { echo 'FLYENV_HELPER_INSTALL_ERROR:helper_version_mismatch:Unsupported signed helper installation protocol' >&2; exit 1; }
   binary_source="$resources/helper/flyenv-helper"
-  installer_source="$resources/helper/flyenv-helper-init.sh"
+  installer_source="$resources/helper/phoenixserv-helper-init.sh"
   plist_source="$resources/plist/com.flyenv.helper.plist"
 elif [ "$mode" = development ]; then
   echo 'Explicit administrator development installation: unsigned helper and installer.' >&2
@@ -196,7 +196,7 @@ else
   exit 1
 fi
 binary="$stage/flyenv-helper"
-installer="$stage/flyenv-helper-init.sh"
+installer="$stage/phoenixserv-helper-init.sh"
 plist="$stage/com.flyenv.helper.plist"
 for file in "$binary_source" "$installer_source" "$plist_source"; do
   [ -f "$file" ] && [ ! -L "$file" ] || { echo 'Invalid installer resource' >&2; exit 1; }
@@ -306,7 +306,7 @@ export class AppHelper {
         throw new AppHelperError('helper_binary_missing', `Windows helper binary missing: ${bin}`)
       }
       const tmpl = await readFile(
-        join(global.Server.Static!, 'sh/flyenv-auto-start-now.ps1'),
+        join(global.Server.Static!, 'sh/phoenixserv-auto-start-now.ps1'),
         'utf-8'
       )
       const windowsIdentity = await getIdentity()
@@ -330,8 +330,8 @@ export class AppHelper {
         ? join(appRoot, 'helper/flyenv-helper')
         : PathResolve(global.Server.Static!, '../../../src/helper-go/dist', helperFile)
       const script = is.production()
-        ? join(appRoot, 'helper/flyenv-helper-init.sh')
-        : join(global.Server.Static!, 'sh/flyenv-helper-init.sh')
+        ? join(appRoot, 'helper/phoenixserv-helper-init.sh')
+        : join(global.Server.Static!, 'sh/phoenixserv-helper-init.sh')
       if (is.production()) {
         checkLinuxInstallSource(binary, appRoot)
         checkLinuxInstallSource(script, appRoot)
@@ -361,7 +361,7 @@ export class AppHelper {
           binary: production
             ? ''
             : PathResolve(global.Server.Static!, '../../../src/helper-go/dist', helperFile),
-          installer: production ? '' : join(global.Server.Static!, 'sh/flyenv-helper-init.sh'),
+          installer: production ? '' : join(global.Server.Static!, 'sh/phoenixserv-helper-init.sh'),
           plist: production
             ? ''
             : PathResolve(global.Server.Static!, '../../../build/plist/com.flyenv.helper.plist'),

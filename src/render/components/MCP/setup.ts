@@ -235,7 +235,7 @@ class MCP {
   }
 
   get stdioConfigSnippet(): string {
-    const bridgePath = this.bridgePath || '<PhoeniXServ>/mcp/flyenv-mcp-stdio.mjs'
+    const bridgePath = this.bridgePath || '<PhoeniXServ>/mcp/phoenixserv-mcp-stdio.mjs'
     return buildStdioClientConfigSnippet(bridgePath, this.serverUrl, this.config.token)
   }
 

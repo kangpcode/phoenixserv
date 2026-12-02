@@ -2,7 +2,7 @@ import { reactive } from 'vue'
 import IPC from '@/util/IPC'
 import { ElMessage } from 'element-plus'
 import { I18nT } from '@lang/index'
-import { FlyEnvHelperSetup } from '@/components/FlyEnvHelper/setup'
+import { FlyEnvHelperSetup } from '@/components/PhoenixServHelper/setup'
 
 export const FlyEnvHelperFix = reactive({
   fixing: false,

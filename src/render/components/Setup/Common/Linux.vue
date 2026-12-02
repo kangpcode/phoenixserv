@@ -48,5 +48,5 @@
   import AutoStartService from '../AutoStartService/index.vue'
   import AutoHide from '../AutoHide/index.vue'
   import TrayStyle from '../TrayStyle/index.vue'
-  import FlyEnvHelperFix from '../FlyEnvHelper/index.vue'
+  import FlyEnvHelperFix from '../PhoenixServHelper/index.vue'
 </script>

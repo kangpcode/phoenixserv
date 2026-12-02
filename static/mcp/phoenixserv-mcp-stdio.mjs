@@ -26,8 +26,8 @@ const url = process.env.FLYENV_MCP_URL || 'http://127.0.0.1:7682'
 const token = process.env.FLYENV_MCP_TOKEN
 
 if (!token) {
-  console.error('[flyenv-mcp-stdio] FLYENV_MCP_TOKEN is not set.')
-  console.error('[flyenv-mcp-stdio] Please copy the token from FlyEnv MCP panel.')
+  console.error('[phoenixserv-mcp-stdio] FLYENV_MCP_TOKEN is not set.')
+  console.error('[phoenixserv-mcp-stdio] Please copy the token from FlyEnv MCP panel.')
   process.exit(1)
 }
 
@@ -43,13 +43,13 @@ async function main() {
     const transport = new StreamableHTTPClientTransport(new URL(url), { fetch: fetchWithAuth })
     await client.connect(transport)
   } catch (e) {
-    console.error(`[flyenv-mcp-stdio] Cannot connect to FlyEnv at ${url}: ${e?.message || e}`)
-    console.error('[flyenv-mcp-stdio] Make sure FlyEnv is running and the MCP Server is started.')
+    console.error(`[phoenixserv-mcp-stdio] Cannot connect to FlyEnv at ${url}: ${e?.message || e}`)
+    console.error('[phoenixserv-mcp-stdio] Make sure FlyEnv is running and the MCP Server is started.')
     process.exit(1)
   }
 
   const server = new Server(
-    { name: 'flyenv-mcp-stdio-bridge', version: '1.0.0' },
+    { name: 'phoenixserv-mcp-stdio-bridge', version: '1.0.0' },
     { capabilities: { tools: {}, resources: {} } }
   )
 
@@ -73,6 +73,6 @@ async function main() {
 }
 
 main().catch((e) => {
-  console.error('[flyenv-mcp-stdio] Unexpected error:', e)
+  console.error('[phoenixserv-mcp-stdio] Unexpected error:', e)
   process.exit(1)
 })

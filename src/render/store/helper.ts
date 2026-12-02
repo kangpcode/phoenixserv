@@ -186,7 +186,7 @@ class Helper {
     } else {
       if (this.manualInstallerOpening) return
       this.manualInstallerOpening = true
-      import('@/components/FlyEnvHelper/setup')
+      import('@/components/PhoenixServHelper/setup')
         .then(({ FlyEnvHelperSetup }) => FlyEnvHelperSetup.open())
         .catch((error) => MessageError(`${I18nT('menu.helperInstallFailTips')}: ${error}`))
         .finally(() => {

@@ -25,7 +25,7 @@ class FlyEnvHelperController {
       MessageError(`${I18nT('menu.helperInstallFailTips')}: ${error}`)
     }
     try {
-      const component = await import('@/components/FlyEnvHelper/index.vue')
+      const component = await import('@/components/PhoenixServHelper/index.vue')
       // The dialog only closes; it does not submit an installation result.
       AsyncComponentShow(component.default).catch(fail)
     } catch (error) {

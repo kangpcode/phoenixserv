@@ -29,7 +29,7 @@
   import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
   import { AsyncComponentSetup } from '@/util/AsyncComponent'
   import { I18nT } from '@lang/index'
-  import { FlyEnvHelperSetup } from '@/components/FlyEnvHelper/setup'
+  import { FlyEnvHelperSetup } from '@/components/PhoenixServHelper/setup'
 
   const { show, onClosed, onSubmit, closedFn } = AsyncComponentSetup()
   const isLinux = window.Server.isLinux

@@ -186,7 +186,7 @@ export async function serviceStartExec(
   const outFile = join(baseDir, `${typeFlag}-${versionStr}-start-out.log`.split(' ').join(''))
   const errFile = join(baseDir, `${typeFlag}-${versionStr}-start-error.log`.split(' ').join(''))
 
-  let psScript = await readFile(join(global.Server.Static!, 'sh/flyenv-async-exec.sh'), 'utf8')
+  let psScript = await readFile(join(global.Server.Static!, 'sh/phoenixserv-async-exec.sh'), 'utf8')
 
   psScript = psScript
     .replace('#ENV#', execEnv)

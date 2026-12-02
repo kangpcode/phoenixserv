@@ -18,8 +18,8 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import { I18nT } from '@lang/index'
-  import { FlyEnvHelperFix } from '@/components/Setup/FlyEnvHelper/setup'
-  import { FlyEnvHelperSetup } from '@/components/FlyEnvHelper/setup'
+  import { FlyEnvHelperFix } from '@/components/Setup/PhoenixServHelper/setup'
+  import { FlyEnvHelperSetup } from '@/components/PhoenixServHelper/setup'
   import HelperStore from '@/store/helper'
   const isLinux = window.Server.isLinux
   const fixing = computed(
