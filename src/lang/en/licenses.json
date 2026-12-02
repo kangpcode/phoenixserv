@@ -15,8 +15,8 @@
     "description": "PhoeniXServ offers the following three ways to obtain a license. Licenses cannot be issued automatically yet, so all requests are reviewed and issued manually:",
     "methods": {
       "0": {
-        "title": "Purchase a Personal License",
-        "description": "A PhoeniXServ Personal License costs $10 USD. It covers one active device (device transfer is supported via license management) and removes all evaluation limits. Checkout is processed by Paddle. After purchasing, submit your Paddle order ID in the request form below. Purchase page:"
+        "title": "Plans & Manual Payment (PhoeniXServ Portal)",
+        "description": "PhoeniXServ offers a free Community plan and paid Pro/Enterprise plans. Manual payment methods (Bank Transfer, E-Wallet, Static QRIS) are shown directly inside this app and verified by the PhoeniXServ Portal admin:"
       },
       "1": {
         "title": "Contribute to the Codebase",
@@ -28,9 +28,9 @@
       }
     }
   },
-  "submitInfo": "After completing any of the methods above, paste your proof into the message box below together with a valid email address, then click the 'Request License' button. Requests are processed manually, usually within 24 hours, and you will be notified by email once your license has been issued.",
+  "submitInfo": "After submitting payment proof or completing one of the methods above, paste your details and a valid contact email below, then click 'Request License'. Once approved by the Portal admin, click 'Refresh State' or paste your license code in the activation box above.",
   "messageLabel": "Message",
-  "messagePlaceholder": "Purchasers: your Paddle order ID or receipt email.\nContributors: the link to your GitHub Pull Request.\nPromoters: the link to your post, video, or article.\nPlease also include a valid email address so we can notify you once the license is issued.",
+  "messagePlaceholder": "Manual Payment: sender name, plan (Pro/Enterprise), method (Bank/E-Wallet/QRIS), and proof URL.\nContributors: link to your GitHub Pull Request.\nPromoters: link to your post, video, or article.\nPlease also include a valid contact email so we can notify you once issued.",
   "requestButton": "Request License",
   "refreshButton": "Refresh State",
   "licenseActivated": "License activated",

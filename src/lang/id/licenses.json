@@ -15,8 +15,8 @@
     "description": "PhoeniXServ menawarkan tiga cara berikut untuk mendapatkan lisensi. Lisensi belum dapat diterbitkan secara otomatis, sehingga semua permohonan ditinjau dan diterbitkan secara manual:",
     "methods": {
       "0": {
-        "title": "Beli Lisensi Personal",
-        "description": "Lisensi Personal PhoeniXServ seharga $10 USD. Lisensi ini mencakup satu perangkat aktif (perpindahan perangkat didukung melalui manajemen lisensi) dan menghapus semua batas evaluasi. Pembayaran diproses oleh Paddle. Setelah membeli, kirimkan ID pesanan Paddle Anda di formulir permohonan di bawah. Halaman pembelian:"
+        "title": "Paket & Pembayaran Manual (Portal PhoeniXServ)",
+        "description": "Tersedia paket gratis Community serta paket berbayar Pro dan Enterprise. Semua metode pembayaran manual (Transfer Bank, E-Wallet, QRIS Statis) ditampilkan pada tab Pembayaran di halaman ini, lalu diverifikasi langsung oleh admin Portal PhoeniXServ:"
       },
       "1": {
         "title": "Berkontribusi pada Kode",
@@ -28,9 +28,9 @@
       }
     }
   },
-  "submitInfo": "Setelah menyelesaikan salah satu metode di atas, tempelkan bukti Anda ke dalam kotak pesan di bawah ini bersama dengan alamat email yang valid, lalu klik tombol 'Ajukan Lisensi'. Permohonan diproses secara manual, biasanya dalam waktu 24 jam, dan Anda akan diberi tahu melalui email setelah lisensi Anda diterbitkan.",
+  "submitInfo": "Setelah mengirim bukti pembayaran atau menyelesaikan kontribusi di atas, tempelkan bukti atau detail permohonan Anda di kotak pesan di bawah ini beserta alamat email/kontak yang valid, lalu klik 'Ajukan Lisensi'. Setelah disetujui admin Portal, klik 'Segarkan Status' atau tempel kode lisensi di kolom aktivasi.",
   "messageLabel": "Pesan",
-  "messagePlaceholder": "Pembeli: ID pesanan Paddle atau email tanda terima Anda.\nKontributor: tautan ke Pull Request GitHub Anda.\nPromotor: tautan ke postingan, video, atau artikel Anda.\nHarap sertakan juga alamat email yang valid agar kami dapat memberi tahu Anda setelah lisensi diterbitkan.",
+  "messagePlaceholder": "Pembayaran Manual: nama pengirim, paket (Pro/Enterprise), metode (Bank/E-Wallet/QRIS), dan tautan bukti.\nKontributor: tautan ke Pull Request GitHub Anda.\nPromotor: tautan ke postingan, video, atau artikel Anda.\nSertakan juga email atau kontak aktif agar admin dapat menghubungi Anda.",
   "requestButton": "Ajukan Lisensi",
   "refreshButton": "Segarkan Status",
   "licenseActivated": "Lisensi diaktifkan",
