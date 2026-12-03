@@ -24,11 +24,14 @@ const defaultBrowserOptions: BrowserWindowConstructorOptions = {
   resizable: true,
   backgroundColor: '#1e1e1e',
   transparent: false,
-  webPreferences: {
+      webPreferences: {
     nodeIntegration: false,
     contextIsolation: true,
     webSecurity: true,
-    webviewTag: true
+    webviewTag: true,
+    spellcheck: false,
+    enableWebSQL: false,
+    v8CacheOptions: 'code'
   }
 }
 const trayBrowserOptions: BrowserWindowConstructorOptions = {
@@ -43,11 +46,14 @@ const trayBrowserOptions: BrowserWindowConstructorOptions = {
   transparent: true,
   type: 'toolbar',
   alwaysOnTop: true,
-  webPreferences: {
+      webPreferences: {
     nodeIntegration: false,
     contextIsolation: true,
     webSecurity: true,
-    allowRunningInsecureContent: true
+    allowRunningInsecureContent: true,
+    spellcheck: false,
+    enableWebSQL: false,
+    v8CacheOptions: 'code'
   }
 }
 export default class WindowManager extends EventEmitter {
