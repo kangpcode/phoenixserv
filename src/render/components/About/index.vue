@@ -88,7 +88,8 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, ref, onMounted } from 'vue'
+  import { computed, getCurrentInstance, ref, onMounted } from 'vue'
+  import Router from '@/router'
   import { AppStore } from '@/store/app'
   import { AsyncComponentShow } from '@/util/AsyncComponent'
   import { app, shell } from '@/util/NodeFn'
@@ -102,8 +103,18 @@
 
   const openUrl = (url: string) => shell.openExternal(url)
 
+  const closeDialog = () => {
+    // The page is also mounted inside a Base.Dialog; that dialog publishes a
+    // callback on the root instance so embedded pages can close themselves.
+    const proxy: any = getCurrentInstance()?.proxy
+    proxy?.callback?.(undefined)
+  }
+
   const toCreator = () => {
     setupStore.tab = 'creator'
+    appStore.currentPage = '/setup'
+    Router.push('/setup').catch(() => {})
+    closeDialog()
   }
 
   const checkingUpdate = computed(() => appStore.checkingUpdate)
