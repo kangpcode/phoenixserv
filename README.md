@@ -3,7 +3,7 @@
 <div align="center">
   <img src="build/icons/256x256.png" width="132" alt="PhoeniXServ logo" />
 
-  <h3>Powerfull asal Indonesia oleh kangpcode.</h3>
+  <h3>Powerful, native, built in Indonesia by kangpcode.</h3>
 
   <p><strong>PhoeniXServ</strong> is a native all-in-one local development environment for Windows, macOS, and Linux, wrapped in a Liquid Glass interface with a centralized Portal, native licensing, and Cloud Panel integration.</p>
 

@@ -459,7 +459,8 @@
           </template>
           <div class="text-xs leading-6">
             <div>
-              PhoeniXServ — Copyright © 2026 <strong>kangpcode</strong>. Distributed under the BSD
+              PhoeniXServ — Copyright © 2026
+              <strong>Dhafa Nazula Permadi (kangpcode)</strong>. Distributed under the BSD
               3-Clause License; full copyright notice and attribution are shipped in
               <code>resources/LICENSE</code> and <code>resources/NOTICE</code>.
             </div>

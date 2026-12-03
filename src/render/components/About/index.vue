@@ -9,7 +9,7 @@
           PhoeniXServ
           <span class="about-version">v{{ version }}</span>
         </div>
-        <div class="about-tagline">Powerfull asal Indonesia oleh kangpcode</div>
+        <div class="about-tagline">Powerful, native, built in Indonesia by kangpcode</div>
         <div class="about-sub">Native local development environment · Windows · macOS · Linux</div>
       </div>
     </div>
@@ -44,7 +44,9 @@
     </div>
 
     <el-descriptions :column="1" border class="about-info">
-      <el-descriptions-item label="Maintainer">kangpcode · Indonesia</el-descriptions-item>
+      <el-descriptions-item label="Maintainer">
+        Dhafa Nazula Permadi · kangpcode · Indonesia
+      </el-descriptions-item>
       <el-descriptions-item label="License">
         BSD 3-Clause — modifications © 2026 kangpcode
       </el-descriptions-item>

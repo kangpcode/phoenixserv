@@ -6,14 +6,22 @@
           <img :src="logo" alt="PhoeniXServ" />
         </div>
         <div class="creator-meta">
-          <div class="creator-name">kangpcode</div>
+          <div class="creator-name">Dhafa Nazula Permadi</div>
+          <div class="creator-handle">@kangpcode</div>
           <div class="creator-role">Creator &amp; maintainer of PhoeniXServ</div>
-          <div class="creator-tagline">Powerfull asal Indonesia.</div>
+          <div class="creator-tagline">Powerful, native, built in Indonesia.</div>
         </div>
       </div>
       <el-descriptions :column="1" border class="mt-4">
+        <el-descriptions-item label="Maintainer">Dhafa Nazula Permadi</el-descriptions-item>
+        <el-descriptions-item label="Username">kangpcode</el-descriptions-item>
         <el-descriptions-item label="Project">PhoeniXServ {{ version }}</el-descriptions-item>
         <el-descriptions-item label="Origin">Indonesia</el-descriptions-item>
+        <el-descriptions-item label="GitHub">
+          <a href="javascript:" @click.prevent="open('https://github.com/kangpcode')">
+            github.com/kangpcode
+          </a>
+        </el-descriptions-item>
         <el-descriptions-item label="Repository">
           <a href="javascript:" @click.prevent="open('https://github.com/kangpcode/phoenixserv')">
             github.com/kangpcode/phoenixserv
@@ -28,6 +36,40 @@
           BSD 3-Clause (Native PhoeniXServ Portal &amp; Licensing)
         </el-descriptions-item>
       </el-descriptions>
+    </el-card>
+
+    <el-card class="creator-card">
+      <template #header>
+        <span>Contributors</span>
+      </template>
+      <p class="creator-text">
+        Contributors are read from the public GitHub repository so this list always matches the
+        project history instead of a hand-written copy.
+      </p>
+      <div v-if="contributors.length" class="creator-contributors">
+        <a
+          v-for="item in contributors"
+          :key="item.login"
+          class="creator-contributor"
+          href="javascript:"
+          :title="`${item.login} · ${item.contributions} commits`"
+          @click.prevent="open(item.html_url)"
+        >
+          <img :src="item.avatar_url" :alt="item.login" loading="lazy" />
+          <span class="creator-contributor-name">{{ item.login }}</span>
+        </a>
+      </div>
+      <p v-else class="creator-text creator-contributors-empty">
+        {{ contributorsState }}
+      </p>
+      <el-button
+        size="small"
+        plain
+        class="mt-2"
+        @click="open('https://github.com/kangpcode/phoenixserv/graphs/contributors')"
+      >
+        Open contributor graph
+      </el-button>
     </el-card>
 
     <el-card class="creator-card">
@@ -71,7 +113,49 @@
   const version = ref(window.Server?.APPVersion || '')
   const open = (url: string) => shell.openExternal(url)
 
+  type Contributor = {
+    login: string
+    avatar_url: string
+    html_url: string
+    contributions: number
+  }
+
+  // Contributors mirror the public GitHub history; no hand-written list that can
+  // drift away from the repository. A failed request only reports its own state.
+  const CONTRIBUTORS_API =
+    'https://api.github.com/repos/kangpcode/phoenixserv/contributors?per_page=100'
+  const contributors = ref<Contributor[]>([])
+  const contributorsState = ref('Loading contributors from GitHub…')
+
+  const loadContributors = async () => {
+    try {
+      const res = await fetch(CONTRIBUTORS_API, {
+        headers: { Accept: 'application/vnd.github+json' }
+      })
+      if (!res.ok) throw new Error(`GitHub responded ${res.status}`)
+      const data = (await res.json()) as Contributor[]
+      if (!Array.isArray(data)) throw new Error('Unexpected GitHub response')
+      contributors.value = data
+        .filter((item) => !!item?.login)
+        .map((item) => ({
+          login: item.login,
+          avatar_url: `https://avatars.githubusercontent.com/${item.login}?s=96`,
+          html_url: `https://github.com/${item.login}`,
+          contributions: Number(item.contributions) || 0
+        }))
+      contributorsState.value = contributors.value.length
+        ? ''
+        : 'This repository has no published contributor yet.'
+    } catch (error) {
+      contributors.value = []
+      contributorsState.value = `Contributors could not be loaded right now (${
+        error instanceof Error ? error.message : String(error)
+      }).`
+    }
+  }
+
   onMounted(() => {
+    void loadContributors()
     app
       .getVersion()
       .then((v: string) => {
@@ -120,10 +204,59 @@
     line-height: 1.2;
   }
 
+  .creator-handle {
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--el-color-primary);
+  }
+
   .creator-role {
     margin-top: 2px;
     opacity: 0.75;
     font-size: 13px;
+  }
+
+  .creator-contributors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .creator-contributor {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 4px;
+    border: 1px solid var(--el-border-color-lighter);
+    border-radius: 999px;
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.18s ease,
+      background-color 0.18s ease;
+
+    &:hover {
+      border-color: var(--el-color-primary);
+      background: var(--el-color-primary-light-9);
+    }
+
+    img {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: block;
+    }
+  }
+
+  .creator-contributor-name {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .creator-contributors-empty {
+    opacity: 0.7;
   }
 
   .creator-tagline {
