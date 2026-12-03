@@ -9,14 +9,14 @@ import (
 	"testing"
 )
 
-func TestWriteFlyEnvAtomicallyWithPowerShell(t *testing.T) {
+func TestWritePhoeniXServAtomicallyWithPowerShell(t *testing.T) {
 	if runtime.GOOS != "windows" {
 		t.Skip("PowerShell provider fallback is Windows-specific")
 	}
 	directory := t.TempDir()
 	target := filepath.Join(directory, "WindowsPowerShell", "Microsoft.PowerShell_profile.ps1")
 	content := []byte("# 中文 Profile\r\n")
-	if err := writeFlyEnvAtomically(target, content); err != nil {
+	if err := writePhoeniXServAtomically(target, content); err != nil {
 		t.Fatal(err)
 	}
 	actual, err := os.ReadFile(target)
@@ -34,7 +34,7 @@ func TestPowerShellProfilesTrustTheDocumentsPathWithoutTargetOwnership(t *testin
 	}
 	documents := filepath.Join(t.TempDir(), "Redirected Documents")
 	manager := &ToolManager{TargetUserSID: "S-1-5-21-100-200-300-500"}
-	profiles, err := manager.validateFlyEnvPowerShellProfiles([]FlyEnvPowerShellProfileTarget{
+	profiles, err := manager.validatePhoeniXServPowerShellProfiles([]PhoeniXServPowerShellProfileTarget{
 		{
 			Edition: "windows-powershell",
 			Path: filepath.Join(
@@ -56,12 +56,12 @@ func TestPowerShellProfilesTrustTheDocumentsPathWithoutTargetOwnership(t *testin
 	}
 }
 
-func TestWriteFlyEnvAtomicallyBatchWithPowerShell(t *testing.T) {
+func TestWritePhoeniXServAtomicallyBatchWithPowerShell(t *testing.T) {
 	if runtime.GOOS != "windows" {
 		t.Skip("PowerShell provider fallback is Windows-specific")
 	}
 	directory := t.TempDir()
-	writes := []flyEnvAtomicWrite{
+	writes := []phoenixServAtomicWrite{
 		{
 			Path: filepath.Join(directory, "WindowsPowerShell", "Microsoft.PowerShell_profile.ps1"),
 			Data: []byte("# Windows PowerShell\r\n"),
@@ -71,7 +71,7 @@ func TestWriteFlyEnvAtomicallyBatchWithPowerShell(t *testing.T) {
 			Data: []byte("# PowerShell Core\r\n"),
 		},
 	}
-	if err := writeFlyEnvAtomicallyBatchWithPowerShell(writes); err != nil {
+	if err := writePhoeniXServAtomicallyBatchWithPowerShell(writes); err != nil {
 		t.Fatal(err)
 	}
 	for _, write := range writes {
@@ -85,79 +85,79 @@ func TestWriteFlyEnvAtomicallyBatchWithPowerShell(t *testing.T) {
 	}
 }
 
-func TestReconcileFlyEnvProfileIsIdempotent(t *testing.T) {
+func TestReconcilePhoeniXServProfileIsIdempotent(t *testing.T) {
 	initial := "function prompt { 'custom' }\r\n"
-	first, changed, err := reconcileFlyEnvProfile(initial, `C:\FlyEnv-Data\bin\flyenv.ps1`)
+	first, changed, err := reconcilePhoeniXServProfile(initial, `C:\PhoeniXServ-Data\bin\phoenixserv.ps1`)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if !changed {
-		t.Fatal("first integration write must add the FlyEnv marker block")
+		t.Fatal("first integration write must add the PhoeniXServ marker block")
 	}
-	if !strings.Contains(first, flyEnvProfileMarkerBegin) || !strings.Contains(first, "\r\n") {
+	if !strings.Contains(first, phoenixServProfileMarkerBegin) || !strings.Contains(first, "\r\n") {
 		t.Fatalf("profile block was not appended with its original line ending: %q", first)
 	}
-	second, changed, err := reconcileFlyEnvProfile(first, `C:\FlyEnv-Data\bin\flyenv.ps1`)
+	second, changed, err := reconcilePhoeniXServProfile(first, `C:\PhoeniXServ-Data\bin\phoenixserv.ps1`)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if changed || second != first {
-		t.Fatal("reapplying the same FlyEnv profile integration must be a no-op")
+		t.Fatal("reapplying the same PhoeniXServ profile integration must be a no-op")
 	}
 
-	updated, changed, err := reconcileFlyEnvProfile(first, `D:\FlyEnv-Data\bin\flyenv.ps1`)
+	updated, changed, err := reconcilePhoeniXServProfile(first, `D:\PhoeniXServ-Data\bin\phoenixserv.ps1`)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !changed || strings.Count(updated, flyEnvProfileMarkerBegin) != 1 || !strings.Contains(updated, `D:\FlyEnv-Data\bin\flyenv.ps1`) {
+	if !changed || strings.Count(updated, phoenixServProfileMarkerBegin) != 1 || !strings.Contains(updated, `D:\PhoeniXServ-Data\bin\phoenixserv.ps1`) {
 		t.Fatalf("profile marker block was not replaced safely: %q", updated)
 	}
 }
 
-func TestFlyEnvProfileEncodingRoundTrip(t *testing.T) {
+func TestPhoeniXServProfileEncodingRoundTrip(t *testing.T) {
 	content := "# 中文 Profile\n"
-	for _, encoding := range []flyEnvProfileEncoding{
-		flyEnvProfileEncodingUTF8,
-		flyEnvProfileEncodingUTF8BOM,
-		flyEnvProfileEncodingUTF16LE,
-		flyEnvProfileEncodingUTF16BE,
+	for _, encoding := range []phoenixServProfileEncoding{
+		phoenixServProfileEncodingUTF8,
+		phoenixServProfileEncodingUTF8BOM,
+		phoenixServProfileEncodingUTF16LE,
+		phoenixServProfileEncodingUTF16BE,
 	} {
-		encoded := encodeFlyEnvProfile(content, encoding)
-		decoded, actualEncoding, err := decodeFlyEnvProfile(encoded)
+		encoded := encodePhoeniXServProfile(content, encoding)
+		decoded, actualEncoding, err := decodePhoeniXServProfile(encoded)
 		if err != nil {
-			t.Fatalf("decodeFlyEnvProfile(%d): %v", encoding, err)
+			t.Fatalf("decodePhoeniXServProfile(%d): %v", encoding, err)
 		}
 		if decoded != content || actualEncoding != encoding {
 			t.Fatalf("profile encoding %d did not round-trip", encoding)
 		}
 	}
-	if !bytes.Equal(encodeFlyEnvProfile(content, flyEnvProfileEncodingUTF8BOM)[:3], []byte{0xef, 0xbb, 0xbf}) {
+	if !bytes.Equal(encodePhoeniXServProfile(content, phoenixServProfileEncodingUTF8BOM)[:3], []byte{0xef, 0xbb, 0xbf}) {
 		t.Fatal("UTF-8 BOM was not preserved")
 	}
 }
 
-func TestReconcileFlyEnvProfileRejectsPartialMarker(t *testing.T) {
-	_, _, err := reconcileFlyEnvProfile(flyEnvProfileMarkerBegin+"\n", `C:\FlyEnv-Data\bin\flyenv.ps1`)
+func TestReconcilePhoeniXServProfileRejectsPartialMarker(t *testing.T) {
+	_, _, err := reconcilePhoeniXServProfile(phoenixServProfileMarkerBegin+"\n", `C:\PhoeniXServ-Data\bin\phoenixserv.ps1`)
 	if err == nil {
 		t.Fatal("a partial marker block must fail instead of overwriting a profile tail")
 	}
 }
 
-func TestReconcileFlyEnvProfileRejectsExtraMarkerAfterCompleteBlock(t *testing.T) {
-	block := flyEnvProfileBlock(`C:\FlyEnv-Data\bin\flyenv.ps1`, "\n")
-	_, _, err := reconcileFlyEnvProfile(block+"\n"+flyEnvProfileMarkerBegin+"\n", `C:\FlyEnv-Data\bin\flyenv.ps1`)
+func TestReconcilePhoeniXServProfileRejectsExtraMarkerAfterCompleteBlock(t *testing.T) {
+	block := phoenixServProfileBlock(`C:\PhoeniXServ-Data\bin\phoenixserv.ps1`, "\n")
+	_, _, err := reconcilePhoeniXServProfile(block+"\n"+phoenixServProfileMarkerBegin+"\n", `C:\PhoeniXServ-Data\bin\phoenixserv.ps1`)
 	if err == nil {
 		t.Fatal("a complete block followed by another incomplete marker must be rejected")
 	}
 }
 
-func TestReconcileFlyEnvProfileReplacesLegacyAutoLoadBlock(t *testing.T) {
-	legacy := "# FlyEnv Auto-Load\n. \"C:\\Old-FlyEnv\\bin\\flyenv.ps1\"\n"
-	updated, changed, err := reconcileFlyEnvProfile(legacy, `C:\FlyEnv-Data\bin\flyenv.ps1`)
+func TestReconcilePhoeniXServProfileReplacesLegacyAutoLoadBlock(t *testing.T) {
+	legacy := "# PhoeniXServ Auto-Load\n. \"C:\\Old-PhoeniXServ\\bin\\phoenixserv.ps1\"\n"
+	updated, changed, err := reconcilePhoeniXServProfile(legacy, `C:\PhoeniXServ-Data\bin\phoenixserv.ps1`)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !changed || strings.Contains(updated, "C:\\Old-FlyEnv\\bin\\flyenv.ps1") || strings.Count(updated, flyEnvProfileMarkerBegin) != 1 {
-		t.Fatalf("legacy FlyEnv auto-load block was not replaced: %q", updated)
+	if !changed || strings.Contains(updated, "C:\\Old-PhoeniXServ\\bin\\phoenixserv.ps1") || strings.Count(updated, phoenixServProfileMarkerBegin) != 1 {
+		t.Fatalf("legacy PhoeniXServ auto-load block was not replaced: %q", updated)
 	}
 }

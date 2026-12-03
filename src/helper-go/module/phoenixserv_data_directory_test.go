@@ -6,10 +6,10 @@ import (
 	"testing"
 )
 
-func TestFlyEnvDataDirectoryRecoveryScriptUsesEncodedArgumentsAndInheritedAccess(t *testing.T) {
-	dataDirectory := `C:\Program Files\FlyEnv-Data`
+func TestPhoeniXServDataDirectoryRecoveryScriptUsesEncodedArgumentsAndInheritedAccess(t *testing.T) {
+	dataDirectory := `C:\Program Files\PhoeniXServ-Data`
 	userSID := "S-1-5-21-100-200-300-400"
-	script := flyEnvDataDirectoryRecoveryScript(dataDirectory, userSID)
+	script := phoenixServDataDirectoryRecoveryScript(dataDirectory, userSID)
 
 	if strings.Contains(script, dataDirectory) || strings.Contains(script, userSID) {
 		t.Fatal("the recovery PowerShell script must not interpolate path or SID text directly")
