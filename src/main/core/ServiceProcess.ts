@@ -21,9 +21,9 @@ export type ServiceProcessItem = {
   item: SoftInstalled
   pid: string
   command?: string
-  /** fork 模块提供的同实例 stopService 参数快照，仅属于本次运行登记。 */
+  /** fork module provides the stopService argument snapshot for the same instance; part of this run's registration only. */
   stopArgs?: any[]
-  /** 独立打开的面板也要停止，但不作为其数据库/服务的运行实例展示。 */
+  /** A separately opened panel is stopped too, but never displayed as a database/service runtime instance. */
   companion?: boolean
   /** Monotonic identity for this registration; PID/bin can be reused by a later start. */
   generation: number
@@ -44,7 +44,7 @@ export type ServiceRegistrationSnapshot = Array<{
   bin?: string
 }>
 
-/** 公共批量停止的逐实例终态；一项失败不取消其他项，调用方自行决定是否允许退出/卸载。 */
+/** Per-instance terminal state of the shared batch stop; one failure does not cancel the others, the caller decides whether exit/uninstall may continue. */
 export type ServiceStopBatchItem = {
   module: string
   pid: string
@@ -83,7 +83,7 @@ export const applyServiceProcessCommandSnapshots = (
   }
 }
 
-/** 单个运行中实例的标识（bin 是唯一键——同一 version 可能装在不同路径） */
+/** Identity of a running instance (bin is the only key: the same version can be installed in different paths) */
 export type RunningInstance = {
   bin: string
   path?: string
@@ -94,15 +94,15 @@ export type RunningInstance = {
 export type ServiceStatusItem = {
   flag: string
   running: boolean
-  /** 当前该模块所有运行中的实例（可能多版本并行，如 php-fpm） */
+  /** Every running instance of this module (multiple versions may run in parallel, e.g. php-fpm) */
   instances: RunningInstance[]
-  /** 通知/终态共享的单调序号，用于 renderer 拒绝迟到的旧空状态。 */
+  /** Monotonic sequence shared by notifications and terminal states so the renderer can reject stale empty states. */
   revision: number
 }
 
 type StatusChangeCallback = (status: ServiceStatusItem) => void
 
-/** 队列只保留受理时序、范围解析和终态 Promise，不保存模块参数或凭据。 */
+/** The queue only keeps admission order, scope resolution and terminal promises; it stores no module arguments or credentials. */
 type ServiceLifecycleQueueEntry = {
   scope: Promise<string>
   completed: Promise<void>
@@ -112,13 +112,13 @@ class ServiceProcess {
   forkManager?: ForkManager
   servicePID: Record<string, ServiceProcessItem[]> = {}
   private onChangeCallbacks: StatusChangeCallback[] = []
-  /** 多个退出触发共享同一轮实例停止，避免重复关闭数据库或重复请求 UAC。 */
+  /** Multiple exit triggers share one round of instance stop, avoiding duplicate database shutdown or duplicate UAC requests. */
   private stopPromise?: Promise<void>
   private nextGeneration = 1
   private nextStatusRevision = 1
   private readonly statusRevisions = new Map<string, number>()
   private lifecycleClosing = false
-  // 同模块按受理时序保存请求；空 scope 为模块屏障，其他 scope 为独立实例。
+  // Requests are kept per module in admission order; an empty scope is the module barrier, other scopes are independent instances.
   private readonly lifecycleQueues = new Map<string, Set<ServiceLifecycleQueueEntry>>()
   private readonly lifecycleScopeResolvers = new Map<
     string,
@@ -126,7 +126,7 @@ class ServiceProcess {
   >()
   private readonly lifecycleOperations = new Set<Promise<unknown>>()
 
-  /** 注册状态变更回调（供 main 进程广播给 render 用） */
+  /** Register a state-change callback (used by the main process to broadcast to the renderer) */
   onStatusChange(cb: StatusChangeCallback) {
     this.onChangeCallbacks.push(cb)
   }
@@ -143,7 +143,7 @@ class ServiceProcess {
     }
   }
 
-  /** 单个模块的运行态（纯读内存，不做进程探测）。bin 为实例唯一键 */
+  /** Runtime state of one module (memory read only, no process probing). bin is the instance key */
   statusOf(type: string): ServiceStatusItem {
     const list = (this.servicePID[type] ?? []).filter((i) => !!i.pid && !i.companion)
     const instances: RunningInstance[] = list.map((i) => ({
@@ -160,7 +160,7 @@ class ServiceProcess {
     }
   }
 
-  /** 批量查询运行态。flags 省略则返回当前所有有记录的模块 */
+  /** Query runtime state in bulk. Omitting flags returns every module that has a record */
   getStatus(flags?: string[]): Record<string, ServiceStatusItem> {
     const keys = flags && flags.length ? flags : Object.keys(this.servicePID)
     const out: Record<string, ServiceStatusItem> = {}
@@ -171,34 +171,34 @@ class ServiceProcess {
   }
 
   addPid(type: string, pid: string, item: SoftInstalled, stopArgs?: any[], companion = false) {
-    // 已受理请求超时后即使底层迟到，也不能在退出清理快照之后添登记。
+    // After an accepted request times out, late work still must not add a registration to the exit cleanup snapshot.
     if (
       isServiceLifecycleContextExpired() ||
       (this.lifecycleClosing && !hasServiceLifecyclePermit())
     )
       return
-    // 保留真实运行 PID 及模块提供的停止参数；JSON 快照避免 renderer 后续编辑
-    // 当前版本/目录影响已启动实例。只存内存，不新增持久配置或模块专用字段。
+    // Keep the real running PID and the stop arguments provided by the module; a JSON snapshot stops later renderer edits
+    // from changing the version/directory of an instance that is already running. Memory only, no new config or module field.
     pid = `${pid}`.trim()
-    // -1 等是 fork 对一次性命令/无守护进程的哨兵值，不代表可被 stopService 管理的宿主进程。
-    // 只要求真实正整数，不用任意阈值猜测 PID 合法性；各启动消费入口共用此边界。
+    // -1 and similar are fork sentinels for one-shot commands/daemons, not host processes that stopService can manage.
+    // Require a real positive integer; never guess PID validity with a threshold. Every start consumer shares this boundary.
     const numericPid = Number(pid)
     if (!/^\d+$/.test(pid) || !Number.isSafeInteger(numericPid) || numericPid <= 0) return
-    // 启动 PID 可在最终响应前登记/广播；此时就撤销启动前缓存，避免用户立即停止
-    // 命中旧表。仅清表，不查询；后续并行停止仍共用 main 的首次新列表。
+    // The start PID may be registered/broadcast before the final response; drop the pre-start cache now so an immediate stop
+    // cannot hit the old table. Clear only, no query; the later parallel stop still shares main's first new list.
     this.forkManager?.invalidateStopProcessList('service-pid-registered')
-    // 统一十进制表示，避免 '00123' 与进程表中的 '123' 被当成两个根。
+    // Normalize to decimal so '00123' and '123' in the process table are not treated as two roots.
     pid = `${numericPid}`
-    // DNS 等 fork 内服务没有版本参数，仍以宿主 PID 登记退出清理，不能 JSON.parse(undefined)。
+    // Services inside forks such as DNS have no version argument but must still register the host PID for exit cleanup; never JSON.parse(undefined).
     item = JSON.parse(JSON.stringify(item ?? { pid }))
     const args = JSON.parse(JSON.stringify(stopArgs ?? [{ ...item, pid }]))
     if (!this.servicePID[type]) {
       this.servicePID[type] = []
     }
-    // 按 bin 去重：同一可执行文件已登记则更新其 pid，避免重复登记（如重复 start）
+    // Deduplicate by bin: update the pid when the same executable is already registered (e.g. a repeated start)
     const bin = item?.bin
-    // PID 签名的项目/自定义服务可共享同一语言 bin，不能按 bin 合并多个项目；
-    // companion 与真实服务分别登记，避免打开面板覆盖数据库父 PID。
+    // PID-signed project/custom services may share one language bin; never merge several projects by bin;
+    // companions are registered separately from real services so opening a panel cannot overwrite the database parent PID.
     const existing = this.servicePID[type].find(
       (entry) =>
         !!entry.companion === companion &&
@@ -223,16 +223,16 @@ class ServiceProcess {
     this.emitChange(type)
   }
 
-  /** 模块自己的纯策略决定多版本启动键；不把模块专属判断散落在 UI/MCP 公共入口。 */
+  /** The module's own pure policy decides the multi-version start key; module rules never leak into shared UI/MCP entry points. */
   registerLifecycleScope(type: string, resolver: (target: unknown) => string | undefined) {
     this.lifecycleScopeResolvers.set(type, resolver)
   }
 
   /**
-   * UI/MCP 共用实例队列。默认 start 为模块屏障，保留独占版本切换；模块可注册
-   * 多版本键。标准 stop 按 bin/PID 排队，不同安装可并行，无目标的 stop_all 则为
-   * 模块屏障。实例请求等待本键和先前模块屏障，模块请求等待此前全部实例。
-   * 目标解析、等待、fork 及终态登记都在受理许可/预算内，退出先 drain 再取表。
+   * Instance queue shared by UI/MCP. A default start is a module barrier and keeps exclusive version switching; a module may register
+   * multi-version keys. A standard stop queues by bin/PID and different installs run in parallel, while a target-less stop_all is
+   * a module barrier. Instance requests wait for their key and the earlier module barrier, module requests wait for every earlier instance.
+   * Target resolution, waiting, fork and terminal registration all run inside the admission permit/budget; exit drains first, then takes the table.
    */
   runLifecycle<T>(
     type: string,
@@ -244,8 +244,8 @@ class ServiceProcess {
       return Promise.reject(new Error(`Cannot ${action} ${type}: application is shutting down`))
     const queues = this.lifecycleQueues.get(type) ?? new Set<ServiceLifecycleQueueEntry>()
     this.lifecycleQueues.set(type, queues)
-    // 必须在异步选版本之前冻结前驱：MCP 查询慢时，后来 stop_all 也要等待它，
-    // 但较早的 start 不能反过来等待后来 stop_all，否则会构成环形等待。
+    // Freeze predecessors before resolving the version asynchronously: a later stop_all must wait for a slow MCP query,
+    // but an earlier start must not wait for a later stop_all, otherwise the wait becomes cyclic.
     const predecessors = [...queues]
     let resolveScope!: (scope: string) => void
     let releaseQueue!: () => void
@@ -258,10 +258,10 @@ class ServiceProcess {
       })
     }
     queues.add(entry)
-    // 排队时间也占请求预算。取消后 previous 即使结算，也不能再派发原请求。
+    // Queue time also counts against the request budget. After cancellation the previous request may settle, but it cannot dispatch.
     const operation = withServiceLifecyclePermit('accepted', async () => {
-      // MCP 选版本可能需要异步查询；必须在被接纳的操作内做，不能在退出 drain 表外
-      // 先查询再入队。UI 已有快照直接使用，同一版本两入口得到相同实例键。
+      // MCP version selection may need an async query; it must run inside the accepted operation, not before queuing outside the drain table.
+      // The UI already has a snapshot and uses it directly, so both entry points map to the same instance key.
       const selected = typeof target === 'function' ? await target() : target
       if (!hasServiceLifecyclePermit()) throw new Error('Service lifecycle request has expired')
       let scope = this.lifecycleScopeResolvers.get(type)?.(selected)
@@ -281,8 +281,8 @@ class ServiceProcess {
       await Promise.all(
         predecessors.map(async (previous) => {
           const previousScope = await previous.scope
-          // 只等待此前同实例或模块屏障。不同 PHP 版本只等待范围解析，不等待服务
-          // 启动完成；独占模块的 start/stop_all 使用空范围，等待全部此前请求。
+          // Only wait for the earlier requests of the same instance or the module barrier. Different PHP versions wait for scope resolution only, not for service
+          // start to finish; an exclusive module start/stop_all uses an empty scope and waits for every earlier request.
           if (!scope || !previousScope || scope === previousScope) await previous.completed
         })
       )
@@ -291,8 +291,8 @@ class ServiceProcess {
       return task(selected)
     })
     const tracked = operation.finally(() => {
-      // 目标解析失败或请求在排队中超时也必须结算范围/终态。后来请求的前驱集合
-      // 已冻结，取消第二项不会让第三项越过仍存活的第一项。
+      // A failed target resolution or an expired queue wait must still settle the scope/terminal state. Later requests have their predecessor set
+      // frozen, so cancelling the second item cannot let the third skip a still-alive first item.
       resolveScope('')
       releaseQueue()
       queues.delete(entry)
@@ -300,8 +300,8 @@ class ServiceProcess {
         this.lifecycleQueues.delete(type)
       this.lifecycleOperations.delete(tracked)
     }) as Promise<T>
-    // 在当前调用返回前登记完整消费者 Promise；drain 等到终态回调完成，确保启动 PID
-    // 已由 IPC/MCP 消费者写入登记表，再由退出代码取得最终快照。
+    // Register the full consumer promise before the current call returns; drain waits for terminal callbacks so the start PID
+    // is written by the IPC/MCP consumer into the registry before the exit code takes its final snapshot.
     this.lifecycleOperations.add(tracked)
     return tracked
   }
@@ -328,7 +328,7 @@ class ServiceProcess {
         })()
       )
     } catch (error) {
-      // 有界退出不能只 race 后放任原请求：撤销全部已受理上下文并让队列真正 settle。
+      // A bounded exit cannot just race and abandon the original request: revoke every accepted context and really settle the queue.
       const failure = error instanceof Error ? error : new Error(String(error))
       cancelAcceptedServiceLifecycleOperations(failure)
       this.forkManager?.cancelPendingRequests(failure.message)
@@ -346,7 +346,7 @@ class ServiceProcess {
       /^\d+$/.test(text) && Number.isSafeInteger(Number(text)) && Number(text) > 0
         ? `${Number(text)}`
         : text
-    // 有 PID 时只按 PID 命中：旧页面/迟到 stop 不能被改写成停止同 bin 的新一代实例。
+    // With a PID, match by PID only: a stale page or late stop must not be rewritten into stopping the current generation of the same bin.
     const entry = pid
       ? entries.find((candidate) => candidate.pid === `${pid}`)
       : entries.find(
@@ -380,8 +380,8 @@ class ServiceProcess {
     )
       return
     const stale = new Set(bins)
-    // fork 的旧版本清理结果只能作用于 start 派发前已存在且 bin 命中的代次；若这期间
-    // 同 bin 已重启并取得新 generation，迟到结果不会把新服务从登记表中删除。
+    // A stale fork cleanup result may only affect the generation that existed before the start dispatch and matched by bin; if the
+    // same bin restarted meanwhile with a new generation, the late result must not remove the new service from the registry.
     const generations = new Set(
       snapshot.filter(({ bin }) => !!bin && stale.has(bin)).map(({ generation }) => generation)
     )
@@ -393,8 +393,8 @@ class ServiceProcess {
 
   /** Only remove registrations from the dispatch snapshot that the fork confirmed stopped. */
   finishStopSnapshot(type: string, snapshot: ServiceStopSnapshot, stoppedPids: string[]) {
-    // 同模块 stop 可能连带关掉同一服务的 companion；只接受本次快照里的 PID/代次，
-    // root 即使已自然退出也只注销原 generation，PID 重用或后来重启都不会受影响。
+    // A stop of the same module may also close the companion of the same service; accept only PIDs/generations from this snapshot,
+    // and even if root already exited naturally, unregister only the original generation so PID reuse or a later restart is unaffected.
     const registrations = snapshot.registrations.filter(
       ({ pid, generation }) => pid !== snapshot.rootPid || generation === snapshot.rootGeneration
     )
@@ -421,10 +421,10 @@ class ServiceProcess {
   }
 
   /**
-   * 退出/MCP/插件停用共用登记快照的并行编排。与 UI 一键停止一样，先提交各实例
-   * stopService，再等待全部终态；不逐实例 await，也不在 main 另建 kill 分支。
-   * 参数和代次在本轮冻结，失败仅属于当前项，其他树继续。数据库原生关闭与
-   * companion 顺序仍由 fork 模块负责，同一 worker 内的重复清理沿用原 stop flight。
+   * Parallel orchestration with a shared registration snapshot for exit/MCP/plugin disable. As with the UI one-click stop, dispatch every
+   * instance stopService first, then wait for all terminal states; never await instance by instance or build a second kill path in main.
+   * Arguments and generations are frozen for this round; a failure belongs to its item and the other trees continue. Native database shutdown
+   * and companion order stay with the fork module, and repeated cleanup inside one worker reuses the original stop flight.
    */
   async stopRegisteredInstances(
     types?: string[],
@@ -435,8 +435,8 @@ class ServiceProcess {
       (selectedTypes && !selectedTypes.has(module) ? [] : items)
         .filter(({ pid }) => !!pid)
         .map((entry) => {
-          // 展示标签取运行登记，不猜 stopArgs 的签名：项目/面板可能以 PID 字符串开头。
-          // 同一份深拷贝同时用于派发和快照，避免复制两次或引用后来变化的版本对象。
+          // The display label comes from the runtime registration; never guess the stopArgs signature: a project/panel may start with a PID string.
+          // The same deep copy feeds dispatch and the snapshot, avoiding a second copy or a reference to a later-mutated version object.
           const args = JSON.parse(
             JSON.stringify(entry.stopArgs ?? [{ ...entry.item, pid: entry.pid }])
           )
@@ -454,14 +454,14 @@ class ServiceProcess {
           }
         })
     )
-    // 一轮 main 批量停止只清一次旧表；不能在 map 内逐服务清理，否则失去查询合并。
+    // One main-process batch stop clears the old table once; never clear per service inside the map or the query merge is lost.
     if (!instances.length) return []
     const manager = this.forkManager
     if (!manager) throw new Error('Fork manager is not initialized')
     manager.invalidateStopProcessList('batch-stop-begin')
-    // 首表查询先于任何停止派发；列表由本轮局部变量持有并随原请求发送。
-    // 晚进入模块的请求也直接使用传入表，不需要 batchId 或后续取表 IPC。
-    // 查询失败使本批各项明确失败；不派发裸 PID 停止，也不清登记，退出仍可继续。
+    // The first-table query runs before any stop dispatch; the list is held by this round's local variable and sent with the original request.
+    // Requests that enter the module later use the passed table directly, so no batchId or follow-up table IPC is needed.
+    // A failed query fails every item of this batch explicitly; no bare-PID stop is dispatched and the registry is kept so exit can continue.
     let processList: PItem[]
     try {
       processList = await manager.fetchStopProcessListSnapshot()
@@ -482,13 +482,13 @@ class ServiceProcess {
       processCount: processList.length,
       serviceCount: instances.length
     }))
-    // ForkItem 随每条停止命令发送此可选参数。IPC 复制列表，各 fork 不会修改 main
-    // 的首表；本轮完成后局部引用自然释放，不再需要批次注册、结束或释放异常分支。
+    // ForkItem sends this optional argument with each stop command. IPC copies the list, so forks never mutate main's
+    // first table; this round's local reference is released naturally and no batch registration or release branch is needed.
     return await withServiceStopContext({ processList, reason }, () =>
       Promise.all(
         instances.map(async ({ module, pid, generation, label, snapshot }) => {
           try {
-            // 已由其他停止请求回收的登记不重复调用；失败登记保留供记录/重试。
+            // A registration already reclaimed by another stop request is not stopped again; a failed registration is kept for logging/retry.
             if (!this.servicePID[module]?.some((entry) => entry.generation === generation)) {
               return { module, pid, label, status: 'skipped' as const }
             }
@@ -498,7 +498,7 @@ class ServiceProcess {
               () => ({ module, pid, reason })
             )
             const result = await manager.send(module, 'stopService', ...snapshot.args).on(() => {})
-            // ForkItem 对两种终态都 resolve；检查 code，失败不能注销当前代登记。
+            // ForkItem resolves both terminal states; check code, and a failure must not unregister the current generation.
             if (result?.code !== 0) {
               throw new Error(
                 typeof result?.msg === 'string' ? result.msg : `Failed to stop ${module}`
@@ -513,7 +513,7 @@ class ServiceProcess {
             )
             return { module, pid, label, status: 'stopped' as const }
           } catch (error) {
-            // 按实例隔离错误：保留本代登记，其他模块/版本继续完成。
+            // Isolate errors per instance: keep this generation's registration and let the other modules/versions finish.
             const failure = { module, pid, error: String(error) }
             await appDebugLog(
               '[ServiceProcess][batch-stop][error]',
@@ -533,7 +533,7 @@ class ServiceProcess {
     try {
       await pending
     } finally {
-      // 并发退出共享本轮；独立的后续调用可重试之前保留的失败实例。
+      // Concurrent exits share this round; an independent follow-up call may retry a previously kept failed instance.
       if (this.stopPromise === pending) this.stopPromise = undefined
     }
   }
@@ -541,8 +541,8 @@ class ServiceProcess {
   private async stopAfterDrain() {
     this.beginLifecycleShutdown()
     await this.drainLifecycleRequests()
-    // 先结算旧请求，再对最终登记并行停止；所有 fork 自带终态上限，不能在一项
-    // 超时后提前销毁其他 worker/撤销清理许可。退出记录失败但继续等待其他项。
+    // Settle the old requests first, then stop the final registration in parallel; every fork has its own terminal bound, so one
+    // timeout must not destroy the other workers or revoke the cleanup permit early. A failed exit is logged while the rest continue.
     const results = await withServiceLifecyclePermit(
       'shutdown',
       () => this.stopRegisteredInstances(undefined, 'quit'),
@@ -558,6 +558,6 @@ class ServiceProcess {
 }
 
 const serviceProcess = new ServiceProcess()
-// 只在集成处连接 PHP 自己的策略；队列类和公共服务类型保持模块无关。
+// Connect PHP's own policy only at the integration point; the queue class and shared service types stay module-agnostic.
 serviceProcess.registerLifecycleScope('php', phpServiceLifecycleScope)
 export default serviceProcess
