@@ -22,10 +22,10 @@ export const NAV = [
   { label: 'Features', href: '/#features' },
   { label: 'Interface', href: '/#interface' },
   { label: 'Cloud Panel', href: '/#cloud' },
+  { label: 'News', href: '/news/' },
   { label: 'Docs', href: '/docs/' },
   { label: 'Dashboard', href: '/dashboard/' },
   { label: 'Changelog', href: '/changelog/' },
-  { label: 'Roadmap', href: '/roadmap/' },
   { label: 'Creator', href: '/#creator' }
 ] as const
 

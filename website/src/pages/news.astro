@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { SITE } from '../consts'
+---
+<BaseLayout title={`News — ${SITE.name}`} description="Announcements and news from the PhoeniXServ Portal, synced to the app and cloud panel.">
+  <main class="container section">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span> News</span>
+      <h1>Pengumuman &amp; Berita</h1>
+      <p class="lead">
+        Sumber tunggal dari Portal PhoeniXServ. Pengumuman yang dikirim admin portal otomatis tersinkron ke aplikasi desktop, panel cloud, dan halaman ini.
+      </p>
+    </div>
+
+    <div id="news" class="card glass" data-url={`${SITE.portal}/api/app/announcement`}>
+      <p class="muted">Memuat pengumuman dari portal…</p>
+    </div>
+
+    <p class="muted small" style="margin-top:14px">
+      Tidak ada pengumuman? Buka <a href={`${SITE.portal}/login`} rel="noopener">Portal</a> untuk mengelola (admin) atau <a href={`${SITE.repo}/releases`} rel="noopener">GitHub Releases</a>.
+    </p>
+  </main>
+
+  <script>
+    const box = document.getElementById('news')
+    const url = box?.dataset.url
+    const esc = (v) => String(v ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    const levelPill = (lvl) => {
+      const cls = lvl === 'warn' ? 'warn' : lvl === 'maintenance' ? 'danger' : 'ok'
+      return `<span class="pill ${cls}">${esc(lvl || 'info')}</span>`
+    }
+    if (url) {
+      fetch(url, { headers: { Accept: 'application/json' } })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+        .then((json) => {
+          const a = json?.data
+          if (!box) return
+          if (!a) {
+            box.innerHTML = '<p class="muted">Belum ada pengumuman aktif.</p>'
+            return
+          }
+          box.innerHTML = `
+            <div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+              <h2 style="margin:0">${esc(a.title)}</h2>
+              ${levelPill(a.level)}
+            </div>
+            <p style="white-space:pre-wrap;margin-top:10px">${esc(a.body)}</p>
+            ${a.url ? `<a class="btn btn-ghost" href="${esc(a.url)}" rel="noopener">Selengkapnya</a>` : ''}
+            <p class="muted small" style="margin-top:10px">Diterbitkan ${esc(new Date(a.publishedAt).toLocaleString())}</p>`
+        })
+        .catch(() => {
+          if (box) box.innerHTML = '<p class="muted">Pengumuman tidak dapat dimuat saat ini. Coba lagi nanti.</p>'
+        })
+    }
+  </script>
+</BaseLayout>
