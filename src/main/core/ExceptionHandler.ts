@@ -27,5 +27,18 @@ export default class ExceptionHandler {
         dialog.showErrorBox('Error: ', message)
       }
     })
+    // Node/Electron terminate the main process on an unhandled rejection by
+    // default, which makes the whole window vanish on one stray promise.
+    // Log it and keep the app alive; the failure still surfaces in the logs.
+    process.on('unhandledRejection', (reason) => {
+      const message = reason instanceof Error ? reason.message : String(reason)
+      const stack = reason instanceof Error ? reason.stack : undefined
+      logger.error(`[PhoeniXServ] Unhandled rejection: ${message}`)
+      if (stack) logger.error(stack)
+      appDebugLog(
+        '[PhoeniXServ-UnhandledRejection]',
+        stack ? `${message}\n${stack}` : message
+      ).catch()
+    })
   }
 }

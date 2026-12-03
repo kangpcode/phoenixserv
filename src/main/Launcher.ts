@@ -7,6 +7,9 @@ import type { CallbackFn } from '@shared/app.d'
 import { appDebugLog, isLinux, isWindows } from '@shared/utils'
 import { AppStartFlagChech } from './app'
 
+/** 退出清理的最长等待时间；超时记录未知状态后继续退出。 */
+const QUIT_STOP_TIMEOUT_MS = 45_000
+
 export default class Launcher extends EventEmitter {
   exceptionHandler?: ExceptionHandler
   private isQuitting = false
@@ -128,7 +131,7 @@ export default class Launcher extends EventEmitter {
       logger.info('[FlyEnv] before-quit')
       try {
         if (global.application) {
-          await global.application.stop()
+          await this.waitForStop(global.application)
         } else {
           logger.info('[FlyEnv] global.application is null !!!')
         }
@@ -138,5 +141,29 @@ export default class Launcher extends EventEmitter {
       this.quitReady = true
       app.quit()
     })
+  }
+
+  /**
+   * 退出必须最终完成：清理步骤卡住时只记录未知状态，不能把进程永久留在
+   * 已隐藏窗口的后台。正常清理通常远低于该上限。
+   */
+  private async waitForStop(application: Application) {
+    const timeoutMs = QUIT_STOP_TIMEOUT_MS
+    let timer: ReturnType<typeof setTimeout> | undefined
+    try {
+      const result = await Promise.race([
+        application.stop().then(() => 'stopped' as const),
+        new Promise<'timeout'>((resolve) => {
+          timer = setTimeout(() => resolve('timeout'), timeoutMs)
+        })
+      ])
+      if (result === 'timeout') {
+        logger.warn(
+          `[FlyEnv] shutdown cleanup exceeded ${timeoutMs}ms; quitting with pending cleanup`
+        )
+      }
+    } finally {
+      if (timer) clearTimeout(timer)
+    }
   }
 }

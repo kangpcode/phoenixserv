@@ -941,10 +941,15 @@ export default class Application extends EventEmitter {
       this.windowManager.setWillQuit(true)
       this?.mainWindow?.hide()
       this?.trayWindow?.hide()
-      this.stop().then(() => {
-        app.exit()
-        process.exit(0)
-      })
+      // 清理抛错也必须真正退出，否则窗口已隐藏而进程留在后台成为僵尸。
+      this.stop()
+        .catch((error) => {
+          logger.error('[FlyEnv] exit stop error:', error)
+        })
+        .finally(() => {
+          app.exit(0)
+          process.exit(0)
+        })
     })
 
     this.ipcHandler.on('application:show', (page) => {
