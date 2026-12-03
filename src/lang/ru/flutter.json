@@ -18,7 +18,7 @@
   "sourcePath": "Системный PATH",
   "sourceDefault": "Расположение SDK по умолчанию",
   "sourceCustom": "Настроенный путь",
-  "sourceFlyenv": "PhoeniXServ управляемый SDK",
+  "sourcePhoenixserv": "PhoeniXServ управляемый SDK",
   "sourceUnknown": "Неизвестен",
   "createProjectTitle": "Создать проект Flutter",
   "create": "Создать",

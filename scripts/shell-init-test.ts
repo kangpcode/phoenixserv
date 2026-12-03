@@ -23,10 +23,10 @@ const compiled =
     )
     .join('\n')
     .replace(/^import[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '')
-    .replace(/\bexport\s+/g, '') + '\nthis.initFlyEnvSH = initFlyEnvSH;'
+    .replace(/\bexport\s+/g, '') + '\nthis.initPhoeniXServSH = initPhoeniXServSH;'
 
 async function fixture(macOS: boolean) {
-  const root = await mkdtemp(join(tmpdir(), 'flyenv-shell-init-'))
+  const root = await mkdtemp(join(tmpdir(), 'phoenixserv-shell-init-'))
   const home = join(root, 'home')
   const staticDir = join(root, 'static')
   const baseDir = join(root, 'base')
@@ -57,10 +57,10 @@ async function fixture(macOS: boolean) {
     ForkPromise
   })
   runInContext(compiled, context)
-  return { root, home, init: () => context.initFlyEnvSH() }
+  return { root, home, init: () => context.initPhoeniXServSH() }
 }
 
-const sourceLine = /source "[^"]+shell\/flyenv\.sh"/
+const sourceLine = /source "[^"]+shell\/phoenixserv\.sh"/
 const sourceLines = new RegExp(sourceLine, 'g')
 
 {

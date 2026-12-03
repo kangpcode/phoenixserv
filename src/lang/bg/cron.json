@@ -101,7 +101,7 @@
   "allTasks": "Всички задачи",
   "systemTasks": "Системни задачи",
   "systemTask": "Системна задача",
-  "flyenvTask": "Задача на PhoeniXServ",
+  "phoenixservTask": "Задача на PhoeniXServ",
   "otherTask": "Друга задача",
   "taskTrigger": "Тригер",
   "deleteSystemTaskTips": "Да се изтрие ли тази системна планирана задача?",

@@ -57,7 +57,7 @@ export const windowsHelperInstancePaths = (
   return {
     instanceId,
     instanceRoot,
-    executable: path.win32.join(instanceRoot, 'bin', 'flyenv-helper.exe'),
+    executable: path.win32.join(instanceRoot, 'bin', 'phoenixserv-helper.exe'),
     keyPath: path.win32.join(instanceRoot, 'helper.key'),
     allowedRootsPath: path.win32.join(instanceRoot, 'allowed-roots'),
     instanceConfigPath: path.win32.join(instanceRoot, 'instance.json'),

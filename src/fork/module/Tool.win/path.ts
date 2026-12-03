@@ -46,7 +46,7 @@ const isWindowsPathContainedBy = (candidate: string, root: string): boolean => {
  * Existing paths are resolved together so junction targets are compared only
  * when both sides can be resolved safely.
  */
-export const isFlyEnvManagedPathEntry = (entry: string, root: string): boolean => {
+export const isPhoeniXServManagedPathEntry = (entry: string, root: string): boolean => {
   if (!win32.isAbsolute(entry) || !win32.isAbsolute(root)) {
     return false
   }
@@ -125,21 +125,21 @@ export function fetchPATH(): ForkPromise<any> {
   })
 }
 
-type FlyEnvJunction = {
+type PhoeniXServJunction = {
   name: string
   root: string
   isJunction: true
   resolvedRoot?: string
 }
 
-export type FlyEnvPreferredRoot = {
+export type PhoeniXServPreferredRoot = {
   name: string
   root: string
   isJunction: boolean
   resolvedRoot?: string
 }
 
-const compareRootNames = (a: FlyEnvPreferredRoot, b: FlyEnvPreferredRoot): number => {
+const compareRootNames = (a: PhoeniXServPreferredRoot, b: PhoeniXServPreferredRoot): number => {
   const aName = a.name.toLowerCase()
   const bName = b.name.toLowerCase()
   if (aName < bName) {
@@ -151,16 +151,16 @@ const compareRootNames = (a: FlyEnvPreferredRoot, b: FlyEnvPreferredRoot): numbe
   return a.name < b.name ? -1 : a.name > b.name ? 1 : 0
 }
 
-export const readFlyEnvJunctions = async (
+export const readPhoeniXServJunctions = async (
   envDir: string,
   platform: string = process.platform
-): Promise<FlyEnvJunction[]> => {
+): Promise<PhoeniXServJunction[]> => {
   if (!existsSync(envDir)) {
     return []
   }
 
   const names = await readdir(envDir)
-  const junctions: FlyEnvJunction[] = []
+  const junctions: PhoeniXServJunction[] = []
 
   for (const name of names) {
     const root = join(envDir, name)
@@ -190,7 +190,7 @@ export const readFlyEnvJunctions = async (
   return junctions.sort(compareRootNames)
 }
 
-const getManagedRoots = (junctions: FlyEnvJunction[], installedRoots: string[]): string[] => {
+const getManagedRoots = (junctions: PhoeniXServJunction[], installedRoots: string[]): string[] => {
   return [
     ...junctions.flatMap((junction) => [junction.root, junction.resolvedRoot]),
     ...installedRoots
@@ -198,18 +198,18 @@ const getManagedRoots = (junctions: FlyEnvJunction[], installedRoots: string[]):
 }
 
 const findJunctionByName = (
-  junctions: FlyEnvJunction[],
+  junctions: PhoeniXServJunction[],
   typeFlag: string
-): FlyEnvJunction | undefined => {
+): PhoeniXServJunction | undefined => {
   return junctions.find((junction) => junction.name.toLowerCase() === typeFlag.toLowerCase())
 }
 
-export const selectFlyEnvPreferredRoots = (
-  currentRoots: FlyEnvPreferredRoot[],
+export const selectPhoeniXServPreferredRoots = (
+  currentRoots: PhoeniXServPreferredRoot[],
   typeFlag: string,
   itemPath: string,
   junctionExpected: boolean
-): FlyEnvPreferredRoot[] => {
+): PhoeniXServPreferredRoot[] => {
   const selectedRoot = currentRoots.find(
     (root) => root.name.toLowerCase() === typeFlag.toLowerCase()
   )
@@ -232,7 +232,7 @@ const normalizeWindowsPath = (value: string): string => {
 }
 
 const junctionResolvesToInstalledRoot = (
-  junction: FlyEnvJunction | undefined,
+  junction: PhoeniXServJunction | undefined,
   installedRoot: string
 ): boolean => {
   if (!junction?.resolvedRoot || !existsSync(installedRoot)) {
@@ -252,7 +252,7 @@ const junctionResolvesToInstalledRoot = (
 
 const removeProvenManagedEntries = (entries: string[], managedRoots: string[]): string[] => {
   return entries.filter(
-    (entry) => !managedRoots.some((managedRoot) => isFlyEnvManagedPathEntry(entry, managedRoot))
+    (entry) => !managedRoots.some((managedRoot) => isPhoeniXServManagedPathEntry(entry, managedRoot))
   )
 }
 
@@ -260,8 +260,8 @@ const removeProvenManagedEntries = (entries: string[], managedRoots: string[]): 
  * Builds only explicit PhoeniXServ priorities. Unresolved junctions stay eligible
  * for cleanup but are never promoted into PATH.
  */
-export const buildFlyEnvPreferredPaths = (
-  roots: FlyEnvPreferredRoot[],
+export const buildPhoeniXServPreferredPaths = (
+  roots: PhoeniXServPreferredRoot[],
   pathExists: (path: string) => boolean = existsSync
 ): string[] => {
   const preferred: string[] = []
@@ -424,7 +424,7 @@ export function removePATH(item: SoftInstalled, typeFlag: string) {
       const envDir = join(dirname(global.Server.AppDir!), 'env')
       const flagDir = join(envDir, typeFlag)
       const previousJunctions = await timeOperation('path.read-junctions', () =>
-        readFlyEnvJunctions(envDir)
+        readPhoeniXServJunctions(envDir)
       )
       const selectedJunction = findJunctionByName(previousJunctions, typeFlag)
       const managedRoots = getManagedRoots(selectedJunction ? [selectedJunction] : [], [item.path])
@@ -464,7 +464,7 @@ export function updatePATH(item: SoftInstalled, typeFlag: string) {
       const flagDir = join(envDir, typeFlag)
       // 记录完整 PATH 前置步骤；正常 UI 诊断和原计时脚本复用同一阶段。
       const previousJunctions = await timeOperation('path.read-junctions', () =>
-        readFlyEnvJunctions(envDir)
+        readPhoeniXServJunctions(envDir)
       )
       const previousSelectedJunction = findJunctionByName(previousJunctions, typeFlag)
       if (previousSelectedJunction) {
@@ -484,7 +484,7 @@ export function updatePATH(item: SoftInstalled, typeFlag: string) {
       const junctionExpected = volumes.every(Boolean)
       logWindowsPath('path.volume-result', { ntfs: volumes, junctionExpected })
       let selectedJunction = findJunctionByName(
-        await timeOperation('path.check-junction-after-removal', () => readFlyEnvJunctions(envDir)),
+        await timeOperation('path.check-junction-after-removal', () => readPhoeniXServJunctions(envDir)),
         typeFlag
       )
 
@@ -503,7 +503,7 @@ export function updatePATH(item: SoftInstalled, typeFlag: string) {
         }
 
         selectedJunction = findJunctionByName(
-          await timeOperation('path.verify-created-junction', () => readFlyEnvJunctions(envDir)),
+          await timeOperation('path.verify-created-junction', () => readPhoeniXServJunctions(envDir)),
           typeFlag
         )
         if (!junctionResolvesToInstalledRoot(selectedJunction, item.path)) {
@@ -528,7 +528,7 @@ export function updatePATH(item: SoftInstalled, typeFlag: string) {
       )
       await writeRebuiltSystemPath(async (snapshot) => {
         const currentJunctions = await timeOperation('path.rebuild-read-junctions', () =>
-          readFlyEnvJunctions(envDir)
+          readPhoeniXServJunctions(envDir)
         )
         const currentSelectedJunction = findJunctionByName(currentJunctions, typeFlag)
         if (
@@ -537,7 +537,7 @@ export function updatePATH(item: SoftInstalled, typeFlag: string) {
         ) {
           throw new Error(`PhoeniXServ junction "${flagDir}" no longer resolves to the selected install`)
         }
-        const selectedRoots = selectFlyEnvPreferredRoots(
+        const selectedRoots = selectPhoeniXServPreferredRoots(
           currentJunctions,
           typeFlag,
           item.path,
@@ -548,7 +548,7 @@ export function updatePATH(item: SoftInstalled, typeFlag: string) {
           [item.path]
         )
         const legacyEntries = removeProvenManagedEntries(snapshot.entries, managedRoots)
-        const preferredEntries = buildFlyEnvPreferredPaths(selectedRoots)
+        const preferredEntries = buildPhoeniXServPreferredPaths(selectedRoots)
         if (composerVendorBinEntry) {
           preferredEntries.push(composerVendorBinEntry)
         }

@@ -41,7 +41,7 @@
   </div>
   <div class="row-2">
     <div class="col">
-      <FlyEnvHelperFix />
+      <PhoeniXServHelperFix />
     </div>
     <div class="col"></div>
   </div>
@@ -56,7 +56,7 @@
   import AutoStartService from '../AutoStartService/index.vue'
   import AutoHide from '../AutoHide/index.vue'
   import TrayStyle from '../TrayStyle/index.vue'
-  import FlyEnvHelperFix from '../PhoenixServHelper/index.vue'
+  import PhoeniXServHelperFix from '../PhoenixServHelper/index.vue'
   import BrewSrc from '../BrewSrc/index.vue'
   import MacPortsSrc from '../MacPortsSrc/index.vue'
 </script>

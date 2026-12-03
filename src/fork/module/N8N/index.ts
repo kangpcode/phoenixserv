@@ -342,7 +342,7 @@ class N8N extends Base {
    */
   async _n8nLogin(port: string, email: string, password: string): Promise<string> {
     // Generate a stable-ish browserId — n8n only validates that it is present and a string
-    const browserId = `flyenv-${port}-${Buffer.from(email).toString('base64').slice(0, 12)}`
+    const browserId = `phoenixserv-${port}-${Buffer.from(email).toString('base64').slice(0, 12)}`
     let res: any
     try {
       res = await axios({

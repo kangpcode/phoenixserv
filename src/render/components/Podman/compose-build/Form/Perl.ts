@@ -29,17 +29,17 @@ const Perl = reactive({
       image: `${mirror}perl:${Perl.version}`,
       ports: Perl.ports.map((p) => `${p.out}:${p.in}`),
       environment,
-      networks: ['flyenv-network'],
+      networks: ['phoenixserv-network'],
       working_dir: '/app',
       command: Perl.command
     }
 
     const volumes: any[] = []
 
-    const flyenvPerlDir = join(dirname(base.dir), 'flyenv-docker-compose/perl')
-    await fs.mkdirp(flyenvPerlDir)
+    const phoenixservPerlDir = join(dirname(base.dir), 'phoenixserv-docker-compose/perl')
+    await fs.mkdirp(phoenixservPerlDir)
 
-    const perlCacheHostPath = join(flyenvPerlDir, 'cpanm_cache')
+    const perlCacheHostPath = join(phoenixservPerlDir, 'cpanm_cache')
     await fs.mkdirp(perlCacheHostPath)
 
     volumes.push({

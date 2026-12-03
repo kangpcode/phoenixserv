@@ -83,11 +83,11 @@
     "temporal": "अनुप्रयोग वर्कफ़्लो और दीर्घकालिक प्रक्रियाओं का विश्वसनीय समन्वय।",
     "temporalCli": "Temporal के प्रबंधन और इंटरैक्शन के लिए कमांड-लाइन टूल।"
   },
-  "flyenvHelper": "PhoeniXServ Helper ठीक करें",
-  "flyenvHelperBtn": "ठीक करें",
-  "flyenvHelperFixSuccess": "PhoeniXServ Helper सफलतापूर्वक ठीक हुआ",
-  "flyenvHelperInstallFailTips": "Flyenv helper इंस्टॉलेशन विफल. अपने मूल Windows खाते से सेटिंग्स के मरम्मत बटन द्वारा फिर प्रयास करें। यदि फिर विफल हो, तो नीचे दिए गए त्रुटि विवरण साझा करें।",
-  "flyenvHelperInstallTimeout": "इंस्टॉलेशन परिणाम की प्रतीक्षा का समय समाप्त हो गया। इंस्टॉलेशन अभी भी बैकग्राउंड में चल रहा हो सकता है। परिणाम जांचने के लिए हेल्पर मरम्मत बटन का फिर से उपयोग करें।",
+  "phoenixservHelper": "PhoeniXServ Helper ठीक करें",
+  "phoenixservHelperBtn": "ठीक करें",
+  "phoenixservHelperFixSuccess": "PhoeniXServ Helper सफलतापूर्वक ठीक हुआ",
+  "phoenixservHelperInstallFailTips": "Phoenixserv helper इंस्टॉलेशन विफल. अपने मूल Windows खाते से सेटिंग्स के मरम्मत बटन द्वारा फिर प्रयास करें। यदि फिर विफल हो, तो नीचे दिए गए त्रुटि विवरण साझा करें।",
+  "phoenixservHelperInstallTimeout": "इंस्टॉलेशन परिणाम की प्रतीक्षा का समय समाप्त हो गया। इंस्टॉलेशन अभी भी बैकग्राउंड में चल रहा हो सकता है। परिणाम जांचने के लिए हेल्पर मरम्मत बटन का फिर से उपयोग करें।",
   "windowsElevationMethod": "एलिवेशन विधि",
   "windowsElevationMethodTips": "आपका चयन सहेजा जाएगा। बाद में सेटिंग्स में बदल सकते हैं।",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "सुरक्षित फ़ाइल में लिखें",
       "readFileByRoot": "सुरक्षित फ़ाइल पढ़ें",
       "rm": "सुरक्षित फ़ाइल हटाएं",
-      "installFlyEnvPowerShellIntegration": "PowerShell एकीकरण सेट अप करें",
-      "ensureFlyEnvDataDirectory": "PhoeniXServ डेटा डायरेक्टरी की अनुमतियां बहाल करें",
+      "installPhoeniXServPowerShellIntegration": "PowerShell एकीकरण सेट अप करें",
+      "ensurePhoeniXServDataDirectory": "PhoeniXServ डेटा डायरेक्टरी की अनुमतियां बहाल करें",
       "setSystemPath": "सिस्टम PATH अपडेट करें",
       "setSystemEnv": "सिस्टम का एनवायरनमेंट वैरिएबल अपडेट करें",
       "setAutoStartWin": "PhoeniXServ के स्वतः प्रारंभ की सेटिंग अपडेट करें",
@@ -146,5 +146,5 @@
     "detailsMore": "{count} अतिरिक्त कार्यों का विवरण नहीं दिखाया गया है।"
   },
   "linuxHelperScope": "इंस्टॉल करते समय अनुमति दें: hosts का पूर्ण संपादन, आपके उपयोगकर्ता खाते से अंतर्निहित वेब सर्वरों को निम्न पोर्ट से बाइंड करना, Pure-Ftpd को root के रूप में चलाना और PhoeniXServ की PID डायरेक्टरी की मरम्मत। हेल्पर के दैनिक कार्यों में पासवर्ड नहीं मांगा जाता; टर्मिनल में sudo सिस्टम प्रमाणीकरण का उपयोग करता रहेगा।",
-  "pluginsUpdateFlyEnv": "PhoeniXServ अपडेट करें"
+  "pluginsUpdatePhoeniXServ": "PhoeniXServ अपडेट करें"
 }

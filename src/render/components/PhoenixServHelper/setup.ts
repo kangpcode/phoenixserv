@@ -7,7 +7,7 @@ import { MessageError, MessageSuccess } from '@/util/Element'
 import { I18nT } from '@lang/index'
 import HelperStore from '@/store/helper'
 
-class FlyEnvHelperController {
+class PhoeniXServHelperController {
   show = false
   loading = false
   command = ''
@@ -72,7 +72,7 @@ class FlyEnvHelperController {
       await terminal.mount(target)
       await this.executeInstallation(terminal)
       HelperStore.syncHostsAfterInstall()
-      MessageSuccess(I18nT('setup.flyenvHelperFixSuccess'))
+      MessageSuccess(I18nT('setup.phoenixservHelperFixSuccess'))
       return true
     } catch (error) {
       MessageError(`${I18nT('menu.helperInstallFailTips')}: ${error}`)
@@ -106,4 +106,4 @@ class FlyEnvHelperController {
   }
 }
 
-export const FlyEnvHelperSetup = reactiveBind(new FlyEnvHelperController())
+export const PhoeniXServHelperSetup = reactiveBind(new PhoeniXServHelperController())

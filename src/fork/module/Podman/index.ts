@@ -116,7 +116,7 @@ class Podman extends Base {
       const env = await EnvSync.sync()
       const configHome = env.XDG_CONFIG_HOME || join(homedir(), '.config')
       const confDir = join(configHome, 'containers', 'containers.conf.d')
-      const rosettaConfig = join(confDir, 'flyenv-podman.conf')
+      const rosettaConfig = join(confDir, 'phoenixserv-podman.conf')
       await mkdirp(confDir)
       await writeFile(
         rosettaConfig,
@@ -449,7 +449,7 @@ class Podman extends Base {
   fetchImagesVersion() {
     return new ForkPromise(async (resolve) => {
       const json = await axios({
-        url: 'https://flyenv.com/static/podman/allImagesTags.json',
+        url: 'https://phoenixserv.com/static/podman/allImagesTags.json',
         method: 'get',
         timeout: 30000,
         withCredentials: false

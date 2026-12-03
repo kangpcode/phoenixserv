@@ -18,7 +18,7 @@
   "sourcePath": "Sistemski PATH",
   "sourceDefault": "Zadana lokacija SDK-a",
   "sourceCustom": "Konfigurirana prilagođena putanja",
-  "sourceFlyenv": "SDK kojim upravlja PhoeniXServ",
+  "sourcePhoenixserv": "SDK kojim upravlja PhoeniXServ",
   "sourceUnknown": "Nepoznato",
   "createProjectTitle": "Stvori Flutter projekt",
   "create": "Stvori",

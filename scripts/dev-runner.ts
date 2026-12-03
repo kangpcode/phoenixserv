@@ -127,12 +127,12 @@ function logPrinter(data: string[]) {
 
 function runElectronApp() {
   const args = [
-    ...(process.env.FLYENV_PLUGIN_SMOKE ? [] : ['--inspect=5858']),
+    ...(process.env.PHOENIXSERV_PLUGIN_SMOKE ? [] : ['--inspect=5858']),
     // Linux/Wayland blank-window + GPU "Persistent cache error" fix: disable GPU
     // at process launch (before the GPU process spawns, which is earlier than JS).
     ...(isLinux() ? ['--disable-gpu', '--disable-gpu-compositing'] : []),
-    ...(process.env.FLYENV_DATA_ROOT
-      ? [`--user-data-dir=${_path.resolve(process.env.FLYENV_DATA_ROOT, 'electron-user-data')}`]
+    ...(process.env.PHOENIXSERV_DATA_ROOT
+      ? [`--user-data-dir=${_path.resolve(process.env.PHOENIXSERV_DATA_ROOT, 'electron-user-data')}`]
       : []),
     'dist/electron/main.mjs'
   ]

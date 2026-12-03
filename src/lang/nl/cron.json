@@ -101,7 +101,7 @@
   "allTasks": "Alle taken",
   "systemTasks": "Systeemtaken",
   "systemTask": "Systeemtaak",
-  "flyenvTask": "PhoeniXServ-taak",
+  "phoenixservTask": "PhoeniXServ-taak",
   "otherTask": "Andere taak",
   "taskTrigger": "Trigger",
   "deleteSystemTaskTips": "Deze geplande systeemtaak verwijderen?",

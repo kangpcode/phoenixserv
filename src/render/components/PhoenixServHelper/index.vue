@@ -29,25 +29,25 @@
   import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
   import { AsyncComponentSetup } from '@/util/AsyncComponent'
   import { I18nT } from '@lang/index'
-  import { FlyEnvHelperSetup } from '@/components/PhoenixServHelper/setup'
+  import { PhoeniXServHelperSetup } from '@/components/PhoenixServHelper/setup'
 
   const { show, onClosed, onSubmit, closedFn } = AsyncComponentSetup()
   const isLinux = window.Server.isLinux
 
-  FlyEnvHelperSetup.show = true
+  PhoeniXServHelperSetup.show = true
 
   const xterm = ref<HTMLElement>()
 
-  const loading = computed(() => FlyEnvHelperSetup.loading)
+  const loading = computed(() => PhoeniXServHelperSetup.loading)
 
   onMounted(() => {
     nextTick().then(() => {
-      if (xterm.value) FlyEnvHelperSetup.mount(xterm.value)
+      if (xterm.value) PhoeniXServHelperSetup.mount(xterm.value)
     })
   })
 
   onBeforeUnmount(() => {
-    FlyEnvHelperSetup.detach()
+    PhoeniXServHelperSetup.detach()
   })
 
   const doEnd = () => {

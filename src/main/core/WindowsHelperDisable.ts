@@ -52,7 +52,7 @@ if ($null -ne $task) {
   while ($task.State -in @(2, 4) -and [DateTime]::UtcNow -lt $deadline) { Start-Sleep -Milliseconds 100 }
   if ($task.State -in @(2, 4) -or $task.Enabled) { throw 'PhoeniXServ Helper did not stop' }
 }
-$global:FlyEnvActionResult = $true
+$global:PhoeniXServActionResult = $true
 `
 
 /** An elevated process maintains the task directly; a normal process requests one coordinated UAC only for this maintenance command. */

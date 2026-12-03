@@ -18,7 +18,7 @@
   "sourcePath": "System-PATH",
   "sourceDefault": "Standard SDK Standort",
   "sourceCustom": "Konfigurierter benutzerdefinierter Pfad",
-  "sourceFlyenv": "PhoeniXServ verwaltetes SDK",
+  "sourcePhoenixserv": "PhoeniXServ verwaltetes SDK",
   "sourceUnknown": "Unbekannt",
   "createProjectTitle": "Flutter Projekt erstellen",
   "create": "Anlegen",

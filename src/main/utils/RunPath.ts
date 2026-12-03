@@ -24,7 +24,7 @@ const getMacOSRunPath = (): string => {
 const getWindowsPortablePath = (): string => {
   const baseDir = process.env.PORTABLE_EXECUTABLE_DIR!
   const oldPath = join(baseDir, 'PhpWebStudy-Data')
-  const newPath = join(baseDir, 'FlyEnv-Data')
+  const newPath = join(baseDir, 'PhoeniXServ-Data')
 
   return existsSync(oldPath) ? oldPath : newPath
 }
@@ -36,7 +36,7 @@ const getWindowsInstalledPath = (): string => {
   const exePath = app.getPath('exe')
   const oldPath = resolve(exePath, '../../PhpWebStudy-Data').split('\\').join('/')
   const oldPath1 = resolve(oldPath, '../../PhpWebStudy-Data').split('\\').join('/')
-  const newPath = resolve(exePath, '../../FlyEnv-Data').split('\\').join('/')
+  const newPath = resolve(exePath, '../../PhoeniXServ-Data').split('\\').join('/')
 
   if (existsSync(oldPath) && oldPath.includes('PhpWebStudy-Data')) {
     return oldPath
@@ -66,8 +66,8 @@ const getWindowsRunPath = (): string => {
  * Determine the run path
  */
 export const DetermineRunPath = (): string => {
-  if (process.env.FLYENV_DATA_ROOT) {
-    return resolve(process.env.FLYENV_DATA_ROOT)
+  if (process.env.PHOENIXSERV_DATA_ROOT) {
+    return resolve(process.env.PHOENIXSERV_DATA_ROOT)
   }
   let runpath = ''
 

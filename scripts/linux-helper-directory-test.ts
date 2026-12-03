@@ -16,7 +16,7 @@ import { spawnSync } from 'node:child_process'
 const script = readFileSync('static/sh/Linux/phoenixserv-helper-init.sh', 'utf8')
 const check = script.match(/^check_directory\(\) \{[\s\S]*?^\}/m)?.[0]
 assert.ok(check, 'The installer must check its actual destination directory type')
-const root = mkdtempSync(join(tmpdir(), 'flyenv-linux-directory-'))
+const root = mkdtempSync(join(tmpdir(), 'phoenixserv-linux-directory-'))
 try {
   const directory = join(root, 'helper')
   const file = join(root, 'file')

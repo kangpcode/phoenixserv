@@ -50,7 +50,7 @@ ${targets}
 ${expected}
 ${windowsStopProcessLookup}
 ${buildPerformanceProcessStopPrelude()}
-function Confirm-FlyEnvOriginalProcess($target, $snapshot) {
+function Confirm-PhoeniXServOriginalProcess($target, $snapshot) {
   $actualTime = $target.StartTime.ToUniversalTime()
   $expectedTime = [DateTime]::Parse([string]$snapshot.created, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::RoundtripKind).ToUniversalTime()
   $format = if ($snapshot.source -eq 'startTime') { 'o' } else { "yyyy-MM-dd'T'HH:mm:ss.ffffff'Z'" }
@@ -76,16 +76,16 @@ $opened = [Collections.Generic.List[object]]::new()
 try {
   # 全部目标先打开句柄；句柄跨越预检、父结束与后代结束，号码不能被新对象复用。
   foreach ($targetPid in $targetPids) {
-    Add-FlyEnvProcessStopEvent 'preflight-request' $targetPid
-    $target = Get-FlyEnvStopTarget $targetPid
-    if ($null -eq $target) { Add-FlyEnvProcessStopEvent 'preflight-skipped-missing' $targetPid; continue }
+    Add-PhoeniXServProcessStopEvent 'preflight-request' $targetPid
+    $target = Get-PhoeniXServStopTarget $targetPid
+    if ($null -eq $target) { Add-PhoeniXServProcessStopEvent 'preflight-skipped-missing' $targetPid; continue }
     try {
       $targetHandle = $target.Handle
-      if ($target.HasExited) { Add-FlyEnvProcessStopEvent 'preflight-skipped-exited' $targetPid; $target.Dispose(); continue }
+      if ($target.HasExited) { Add-PhoeniXServProcessStopEvent 'preflight-skipped-exited' $targetPid; $target.Dispose(); continue }
       $snapshot = $expectedByPid[[int]$targetPid]
       if ($null -eq $snapshot) { throw ('Missing process identity; PID=' + $targetPid) }
-      $created = Confirm-FlyEnvOriginalProcess $target $snapshot
-      Add-FlyEnvProcessStopEvent 'preflight-identity' $targetPid @{ expectedCreated=$snapshot.created; actualCreated=$created; source=$snapshot.source }
+      $created = Confirm-PhoeniXServOriginalProcess $target $snapshot
+      Add-PhoeniXServProcessStopEvent 'preflight-identity' $targetPid @{ expectedCreated=$snapshot.created; actualCreated=$created; source=$snapshot.source }
       $opened.Add(@{ target=$target; snapshot=$snapshot })
     } catch {
       # 获取句柄/StartTime 也可能失败；清理不能再次抛错并覆盖原错误或遗漏 Dispose。
@@ -93,22 +93,22 @@ try {
       $alreadyExited = $false
       try { $alreadyExited = $target.HasExited } catch { }
       try { $target.Dispose() } catch { }
-      if ($alreadyExited) { Add-FlyEnvProcessStopEvent 'preflight-skipped-exited' $targetPid; continue }
-      Add-FlyEnvProcessStopEvent 'preflight-failed' $targetPid @{ error=$preflightError.Exception.Message }
+      if ($alreadyExited) { Add-PhoeniXServProcessStopEvent 'preflight-skipped-exited' $targetPid; continue }
+      Add-PhoeniXServProcessStopEvent 'preflight-failed' $targetPid @{ error=$preflightError.Exception.Message }
       throw $preflightError
     }
   }
   # 授权等待后再次比对原句柄身份；只收集尚未退出的原对象，不扩树、不接纳复用 PID。
   $live = @(foreach ($entry in $opened) {
     $target = $entry.target
-    if ($target.HasExited) { Add-FlyEnvProcessStopEvent 'before-stop-skipped-exited' $target.Id; continue }
-    [void](Confirm-FlyEnvOriginalProcess $target $entry.snapshot)
+    if ($target.HasExited) { Add-PhoeniXServProcessStopEvent 'before-stop-skipped-exited' $target.Id; continue }
+    [void](Confirm-PhoeniXServOriginalProcess $target $entry.snapshot)
     $target
   })
   if ($live.Count -gt 0) {
     $executable = [IO.Path]::Combine([Environment]::SystemDirectory, 'taskkill.exe')
     $arguments = '/F' + (($live | ForEach-Object { ' /PID ' + [int]$_.Id }) -join '')
-    Add-FlyEnvProcessStopEvent 'taskkill-request' 0 @{ executable=$executable; arguments=$arguments; orderedPids=@($live | ForEach-Object { $_.Id }) }
+    Add-PhoeniXServProcessStopEvent 'taskkill-request' 0 @{ executable=$executable; arguments=$arguments; orderedPids=@($live | ForEach-Object { $_.Id }) }
     $startInfo = [Diagnostics.ProcessStartInfo]::new()
     $startInfo.FileName=$executable; $startInfo.Arguments=$arguments
     $startInfo.UseShellExecute=$false; $startInfo.CreateNoWindow=$true
@@ -123,12 +123,12 @@ try {
         try { $command.Kill() } catch { }
         throw 'taskkill command timed out; result is unknown'
       }
-      Add-FlyEnvProcessStopEvent 'taskkill-result' 0 @{ exitCode=$command.ExitCode; stdout=$stdout.GetAwaiter().GetResult(); stderr=$stderr.GetAwaiter().GetResult() }
+      Add-PhoeniXServProcessStopEvent 'taskkill-result' 0 @{ exitCode=$command.ExitCode; stdout=$stdout.GetAwaiter().GetResult(); stderr=$stderr.GetAwaiter().GetResult() }
       if ($command.ExitCode -ne 0 -and @($live | Where-Object { -not $_.HasExited }).Count -gt 0) {
         throw ('taskkill failed; exitCode=' + $command.ExitCode)
       }
       # 非零但原句柄全部已退出是自然退出竞态；命令成功不额外等待每一个 PID。
-      foreach ($target in $live) { Add-FlyEnvProcessStopEvent 'stop-command-completed' $target.Id }
+      foreach ($target in $live) { Add-PhoeniXServProcessStopEvent 'stop-command-completed' $target.Id }
     } finally { $command.Dispose() }
   }
 } finally {
@@ -152,16 +152,16 @@ const MAX_DIRECT_UAC_COMMAND_LENGTH = 30_000
 const MACHINE_ENV_REGISTRY_PATH =
   'Registry::HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment'
 const ALLOWED_OTHER_ENV_KEYS = new Set(['ERLANG_HOME', 'GRADLE_HOME', 'JAVA_HOME'])
-const ALLOWED_AUTO_START_TASKS = new Set(['FlyEnvHelperTask', 'FlyEnvStartup', 'flyenv-helper'])
+const ALLOWED_AUTO_START_TASKS = new Set(['PhoeniXServHelperTask', 'PhoeniXServStartup', 'phoenixserv-helper'])
 const ALLOWED_AUTO_START_BASENAMES = new Set([
   'electron.exe',
-  'flyenv-helper.exe',
-  'flyenv.exe',
+  'phoenixserv-helper.exe',
+  'phoenixserv.exe',
   'phpwebstudy.exe'
 ])
 const MANAGED_PATH_FRAGMENTS = [
-  '/flyenv',
-  '/flyenv.app',
+  '/phoenixserv',
+  '/phoenixserv.app',
   '/php-web-study',
   '/phpwebstudy',
   '/phpwebstudy-data'
@@ -183,18 +183,18 @@ type ValidatedWriteBufferArgs = {
   base64Content: string
 }
 
-type FlyEnvPowerShellProfileTarget = {
+type PhoeniXServPowerShellProfileTarget = {
   edition: 'windows-powershell' | 'pwsh'
   path: string
 }
 
-type ValidatedFlyEnvPowerShellIntegrationArgs = {
+type ValidatedPhoeniXServPowerShellIntegrationArgs = {
   scriptPath: string
   scriptBase64: string
-  profiles: FlyEnvPowerShellProfileTarget[]
+  profiles: PhoeniXServPowerShellProfileTarget[]
 }
 
-export type FlyEnvPowerShellIntegrationUacPlan = {
+export type PhoeniXServPowerShellIntegrationUacPlan = {
   powershellPath: string
   args: string[]
   childCommand: string
@@ -204,7 +204,7 @@ export type FlyEnvPowerShellIntegrationUacPlan = {
   commandLength: number
 }
 
-export type FlyEnvPowerShellIntegrationUacPlanOptions = {
+export type PhoeniXServPowerShellIntegrationUacPlanOptions = {
   powershellPath?: string
   resultPath?: string
   nonce?: string
@@ -213,7 +213,7 @@ export type FlyEnvPowerShellIntegrationUacPlanOptions = {
 
 const execFileAsync = promisify(execFile)
 
-export type FlyEnvPowerShellIntegrationFallbackResult = {
+export type PhoeniXServPowerShellIntegrationFallbackResult = {
   scriptState: 'updated' | 'unchanged'
   profiles: Array<{
     edition: 'windows-powershell' | 'pwsh'
@@ -392,7 +392,7 @@ function isManagedPathByExecutable(targetPath: string): boolean {
   let current = path.win32.normalize(executableDir)
   for (;;) {
     const base = path.win32.basename(current).toLowerCase()
-    if (base.includes('flyenv') || base.includes('phpwebstudy') || base.includes('php-web-study')) {
+    if (base.includes('phoenixserv') || base.includes('phpwebstudy') || base.includes('php-web-study')) {
       return pathInDir(targetPath, current)
     }
     const parent = path.win32.dirname(current)
@@ -403,7 +403,7 @@ function isManagedPathByExecutable(targetPath: string): boolean {
   }
 }
 
-function isWindowsProgramFilesFlyEnvPath(targetPath: string): boolean {
+function isWindowsProgramFilesPhoeniXServPath(targetPath: string): boolean {
   const candidates = [process.env.ProgramFiles, process.env['ProgramFiles(x86)']].filter(
     Boolean
   ) as string[]
@@ -413,7 +413,7 @@ function isWindowsProgramFilesFlyEnvPath(targetPath: string): boolean {
     }
     const normalized = comparePath(targetPath)
     return (
-      normalized.includes('/flyenv') ||
+      normalized.includes('/phoenixserv') ||
       normalized.includes('/phpwebstudy') ||
       normalized.includes('/php-web-study')
     )
@@ -436,7 +436,7 @@ function allowedRootsFilePath(targetUserSid?: string): string {
     }
   }
   const programData = process.env.ProgramData || 'C:\\ProgramData'
-  return path.win32.join(programData, 'PhoeniXServ', 'flyenv.allowed-roots')
+  return path.win32.join(programData, 'PhoeniXServ', 'phoenixserv.allowed-roots')
 }
 
 function readConfiguredAllowedRoots(scope: WindowsActionScope): ConfiguredAllowedRoots {
@@ -494,8 +494,8 @@ function isConfiguredAllowedRoot(targetPath: string, roots: string[]): boolean {
   return roots.some((root) => pathInDir(targetPath, root))
 }
 
-function validateFlyEnvDataDirectoryRecoveryRoot(value: string, scope: WindowsActionScope): string {
-  const targetPath = cleanAbsPath(value, 'ensureFlyEnvDataDirectory data directory')
+function validatePhoeniXServDataDirectoryRecoveryRoot(value: string, scope: WindowsActionScope): string {
+  const targetPath = cleanAbsPath(value, 'ensurePhoeniXServDataDirectory data directory')
   const protectedRoot = path.win32.join(process.env.ProgramData || 'C:\\ProgramData', 'PhoeniXServ')
   if (pathInDir(targetPath, protectedRoot) || pathInDir(protectedRoot, targetPath)) {
     helperExecutionFailed('Cannot grant user write access to helper installation')
@@ -504,7 +504,7 @@ function validateFlyEnvDataDirectoryRecoveryRoot(value: string, scope: WindowsAc
     helperExecutionFailed(`sensitive system path is not allowed: ${value}`)
   }
   if (pathHasSymlinkComponent(targetPath)) {
-    helperExecutionFailed(`ensureFlyEnvDataDirectory data directory contains a reparse point`)
+    helperExecutionFailed(`ensurePhoeniXServDataDirectory data directory contains a reparse point`)
   }
   const configured = readConfiguredAllowedRoots(scope)
   if (!configured.filePresent || configured.roots.length === 0) {
@@ -541,7 +541,7 @@ function isBusinessPathAllowed(targetPath: string, scope: WindowsActionScope): b
     return (
       isManagedPathByName(targetPath) ||
       isManagedPathByExecutable(targetPath) ||
-      isWindowsProgramFilesFlyEnvPath(targetPath)
+      isWindowsProgramFilesPhoeniXServPath(targetPath)
     )
   }
   return false
@@ -605,7 +605,7 @@ function validateEnvironmentPathExpression(value: string, label: string): string
     helperExecutionFailed(`${label} must be a %ENVVAR%-style path`)
   }
   // 单个环境变量值允许单引号和分号；只验证路径语法，不展开变量或访问文件系统。
-  cleanAbsPath(`C:\\FlyEnvEnvValue${value.slice(prefix.length)}`, label)
+  cleanAbsPath(`C:\\PhoeniXServEnvValue${value.slice(prefix.length)}`, label)
   return value
 }
 
@@ -623,7 +623,7 @@ function validateSystemEnvKey(key: string, allowWhitelisted: boolean): string {
   if (!ENV_KEY_PATTERN.test(key)) {
     helperExecutionFailed(`invalid environment variable key: ${key}`)
   }
-  if (key.startsWith('FLYENV_')) {
+  if (key.startsWith('PHOENIXSERV_')) {
     return key
   }
   if (allowWhitelisted && ALLOWED_OTHER_ENV_KEYS.has(key)) {
@@ -673,24 +673,24 @@ function validateBase64(value: string, label: string): string {
   return value
 }
 
-function validateFlyEnvPowerShellProfileTarget(
+function validatePhoeniXServPowerShellProfileTarget(
   value: unknown,
   index: number
-): FlyEnvPowerShellProfileTarget {
+): PhoeniXServPowerShellProfileTarget {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    helperExecutionFailed(`installFlyEnvPowerShellIntegration profiles[${index}] must be an object`)
+    helperExecutionFailed(`installPhoeniXServPowerShellIntegration profiles[${index}] must be an object`)
   }
   const profile = value as Record<string, unknown>
   const edition = ensureString(
     profile.edition,
-    `installFlyEnvPowerShellIntegration profiles[${index}].edition`
+    `installPhoeniXServPowerShellIntegration profiles[${index}].edition`
   )
   if (edition !== 'windows-powershell' && edition !== 'pwsh') {
     helperExecutionFailed(`unsupported PowerShell edition: ${edition}`)
   }
   const targetPath = cleanAbsPath(
-    ensureString(profile.path, `installFlyEnvPowerShellIntegration profiles[${index}].path`),
-    `installFlyEnvPowerShellIntegration profiles[${index}].path`
+    ensureString(profile.path, `installPhoeniXServPowerShellIntegration profiles[${index}].path`),
+    `installPhoeniXServPowerShellIntegration profiles[${index}].path`
   )
   if (pathHasSymlinkComponent(targetPath)) {
     helperExecutionFailed(`PowerShell profile contains a reparse point: ${targetPath}`)
@@ -708,14 +708,14 @@ function validateFlyEnvPowerShellProfileTarget(
   return { edition, path: targetPath }
 }
 
-function validateFlyEnvPowerShellScriptPath(value: string, scope: WindowsActionScope): string {
+function validatePhoeniXServPowerShellScriptPath(value: string, scope: WindowsActionScope): string {
   const scriptPath = validatePathForWrite(
     value,
-    'installFlyEnvPowerShellIntegration scriptPath',
+    'installPhoeniXServPowerShellIntegration scriptPath',
     scope
   )
   if (
-    path.win32.basename(scriptPath).toLowerCase() !== 'flyenv.ps1' ||
+    path.win32.basename(scriptPath).toLowerCase() !== 'phoenixserv.ps1' ||
     path.win32.basename(path.win32.dirname(scriptPath)).toLowerCase() !== 'bin'
   ) {
     helperExecutionFailed(`invalid PhoeniXServ runtime script path: ${scriptPath}`)
@@ -724,39 +724,39 @@ function validateFlyEnvPowerShellScriptPath(value: string, scope: WindowsActionS
   if (!configured.filePresent || configured.roots.length === 0) {
     helperExecutionFailed('PhoeniXServ runtime script roots are unavailable')
   }
-  const expectedPaths = configured.roots.map((root) => path.win32.join(root, 'bin', 'flyenv.ps1'))
+  const expectedPaths = configured.roots.map((root) => path.win32.join(root, 'bin', 'phoenixserv.ps1'))
   if (!expectedPaths.some((expected) => pathEqual(scriptPath, expected))) {
     helperExecutionFailed(`unexpected PhoeniXServ runtime script path: ${scriptPath}`)
   }
   return scriptPath
 }
 
-function validateFlyEnvPowerShellIntegrationArgs(
+function validatePhoeniXServPowerShellIntegrationArgs(
   args: unknown[],
   scope: WindowsActionScope
-): ValidatedFlyEnvPowerShellIntegrationArgs {
-  ensureArgCount(args, 1, 'installFlyEnvPowerShellIntegration')
+): ValidatedPhoeniXServPowerShellIntegrationArgs {
+  ensureArgCount(args, 1, 'installPhoeniXServPowerShellIntegration')
   if (typeof args[0] !== 'object' || args[0] === null || Array.isArray(args[0])) {
-    helperExecutionFailed('installFlyEnvPowerShellIntegration request must be an object')
+    helperExecutionFailed('installPhoeniXServPowerShellIntegration request must be an object')
   }
   const request = args[0] as Record<string, unknown>
-  const scriptPath = validateFlyEnvPowerShellScriptPath(
-    ensureString(request.scriptPath, 'installFlyEnvPowerShellIntegration scriptPath'),
+  const scriptPath = validatePhoeniXServPowerShellScriptPath(
+    ensureString(request.scriptPath, 'installPhoeniXServPowerShellIntegration scriptPath'),
     scope
   )
   const scriptBase64 = validateBase64(
-    ensureString(request.scriptBase64, 'installFlyEnvPowerShellIntegration scriptBase64'),
-    'installFlyEnvPowerShellIntegration scriptBase64'
+    ensureString(request.scriptBase64, 'installPhoeniXServPowerShellIntegration scriptBase64'),
+    'installPhoeniXServPowerShellIntegration scriptBase64'
   )
   if (!scriptBase64 || Buffer.from(scriptBase64, 'base64').length > 1024 * 1024) {
     helperExecutionFailed('invalid PhoeniXServ runtime script content')
   }
   if (!Array.isArray(request.profiles) || request.profiles.length === 0) {
-    helperExecutionFailed('installFlyEnvPowerShellIntegration requires at least one profile')
+    helperExecutionFailed('installPhoeniXServPowerShellIntegration requires at least one profile')
   }
   const seen = new Set<string>()
   const profiles = request.profiles.map((profile, index) => {
-    const target = validateFlyEnvPowerShellProfileTarget(profile, index)
+    const target = validatePhoeniXServPowerShellProfileTarget(profile, index)
     if (seen.has(target.edition)) {
       helperExecutionFailed(`duplicate PowerShell profile edition: ${target.edition}`)
     }
@@ -768,7 +768,7 @@ function validateFlyEnvPowerShellIntegrationArgs(
 
 function buildTempFilePath(kind: WindowsHelperFallbackTempFileKind): string {
   const suffix = kind === 'base64' ? '.b64.txt' : '.txt'
-  return path.join(os.tmpdir(), `flyenv-helper-fallback-${randomUUID()}${suffix}`)
+  return path.join(os.tmpdir(), `phoenixserv-helper-fallback-${randomUUID()}${suffix}`)
 }
 
 function buildPowerShellPreamble(): string {
@@ -940,8 +940,8 @@ $bytes = [System.Convert]::FromBase64String($base64Content)
 [System.IO.File]::WriteAllBytes($targetPath, $bytes)`
 }
 
-function buildInstallFlyEnvPowerShellIntegrationScript(
-  args: ValidatedFlyEnvPowerShellIntegrationArgs,
+function buildInstallPhoeniXServPowerShellIntegrationScript(
+  args: ValidatedPhoeniXServPowerShellIntegrationArgs,
   options: {
     resultPath?: string
     nonce?: string
@@ -958,7 +958,7 @@ function buildInstallFlyEnvPowerShellIntegrationScript(
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
-public static class FlyEnvProfileCloudTag {
+public static class PhoeniXServProfileCloudTag {
   [StructLayout(LayoutKind.Sequential)] private struct AttributeTag { public uint Attributes; public uint Tag; }
   [DllImport("kernel32.dll", CharSet=CharSet.Unicode, SetLastError=true)]
   private static extern SafeFileHandle CreateFile(string path, uint access, uint share, IntPtr security, uint disposition, uint flags, IntPtr template);
@@ -984,31 +984,31 @@ public static class FlyEnvProfileCloudTag {
 $payload = $payloadJson | ConvertFrom-Json`
   const resultSetup =
     options.resultPath && options.nonce
-      ? `$flyEnvResultPath = ${powerShellString(options.resultPath)}
-$flyEnvResultNonce = ${powerShellString(options.nonce)}
-function Write-FlyEnvIntegrationResult($Result) {
+      ? `$phoenixServResultPath = ${powerShellString(options.resultPath)}
+$phoenixServResultNonce = ${powerShellString(options.nonce)}
+function Write-PhoeniXServIntegrationResult($Result) {
   $json = $Result | ConvertTo-Json -Compress -Depth 8
-  [IO.File]::WriteAllText($flyEnvResultPath, $json, [Text.UTF8Encoding]::new($false))
+  [IO.File]::WriteAllText($phoenixServResultPath, $json, [Text.UTF8Encoding]::new($false))
 }`
       : ''
   const resultStart = options.resultPath && options.nonce ? 'try {' : ''
   const resultEnd =
     options.resultPath && options.nonce
-      ? `Write-FlyEnvIntegrationResult ([PSCustomObject]@{ nonce = $flyEnvResultNonce; result = $flyEnvResult })
+      ? `Write-PhoeniXServIntegrationResult ([PSCustomObject]@{ nonce = $phoenixServResultNonce; result = $phoenixServResult })
 }
 catch {
   try {
-    Write-FlyEnvIntegrationResult ([PSCustomObject]@{ nonce = $flyEnvResultNonce; error = $_.Exception.Message })
+    Write-PhoeniXServIntegrationResult ([PSCustomObject]@{ nonce = $phoenixServResultNonce; error = $_.Exception.Message })
   }
   catch {}
   exit 1
 }`
-      : '$flyEnvResult | ConvertTo-Json -Compress'
+      : '$phoenixServResult | ConvertTo-Json -Compress'
   return `${buildPowerShellPreamble()}
 ${runtimeSetup}
 ${resultSetup}
 ${resultStart}
-function Normalize-FlyEnvShellPath([string]$Value, [string]$Label) {
+function Normalize-PhoeniXServShellPath([string]$Value, [string]$Label) {
   if ([string]::IsNullOrWhiteSpace($Value) -or $Value -match "[\x00\r\n]") {
     throw "$Label is invalid"
   }
@@ -1017,10 +1017,10 @@ function Normalize-FlyEnvShellPath([string]$Value, [string]$Label) {
   }
   return [IO.Path]::GetFullPath($Value)
 }
-function Test-FlyEnvShellPathEqual([string]$Left, [string]$Right) {
+function Test-PhoeniXServShellPathEqual([string]$Left, [string]$Right) {
   return [string]::Equals($Left, $Right, [StringComparison]::OrdinalIgnoreCase)
 }
-function Assert-FlyEnvShellNoReparsePoint([string]$Path, [bool]$AllowCloudProfile = $false) {
+function Assert-PhoeniXServShellNoReparsePoint([string]$Path, [bool]$AllowCloudProfile = $false) {
   $current = [IO.Path]::GetFullPath($Path)
   while ($true) {
     if (Test-Path -LiteralPath $current) {
@@ -1028,22 +1028,22 @@ function Assert-FlyEnvShellNoReparsePoint([string]$Path, [bool]$AllowCloudProfil
       if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
         # Cloud 例外只允许 profile 调用显式启用，不能一律放行 ReparsePoint。
         if (-not $AllowCloudProfile) { throw "PhoeniXServ shell path contains a reparse point: $Path" }
-        if (-not ('FlyEnvProfileCloudTag' -as [type])) {
+        if (-not ('PhoeniXServProfileCloudTag' -as [type])) {
           Add-Type -TypeDefinition ${powerShellString(cloudTagReader)} -ErrorAction Stop
         }
-        if (-not [FlyEnvProfileCloudTag]::IsCloudPlaceholder($current)) {
+        if (-not [PhoeniXServProfileCloudTag]::IsCloudPlaceholder($current)) {
           throw "PhoeniXServ shell path contains a reparse point: $Path"
         }
       }
     }
     $parent = Split-Path -Parent $current
-    if ([string]::IsNullOrEmpty($parent) -or (Test-FlyEnvShellPathEqual $parent $current)) {
+    if ([string]::IsNullOrEmpty($parent) -or (Test-PhoeniXServShellPathEqual $parent $current)) {
       break
     }
     $current = $parent
   }
 }
-function Get-FlyEnvShellOwnerSid([string]$Owner, [string]$Path) {
+function Get-PhoeniXServShellOwnerSid([string]$Owner, [string]$Path) {
   try {
     return ([System.Security.Principal.NTAccount]::new($Owner)).Translate([System.Security.Principal.SecurityIdentifier]).Value
   }
@@ -1051,10 +1051,10 @@ function Get-FlyEnvShellOwnerSid([string]$Owner, [string]$Path) {
     throw "failed to resolve owner SID for $Path"
   }
 }
-function Assert-FlyEnvAllowedRootsObjectSecurity([string]$Path) {
+function Assert-PhoeniXServAllowedRootsObjectSecurity([string]$Path) {
   try {
     $acl = Get-Acl -LiteralPath $Path -ErrorAction Stop
-    $ownerSid = Get-FlyEnvShellOwnerSid ([string]$acl.Owner) $Path
+    $ownerSid = Get-PhoeniXServShellOwnerSid ([string]$acl.Owner) $Path
   }
   catch {
     throw "failed to inspect allowed roots ACL: $Path"
@@ -1086,30 +1086,30 @@ function Assert-FlyEnvAllowedRootsObjectSecurity([string]$Path) {
     }
   }
 }
-function Assert-FlyEnvAllowedRootsSecurity([string]$AllowedRootsFile) {
+function Assert-PhoeniXServAllowedRootsSecurity([string]$AllowedRootsFile) {
   $parent = Split-Path -Parent $AllowedRootsFile
   if ([string]::IsNullOrWhiteSpace($parent)) {
     throw 'PhoeniXServ runtime script roots parent is unavailable'
   }
-  Assert-FlyEnvShellNoReparsePoint $parent
-  Assert-FlyEnvShellNoReparsePoint $AllowedRootsFile
-  Assert-FlyEnvAllowedRootsObjectSecurity $parent
-  Assert-FlyEnvAllowedRootsObjectSecurity $AllowedRootsFile
+  Assert-PhoeniXServShellNoReparsePoint $parent
+  Assert-PhoeniXServShellNoReparsePoint $AllowedRootsFile
+  Assert-PhoeniXServAllowedRootsObjectSecurity $parent
+  Assert-PhoeniXServAllowedRootsObjectSecurity $AllowedRootsFile
 }
-function Assert-FlyEnvPowerShellIntegrationPayload($Request) {
-  $scriptPath = Normalize-FlyEnvShellPath ([string]$Request.scriptPath) 'runtime script path'
-  Assert-FlyEnvShellNoReparsePoint $scriptPath
+function Assert-PhoeniXServPowerShellIntegrationPayload($Request) {
+  $scriptPath = Normalize-PhoeniXServShellPath ([string]$Request.scriptPath) 'runtime script path'
+  Assert-PhoeniXServShellNoReparsePoint $scriptPath
   ${
     options.runtimeRoots
       ? `$allowedRootValues = @(${options.runtimeRoots.map(powerShellString).join(', ')})`
-      : `$allowedRootsFile = Normalize-FlyEnvShellPath ${powerShellString(options.allowedRootsPath ?? allowedRootsFilePath())} 'allowed roots path'
+      : `$allowedRootsFile = Normalize-PhoeniXServShellPath ${powerShellString(options.allowedRootsPath ?? allowedRootsFilePath())} 'allowed roots path'
   if (-not (Test-Path -LiteralPath $allowedRootsFile -PathType Leaf)) {
     throw 'PhoeniXServ runtime script roots are unavailable'
   }
   if ([IO.FileInfo]::new($allowedRootsFile).Length -gt 65536) {
     throw 'PhoeniXServ runtime script roots are too large'
   }
-  Assert-FlyEnvAllowedRootsSecurity $allowedRootsFile
+  Assert-PhoeniXServAllowedRootsSecurity $allowedRootsFile
   $allowedRootValues = @(Get-Content -LiteralPath $allowedRootsFile -Encoding UTF8)`
   }
   $allowed = $false
@@ -1118,8 +1118,8 @@ function Assert-FlyEnvPowerShellIntegrationPayload($Request) {
     if ([string]::IsNullOrWhiteSpace($root) -or $root.TrimStart().StartsWith('#')) {
       continue
     }
-    $expectedScript = Join-Path (Normalize-FlyEnvShellPath $root 'allowed PhoeniXServ root') 'bin\\flyenv.ps1'
-    if (Test-FlyEnvShellPathEqual $scriptPath $expectedScript) {
+    $expectedScript = Join-Path (Normalize-PhoeniXServShellPath $root 'allowed PhoeniXServ root') 'bin\\phoenixserv.ps1'
+    if (Test-PhoeniXServShellPathEqual $scriptPath $expectedScript) {
       $allowed = $true
       break
     }
@@ -1154,7 +1154,7 @@ function Assert-FlyEnvPowerShellIntegrationPayload($Request) {
       $expectedProfileDirectory = 'PowerShell'
       $expectedProfileFileName = 'Profile.ps1'
     }
-    $profilePath = Normalize-FlyEnvShellPath ([string]$profile.path) "$edition profile path"
+    $profilePath = Normalize-PhoeniXServShellPath ([string]$profile.path) "$edition profile path"
     if (
       -not [string]::Equals([IO.Path]::GetFileName($profilePath), $expectedProfileFileName, [StringComparison]::OrdinalIgnoreCase) -or
       -not [string]::Equals([IO.Path]::GetFileName([IO.Path]::GetDirectoryName($profilePath)), $expectedProfileDirectory, [StringComparison]::OrdinalIgnoreCase)
@@ -1162,7 +1162,7 @@ function Assert-FlyEnvPowerShellIntegrationPayload($Request) {
       throw "unexpected $edition profile path: $profilePath"
     }
     # Documents 来自原用户已知目录，跨账户 UAC 仍写该 profile；允许标准 Cloud 标签。
-    Assert-FlyEnvShellNoReparsePoint $profilePath $true
+    Assert-PhoeniXServShellNoReparsePoint $profilePath $true
     # The app supplies profiles from Electron app.getPath('documents'). That
     # known-folder path is authoritative; redirected Documents ancestors are
     # not required to be owned by the target SID.
@@ -1174,8 +1174,8 @@ function Assert-FlyEnvPowerShellIntegrationPayload($Request) {
   }
   return [PSCustomObject]@{ scriptPath = $scriptPath; scriptBase64 = [string]$Request.scriptBase64; profiles = $profiles }
 }
-$payload = Assert-FlyEnvPowerShellIntegrationPayload $payload
-function Get-FlyEnvProfileDocument([string]$Path) {
+$payload = Assert-PhoeniXServPowerShellIntegrationPayload $payload
+function Get-PhoeniXServProfileDocument([string]$Path) {
   if (-not (Test-Path -LiteralPath $Path)) {
     return [PSCustomObject]@{ Text = ''; Encoding = 'utf8' }
   }
@@ -1191,7 +1191,7 @@ function Get-FlyEnvProfileDocument([string]$Path) {
   }
   return [PSCustomObject]@{ Text = [Text.Encoding]::UTF8.GetString($bytes); Encoding = 'utf8' }
 }
-function ConvertTo-FlyEnvProfileBytes([string]$Text, [string]$EncodingName) {
+function ConvertTo-PhoeniXServProfileBytes([string]$Text, [string]$EncodingName) {
   switch ($EncodingName) {
     'utf8bom' {
       [byte[]]$body = [Text.Encoding]::UTF8.GetBytes($Text)
@@ -1217,10 +1217,10 @@ function ConvertTo-FlyEnvProfileBytes([string]$Text, [string]$EncodingName) {
     default { return ,[Text.Encoding]::UTF8.GetBytes($Text) }
   }
 }
-function Write-FlyEnvAtomically([string]$Path, [byte[]]$Bytes) {
+function Write-PhoeniXServAtomically([string]$Path, [byte[]]$Bytes) {
   $directory = Split-Path -Parent $Path
   [IO.Directory]::CreateDirectory($directory) | Out-Null
-  $temporary = Join-Path $directory ('.flyenv-shell-' + [Guid]::NewGuid().ToString('N') + '.tmp')
+  $temporary = Join-Path $directory ('.phoenixserv-shell-' + [Guid]::NewGuid().ToString('N') + '.tmp')
   # .NET File.WriteAllBytes cannot create files in some redirected OneDrive
   # profile folders even when the PowerShell provider can write them. Use the
   # provider for the byte-preserving write, then keep the existing atomic move.
@@ -1249,15 +1249,15 @@ $scriptPath = [string]$payload.scriptPath
 $existingScript = if (Test-Path -LiteralPath $scriptPath) { [IO.File]::ReadAllBytes($scriptPath) } else { $null }
 $scriptState = if ($null -ne $existingScript -and [Linq.Enumerable]::SequenceEqual([byte[]]$existingScript, [byte[]]$scriptBytes)) { 'unchanged' } else { 'updated' }
 if ($scriptState -eq 'updated') {
-  Write-FlyEnvAtomically $scriptPath $scriptBytes
+  Write-PhoeniXServAtomically $scriptPath $scriptBytes
 }
 $profileResults = @()
 foreach ($profile in @($payload.profiles)) {
   $profilePath = [string]$profile.path
-  $document = Get-FlyEnvProfileDocument $profilePath
+  $document = Get-PhoeniXServProfileDocument $profilePath
   $source = [regex]::Replace(
     $document.Text,
-    '(?im)^[\\t ]*# PhoeniXServ Auto-Load\\r?\\n[\\t ]*\\.[\\t ]+["''][^"''\\r\\n]*[\\\\/]bin[\\\\/]flyenv\\.ps1["''][\\t ]*(?:\\r?\\n)?',
+    '(?im)^[\\t ]*# PhoeniXServ Auto-Load\\r?\\n[\\t ]*\\.[\\t ]+["''][^"''\\r\\n]*[\\\\/]bin[\\\\/]phoenixserv\\.ps1["''][\\t ]*(?:\\r?\\n)?',
     ''
   )
   $beginCount = [regex]::Matches($source, [regex]::Escape('# >>> PhoeniXServ shell integration >>>')).Count
@@ -1267,7 +1267,7 @@ foreach ($profile in @($payload.profiles)) {
   }
   $newline = if ($source.Contains("\`r\`n")) { "\`r\`n" } else { "\`n" }
   $profileLine = [string]::Concat(
-    '$flyenvScript = ',
+    '$phoenixservScript = ',
     [char]39,
     $scriptPath.Replace("'", "''"),
     [char]39
@@ -1275,8 +1275,8 @@ foreach ($profile in @($payload.profiles)) {
   $block = @(
     '# >>> PhoeniXServ shell integration >>>',
     $profileLine,
-    'if (Test-Path -LiteralPath $flyenvScript) {',
-    '  . $flyenvScript',
+    'if (Test-Path -LiteralPath $phoenixservScript) {',
+    '  . $phoenixservScript',
     '}',
     '# <<< PhoeniXServ shell integration <<<'
   ) -join $newline
@@ -1296,12 +1296,12 @@ foreach ($profile in @($payload.profiles)) {
   }
   $state = if ($next -ceq $document.Text) { 'unchanged' } else { 'updated' }
   if ($state -eq 'updated') {
-    [byte[]]$profileBytes = ConvertTo-FlyEnvProfileBytes $next ([string]$document.Encoding)
-    Write-FlyEnvAtomically $profilePath $profileBytes
+    [byte[]]$profileBytes = ConvertTo-PhoeniXServProfileBytes $next ([string]$document.Encoding)
+    Write-PhoeniXServAtomically $profilePath $profileBytes
   }
   $profileResults += [PSCustomObject]@{ edition = [string]$profile.edition; path = $profilePath; state = $state }
 }
-$flyEnvResult = [PSCustomObject]@{ scriptState = $scriptState; profiles = $profileResults }
+$phoenixServResult = [PSCustomObject]@{ scriptState = $scriptState; profiles = $profileResults }
 ${resultEnd}`
 }
 
@@ -1377,8 +1377,8 @@ foreach ($entry in $otherVars.GetEnumerator()) {
     Set-ItemProperty -LiteralPath ${powerShellString(MACHINE_ENV_REGISTRY_PATH)} -Name $name -Value $value
   }
 }
-New-ItemProperty -LiteralPath ${powerShellString(MACHINE_ENV_REGISTRY_PATH)} -Name 'FLYENV_ENV_FLUSH' -Value '0' -PropertyType String -Force | Out-Null
-Set-ItemProperty -LiteralPath ${powerShellString(MACHINE_ENV_REGISTRY_PATH)} -Name 'FLYENV_ENV_FLUSH' -Value '0'`
+New-ItemProperty -LiteralPath ${powerShellString(MACHINE_ENV_REGISTRY_PATH)} -Name 'PHOENIXSERV_ENV_FLUSH' -Value '0' -PropertyType String -Force | Out-Null
+Set-ItemProperty -LiteralPath ${powerShellString(MACHINE_ENV_REGISTRY_PATH)} -Name 'PHOENIXSERV_ENV_FLUSH' -Value '0'`
 }
 
 function buildSetSystemEnvScript(args: ValidatedSetSystemEnvArgs, tempFilePath?: string): string {
@@ -1418,7 +1418,7 @@ function buildSetAutoStartScript(
   targetUserSid?: string
 ): string {
   if (
-    args.taskName !== 'FlyEnvStartup' ||
+    args.taskName !== 'PhoeniXServStartup' ||
     !targetUserSid ||
     !WINDOWS_SID_PATTERN.test(targetUserSid)
   ) {
@@ -1471,7 +1471,7 @@ if ($LASTEXITCODE -ne 0) {
 }`
 }
 
-function buildFlyEnvDataDirectoryRecoveryScript(dataDirectory: string, userSid: string): string {
+function buildPhoeniXServDataDirectoryRecoveryScript(dataDirectory: string, userSid: string): string {
   const dataDirectoryBase64 = Buffer.from(dataDirectory, 'utf8').toString('base64')
   const userSidBase64 = Buffer.from(userSid, 'utf8').toString('base64')
   return `${buildPowerShellPreamble()}
@@ -1520,7 +1520,7 @@ function createPlan(
   }
 }
 
-export function buildFlyEnvDataDirectoryRecoveryUacPlan(
+export function buildPhoeniXServDataDirectoryRecoveryUacPlan(
   dataDirectory: string,
   userSid: string
 ): WindowsHelperFallbackPlan {
@@ -1528,8 +1528,8 @@ export function buildFlyEnvDataDirectoryRecoveryUacPlan(
     helperExecutionFailed('PhoeniXServ data-directory recovery user SID is invalid')
   }
   const scope: WindowsActionScope = { targetUserSid: userSid }
-  const validatedDirectory = validateFlyEnvDataDirectoryRecoveryRoot(dataDirectory, scope)
-  return createPlan(buildFlyEnvDataDirectoryRecoveryScript(validatedDirectory, userSid))
+  const validatedDirectory = validatePhoeniXServDataDirectoryRecoveryRoot(dataDirectory, scope)
+  return createPlan(buildPhoeniXServDataDirectoryRecoveryScript(validatedDirectory, userSid))
 }
 
 /** 业务脚本与旧传输适配分离；数据文件内容只在旧入口明确选中该运输时求值。 */
@@ -1580,21 +1580,21 @@ finally {
 & ([ScriptBlock]::Create($decodedScript))`
 }
 
-export function buildFlyEnvPowerShellIntegrationUacPlan(
+export function buildPhoeniXServPowerShellIntegrationUacPlan(
   args: unknown[],
-  options: FlyEnvPowerShellIntegrationUacPlanOptions = {}
-): FlyEnvPowerShellIntegrationUacPlan {
+  options: PhoeniXServPowerShellIntegrationUacPlanOptions = {}
+): PhoeniXServPowerShellIntegrationUacPlan {
   // 旧计划入口沿用 SID 校验，但无需额外 with-roots 包装或共享状态切换。
   if (options.targetUserSid) allowedRootsFilePath(options.targetUserSid)
   const scope: WindowsActionScope = { targetUserSid: options.targetUserSid }
-  const validated = validateFlyEnvPowerShellIntegrationArgs(args, scope)
+  const validated = validatePhoeniXServPowerShellIntegrationArgs(args, scope)
   // 纯计划允许注入完整路径；真实执行入口只注入经过存在检查的系统程序。
   const powershellPath = cleanAbsPath(
     options.powershellPath ?? windowsPowerShellPath(),
     'PowerShell executable'
   )
   const resultPath = cleanAbsPath(
-    options.resultPath ?? path.join(os.tmpdir(), `flyenv-shell-uac-${randomUUID()}.json`),
+    options.resultPath ?? path.join(os.tmpdir(), `phoenixserv-shell-uac-${randomUUID()}.json`),
     'UAC result path'
   )
   const nonce = options.nonce ?? randomUUID()
@@ -1602,7 +1602,7 @@ export function buildFlyEnvPowerShellIntegrationUacPlan(
     helperExecutionFailed('UAC result nonce is invalid')
   }
 
-  const childScript = buildInstallFlyEnvPowerShellIntegrationScript(validated, {
+  const childScript = buildInstallPhoeniXServPowerShellIntegrationScript(validated, {
     resultPath,
     nonce,
     allowedRootsPath: allowedRootsFilePath(options.targetUserSid)
@@ -1733,9 +1733,9 @@ export function buildWindowsHelperFallbackPlan(
   return createPlan(data.buildScript(tempFilePath), data.kind, data.content(), tempFilePath)
 }
 
-export function parseFlyEnvPowerShellIntegrationFallbackResult(
+export function parsePhoeniXServPowerShellIntegrationFallbackResult(
   stdout: string
-): FlyEnvPowerShellIntegrationFallbackResult {
+): PhoeniXServPowerShellIntegrationFallbackResult {
   let result: unknown
   try {
     result = JSON.parse(stdout)
@@ -1766,18 +1766,18 @@ export function parseFlyEnvPowerShellIntegrationFallbackResult(
       helperExecutionFailed(`PhoeniXServ PowerShell integration fallback profile ${index} is invalid`)
     }
     const edition =
-      item.edition as FlyEnvPowerShellIntegrationFallbackResult['profiles'][number]['edition']
+      item.edition as PhoeniXServPowerShellIntegrationFallbackResult['profiles'][number]['edition']
     const state =
-      item.state as FlyEnvPowerShellIntegrationFallbackResult['profiles'][number]['state']
+      item.state as PhoeniXServPowerShellIntegrationFallbackResult['profiles'][number]['state']
     return { edition, path: item.path as string, state }
   })
   return { scriptState: data.scriptState, profiles }
 }
 
-function parseFlyEnvPowerShellIntegrationUacResult(
+function parsePhoeniXServPowerShellIntegrationUacResult(
   stdout: string,
   nonce: string
-): FlyEnvPowerShellIntegrationFallbackResult {
+): PhoeniXServPowerShellIntegrationFallbackResult {
   let envelope: unknown
   try {
     envelope = JSON.parse(stdout)
@@ -1797,16 +1797,16 @@ function parseFlyEnvPowerShellIntegrationUacResult(
   if (!Object.hasOwn(data, 'result')) {
     helperExecutionFailed('PhoeniXServ PowerShell integration UAC fallback returned no result')
   }
-  return parseFlyEnvPowerShellIntegrationFallbackResult(JSON.stringify(data.result))
+  return parsePhoeniXServPowerShellIntegrationFallbackResult(JSON.stringify(data.result))
 }
 
-async function runFlyEnvPowerShellIntegrationUacFallback(
+async function runPhoeniXServPowerShellIntegrationUacFallback(
   args: unknown[]
-): Promise<FlyEnvPowerShellIntegrationFallbackResult> {
+): Promise<PhoeniXServPowerShellIntegrationFallbackResult> {
   // 环境同步及旧 Sudo 错误分类仅归兼容执行入口，不应随现代脚本构造初始化。
   const { default: EnvSync } = await import('./EnvSync')
   await EnvSync.sync().catch(() => undefined)
-  const plan = buildFlyEnvPowerShellIntegrationUacPlan(args, {
+  const plan = buildPhoeniXServPowerShellIntegrationUacPlan(args, {
     powershellPath: resolveWindowsPowerShellPath(),
     targetUserSid: (await getWindowsHelperIdentity()).sid
   })
@@ -1827,7 +1827,7 @@ async function runFlyEnvPowerShellIntegrationUacFallback(
     } catch {
       helperExecutionFailed('PhoeniXServ PowerShell integration UAC fallback returned no result')
     }
-    return parseFlyEnvPowerShellIntegrationUacResult(stdout, plan.nonce)
+    return parsePhoeniXServPowerShellIntegrationUacResult(stdout, plan.nonce)
   } finally {
     await fs.rm(plan.resultPath, { force: true }).catch(() => {})
   }
@@ -1837,26 +1837,26 @@ export async function runWindowsHelperFallback(
   module: string,
   fn: string,
   args: unknown[]
-): Promise<true | FlyEnvPowerShellIntegrationFallbackResult> {
+): Promise<true | PhoeniXServPowerShellIntegrationFallbackResult> {
   if (process.platform !== 'win32') {
     fallbackNotSupported(module, fn)
   }
-  if (module === 'tools' && fn === 'installFlyEnvPowerShellIntegration') {
-    return await runFlyEnvPowerShellIntegrationUacFallback(args)
+  if (module === 'tools' && fn === 'installPhoeniXServPowerShellIntegration') {
+    return await runPhoeniXServPowerShellIntegrationUacFallback(args)
   }
   // 标准业务路由使用 runWindowsAction；只有实际进入无 provider 的兼容执行
   // 分支时才加载旧 Sudo。保留外部/独立入口能力，不给现代路径增加旧初始化依赖。
   const { exec: Sudo } = await import('./Sudo')
-  if (module === 'tools' && fn === 'ensureFlyEnvDataDirectory') {
-    ensureArgCount(args, 1, 'ensureFlyEnvDataDirectory')
-    const dataDirectory = ensureString(args[0], 'ensureFlyEnvDataDirectory arg[0] (dataDirectory)')
+  if (module === 'tools' && fn === 'ensurePhoeniXServDataDirectory') {
+    ensureArgCount(args, 1, 'ensurePhoeniXServDataDirectory')
+    const dataDirectory = ensureString(args[0], 'ensurePhoeniXServDataDirectory arg[0] (dataDirectory)')
     let userSid: string
     try {
       userSid = (await getWindowsHelperIdentity()).sid
     } catch {
       helperExecutionFailed('failed to determine the PhoeniXServ user SID')
     }
-    const plan = buildFlyEnvDataDirectoryRecoveryUacPlan(dataDirectory, userSid)
+    const plan = buildPhoeniXServDataDirectoryRecoveryUacPlan(dataDirectory, userSid)
     await Sudo(plan.command, { name: 'PhoeniXServ' })
     return true
   }
@@ -1908,22 +1908,22 @@ export function buildWindowsPrivilegeAction(
     targetUserSid: context.userSid
   }
   const preamble = buildPowerShellPreamble()
-  if (module === 'tools' && fn === 'installFlyEnvPowerShellIntegration') {
-    const request = validateFlyEnvPowerShellIntegrationArgs(args, scope)
+  if (module === 'tools' && fn === 'installPhoeniXServPowerShellIntegration') {
+    const request = validatePhoeniXServPowerShellIntegrationArgs(args, scope)
     for (const profile of request.profiles) {
       if (!pathInDir(profile.path, cleanAbsPath(context.userDocuments, 'user Documents'))) {
         helperExecutionFailed('PowerShell profile is outside the original user Documents directory')
       }
     }
-    return buildInstallFlyEnvPowerShellIntegrationScript(request, {
+    return buildInstallPhoeniXServPowerShellIntegrationScript(request, {
       runtimeRoots: scope.roots
     }).replace(
-      '$flyEnvResult | ConvertTo-Json -Compress',
-      '$global:FlyEnvActionResult = $flyEnvResult'
+      '$phoenixServResult | ConvertTo-Json -Compress',
+      '$global:PhoeniXServActionResult = $phoenixServResult'
     )
   }
   // 仅恢复 PhoeniXServ 的精确业务根目录 ACL，拒绝系统目录、Helper 安装目录及其祖先。
-  if (module === 'tools' && fn === 'ensureFlyEnvDataDirectory') {
+  if (module === 'tools' && fn === 'ensurePhoeniXServDataDirectory') {
     ensureArgCount(args, 1, fn)
     const root = cleanAbsPath(ensureString(args[0], 'data directory'), 'data directory')
     if (
@@ -1934,27 +1934,27 @@ export function buildWindowsPrivilegeAction(
         'PhoeniXServ data-directory recovery target is outside the application roots'
       )
     }
-    validateFlyEnvDataDirectoryRecoveryRoot(root, scope)
+    validatePhoeniXServDataDirectoryRecoveryRoot(root, scope)
     if (pathInDir(root, windowsSystemRoot()) || pathInDir(windowsSystemRoot(), root)) {
       helperExecutionFailed('Cannot grant user write access to Windows system directories')
     }
     if (!context.userSid || !WINDOWS_SID_PATTERN.test(context.userSid))
       helperExecutionFailed('Original user SID is required')
-    return buildFlyEnvDataDirectoryRecoveryScript(root, context.userSid)
+    return buildPhoeniXServDataDirectoryRecoveryScript(root, context.userSid)
   }
   if (module === 'tools' && fn === 'readFileByRoot') {
     ensureArgCount(args, 1, fn)
     const file = validatePathForRead(ensureString(args[0], 'file'), 'file', scope)
-    return `${preamble}\n$global:FlyEnvActionResult = [IO.File]::ReadAllText(${powerShellString(file)}, [Text.Encoding]::UTF8)`
+    return `${preamble}\n$global:PhoeniXServActionResult = [IO.File]::ReadAllText(${powerShellString(file)}, [Text.Encoding]::UTF8)`
   }
   if (module === 'tools' && fn === 'getSystemPath') {
     ensureArgCount(args, 0, fn)
-    return `${preamble}\n$global:FlyEnvActionResult = [string][Environment]::GetEnvironmentVariable('Path', 'Machine')`
+    return `${preamble}\n$global:PhoeniXServActionResult = [string][Environment]::GetEnvironmentVariable('Path', 'Machine')`
   }
   if (module === 'tools' && (fn === 'processListWin' || fn === 'getPortPids')) {
     ensureArgCount(args, fn === 'processListWin' ? 0 : 1, fn)
     if (fn === 'processListWin') {
-      return `${preamble}\n$global:FlyEnvActionResult = ConvertTo-Json -InputObject @(Get-CimInstance Win32_Process | Select-Object CommandLine,ExecutablePath,ProcessId,ParentProcessId,CreationClassName) -Compress`
+      return `${preamble}\n$global:PhoeniXServActionResult = ConvertTo-Json -InputObject @(Get-CimInstance Win32_Process | Select-Object CommandLine,ExecutablePath,ProcessId,ParentProcessId,CreationClassName) -Compress`
     }
     const port = Number(args[0])
     if (!Number.isInteger(port) || port < 1 || port > 65535) helperExecutionFailed('Invalid port')
@@ -1962,7 +1962,7 @@ export function buildWindowsPrivilegeAction(
     // 可能报告 OwningProcess=0，这不是进程目标，跳过即可。其他 TCP/CIM 查询失败
     // 必须传播，不能伪装成空快照。
     return `${preamble}\n${windowsTcpConnectionLookup}
-$global:FlyEnvActionResult = @(Get-FlyEnvTcpConnections ${port} | Where-Object { [int]$_.OwningProcess -gt 0 } | ForEach-Object { $p = Get-CimInstance Win32_Process -Filter ('ProcessId=' + $_.OwningProcess) -ErrorAction Stop; if ($null -ne $p) { @{ PID=[string]$_.OwningProcess; PPID=[string]$p.ParentProcessId; COMMAND=[string]$p.CommandLine; USER='' } } })`
+$global:PhoeniXServActionResult = @(Get-PhoeniXServTcpConnections ${port} | Where-Object { [int]$_.OwningProcess -gt 0 } | ForEach-Object { $p = Get-CimInstance Win32_Process -Filter ('ProcessId=' + $_.OwningProcess) -ErrorAction Stop; if ($null -ne $p) { @{ PID=[string]$_.OwningProcess; PPID=[string]$p.ParentProcessId; COMMAND=[string]$p.CommandLine; USER='' } } })`
   }
   // 有限数字白名单阻止命令注入；在执行进程中再次核对创建时间，不以 PID 单独授权。
   if (module === 'tools' && (fn === 'kill' || fn === 'killPorts')) {
@@ -1993,7 +1993,7 @@ $global:FlyEnvActionResult = @(Get-FlyEnvTcpConnections ${port} | Where-Object {
       fn === 'kill'
         ? `$targetPids = @(${ids.join(', ')})`
         : // 提升执行时重新读取监听者；读取错误须失败，不能当作端口已空。
-          `$targetPids = @(@(${ids.join(', ')}) | ForEach-Object { Get-FlyEnvStopListenerPids ([int]$_) } | Sort-Object -Unique)`
+          `$targetPids = @(@(${ids.join(', ')}) | ForEach-Object { Get-PhoeniXServStopListenerPids ([int]$_) } | Sort-Object -Unique)`
     const expected = context.processes
       ? `$expectedProcesses = @(${context.processes.map((item) => `@{ pid=${item.pid}; created=${powerShellString(item.created)}; source=${powerShellString(item.source ?? 'startTime')}; path=${powerShellString(item.path ?? '')} }`).join(', ')})`
       : '$expectedProcesses = $null'
@@ -2016,9 +2016,9 @@ $currentPids = @($targetPids | ForEach-Object { [int]$_ } | Sort-Object -Unique)
 if (@($currentPids | Where-Object { $expectedPids -notcontains $_ }).Count -gt 0) { throw 'Windows port owner changed; refresh and retry' }
 }
 $targets = @(foreach ($targetPid in $targetPids) {
-Add-FlyEnvProcessStopEvent 'preflight-request' $targetPid
-$target = Get-FlyEnvStopTarget $targetPid
-if ($null -eq $target) { Add-FlyEnvProcessStopEvent 'preflight-skipped-missing' $targetPid; continue }
+Add-PhoeniXServProcessStopEvent 'preflight-request' $targetPid
+$target = Get-PhoeniXServStopTarget $targetPid
+if ($null -eq $target) { Add-PhoeniXServProcessStopEvent 'preflight-skipped-missing' $targetPid; continue }
 try {
   # 先取得并保留原进程句柄，再读取创建身份；该句柄覆盖整个预检，finally 保证
   # 即使权限/身份查询失败或目标已退出也释放句柄。
@@ -2029,9 +2029,9 @@ try {
     if ($expected.Count -ne 1) {
       throw ('Process identity changed; PID=' + $target.Id + '; stage=preflight; expectedCount=' + $expected.Count + '; refresh and retry')
     }
-    $actual = Get-FlyEnvStopIdentity $target.Id $expected[0].source
-    if ($null -eq $actual) { Add-FlyEnvProcessStopEvent 'preflight-skipped-exited' $target.Id; continue }
-    Add-FlyEnvProcessStopEvent 'preflight-identity' $target.Id @{ expectedCreated=$expected[0].created; actualCreated=$actual.created; executable=$actual.path }
+    $actual = Get-PhoeniXServStopIdentity $target.Id $expected[0].source
+    if ($null -eq $actual) { Add-PhoeniXServProcessStopEvent 'preflight-skipped-exited' $target.Id; continue }
+    Add-PhoeniXServProcessStopEvent 'preflight-identity' $target.Id @{ expectedCreated=$expected[0].created; actualCreated=$actual.created; executable=$actual.path }
     if ($actual.created -cne $expected[0].created -or ($expected[0].source -eq 'cim' -and -not [string]::Equals([IO.Path]::GetFullPath($actual.path), [IO.Path]::GetFullPath($expected[0].path), [StringComparison]::OrdinalIgnoreCase))) {
       throw ('Process identity changed; PID=' + $target.Id + '; stage=preflight; refresh and retry')
     }
@@ -2045,34 +2045,34 @@ try {
   }
   @{ pid=$target.Id; created=$created; source=$source; path=$path }
 } catch {
-  Add-FlyEnvProcessStopEvent 'preflight-failed' $targetPid @{ error=$_.Exception.Message }
+  Add-PhoeniXServProcessStopEvent 'preflight-failed' $targetPid @{ error=$_.Exception.Message }
   throw
 } finally {
   $target.Dispose()
 }
 })
 foreach ($snapshot in $targets) {
-Add-FlyEnvProcessStopEvent 'before-stop-request' $snapshot.pid
-$target = Get-FlyEnvStopTarget $snapshot.pid
-if ($null -eq $target) { Add-FlyEnvProcessStopEvent 'before-stop-skipped-missing' $snapshot.pid; continue }
+Add-PhoeniXServProcessStopEvent 'before-stop-request' $snapshot.pid
+$target = Get-PhoeniXServStopTarget $snapshot.pid
+if ($null -eq $target) { Add-PhoeniXServProcessStopEvent 'before-stop-skipped-missing' $snapshot.pid; continue }
 try {
   # 普通进程工具固定本轮目标的原生句柄，再重查身份；服务有序集合走上方专用分支。
   # 不靠 PID 数字跨过“复核→Stop-Process”间隙，所有返回都在 finally 释放。
   $targetHandle = $target.Handle
-  $actual = Get-FlyEnvStopIdentity $snapshot.pid $snapshot.source
-  if ($null -eq $actual) { Add-FlyEnvProcessStopEvent 'before-stop-skipped-exited' $snapshot.pid; continue }
-  Add-FlyEnvProcessStopEvent 'before-stop-identity' $snapshot.pid @{ expectedCreated=$snapshot.created; actualCreated=$actual.created; executable=$actual.path }
+  $actual = Get-PhoeniXServStopIdentity $snapshot.pid $snapshot.source
+  if ($null -eq $actual) { Add-PhoeniXServProcessStopEvent 'before-stop-skipped-exited' $snapshot.pid; continue }
+  Add-PhoeniXServProcessStopEvent 'before-stop-identity' $snapshot.pid @{ expectedCreated=$snapshot.created; actualCreated=$actual.created; executable=$actual.path }
   if ($actual.created -cne $snapshot.created -or ($snapshot.source -eq 'cim' -and -not [string]::Equals([IO.Path]::GetFullPath($actual.path), [IO.Path]::GetFullPath($snapshot.path), [StringComparison]::OrdinalIgnoreCase))) {
     throw ('Process identity changed; PID=' + $snapshot.pid + '; stage=before-stop; refresh and retry')
   }
   # 属性可能在身份核对后消失；仅确认目标已自行退出时才幂等跳过。
   ${windowsProcessSafetyGuard('$target')}
-  Add-FlyEnvProcessStopEvent 'stop-process-request' $target.Id
+  Add-PhoeniXServProcessStopEvent 'stop-process-request' $target.Id
   Stop-Process -InputObject $target -Force -ErrorAction Stop
   if (-not $target.WaitForExit(10000)) { throw ('Process is still running after the stop request; PID=' + $target.Id) }
-  Add-FlyEnvProcessStopEvent 'root-exited' $target.Id
+  Add-PhoeniXServProcessStopEvent 'root-exited' $target.Id
 } catch {
-  Add-FlyEnvProcessStopEvent 'stop-error' $snapshot.pid @{ error=$_.Exception.Message }
+  Add-PhoeniXServProcessStopEvent 'stop-error' $snapshot.pid @{ error=$_.Exception.Message }
   # 普通工具只负责显式 PID；原对象已经自然退出时允许幂等完成。
   if ($target.HasExited) { continue }
   throw
@@ -2090,11 +2090,11 @@ try {
     if (args.length < 1 || args.length > 2) helperExecutionFailed('Invalid certificate query')
     ensureString(args[0], 'certificate directory')
     const name =
-      args[1] === undefined ? 'FlyEnv-Root-CA' : ensureString(args[1], 'certificate name')
+      args[1] === undefined ? 'PhoeniXServ-Root-CA' : ensureString(args[1], 'certificate name')
     if (!/^[A-Za-z0-9_. -]{1,128}$/.test(name)) helperExecutionFailed('Invalid certificate name')
     return `${preamble}
 $certs = @(Get-ChildItem Cert:\\LocalMachine\\Root | Where-Object { $_.Subject -eq ${powerShellString(`CN=${name}`)} })
-$global:FlyEnvActionResult = @{ stdout=($certs | Format-List | Out-String); stderr='' }`
+$global:PhoeniXServActionResult = @{ stdout=($certs | Format-List | Out-String); stderr='' }`
   }
   // 直接消费统一验证后的业务脚本。命令编码、大小阈值和 TEMP 仅归旧适配入口，
   // 不再用 Number.MAX_SAFE_INTEGER 伪装 inline 计划来取得现代动作。

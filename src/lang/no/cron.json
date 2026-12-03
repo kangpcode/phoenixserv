@@ -101,7 +101,7 @@
   "allTasks": "Alle oppgaver",
   "systemTasks": "Systemoppgaver",
   "systemTask": "Systemoppgave",
-  "flyenvTask": "PhoeniXServ-oppgave",
+  "phoenixservTask": "PhoeniXServ-oppgave",
   "otherTask": "Annen oppgave",
   "taskTrigger": "Utløser",
   "deleteSystemTaskTips": "Slette denne planlagte systemoppgaven?",

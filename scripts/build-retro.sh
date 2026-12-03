@@ -18,7 +18,7 @@ VERSIONS=("$@")
 
 UNAME_S="$(uname -s)"
 UNAME_M="$(uname -m)"
-ARCH_LABEL="${FLYENV_MAC_BUILD_ARCH:-}"
+ARCH_LABEL="${PHOENIXSERV_MAC_BUILD_ARCH:-}"
 if [[ -z "$ARCH_LABEL" ]]; then
   if [[ "$UNAME_M" == "arm64" || "$UNAME_M" == "aarch64" ]]; then
     ARCH_LABEL="arm64"

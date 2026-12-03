@@ -18,7 +18,7 @@
   "sourcePath": "Systémový PATH",
   "sourceDefault": "Predvolené umiestnenie SDK",
   "sourceCustom": "Nakonfigurovaná vlastná cesta",
-  "sourceFlyenv": "SDK spravované PhoeniXServ",
+  "sourcePhoenixserv": "SDK spravované PhoeniXServ",
   "sourceUnknown": "Neznáme",
   "createProjectTitle": "Vytvoriť projekt Flutter",
   "create": "Vytvoriť",

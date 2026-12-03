@@ -378,7 +378,7 @@ X-GNOME-Autostart-enabled=true`
   private async windowsAutoLaunch(autoLaunch: boolean) {
     const exePath = app.getPath('exe')
     console.log('exePath: ', exePath)
-    const taskName = 'FlyEnvStartup'
+    const taskName = 'PhoeniXServStartup'
     // Disabling autostart may also be refused by policy; keep the error and never report success just because the target value is false.
     await Helper.send('tools', 'setAutoStartWin', autoLaunch, taskName, exePath)
     return true
@@ -631,7 +631,7 @@ X-GNOME-Autostart-enabled=true`
   async fs_copyFile(command: string, key: string, src: string, dest: string, atomic?: boolean) {
     try {
       if (atomic === true) {
-        const temporary = await mkdtemp(join(dirname(dest), '.flyenv-copy-'))
+        const temporary = await mkdtemp(join(dirname(dest), '.phoenixserv-copy-'))
         try {
           const staged = join(temporary, 'file')
           await copyFile(src, staged)

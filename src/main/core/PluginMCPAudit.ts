@@ -62,7 +62,7 @@ const withoutContent = (value: any): any => {
 }
 
 const requestFields: Record<string, string[]> = {
-  flyenv_memory_search: [
+  phoenixserv_memory_search: [
     'scope',
     'project_path',
     'queries',
@@ -75,8 +75,8 @@ const requestFields: Record<string, string[]> = {
     'limit',
     'cursor'
   ],
-  flyenv_memory_get: ['scope', 'project_path', 'id', 'revision'],
-  flyenv_memory_store: [
+  phoenixserv_memory_get: ['scope', 'project_path', 'id', 'revision'],
+  phoenixserv_memory_store: [
     'scope',
     'project_path',
     'type',
@@ -92,7 +92,7 @@ const requestFields: Record<string, string[]> = {
     'request_id',
     'create_project'
   ],
-  flyenv_memory_update: [
+  phoenixserv_memory_update: [
     'scope',
     'project_path',
     'id',
@@ -101,7 +101,7 @@ const requestFields: Record<string, string[]> = {
     'reason',
     'changes'
   ],
-  flyenv_memory_forget: ['scope', 'project_path', 'id', 'expected_revision', 'request_id']
+  phoenixserv_memory_forget: ['scope', 'project_path', 'id', 'expected_revision', 'request_id']
 }
 
 const requestSnapshot = (tool: string, args: any) => {
@@ -110,7 +110,7 @@ const requestSnapshot = (tool: string, args: any) => {
       .filter((key) => key !== 'cursor' && args?.[key] !== undefined)
       .map((key) => [key, withoutContent(args[key])])
   )
-  if (tool === 'flyenv_memory_search' && args?.cursor !== undefined) snapshot.cursor_provided = true
+  if (tool === 'phoenixserv_memory_search' && args?.cursor !== undefined) snapshot.cursor_provided = true
   return snapshot
 }
 
@@ -127,7 +127,7 @@ const responseSnapshot = (tool: string, result: any) => {
     ...(detailed && result?.warnings !== undefined ? { warnings: result.warnings } : {}),
     ...(result?.isError !== undefined ? { isError: result.isError === true } : {})
   })
-  if (tool === 'flyenv_memory_search' && snapshot.data?.next_cursor !== undefined) {
+  if (tool === 'phoenixserv_memory_search' && snapshot.data?.next_cursor !== undefined) {
     snapshot.data.has_next_cursor = true
     delete snapshot.data.next_cursor
   }
@@ -174,7 +174,7 @@ export class PluginMCPAudit {
     if (Array.isArray(hits)) row.hit_count = hits.length
     if (typeof result?.data?.truncated === 'boolean') row.truncated = result.data.truncated
     if (input.client) {
-      const name = ['codex', 'kimi', 'claude', 'claude-code', 'flyenv'].includes(
+      const name = ['codex', 'kimi', 'claude', 'claude-code', 'phoenixserv'].includes(
         input.client.name?.toLowerCase() ?? ''
       )
         ? input.client.name!.toLowerCase()

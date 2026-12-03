@@ -36,17 +36,17 @@ const Go = reactive({
       image: `${mirror}golang:${Go.version}`,
       ports: Go.ports.map((p) => `${p.out}:${p.in}`),
       environment,
-      networks: ['flyenv-network'],
+      networks: ['phoenixserv-network'],
       working_dir: '/app',
       command: Go.command
     }
 
     const volumes: any[] = []
 
-    const flyenvGoDir = join(dirname(base.dir), 'flyenv-docker-compose/go')
-    await fs.mkdirp(flyenvGoDir)
+    const phoenixservGoDir = join(dirname(base.dir), 'phoenixserv-docker-compose/go')
+    await fs.mkdirp(phoenixservGoDir)
 
-    const goCacheHostPath = join(flyenvGoDir, 'cache')
+    const goCacheHostPath = join(phoenixservGoDir, 'cache')
     await fs.mkdirp(goCacheHostPath)
 
     volumes.push({

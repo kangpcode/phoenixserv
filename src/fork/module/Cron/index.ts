@@ -114,7 +114,7 @@ export class Cron extends Base {
   }
 
   private systemTaskJobId(systemTaskId: string): string | undefined {
-    const unix = systemTaskId.match(/^flyenv:(.+)$/)
+    const unix = systemTaskId.match(/^phoenixserv:(.+)$/)
     if (unix) {
       return unix[1]
     }
@@ -307,7 +307,7 @@ export class Cron extends Base {
               ...task,
               name: job.name || task.name,
               description: job.description || task.description,
-              isFlyEnv: true,
+              isPhoeniXServ: true,
               jobId
             }
           })

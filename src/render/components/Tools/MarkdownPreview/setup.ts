@@ -60,7 +60,7 @@ const MarkdownPreview: MarkdownPreviewType = reactive({
   },
   init() {
     localForage
-      .getItem('flyenv-markdown-preview')
+      .getItem('phoenixserv-markdown-preview')
       .then((res: any) => {
         if (res && res?.tabs) {
           let index = 0
@@ -82,7 +82,7 @@ const MarkdownPreview: MarkdownPreviewType = reactive({
       const v = MarkdownPreview.tabs[k]
       tabs[k] = JSON.parse(JSON.stringify(v))
     }
-    localForage.setItem('flyenv-markdown-preview', {
+    localForage.setItem('phoenixserv-markdown-preview', {
       tabs
     })
   }

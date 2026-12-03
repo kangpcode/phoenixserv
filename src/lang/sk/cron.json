@@ -101,7 +101,7 @@
   "allTasks": "Všetky úlohy",
   "systemTasks": "Systémové úlohy",
   "systemTask": "Systémová úloha",
-  "flyenvTask": "Úloha PhoeniXServ",
+  "phoenixservTask": "Úloha PhoeniXServ",
   "otherTask": "Iná úloha",
   "taskTrigger": "Spúšťač",
   "deleteSystemTaskTips": "Odstrániť túto systémovú naplánovanú úlohu?",

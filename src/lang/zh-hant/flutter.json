@@ -18,7 +18,7 @@
   "sourcePath": "系統 PATH",
   "sourceDefault": "預設 SDK 位置",
   "sourceCustom": "自訂配置路徑",
-  "sourceFlyenv": "由 PhoeniXServ 管理的 SDK",
+  "sourcePhoenixserv": "由 PhoeniXServ 管理的 SDK",
   "sourceUnknown": "未知",
   "createProjectTitle": "建立 Flutter 專案",
   "create": "建立",

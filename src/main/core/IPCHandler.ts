@@ -920,9 +920,9 @@ export default class IPCHandler extends EventEmitter {
           })
           await nodePty.execAndWait(ptyKey, [
             isLinux() ? `sudo ${options.command}` : options.command,
-            'flyenv_terminal_exit_code=$?',
+            'phoenixserv_terminal_exit_code=$?',
             'wait',
-            'exit "$flyenv_terminal_exit_code"'
+            'exit "$phoenixserv_terminal_exit_code"'
           ])
         })
       )
@@ -1046,7 +1046,7 @@ export default class IPCHandler extends EventEmitter {
 
   private handleOpenDevWindow(command: string, key: string) {
     this.deps.mainWindow?.webContents?.openDevTools()
-    const debugFile = join(tmpdir(), 'flyenv-debug.log')
+    const debugFile = join(tmpdir(), 'phoenixserv-debug.log')
     shell.showItemInFolder(debugFile)
     this.sendToMainWindow(command, key, true)
   }

@@ -18,7 +18,7 @@
   "sourcePath": "システムパス",
   "sourceDefault": "SDK の既定の場所",
   "sourceCustom": "設定されたカスタム パス",
-  "sourceFlyenv": "PhoeniXServ管理SDK",
+  "sourcePhoenixserv": "PhoeniXServ管理SDK",
   "sourceUnknown": "不明",
   "createProjectTitle": "Flutter プロジェクトを作成",
   "create": "作成",

@@ -151,7 +151,7 @@ export function buildUnixCustomerServiceStartScript(
     )
   }
 
-  lines.push('echo "##FlyEnv-Process-ID$!FlyEnv-Process-ID##"')
+  lines.push('echo "##PhoeniXServ-Process-ID$!PhoeniXServ-Process-ID##"')
   return lines.join('\n')
 }
 
@@ -253,7 +253,7 @@ export async function serviceStartExec(
     }
     let pid = ''
     const stdout = res.stdout.trim() + '\n' + res.stderr.trim()
-    const regex = /FlyEnv-Process-ID(.*?)FlyEnv-Process-ID/g
+    const regex = /PhoeniXServ-Process-ID(.*?)PhoeniXServ-Process-ID/g
     const match = regex.exec(stdout)
     if (match) {
       pid = match[1]
@@ -417,7 +417,7 @@ export async function customerServiceStartExec(
   if (!version.pidPath) {
     let pid = ''
     const stdout = res.stdout.trim() + '\n' + res.stderr.trim()
-    const regex = /FlyEnv-Process-ID(.*?)FlyEnv-Process-ID/g
+    const regex = /PhoeniXServ-Process-ID(.*?)PhoeniXServ-Process-ID/g
     const match = regex.exec(stdout)
     if (match) {
       pid = match[1]

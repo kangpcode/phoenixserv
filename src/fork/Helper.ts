@@ -52,8 +52,8 @@ type FN =
   | 'health'
   | 'writeFileByRoot'
   | 'writeBufferBase64ByRoot'
-  | 'installFlyEnvPowerShellIntegration'
-  | 'ensureFlyEnvDataDirectory'
+  | 'installPhoeniXServPowerShellIntegration'
+  | 'ensurePhoeniXServDataDirectory'
   | 'readFileByRoot'
   | 'processList'
   | 'macportsDirFixed'
@@ -388,7 +388,7 @@ export class Helper {
       let client: ReturnType<HelperDeps['createConnection']> | undefined
       const isHelperFirstOperation =
         module === 'tools' &&
-        (fn === 'installFlyEnvPowerShellIntegration' || fn === 'ensureFlyEnvDataDirectory')
+        (fn === 'installPhoeniXServPowerShellIntegration' || fn === 'ensurePhoeniXServDataDirectory')
       let requestTimer: ReturnType<typeof setTimeout> | undefined
 
       const clearRequestTimer = () => {

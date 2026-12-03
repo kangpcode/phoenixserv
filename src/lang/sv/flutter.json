@@ -18,7 +18,7 @@
   "sourcePath": "Systemets PATH",
   "sourceDefault": "Standard SDK plats",
   "sourceCustom": "Konfigurerad anpassad sökväg",
-  "sourceFlyenv": "PhoeniXServ hanterade SDK",
+  "sourcePhoenixserv": "PhoeniXServ hanterade SDK",
   "sourceUnknown": "Okänd",
   "createProjectTitle": "Skapa Flutterprojekt",
   "create": "Skapa",

@@ -37,11 +37,11 @@ export function buildHttpClientConfigSnippet(
         rmcp_client: true
       },
       mcp_servers: {
-        flyenv: { url }
+        phoenixserv: { url }
       }
     }
     if (headers) {
-      data.mcp_servers.flyenv.http_headers = headers
+      data.mcp_servers.phoenixserv.http_headers = headers
     }
     return stringifyToml(data)
   }
@@ -50,7 +50,7 @@ export function buildHttpClientConfigSnippet(
     return JSON.stringify(
       {
         mcp: {
-          flyenv: {
+          phoenixserv: {
             type: 'remote',
             url,
             ...(headers ? { headers } : {})
@@ -66,7 +66,7 @@ export function buildHttpClientConfigSnippet(
     return JSON.stringify(
       {
         mcpServers: {
-          flyenv: {
+          phoenixserv: {
             url,
             ...(headers ? { headers } : {})
           }
@@ -81,7 +81,7 @@ export function buildHttpClientConfigSnippet(
     return JSON.stringify(
       {
         mcpServers: {
-          flyenv: {
+          phoenixserv: {
             serverUrl: url,
             ...(headers ? { headers } : {})
           }
@@ -96,7 +96,7 @@ export function buildHttpClientConfigSnippet(
     return JSON.stringify(
       {
         mcpServers: {
-          flyenv: {
+          phoenixserv: {
             tools: ['*'],
             type: 'http',
             url,
@@ -113,7 +113,7 @@ export function buildHttpClientConfigSnippet(
   return JSON.stringify(
     {
       mcpServers: {
-        flyenv: {
+        phoenixserv: {
           type: 'http',
           url,
           ...(headers ? { headers } : {})
@@ -133,12 +133,12 @@ export function buildStdioClientConfigSnippet(
   return JSON.stringify(
     {
       mcpServers: {
-        flyenv: {
+        phoenixserv: {
           command: 'node',
           args: [bridgePath],
           env: {
-            FLYENV_MCP_URL: url,
-            FLYENV_MCP_TOKEN: token
+            PHOENIXSERV_MCP_URL: url,
+            PHOENIXSERV_MCP_TOKEN: token
           }
         }
       }

@@ -76,11 +76,11 @@
     "licenseTips": "Lisenssiä ei löytynyt. Vain 3 moduulia/suoritus kohteita voidaan luoda.",
     "outputLog": "Ulostulon Loki"
   },
-  "flyenvHelper": "Korjaa PhoeniXServ -auttaja",
-  "flyenvHelperBtn": "Korjaa",
-  "flyenvHelperFixSuccess": "PhoeniXServ Helper Kiinteä Onnistuneesti",
-  "flyenvHelperInstallFailTips": "PhoeniXServ-apuohjelman asennus epäonnistui. Yritä uudelleen alkuperäisellä Windows-tililläsi asetusten korjauspainikkeella. Jos asennus epäonnistuu uudelleen, lähetä alla olevat virhetiedot.",
-  "flyenvHelperInstallTimeout": "Asennustuloksen odottaminen aikakatkaistiin. Asennus saattaa edelleen olla käynnissä taustalla. Tarkista tulos käyttämällä apuohjelman korjauspainiketta uudelleen.",
+  "phoenixservHelper": "Korjaa PhoeniXServ -auttaja",
+  "phoenixservHelperBtn": "Korjaa",
+  "phoenixservHelperFixSuccess": "PhoeniXServ Helper Kiinteä Onnistuneesti",
+  "phoenixservHelperInstallFailTips": "PhoeniXServ-apuohjelman asennus epäonnistui. Yritä uudelleen alkuperäisellä Windows-tililläsi asetusten korjauspainikkeella. Jos asennus epäonnistuu uudelleen, lähetä alla olevat virhetiedot.",
+  "phoenixservHelperInstallTimeout": "Asennustuloksen odottaminen aikakatkaistiin. Asennus saattaa edelleen olla käynnissä taustalla. Tarkista tulos käyttämällä apuohjelman korjauspainiketta uudelleen.",
   "windowsElevationMethod": "Korotustapa",
   "windowsElevationMethodTips": "Valintasi tallennetaan. Voit muuttaa sitä myöhemmin Asetuksissa.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Kirjoita suojattu tiedosto",
       "readFileByRoot": "Lue suojattu tiedosto",
       "rm": "Poista suojattu tiedosto",
-      "installFlyEnvPowerShellIntegration": "Määritä PowerShell-integraatio",
-      "ensureFlyEnvDataDirectory": "Palauta PhoeniXServin datahakemiston käyttöoikeudet",
+      "installPhoeniXServPowerShellIntegration": "Määritä PowerShell-integraatio",
+      "ensurePhoeniXServDataDirectory": "Palauta PhoeniXServin datahakemiston käyttöoikeudet",
       "setSystemPath": "Päivitä järjestelmän PATH",
       "setSystemEnv": "Päivitä järjestelmän ympäristömuuttuja",
       "setAutoStartWin": "Päivitä PhoeniXServin automaattinen käynnistys",
@@ -146,5 +146,5 @@
     "detailsMore": "{count} muuta toimintoa ei ole avattu näkyviin."
   },
   "linuxHelperScope": "Valtuuta asennuksen yhteydessä: hosts-tiedoston täydellinen muokkaus, sisäisten verkkopalvelimien sitominen mataliin portteihin omalla käyttäjätililläsi, Pure-Ftpd:n suorittaminen root-käyttäjänä ja PhoeniXServin PID-hakemiston korjaus. Apuohjelman päivittäiset toiminnot eivät pyydä salasanaa; päätteen sudo käyttää edelleen järjestelmän todennusta.",
-  "pluginsUpdateFlyEnv": "Päivitä PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "Päivitä PhoeniXServ"
 }

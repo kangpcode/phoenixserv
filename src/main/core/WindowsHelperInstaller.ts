@@ -95,7 +95,7 @@ export const runWindowsHelperInstaller = async (
   options: InstallOptions = {}
 ): Promise<{ stdout: string; stderr: string }> => {
   const nonce = randomUUID()
-  const pipeName = `FlyEnv.Install.${randomUUID()}`
+  const pipeName = `PhoeniXServ.Install.${randomUUID()}`
   const plan = buildWindowsHelperElevationPlan(script, pipeName, nonce)
   // The plan builder stays pure; validate the system files before installation starts and never launch a broker or UAC when they are missing.
   resolveWindowsPowerShellPath()
@@ -148,7 +148,7 @@ export const runWindowsHelperInstaller = async (
     if (result) {
       if (result.exitCode === 0) return { stdout: result.stdout, stderr: result.stderr }
       const diagnostic = `${result.stdout}\n${result.stderr}`.trim()
-      const marker = diagnostic.match(/FLYENV_HELPER_INSTALL_ERROR:([a-z_]+):([^\r\n]*)/)
+      const marker = diagnostic.match(/PHOENIXSERV_HELPER_INSTALL_ERROR:([a-z_]+):([^\r\n]*)/)
       const codes: AppHelperErrorCode[] = [
         'helper_binary_missing',
         'helper_acl_invalid',

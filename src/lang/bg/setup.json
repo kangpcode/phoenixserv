@@ -76,11 +76,11 @@
     "licenseTips": "Не беше открит лиценз. Могат да бъдат създадени само 3 модула/елемента за изпълнение.",
     "outputLog": "Регистър на изхода"
   },
-  "flyenvHelper": "Поправка на PhoeniXServ Helper",
-  "flyenvHelperBtn": "Поправи",
-  "flyenvHelperFixSuccess": "Проблемът с PhoeniXServ Helper беше успешно отстранен",
-  "flyenvHelperInstallFailTips": "Инсталирането на помощната програма PhoeniXServ се провали. Опитайте отново с първоначалния Windows акаунт чрез бутона за поправка в настройките. При нов неуспех споделете подробностите за грешката по-долу.",
-  "flyenvHelperInstallTimeout": "Изтече времето за изчакване на резултата от инсталацията. Инсталацията може все още да се изпълнява във фонов режим. Използвайте отново бутона за поправка на помощника, за да проверите резултата.",
+  "phoenixservHelper": "Поправка на PhoeniXServ Helper",
+  "phoenixservHelperBtn": "Поправи",
+  "phoenixservHelperFixSuccess": "Проблемът с PhoeniXServ Helper беше успешно отстранен",
+  "phoenixservHelperInstallFailTips": "Инсталирането на помощната програма PhoeniXServ се провали. Опитайте отново с първоначалния Windows акаунт чрез бутона за поправка в настройките. При нов неуспех споделете подробностите за грешката по-долу.",
+  "phoenixservHelperInstallTimeout": "Изтече времето за изчакване на резултата от инсталацията. Инсталацията може все още да се изпълнява във фонов режим. Използвайте отново бутона за поправка на помощника, за да проверите резултата.",
   "windowsElevationMethod": "Метод за повишаване на правата",
   "windowsElevationMethodTips": "Изборът се запазва и може да се промени по-късно в Настройки.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Запис в защитен файл",
       "readFileByRoot": "Прочитане на защитен файл",
       "rm": "Премахване на защитен файл",
-      "installFlyEnvPowerShellIntegration": "Настройване на интеграцията с PowerShell",
-      "ensureFlyEnvDataDirectory": "Възстановяване на правата за директорията с данни на PhoeniXServ",
+      "installPhoeniXServPowerShellIntegration": "Настройване на интеграцията с PowerShell",
+      "ensurePhoeniXServDataDirectory": "Възстановяване на правата за директорията с данни на PhoeniXServ",
       "setSystemPath": "Обновяване на системната променлива PATH",
       "setSystemEnv": "Обновяване на системна променлива на средата",
       "setAutoStartWin": "Обновяване на автоматичното стартиране на PhoeniXServ",
@@ -146,5 +146,5 @@
     "detailsMore": "Още {count} операции не са разгънати."
   },
   "linuxHelperScope": "Разрешавате при инсталиране: пълно редактиране на hosts, обвързване на вградените уеб сървъри с ниски портове от вашия потребител, изпълнение на Pure-Ftpd като root и поправка на PID директорията на PhoeniXServ. Ежедневните операции на помощника не изискват парола; sudo в терминала продължава да използва системното удостоверяване.",
-  "pluginsUpdateFlyEnv": "Обновяване на PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "Обновяване на PhoeniXServ"
 }

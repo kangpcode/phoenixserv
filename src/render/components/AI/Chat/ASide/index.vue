@@ -6,7 +6,7 @@
     <div class="h-full overflow-hidden bg-white dark:bg-slate-900">
       <el-scrollbar>
         <div class="w-full flex flex-col p-2 pt-4 gap-3">
-          <template v-if="AISetup.tab === 'flyenv'">
+          <template v-if="AISetup.tab === 'phoenixserv'">
             <el-button round type="primary">PhoeniXServ</el-button>
           </template>
           <template v-else>

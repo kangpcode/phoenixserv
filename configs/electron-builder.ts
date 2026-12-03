@@ -7,7 +7,7 @@ import Notarize from '../build/notarize'
 const pkgVersion = JSON.parse(readFileSync('package.json', 'utf8')).version || '2.3.6'
 
 // Use the requested macOS target architecture when cross-building; otherwise use the host arch.
-const configuredArch = process.env.FLYENV_MAC_BUILD_ARCH
+const configuredArch = process.env.PHOENIXSERV_MAC_BUILD_ARCH
 const currentArch =
   configuredArch === 'arm64' || (configuredArch !== 'x64' && process.arch === 'arm64')
     ? 'arm64'
@@ -96,7 +96,7 @@ const conf: Configuration = {
       CFBundleDisplayName: 'PhoeniXServ',
       CFBundleExecutable: 'PhoeniXServ',
       // Sealed installation protocol; fixed bootstrap rejects older signed installers.
-      FlyEnvHelperProtocolVersion: 50
+      PhoeniXServHelperProtocolVersion: 50
     },
     type: 'distribution',
     darkModeSupport: true,

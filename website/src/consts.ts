@@ -25,6 +25,7 @@ export const NAV = [
   { label: 'Docs', href: '/docs/' },
   { label: 'Dashboard', href: '/dashboard/' },
   { label: 'Changelog', href: '/changelog/' },
+  { label: 'Roadmap', href: '/roadmap/' },
   { label: 'Creator', href: '/#creator' }
 ] as const
 

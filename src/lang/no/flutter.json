@@ -18,7 +18,7 @@
   "sourcePath": "System-PATH",
   "sourceDefault": "Standard SDK plassering",
   "sourceCustom": "Konfigurert egendefinert bane",
-  "sourceFlyenv": "PhoeniXServ klarte SDK",
+  "sourcePhoenixserv": "PhoeniXServ klarte SDK",
   "sourceUnknown": "Ukjent",
   "createProjectTitle": "Lag et flateprosjekt",
   "create": "Opprett",

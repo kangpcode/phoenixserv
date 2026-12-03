@@ -101,7 +101,7 @@
   "allTasks": "すべてのタスク",
   "systemTasks": "システムタスク",
   "systemTask": "システムタスク",
-  "flyenvTask": "PhoeniXServ タスク",
+  "phoenixservTask": "PhoeniXServ タスク",
   "otherTask": "その他のタスク",
   "taskTrigger": "トリガー",
   "deleteSystemTaskTips": "このシステムのスケジュールタスクを削除しますか？",

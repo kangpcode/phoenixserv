@@ -25,7 +25,7 @@ type PowerShellProfile = {
 
 type GitBashIntegrationState = 'updated' | 'unchanged' | 'failed'
 
-export type FlyEnvShellInitResult = {
+export type PhoeniXServShellInitResult = {
   status: 'ready' | 'degraded'
   scriptPath: string
   scriptState: 'updated' | 'unchanged'
@@ -39,11 +39,11 @@ type ProfileCandidate = {
   path: string
 }
 
-let initFlyEnvSHInFlight: ForkPromise<FlyEnvShellInitResult> | undefined
+let initPhoeniXServSHInFlight: ForkPromise<PhoeniXServShellInitResult> | undefined
 let executionPolicyRepairInFlight: Promise<void> | undefined
 
 const logShellInitTiming = (details: Record<string, unknown>) => {
-  void writePerformanceLog(appDebugLog, '[Tool.win][initFlyEnvSH][timing]', details)
+  void writePerformanceLog(appDebugLog, '[Tool.win][initPhoeniXServSH][timing]', details)
 }
 
 const measureShellInitStep = async <T>(
@@ -120,16 +120,16 @@ export function initAllowDir(json: string) {
   })
 }
 
-export function initFlyEnvSH(): ForkPromise<FlyEnvShellInitResult> {
-  if (initFlyEnvSHInFlight) return initFlyEnvSHInFlight
+export function initPhoeniXServSH(): ForkPromise<PhoeniXServShellInitResult> {
+  if (initPhoeniXServSHInFlight) return initPhoeniXServSHInFlight
 
-  const operation = new ForkPromise<FlyEnvShellInitResult>(async (resolve, reject, on) => {
+  const operation = new ForkPromise<PhoeniXServShellInitResult>(async (resolve, reject, on) => {
     const timings: Record<string, number> = {}
     const startedAt = performanceDiagnosticNow()
     let currentStep = 'preparing'
     try {
       on('Preparing PhoeniXServ PowerShell integration')
-      const flyenvScriptPath = join(dirname(global.Server.AppDir!), 'bin/flyenv.ps1')
+      const phoenixservScriptPath = join(dirname(global.Server.AppDir!), 'bin/phoenixserv.ps1')
       const warnings: string[] = []
       currentStep = 'env-sync'
       await measureShellInitStep(timings, currentStep, async () => {
@@ -192,8 +192,8 @@ export function initFlyEnvSH(): ForkPromise<FlyEnvShellInitResult> {
       on('Installing PhoeniXServ shell hook with Helper or UAC fallback')
       currentStep = 'install-shell-hook'
       const integration: any = await measureShellInitStep(timings, currentStep, () =>
-        Helper.send('tools', 'installFlyEnvPowerShellIntegration', {
-          scriptPath: flyenvScriptPath,
+        Helper.send('tools', 'installPhoeniXServPowerShellIntegration', {
+          scriptPath: phoenixservScriptPath,
           scriptBase64: Buffer.from(scriptContent).toString('base64'),
           profiles: writableProfiles.map((profile) => ({
             edition: profile.edition,
@@ -222,9 +222,9 @@ export function initFlyEnvSH(): ForkPromise<FlyEnvShellInitResult> {
           .map((profile) => `${profile.edition}: ${profile.reason ?? `profile ${profile.state}`}`)
       )
 
-      const result: FlyEnvShellInitResult = {
+      const result: PhoeniXServShellInitResult = {
         status: warnings.length > 0 ? 'degraded' : 'ready',
-        scriptPath: flyenvScriptPath,
+        scriptPath: phoenixservScriptPath,
         scriptState: integration.scriptState,
         gitBashState,
         profiles,
@@ -248,13 +248,13 @@ export function initFlyEnvSH(): ForkPromise<FlyEnvShellInitResult> {
       reject(error)
     }
   })
-  initFlyEnvSHInFlight = operation
+  initPhoeniXServSHInFlight = operation
   operation
     .then(() => {
-      if (initFlyEnvSHInFlight === operation) initFlyEnvSHInFlight = undefined
+      if (initPhoeniXServSHInFlight === operation) initPhoeniXServSHInFlight = undefined
     })
     .catch(() => {
-      if (initFlyEnvSHInFlight === operation) initFlyEnvSHInFlight = undefined
+      if (initPhoeniXServSHInFlight === operation) initPhoeniXServSHInFlight = undefined
     })
   return operation
 }

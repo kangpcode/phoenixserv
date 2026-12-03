@@ -76,11 +76,11 @@
     "licenseTips": "Nie znaleziono licencji. Tylko 3 moduły/elementy wykonania mogą zostać utworzone.",
     "outputLog": "Logi wyjściowe"
   },
-  "flyenvHelper": "Napraw pomocnik PhoeniXServ",
-  "flyenvHelperBtn": "Napraw",
-  "flyenvHelperFixSuccess": "Pomocnik PhoeniXServ został naprawiony",
-  "flyenvHelperInstallFailTips": "Instalacja programu pomocniczego PhoeniXServ nie powiodła się. Spróbuj ponownie z pierwotnego konta Windows przyciskiem naprawy w ustawieniach. Jeśli błąd się powtórzy, przekaż poniższe szczegóły.",
-  "flyenvHelperInstallTimeout": "Przekroczono limit czasu oczekiwania na wynik instalacji. Instalacja może nadal działać w tle. Użyj ponownie przycisku naprawy pomocnika, aby sprawdzić wynik.",
+  "phoenixservHelper": "Napraw pomocnik PhoeniXServ",
+  "phoenixservHelperBtn": "Napraw",
+  "phoenixservHelperFixSuccess": "Pomocnik PhoeniXServ został naprawiony",
+  "phoenixservHelperInstallFailTips": "Instalacja programu pomocniczego PhoeniXServ nie powiodła się. Spróbuj ponownie z pierwotnego konta Windows przyciskiem naprawy w ustawieniach. Jeśli błąd się powtórzy, przekaż poniższe szczegóły.",
+  "phoenixservHelperInstallTimeout": "Przekroczono limit czasu oczekiwania na wynik instalacji. Instalacja może nadal działać w tle. Użyj ponownie przycisku naprawy pomocnika, aby sprawdzić wynik.",
   "windowsElevationMethod": "Metoda podnoszenia uprawnień",
   "windowsElevationMethodTips": "Wybór zostanie zapisany. Możesz go później zmienić w Ustawieniach.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Zapis do chronionego pliku",
       "readFileByRoot": "Odczyt chronionego pliku",
       "rm": "Usunięcie chronionego pliku",
-      "installFlyEnvPowerShellIntegration": "Konfiguracja integracji z PowerShell",
-      "ensureFlyEnvDataDirectory": "Przywrócenie uprawnień katalogu danych PhoeniXServ",
+      "installPhoeniXServPowerShellIntegration": "Konfiguracja integracji z PowerShell",
+      "ensurePhoeniXServDataDirectory": "Przywrócenie uprawnień katalogu danych PhoeniXServ",
       "setSystemPath": "Aktualizacja systemowej zmiennej PATH",
       "setSystemEnv": "Aktualizacja systemowej zmiennej środowiskowej",
       "setAutoStartWin": "Aktualizacja autostartu PhoeniXServ",
@@ -146,5 +146,5 @@
     "detailsMore": "Nie rozwinięto szczegółów {count} dodatkowych operacji."
   },
   "linuxHelperScope": "Autoryzacja podczas instalacji obejmuje: pełną edycję hosts, powiązanie wbudowanych serwerów WWW z portami o niskich numerach jako Twój użytkownik, uruchamianie Pure-Ftpd jako root oraz naprawę katalogu PID PhoeniXServ. Codzienne operacje pomocnika nie wymagają hasła; sudo w terminalu nadal korzysta z uwierzytelniania systemowego.",
-  "pluginsUpdateFlyEnv": "Zaktualizuj PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "Zaktualizuj PhoeniXServ"
 }

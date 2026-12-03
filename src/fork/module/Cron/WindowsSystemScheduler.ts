@@ -20,7 +20,7 @@ type WindowsCronWrapperScriptParams = {
 }
 
 export const WINDOWS_CRON_WRAPPER_VERSION = 2
-export const WINDOWS_CRON_WRAPPER_VERSION_MARKER = `$FlyEnvCronWrapperVersion = ${WINDOWS_CRON_WRAPPER_VERSION}`
+export const WINDOWS_CRON_WRAPPER_VERSION_MARKER = `$PhoeniXServCronWrapperVersion = ${WINDOWS_CRON_WRAPPER_VERSION}`
 
 export function buildWindowsCronWrapperScript(params: WindowsCronWrapperScriptParams): string {
   return `${WINDOWS_CRON_WRAPPER_VERSION_MARKER}
@@ -334,8 +334,8 @@ $tasks = @(Get-ScheduledTask | Sort-Object TaskPath, TaskName | ForEach-Object {
     }
   } catch {}
   $fullName = "$($_.TaskPath)$($_.TaskName)"
-  $isFlyEnv = $_.TaskName -like 'PhoeniXServ-Cron-*'
-  $jobId = if ($isFlyEnv) { $_.TaskName.Substring('PhoeniXServ-Cron-'.Length) } else { $null }
+  $isPhoeniXServ = $_.TaskName -like 'PhoeniXServ-Cron-*'
+  $jobId = if ($isPhoeniXServ) { $_.TaskName.Substring('PhoeniXServ-Cron-'.Length) } else { $null }
   [PSCustomObject]@{
     id = $fullName
     platform = 'windows'
@@ -349,7 +349,7 @@ $tasks = @(Get-ScheduledTask | Sort-Object TaskPath, TaskName | ForEach-Object {
     enabled = [bool]($_.State -ne 'Disabled')
     description = [string]$_.Description
     author = [string]$_.Author
-    isFlyEnv = [bool]$isFlyEnv
+    isPhoeniXServ = [bool]$isPhoeniXServ
     jobId = $jobId
     raw = $fullName
   }

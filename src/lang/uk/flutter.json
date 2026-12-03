@@ -18,7 +18,7 @@
   "sourcePath": "Системний PATH",
   "sourceDefault": "SDK розташування за замовчуванням",
   "sourceCustom": "Налаштований спеціальний шлях",
-  "sourceFlyenv": "SDK керування PhoeniXServ",
+  "sourcePhoenixserv": "SDK керування PhoeniXServ",
   "sourceUnknown": "Не вказано",
   "createProjectTitle": "Створити проект флатера",
   "create": "Створити",

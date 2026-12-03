@@ -18,7 +18,7 @@
   "sourcePath": "PATH sistem",
   "sourceDefault": "Locație SDK implicită",
   "sourceCustom": "Calea personalizată configurată",
-  "sourceFlyenv": "PhoeniXServ a gestionat SDK",
+  "sourcePhoenixserv": "PhoeniXServ a gestionat SDK",
   "sourceUnknown": "Necunoscut",
   "createProjectTitle": "Creați un proiect Flutter",
   "create": "Crează",

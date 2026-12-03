@@ -116,7 +116,7 @@ const toAppHelperInstallError = (error: unknown): AppHelperError => {
   const stderr = typeof rawStderr === 'string' ? rawStderr : undefined
   // The existing macOS Sudo applet includes stderr in Error.message.
   const diagnostic = stderr ?? message
-  const marker = diagnostic.match(/FLYENV_HELPER_INSTALL_ERROR:([a-z_]+):(.*)/i)
+  const marker = diagnostic.match(/PHOENIXSERV_HELPER_INSTALL_ERROR:([a-z_]+):(.*)/i)
   if (marker && installerErrorCodes.has(marker[1] as AppHelperErrorCode)) {
     return new AppHelperError(
       marker[1] as AppHelperErrorCode,
@@ -169,21 +169,21 @@ role="$6"
 data="$7"
 # Resolve the fixed staging location; system parent permissions are user-managed.
 for parent in / /private /private/var /private/var/root; do
-  [ -d "$parent" ] && [ ! -L "$parent" ] || { echo 'FLYENV_HELPER_INSTALL_ERROR:helper_acl_invalid:Invalid staging parent' >&2; exit 1; }
+  [ -d "$parent" ] && [ ! -L "$parent" ] || { echo 'PHOENIXSERV_HELPER_INSTALL_ERROR:helper_acl_invalid:Invalid staging parent' >&2; exit 1; }
 done
-stage=$(/usr/bin/mktemp -d /private/var/root/flyenv-helper-install.XXXXXXXX)
+stage=$(/usr/bin/mktemp -d /private/var/root/phoenixserv-helper-install.XXXXXXXX)
 trap '/bin/rm -rf "$stage"' EXIT HUP INT TERM
 # This newly created staging directory is private to the elevated operation.
 # Remove inherited ACLs before creating the files that will run as root.
 /bin/chmod -N "$stage"
 if [ "$mode" = production ]; then
   resources="$source/Contents/Resources"
-  for path in "$source" "$source/Contents" "$resources" "$resources/helper" "$resources/plist" "$resources/helper/phoenixserv-helper-init.sh" "$resources/helper/flyenv-helper" "$resources/plist/com.phoenixserv.helper.plist"; do
-    [ ! -L "$path" ] || { echo 'FLYENV_HELPER_INSTALL_ERROR:helper_signature_invalid:Symlink in installer resource path' >&2; exit 1; }
+  for path in "$source" "$source/Contents" "$resources" "$resources/helper" "$resources/plist" "$resources/helper/phoenixserv-helper-init.sh" "$resources/helper/phoenixserv-helper" "$resources/plist/com.phoenixserv.helper.plist"; do
+    [ ! -L "$path" ] || { echo 'PHOENIXSERV_HELPER_INSTALL_ERROR:helper_signature_invalid:Symlink in installer resource path' >&2; exit 1; }
   done
-  /usr/bin/codesign --verify --deep --strict --all-architectures -R '=identifier "phpstudy.xpfme.com" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] and certificate leaf[field.1.2.840.113635.100.6.1.13] and certificate leaf[subject.OU] = "956BZQ2F2P"' "$source" || { echo 'FLYENV_HELPER_INSTALL_ERROR:helper_signature_invalid:PhoeniXServ application signature or resources are invalid. Use an officially signed build.' >&2; exit 1; }
-  [ "$(/usr/libexec/PlistBuddy -c 'Print :FlyEnvHelperProtocolVersion' "$source/Contents/Info.plist")" = ${HelperVersion} ] || { echo 'FLYENV_HELPER_INSTALL_ERROR:helper_version_mismatch:Unsupported signed helper installation protocol' >&2; exit 1; }
-  binary_source="$resources/helper/flyenv-helper"
+  /usr/bin/codesign --verify --deep --strict --all-architectures -R '=identifier "phpstudy.xpfme.com" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] and certificate leaf[field.1.2.840.113635.100.6.1.13] and certificate leaf[subject.OU] = "956BZQ2F2P"' "$source" || { echo 'PHOENIXSERV_HELPER_INSTALL_ERROR:helper_signature_invalid:PhoeniXServ application signature or resources are invalid. Use an officially signed build.' >&2; exit 1; }
+  [ "$(/usr/libexec/PlistBuddy -c 'Print :PhoeniXServHelperProtocolVersion' "$source/Contents/Info.plist")" = ${HelperVersion} ] || { echo 'PHOENIXSERV_HELPER_INSTALL_ERROR:helper_version_mismatch:Unsupported signed helper installation protocol' >&2; exit 1; }
+  binary_source="$resources/helper/phoenixserv-helper"
   installer_source="$resources/helper/phoenixserv-helper-init.sh"
   plist_source="$resources/plist/com.phoenixserv.helper.plist"
 elif [ "$mode" = development ]; then
@@ -195,7 +195,7 @@ else
   echo 'Invalid installer mode' >&2
   exit 1
 fi
-binary="$stage/flyenv-helper"
+binary="$stage/phoenixserv-helper"
 installer="$stage/phoenixserv-helper-init.sh"
 plist="$stage/com.phoenixserv.helper.plist"
 for file in "$binary_source" "$installer_source" "$plist_source"; do
@@ -207,7 +207,7 @@ done
 /bin/chmod 0700 "$stage" "$binary"
 /usr/bin/xattr -dr com.apple.quarantine "$binary" "$installer" "$plist"
 if [ "$mode" = production ]; then
-  /usr/bin/codesign --verify --strict --all-architectures -R '=identifier "flyenv-helper" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] and certificate leaf[field.1.2.840.113635.100.6.1.13] and certificate leaf[subject.OU] = "956BZQ2F2P"' "$binary" || { echo 'FLYENV_HELPER_INSTALL_ERROR:helper_signature_invalid:PhoeniXServ helper signature is invalid. Use an officially signed build.' >&2; exit 1; }
+  /usr/bin/codesign --verify --strict --all-architectures -R '=identifier "phoenixserv-helper" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] and certificate leaf[field.1.2.840.113635.100.6.1.13] and certificate leaf[subject.OU] = "956BZQ2F2P"' "$binary" || { echo 'PHOENIXSERV_HELPER_INSTALL_ERROR:helper_signature_invalid:PhoeniXServ helper signature is invalid. Use an officially signed build.' >&2; exit 1; }
 fi
 /bin/sh "$installer" "$binary" "$plist" "$role" "$data"
 `
@@ -232,7 +232,7 @@ export function buildMacOSHelperInstallCommand(options: MacOSHelperInstallOption
     options.role,
     options.dataRoot
   ]
-  return `/usr/bin/sudo /usr/bin/env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/sh -c ${quoteLinuxShell(macOSHelperBootstrap)} flyenv-helper-bootstrap ${args.map(quoteLinuxShell).join(' ')}`
+  return `/usr/bin/sudo /usr/bin/env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/sh -c ${quoteLinuxShell(macOSHelperBootstrap)} phoenixserv-helper-bootstrap ${args.map(quoteLinuxShell).join(' ')}`
 }
 
 type AppHelperDeps = {
@@ -301,7 +301,7 @@ export class AppHelper {
   }> {
     if (isWindows()) {
       const bin = getWindowsHelperBinaryPath()
-      const backupBin = is.production() ? join(dirname(bin), 'flyenv-helper-backup.exe') : bin
+      const backupBin = is.production() ? join(dirname(bin), 'phoenixserv-helper-backup.exe') : bin
       if (!bin || (!windowsHelperBinaryExists() && !existsSync(backupBin))) {
         throw new AppHelperError('helper_binary_missing', `Windows helper binary missing: ${bin}`)
       }
@@ -324,10 +324,10 @@ export class AppHelper {
       const account = userInfo()
       const appRoot = PathResolve(global.Server.Static!, '../../../../')
       const helperFile = global.Server.isArmArch
-        ? 'flyenv-helper-linux-arm64'
-        : 'flyenv-helper-linux-amd64-v1'
+        ? 'phoenixserv-helper-linux-arm64'
+        : 'phoenixserv-helper-linux-amd64-v1'
       const binary = is.production()
-        ? join(appRoot, 'helper/flyenv-helper')
+        ? join(appRoot, 'helper/phoenixserv-helper')
         : PathResolve(global.Server.Static!, '../../../src/helper-go/dist', helperFile)
       const script = is.production()
         ? join(appRoot, 'helper/phoenixserv-helper-init.sh')
@@ -352,8 +352,8 @@ export class AppHelper {
       const production = is.production()
       const appRoot = PathResolve(global.Server.Static!, '../../../../')
       const helperFile = global.Server.isArmArch
-        ? 'flyenv-helper-darwin-arm64'
-        : 'flyenv-helper-darwin-amd64'
+        ? 'phoenixserv-helper-darwin-arm64'
+        : 'phoenixserv-helper-darwin-amd64'
       return {
         command: buildMacOSHelperInstallCommand({
           mode: production ? 'production' : 'development',

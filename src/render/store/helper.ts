@@ -55,7 +55,7 @@ class Helper {
         resolve({
           code: 1,
           reason: 'elevation_status_timeout',
-          msg: I18nT('setup.flyenvHelperInstallTimeout')
+          msg: I18nT('setup.phoenixservHelperInstallTimeout')
         })
       }, 300_000)
       try {
@@ -164,9 +164,9 @@ class Helper {
     ) {
       const message = I18nT(
         reason === 'elevation_status_timeout'
-          ? 'setup.flyenvHelperInstallTimeout'
+          ? 'setup.phoenixservHelperInstallTimeout'
           : window.Server.isWindows
-            ? 'setup.flyenvHelperInstallFailTips'
+            ? 'setup.phoenixservHelperInstallFailTips'
             : 'menu.helperInstallFailTips'
       )
       const diagnostic = stderr
@@ -187,7 +187,7 @@ class Helper {
       if (this.manualInstallerOpening) return
       this.manualInstallerOpening = true
       import('@/components/PhoenixServHelper/setup')
-        .then(({ FlyEnvHelperSetup }) => FlyEnvHelperSetup.open())
+        .then(({ PhoeniXServHelperSetup }) => PhoeniXServHelperSetup.open())
         .catch((error) => MessageError(`${I18nT('menu.helperInstallFailTips')}: ${error}`))
         .finally(() => {
           this.manualInstallerOpening = false

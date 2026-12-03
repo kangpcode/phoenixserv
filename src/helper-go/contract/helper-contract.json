@@ -104,21 +104,21 @@
     },
     {
       "module": "tools",
-      "function": "installFlyEnvPowerShellIntegration",
+      "function": "installPhoeniXServPowerShellIntegration",
       "args": [
         {
           "name": "request",
           "type": "object"
         }
       ],
-      "return": "flyEnvPowerShellIntegrationResult",
+      "return": "phoenixServPowerShellIntegrationResult",
       "platform": "windows",
       "privileged": true,
       "pathAccess": "write"
     },
     {
       "module": "tools",
-      "function": "ensureFlyEnvDataDirectory",
+      "function": "ensurePhoeniXServDataDirectory",
       "args": [
         {
           "name": "dataDirectory",

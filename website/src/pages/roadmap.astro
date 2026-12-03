@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { SITE, withBase } from '../consts'
+
+const lines = [
+  { name: 'Desktop app', value: `v${SITE.appVersion}`, note: 'Windows · macOS · Linux' },
+  { name: 'Cloud panel', value: `v${SITE.cloudVersion}`, note: 'phxserv-cloud · independent line' }
+]
+
+const phases = [
+  {
+    label: 'Shipped',
+    version: `App ${SITE.appVersion} · Cloud ${SITE.cloudVersion}`,
+    state: 'done',
+    items: [
+      'Linux blank-window fix: GPU compositing and hardware acceleration are disabled on Linux.',
+      'Reopening the main window resets renderer readiness and clears stale window references.',
+      'Storage reads tolerate empty or expired entries; Podman and Startup Groups handle missing values.',
+      'GitHub OAuth defaults refreshed, plus a GitHub App manifest and creation script.',
+      'Public roadmap and changelog published for both version lines.'
+    ]
+  },
+  {
+    label: 'Next',
+    version: 'App 2.4.0',
+    state: 'active',
+    items: [
+      'Unified updater that reports app and cloud panel versions side by side, with per-line channels.',
+      'Cloud panel health view: service state, queue backlog and certificate expiry in one screen.',
+      'Startup group snapshots: export and import exact service versions and ports.',
+      'Linux packaging kept in lockstep (.deb, .rpm, .AppImage) with a post-install smoke test.'
+    ]
+  },
+  {
+    label: 'Next',
+    version: 'Cloud panel 1.1.x',
+    state: 'active',
+    items: [
+      'Release channel sync so the panel follows its own 1.1.x line, never the app 2.x line.',
+      'Roadmap and changelog linked directly from the panel footer.',
+      'Upgrade safety: pre-update state backup and one-click rollback for failed panel updates.'
+    ]
+  },
+  {
+    label: 'Later',
+    version: '3.0',
+    state: 'planned',
+    items: [
+      'Shared plugin catalog with one signature and capability manifest for app and cloud panel.',
+      'Remote nodes: manage several phxserv-cloud nodes from one panel with per-node licenses.',
+      'Native licensing v2: offline activation with hardware-bound license files.',
+      'ARM64 parity: Linux ARM64 and Apple Silicon builds published from the same release tag.'
+    ]
+  }
+]
+---
+
+<BaseLayout
+  title="Roadmap"
+  description="Public PhoeniXServ roadmap for the desktop app and the independently versioned phxserv-cloud panel: shipped work, next releases and longer-term plans."
+  type="article"
+>
+  <section class="container page">
+    <span class="eyebrow"><span class="dot"></span> Roadmap</span>
+    <h1>What ships next</h1>
+    <p class="lead">
+      PhoeniXServ versions the desktop app and the <code>phxserv-cloud</code> panel independently.
+      Shipped work is recorded in the <a href={withBase('/changelog/')}>changelog</a>; this page only
+      looks forward.
+    </p>
+
+    <div class="lines">
+      {
+        lines.map((line) => (
+          <div class="line glass">
+            <span class="line-name">{line.name}</span>
+            <strong>{line.value}</strong>
+            <span class="line-note">{line.note}</span>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="phases">
+      {
+        phases.map((phase) => (
+          <article class={`phase glass ${phase.state}`}>
+            <header>
+              <h2>{phase.label}</h2>
+              <span class="phase-version">{phase.version}</span>
+            </header>
+            <ul>
+              {phase.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="note">
+      Dates are target windows, not promises, and version numbers can change before release. When an
+      item ships it moves to the <a href={withBase('/changelog/')}>changelog</a>. Feature requests are
+      welcome on <a href={`${SITE.repo}/issues`}>GitHub Issues</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page {
+    padding: clamp(40px, 6vw, 72px) 0 20px;
+  }
+
+  h1 {
+    margin: 14px 0 0;
+  }
+
+  .lines {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin: 28px 0 32px;
+  }
+
+  .line {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .line-name {
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+  }
+
+  .line strong {
+    font-size: 1.5rem;
+    font-family: var(--font-mono);
+  }
+
+  .line-note {
+    color: var(--text-soft);
+    font-size: 0.92rem;
+  }
+
+  .phases {
+    display: grid;
+    gap: 16px;
+  }
+
+  .phase {
+    padding: 26px 28px;
+    border-left: 2px solid var(--line);
+  }
+
+  .phase.done {
+    border-left-color: var(--amber-soft);
+  }
+
+  .phase.active {
+    border-left-color: var(--teal);
+  }
+
+  .phase header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .phase h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .phase.planned {
+    border-left-color: var(--line-strong);
+  }
+
+  .phase-version {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--text-dim);
+  }
+
+  .phase ul {
+    margin: 14px 0 0;
+    padding-left: 1.2em;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+  }
+
+  .phase li {
+    margin: 0.4em 0;
+  }
+
+  .note {
+    margin-top: 28px;
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    max-width: 70ch;
+  }
+</style>

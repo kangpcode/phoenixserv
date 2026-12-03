@@ -76,11 +76,11 @@
     "licenseTips": "라이선스를 찾을 수 없습니다. 모듈/실행 항목은 최대 3개만 생성할 수 있습니다.",
     "outputLog": "출력 로그"
   },
-  "flyenvHelper": "PhoeniXServ 헬퍼 복구",
-  "flyenvHelperBtn": "복구",
-  "flyenvHelperFixSuccess": "PhoeniXServ 헬퍼가 성공적으로 복구되었습니다",
-  "flyenvHelperInstallFailTips": "PhoeniXServ 헬퍼 설치에 실패했습니다. 기존 Windows 계정에서 설정의 복구 버튼으로 다시 시도하세요. 계속 실패하면 아래 오류 세부 정보를 공유해 주세요.",
-  "flyenvHelperInstallTimeout": "설치 결과를 기다리는 시간이 초과되었습니다. 설치가 아직 백그라운드에서 진행 중일 수 있습니다. 도우미 복구 버튼을 다시 사용하여 결과를 확인하세요.",
+  "phoenixservHelper": "PhoeniXServ 헬퍼 복구",
+  "phoenixservHelperBtn": "복구",
+  "phoenixservHelperFixSuccess": "PhoeniXServ 헬퍼가 성공적으로 복구되었습니다",
+  "phoenixservHelperInstallFailTips": "PhoeniXServ 헬퍼 설치에 실패했습니다. 기존 Windows 계정에서 설정의 복구 버튼으로 다시 시도하세요. 계속 실패하면 아래 오류 세부 정보를 공유해 주세요.",
+  "phoenixservHelperInstallTimeout": "설치 결과를 기다리는 시간이 초과되었습니다. 설치가 아직 백그라운드에서 진행 중일 수 있습니다. 도우미 복구 버튼을 다시 사용하여 결과를 확인하세요.",
   "windowsElevationMethod": "권한 상승 방식",
   "windowsElevationMethodTips": "선택한 방식이 저장됩니다. 나중에 설정에서 변경할 수 있습니다.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "보호된 파일에 쓰기",
       "readFileByRoot": "보호된 파일 읽기",
       "rm": "보호된 파일 삭제",
-      "installFlyEnvPowerShellIntegration": "PowerShell 통합 설정",
-      "ensureFlyEnvDataDirectory": "PhoeniXServ 데이터 디렉터리 권한 복원",
+      "installPhoeniXServPowerShellIntegration": "PowerShell 통합 설정",
+      "ensurePhoeniXServDataDirectory": "PhoeniXServ 데이터 디렉터리 권한 복원",
       "setSystemPath": "시스템 PATH 업데이트",
       "setSystemEnv": "시스템 환경 변수 업데이트",
       "setAutoStartWin": "PhoeniXServ 자동 시작 설정 업데이트",
@@ -146,5 +146,5 @@
     "detailsMore": "추가 작업 {count}개의 상세 내용이 표시되지 않았습니다."
   },
   "linuxHelperScope": "설치 시 승인하는 작업: hosts 전체 편집, 내장 웹 서버를 사용자 계정으로 실행하여 낮은 번호의 포트에 바인딩, Pure-Ftpd를 root로 실행, PhoeniXServ의 PID 디렉터리 복구. 일상적인 도우미 작업에는 비밀번호를 요청하지 않습니다. 터미널 sudo는 계속 시스템 인증을 사용합니다.",
-  "pluginsUpdateFlyEnv": "PhoeniXServ 업데이트"
+  "pluginsUpdatePhoeniXServ": "PhoeniXServ 업데이트"
 }

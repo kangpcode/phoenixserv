@@ -515,8 +515,8 @@
         return I18nT('flutter.sourceDefault')
       case 'custom':
         return I18nT('flutter.sourceCustom')
-      case 'flyenv':
-        return I18nT('flutter.sourceFlyenv')
+      case 'phoenixserv':
+        return I18nT('flutter.sourcePhoenixserv')
       default:
         return I18nT('flutter.sourceUnknown')
     }

@@ -30,7 +30,7 @@ const Deno = reactive({
       image: `${mirror}${image}:${Deno.version}`,
       ports: Deno.ports.map((p) => `${p.out}:${p.in}`),
       environment,
-      networks: ['flyenv-network'],
+      networks: ['phoenixserv-network'],
       working_dir: '/app',
       command: Deno.command
     }

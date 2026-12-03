@@ -116,7 +116,7 @@ class MCPAudit {
     if (Number.isFinite(input.durationMs) && input.durationMs! >= 0)
       entry.duration_ms = Math.round(input.durationMs!)
     if (input.client) {
-      const name = ['codex', 'kimi', 'claude', 'claude-code', 'flyenv'].includes(
+      const name = ['codex', 'kimi', 'claude', 'claude-code', 'phoenixserv'].includes(
         input.client.name?.toLowerCase() ?? ''
       )
         ? input.client.name!.toLowerCase()

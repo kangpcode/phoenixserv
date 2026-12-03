@@ -76,11 +76,11 @@
     "licenseTips": "未取得許可證，只可以建立三個模組和模組執行項",
     "outputLog": "輸出日誌"
   },
-  "flyenvHelper": "PhoeniXServ 輔助程式修復",
-  "flyenvHelperBtn": "修復",
-  "flyenvHelperFixSuccess": "PhoeniXServ 輔助程式修復成功",
-  "flyenvHelperInstallFailTips": "PhoeniXServ 輔助程式安裝失敗。請繼續使用原本的 Windows 帳戶，在設定中點擊輔助程式修復按鈕重試；若仍失敗，請提供下方錯誤詳情。",
-  "flyenvHelperInstallTimeout": "等待安裝結果逾時。安裝可能仍在背景進行，請再次點擊幫助程式修復按鈕以確認結果。",
+  "phoenixservHelper": "PhoeniXServ 輔助程式修復",
+  "phoenixservHelperBtn": "修復",
+  "phoenixservHelperFixSuccess": "PhoeniXServ 輔助程式修復成功",
+  "phoenixservHelperInstallFailTips": "PhoeniXServ 輔助程式安裝失敗。請繼續使用原本的 Windows 帳戶，在設定中點擊輔助程式修復按鈕重試；若仍失敗，請提供下方錯誤詳情。",
+  "phoenixservHelperInstallTimeout": "等待安裝結果逾時。安裝可能仍在背景進行，請再次點擊幫助程式修復按鈕以確認結果。",
   "windowsElevationMethod": "提權方式",
   "windowsElevationMethodTips": "一般權限無法完成操作時，使用所選方式授權。PhoeniXServ 以管理員權限執行時直接操作。",
   "windowsElevationUac": "UAC",
@@ -132,8 +132,8 @@
       "writeBufferBase64ByRoot": "寫入受保護的檔案",
       "readFileByRoot": "讀取受保護的檔案",
       "rm": "刪除受保護的檔案",
-      "installFlyEnvPowerShellIntegration": "設定 PowerShell 整合",
-      "ensureFlyEnvDataDirectory": "修復 PhoeniXServ 資料目錄權限",
+      "installPhoeniXServPowerShellIntegration": "設定 PowerShell 整合",
+      "ensurePhoeniXServDataDirectory": "修復 PhoeniXServ 資料目錄權限",
       "setSystemPath": "更新系統 PATH",
       "setSystemEnv": "更新系統環境變數",
       "setAutoStartWin": "更新 PhoeniXServ 開機啟動設定",
@@ -146,5 +146,5 @@
     "detailsMore": "另有 {count} 項操作未展開顯示。"
   },
   "linuxHelperScope": "安裝時授權：完整編輯 hosts、以一般使用者身分讓內建 Web 服務綁定低號連接埠、以 root 執行 Pure-Ftpd，以及修復 PhoeniXServ 的 PID 目錄。日常輔助程式操作不再詢問密碼；終端機中的 sudo 仍使用系統認證。",
-  "pluginsUpdateFlyEnv": "請升級 PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "請升級 PhoeniXServ"
 }

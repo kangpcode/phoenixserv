@@ -12,7 +12,7 @@
 
       <el-select v-model="taskFilter" class="w-full md:w-[160px]">
         <el-option :label="I18nT('cron.allTasks')" value="all" />
-        <el-option :label="I18nT('cron.flyenvTask')" value="flyenv" />
+        <el-option :label="I18nT('cron.phoenixservTask')" value="phoenixserv" />
         <el-option :label="I18nT('cron.otherTask')" value="other" />
       </el-select>
 
@@ -42,11 +42,11 @@
       <el-table-column :label="I18nT('common.label.source')" width="130" align="center">
         <template #default="{ row }">
           <el-tag
-            :type="row.isFlyEnv ? 'success' : 'info'"
+            :type="row.isPhoeniXServ ? 'success' : 'info'"
             effect="plain"
             class="max-w-full truncate whitespace-nowrap"
           >
-            {{ row.isFlyEnv ? I18nT('cron.flyenvTask') : I18nT('cron.systemTask') }}
+            {{ row.isPhoeniXServ ? I18nT('cron.phoenixservTask') : I18nT('cron.systemTask') }}
           </el-tag>
         </template>
       </el-table-column>
@@ -112,15 +112,15 @@
   const loading = ref(false)
   const tasks = computed(() => cronStore.systemTasks)
   const searchText = ref('')
-  const taskFilter = ref<'all' | 'flyenv' | 'other'>('all')
+  const taskFilter = ref<'all' | 'phoenixserv' | 'other'>('all')
 
   const filteredTasks = computed(() => {
     const keyword = searchText.value.trim().toLowerCase()
     return tasks.value.filter((item) => {
       const hitTaskType =
         taskFilter.value === 'all' ||
-        (taskFilter.value === 'flyenv' && item.isFlyEnv) ||
-        (taskFilter.value === 'other' && !item.isFlyEnv)
+        (taskFilter.value === 'phoenixserv' && item.isPhoeniXServ) ||
+        (taskFilter.value === 'other' && !item.isPhoeniXServ)
 
       const content = [
         item.name,
@@ -145,7 +145,7 @@
   }
 
   const taskName = (row: SystemScheduledTask): string => {
-    if (row.isFlyEnv) {
+    if (row.isPhoeniXServ) {
       return row.name || row.fullName || '-'
     }
     return row.fullName || row.name || '-'

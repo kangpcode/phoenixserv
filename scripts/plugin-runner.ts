@@ -58,8 +58,8 @@ const child = spawn(command, args, {
   shell,
   env: {
     ...process.env,
-    FLYENV_PLUGIN_PATH: outputRoot,
-    FLYENV_PLUGIN_MODE: mode
+    PHOENIXSERV_PLUGIN_PATH: outputRoot,
+    PHOENIXSERV_PLUGIN_MODE: mode
   }
 })
 

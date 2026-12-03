@@ -7,7 +7,7 @@ const config: Configuration = {
     ...productionConfig.directories,
     output: 'release'
   },
-  artifactName: 'FlyEnv-Local-Setup-${version}.${ext}',
+  artifactName: 'PhoeniXServ-Local-Setup-${version}.${ext}',
   win: {
     ...productionConfig.win,
     signExecutable: false,
@@ -18,7 +18,7 @@ const config: Configuration = {
   },
   portable: {
     ...productionConfig.portable,
-    artifactName: 'FlyEnv-Local-Portable-${version}.${ext}'
+    artifactName: 'PhoeniXServ-Local-Portable-${version}.${ext}'
   }
 }
 

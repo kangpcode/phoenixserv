@@ -1,5 +1,5 @@
 export type MCPResourceDef = {
-  uri: 'flyenv://services' | 'flyenv://sites'
+  uri: 'phoenixserv://services' | 'phoenixserv://sites'
   name: string
   mimeType: 'application/json'
   requiredTool: 'list_services' | 'list_sites'
@@ -7,13 +7,13 @@ export type MCPResourceDef = {
 
 const RESOURCE_DEFS: MCPResourceDef[] = [
   {
-    uri: 'flyenv://services',
+    uri: 'phoenixserv://services',
     name: 'PhoeniXServ services',
     mimeType: 'application/json',
     requiredTool: 'list_services'
   },
   {
-    uri: 'flyenv://sites',
+    uri: 'phoenixserv://sites',
     name: 'PhoeniXServ local sites',
     mimeType: 'application/json',
     requiredTool: 'list_sites'

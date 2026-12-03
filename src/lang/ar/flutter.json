@@ -18,7 +18,7 @@
   "sourcePath": "مسار النظام",
   "sourceDefault": "موقع SDK الافتراضي",
   "sourceCustom": "مسار مخصص",
-  "sourceFlyenv": "SDK مُدار بواسطة PhoeniXServ",
+  "sourcePhoenixserv": "SDK مُدار بواسطة PhoeniXServ",
   "sourceUnknown": "غير معروف",
   "createProjectTitle": "إنشاء مشروع Flutter",
   "create": "إنشاء",

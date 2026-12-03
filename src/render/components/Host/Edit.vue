@@ -365,7 +365,7 @@
   const item = ref<HostEditForm>({
     id: new Date().getTime(),
     type: 'php',
-    name: `flyenv-test-${uuid(8)}.test`.toLowerCase(),
+    name: `phoenixserv-test-${uuid(8)}.test`.toLowerCase(),
     alias: '',
     useSSL: false,
     autoSSL: false,

@@ -18,7 +18,7 @@
   "sourcePath": "PERCORSO DI Sistema",
   "sourceDefault": "Posizione predefinita SDK",
   "sourceCustom": "Percorso personalizzato configurato",
-  "sourceFlyenv": "SDK gestito da PhoeniXServ",
+  "sourcePhoenixserv": "SDK gestito da PhoeniXServ",
   "sourceUnknown": "Sconosciuto",
   "createProjectTitle": "Crea Progetto Flutter",
   "create": "Crea",

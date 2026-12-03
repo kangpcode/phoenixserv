@@ -18,7 +18,7 @@
   "sourcePath": "System-PATH",
   "sourceDefault": "Standard SDK placering",
   "sourceCustom": "Konfigureret brugerdefineret sti",
-  "sourceFlyenv": "PhoeniXServ Ledet SDK",
+  "sourcePhoenixserv": "PhoeniXServ Ledet SDK",
   "sourceUnknown": "Ukendt",
   "createProjectTitle": "Opret Flutter Projekt",
   "create": "Opret",

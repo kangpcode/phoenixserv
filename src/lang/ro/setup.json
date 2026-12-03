@@ -76,11 +76,11 @@
     "licenseTips": "Nici o licență găsită. Pot fi create doar 3 module/execuție.",
     "outputLog": "Jurnal de ieşire"
   },
-  "flyenvHelper": "Fix Helper PhoeniXServ",
-  "flyenvHelperBtn": "Repară",
-  "flyenvHelperFixSuccess": "PhoeniXServ Helper fixat cu succes",
-  "flyenvHelperInstallFailTips": "Instalarea programului PhoeniXServ helper a eșuat. Reîncercați cu contul Windows inițial folosind butonul de reparare din setări. Dacă eșuează din nou, transmiteți detaliile erorii de mai jos.",
-  "flyenvHelperInstallTimeout": "Timpul de așteptare a rezultatului instalării a expirat. Instalarea poate încă rula în fundal. Folosiți din nou butonul de reparare a asistentului pentru a verifica rezultatul.",
+  "phoenixservHelper": "Fix Helper PhoeniXServ",
+  "phoenixservHelperBtn": "Repară",
+  "phoenixservHelperFixSuccess": "PhoeniXServ Helper fixat cu succes",
+  "phoenixservHelperInstallFailTips": "Instalarea programului PhoeniXServ helper a eșuat. Reîncercați cu contul Windows inițial folosind butonul de reparare din setări. Dacă eșuează din nou, transmiteți detaliile erorii de mai jos.",
+  "phoenixservHelperInstallTimeout": "Timpul de așteptare a rezultatului instalării a expirat. Instalarea poate încă rula în fundal. Folosiți din nou butonul de reparare a asistentului pentru a verifica rezultatul.",
   "windowsElevationMethod": "Metodă de elevare a privilegiilor",
   "windowsElevationMethodTips": "Alegerea se salvează. O puteți schimba ulterior în Setări.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Scriere într-un fișier protejat",
       "readFileByRoot": "Citirea unui fișier protejat",
       "rm": "Eliminarea unui fișier protejat",
-      "installFlyEnvPowerShellIntegration": "Configurarea integrării cu PowerShell",
-      "ensureFlyEnvDataDirectory": "Restabilirea permisiunilor directorului de date PhoeniXServ",
+      "installPhoeniXServPowerShellIntegration": "Configurarea integrării cu PowerShell",
+      "ensurePhoeniXServDataDirectory": "Restabilirea permisiunilor directorului de date PhoeniXServ",
       "setSystemPath": "Actualizarea variabilei PATH a sistemului",
       "setSystemEnv": "Actualizarea unei variabile de mediu a sistemului",
       "setAutoStartWin": "Actualizarea pornirii automate PhoeniXServ",
@@ -146,5 +146,5 @@
     "detailsMore": "Detaliile pentru încă {count} operațiuni nu sunt extinse."
   },
   "linuxHelperScope": "Autorizare la instalare: editarea completă a hosts, asocierea serverelor web integrate cu porturi cu număr mic folosind contul dvs. de utilizator, rularea Pure-Ftpd ca root și repararea directorului PID al PhoeniXServ. Operațiunile zilnice ale programului auxiliar nu solicită o parolă; sudo din terminal continuă să folosească autentificarea sistemului.",
-  "pluginsUpdateFlyEnv": "Actualizează PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "Actualizează PhoeniXServ"
 }

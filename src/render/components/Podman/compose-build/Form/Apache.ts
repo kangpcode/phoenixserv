@@ -27,11 +27,11 @@ const Apache = reactive({
     const apache: any = {
       image: `${mirror}httpd:${Apache.version}`,
       ports: Apache.ports.map((p) => `${p.out}:${p.in}`),
-      networks: ['flyenv-network']
+      networks: ['phoenixserv-network']
     }
-    const flyenvDir = join(dirname(base.dir), 'flyenv-docker-compose/apache')
-    await fs.mkdirp(flyenvDir)
-    await fs.mkdirp(join(flyenvDir, 'conf'))
+    const phoenixservDir = join(dirname(base.dir), 'phoenixserv-docker-compose/apache')
+    await fs.mkdirp(phoenixservDir)
+    await fs.mkdirp(join(phoenixservDir, 'conf'))
     const root = Apache.wwwRoot
     const volumes = [
       {
@@ -42,17 +42,17 @@ const Apache = reactive({
       },
       {
         type: 'bind',
-        source: './flyenv-docker-compose/apache/conf/httpd.conf',
+        source: './phoenixserv-docker-compose/apache/conf/httpd.conf',
         target: '/usr/local/apache2/conf/httpd.conf',
         read_only: false
       }
     ]
     const tmpl = join(window.Server.Static!, 'tmpl/docker-apache.conf')
-    await fs.copyFile(tmpl, join(flyenvDir, 'conf/httpd.conf'))
+    await fs.copyFile(tmpl, join(phoenixservDir, 'conf/httpd.conf'))
     if (PHP.enable) {
       volumes.push({
         type: 'bind',
-        source: './flyenv-docker-compose/apache/conf/vhost.conf',
+        source: './phoenixserv-docker-compose/apache/conf/vhost.conf',
         target: '/usr/local/apache2/conf/extra/vhost.conf',
         read_only: true
       })
@@ -87,7 +87,7 @@ const Apache = reactive({
     </Directory>
 </VirtualHost>
 `
-      await fs.writeFile(join(flyenvDir, 'conf/vhost.conf'), content)
+      await fs.writeFile(join(phoenixservDir, 'conf/vhost.conf'), content)
     }
     const environment: any = {
       ...Apache.environment

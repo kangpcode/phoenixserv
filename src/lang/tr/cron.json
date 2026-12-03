@@ -101,7 +101,7 @@
   "allTasks": "Tüm görevler",
   "systemTasks": "Sistem Görevleri",
   "systemTask": "Sistem Görevi",
-  "flyenvTask": "PhoeniXServ Görevi",
+  "phoenixservTask": "PhoeniXServ Görevi",
   "otherTask": "Diğer Görev",
   "taskTrigger": "Tetikleyici",
   "deleteSystemTaskTips": "Bu sistem zamanlanmış görevi silinsin mi?",

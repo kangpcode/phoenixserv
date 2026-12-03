@@ -76,11 +76,11 @@
     "licenseTips": "Lisans bulunamadı. Yalnızca 3 modül/çalıştırma öğesi oluşturulabilir.",
     "outputLog": "Çıktı Günlüğü"
   },
-  "flyenvHelper": "PhoeniXServ Yardımcı Programını Onar",
-  "flyenvHelperBtn": "Onar",
-  "flyenvHelperFixSuccess": "PhoeniXServ yardımcı programı başarıyla onarıldı",
-  "flyenvHelperInstallFailTips": "PhoeniXServ yardımcı programı kurulumu başarısız oldu. Asıl Windows hesabınızla Ayarlar'daki onarım düğmesinden yeniden deneyin. Sorun devam ederse aşağıdaki hata ayrıntılarını paylaşın.",
-  "flyenvHelperInstallTimeout": "Kurulum sonucunu bekleme süresi doldu. Kurulum hâlâ arka planda çalışıyor olabilir. Sonucu kontrol etmek için yardımcı onarım düğmesini tekrar kullanın.",
+  "phoenixservHelper": "PhoeniXServ Yardımcı Programını Onar",
+  "phoenixservHelperBtn": "Onar",
+  "phoenixservHelperFixSuccess": "PhoeniXServ yardımcı programı başarıyla onarıldı",
+  "phoenixservHelperInstallFailTips": "PhoeniXServ yardımcı programı kurulumu başarısız oldu. Asıl Windows hesabınızla Ayarlar'daki onarım düğmesinden yeniden deneyin. Sorun devam ederse aşağıdaki hata ayrıntılarını paylaşın.",
+  "phoenixservHelperInstallTimeout": "Kurulum sonucunu bekleme süresi doldu. Kurulum hâlâ arka planda çalışıyor olabilir. Sonucu kontrol etmek için yardımcı onarım düğmesini tekrar kullanın.",
   "windowsElevationMethod": "Yetki yükseltme yöntemi",
   "windowsElevationMethodTips": "Seçiminiz kaydedilir. Daha sonra Ayarlar’dan değiştirebilirsiniz.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Korumalı bir dosyaya yazma",
       "readFileByRoot": "Korumalı bir dosyayı okuma",
       "rm": "Korumalı bir dosyayı kaldırma",
-      "installFlyEnvPowerShellIntegration": "PowerShell tümleştirmesini ayarlama",
-      "ensureFlyEnvDataDirectory": "PhoeniXServ veri dizini izinlerini geri yükleme",
+      "installPhoeniXServPowerShellIntegration": "PowerShell tümleştirmesini ayarlama",
+      "ensurePhoeniXServDataDirectory": "PhoeniXServ veri dizini izinlerini geri yükleme",
       "setSystemPath": "Sistem PATH değişkenini güncelleme",
       "setSystemEnv": "Bir sistem ortam değişkenini güncelleme",
       "setAutoStartWin": "PhoeniXServ'in otomatik başlatılmasını güncelleme",
@@ -146,5 +146,5 @@
     "detailsMore": "{count} ek işlemin ayrıntıları genişletilmedi."
   },
   "linuxHelperScope": "Kurulum sırasında yetkilendirilen işlemler: hosts dosyasının tam düzenlenmesi, yerleşik web sunucularının sizin kullanıcı hesabınızla düşük numaralı bağlantı noktalarına bağlanması, Pure-Ftpd'nin root olarak çalışması ve PhoeniXServ'in PID dizininin onarılması. Yardımcının günlük işlemleri parola istemez; terminaldeki sudo sistem kimlik doğrulamasını kullanmaya devam eder.",
-  "pluginsUpdateFlyEnv": "PhoeniXServ'i güncelle"
+  "pluginsUpdatePhoeniXServ": "PhoeniXServ'i güncelle"
 }

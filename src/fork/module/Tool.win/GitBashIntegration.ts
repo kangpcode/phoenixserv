@@ -13,9 +13,9 @@ export async function syncShellDirectories(directory: string, directories: strin
     return false
   })
   await mkdir(directory, { recursive: true })
-  await writeFile(join(directory, '.flyenv.dir'), JSON.stringify(allowed))
+  await writeFile(join(directory, '.phoenixserv.dir'), JSON.stringify(allowed))
   try {
-    await writeFile(join(directory, '.flyenv-bash.dir'), `${allowed.join('\n')}\n`)
+    await writeFile(join(directory, '.phoenixserv-bash.dir'), `${allowed.join('\n')}\n`)
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error)
     warnings.push(`Git Bash directory sync failed: ${reason}`)

@@ -28,7 +28,7 @@ const setArrayOrDelete = (object: XMLItem, key: string, values: XMLItem[]) => {
   }
 }
 
-const isFlyEnv = (value: XMLItem | undefined) => value?.appFlag === 'PhoeniXServ'
+const isPhoeniXServ = (value: XMLItem | undefined) => value?.appFlag === 'PhoeniXServ'
 const isSSLConnector = (connector: XMLItem) => connector.SSLEnabled === 'true'
 const isRewriteValve = (valve: XMLItem) =>
   valve.className === 'org.apache.catalina.valves.rewrite.RewriteValve'
@@ -61,7 +61,7 @@ const accessLogValve = (host: TomcatSiteHost): XMLItem => ({
 
 const addOrUpdateHost = (hosts: XMLItem[], name: string, host: TomcatSiteHost) => {
   let item = hosts.find((candidate) => candidate.name === name)
-  if (item && !isFlyEnv(item)) {
+  if (item && !isPhoeniXServ(item)) {
     throw new Error(`Tomcat site conflicts with a user-managed Host named ${name}`)
   }
   if (!item) {
@@ -92,10 +92,10 @@ const addOrUpdateHost = (hosts: XMLItem[], name: string, host: TomcatSiteHost) =
     valves.push(accessLogValve(host))
   }
   const enabled = tomcatSiteConfig(host).rewrite.enabled
-  if (enabled && valves.some((valve) => !isFlyEnv(valve) && isRewriteValve(valve))) {
+  if (enabled && valves.some((valve) => !isPhoeniXServ(valve) && isRewriteValve(valve))) {
     throw new Error(`Tomcat site has a user-managed RewriteValve on Host ${name}`)
   }
-  const retained = valves.filter((valve) => !(isFlyEnv(valve) && isRewriteValve(valve)))
+  const retained = valves.filter((valve) => !(isPhoeniXServ(valve) && isRewriteValve(valve)))
   if (enabled) {
     retained.push({
       appFlag: 'PhoeniXServ',
@@ -128,16 +128,16 @@ const reconcileSSLConfigs = (connector: XMLItem, group: TomcatSiteHost[]) => {
   const existing = asArray<XMLItem>(connector.SSLHostConfig)
   const desiredNames = new Set(desired.keys())
   const manualConflict = existing.find(
-    (config) => !isFlyEnv(config) && desiredNames.has(config.hostName ?? '_default_')
+    (config) => !isPhoeniXServ(config) && desiredNames.has(config.hostName ?? '_default_')
   )
   if (manualConflict) {
     throw new Error(
       `Tomcat site conflicts with a user-managed SSLHostConfig: ${manualConflict.hostName ?? '_default_'}`
     )
   }
-  const retained = existing.filter((config) => !isFlyEnv(config))
+  const retained = existing.filter((config) => !isPhoeniXServ(config))
   for (const [name, paths] of desired) {
-    const config = existing.find((candidate) => isFlyEnv(candidate) && candidate.hostName === name)
+    const config = existing.find((candidate) => isPhoeniXServ(candidate) && candidate.hostName === name)
     if (config) {
       Object.assign(config, sslHostConfig(name, paths.cert, paths.key))
       retained.push(config)
@@ -162,7 +162,7 @@ const reconcileConnectors = (
       throw new Error(`Tomcat site cannot use the same HTTP and HTTPS Connector port: ${port}`)
     }
     const existing = connectors.find((connector) => `${connector.port}` === `${port}`)
-    if (existing && (!isFlyEnv(existing) || !isSSLConnector(existing))) {
+    if (existing && (!isPhoeniXServ(existing) || !isSSLConnector(existing))) {
       throw new Error(`Tomcat site conflicts with a user-managed HTTPS Connector on port ${port}`)
     }
   }
@@ -202,7 +202,7 @@ const reconcileConnectors = (
   }
 
   const retained = connectors.filter((connector) => {
-    if (!isFlyEnv(connector)) {
+    if (!isPhoeniXServ(connector)) {
       return true
     }
     const port = Number(connector.port)
@@ -211,7 +211,7 @@ const reconcileConnectors = (
         return true
       }
       const configs = asArray<XMLItem>(connector.SSLHostConfig)
-      const manual = configs.filter((config) => !isFlyEnv(config))
+      const manual = configs.filter((config) => !isPhoeniXServ(config))
       if (manual.length > 0) {
         setArrayOrDelete(connector, 'SSLHostConfig', manual)
         return true
@@ -263,7 +263,7 @@ export const makeTomcatServerXML = (
   setArrayOrDelete(
     engine,
     'Host',
-    hosts.filter((host) => !isFlyEnv(host) || desiredNames.has(host.name))
+    hosts.filter((host) => !isPhoeniXServ(host) || desiredNames.has(host.name))
   )
   reconcileConnectors(service, tomcatHosts, sslHosts ?? tomcatHosts)
   return builder.build(document)

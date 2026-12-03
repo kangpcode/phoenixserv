@@ -83,11 +83,11 @@
     "temporal": "سازماندهی مطمئن جریان‌های کاری برنامه و فرآیندهای طولانی‌مدت.",
     "temporalCli": "ابزار خط فرمان برای مدیریت و تعامل با Temporal."
   },
-  "flyenvHelper": "اصلاح دستیار PhoeniXServ",
-  "flyenvHelperBtn": "اصلاح",
-  "flyenvHelperFixSuccess": "دستیار PhoeniXServ با موفقیت اصلاح شد",
-  "flyenvHelperInstallFailTips": "نصب دستیار PhoeniXServ ناموفق بود. با حساب اصلی Windows از طریق دکمه تعمیر در تنظیمات دوباره تلاش کنید. اگر باز هم ناموفق بود، جزئیات خطای زیر را ارسال کنید.",
-  "flyenvHelperInstallTimeout": "مهلت انتظار برای نتیجه نصب به پایان رسید. ممکن است نصب همچنان در پس‌زمینه در حال اجرا باشد. برای بررسی نتیجه دوباره از دکمه تعمیر helper استفاده کنید.",
+  "phoenixservHelper": "اصلاح دستیار PhoeniXServ",
+  "phoenixservHelperBtn": "اصلاح",
+  "phoenixservHelperFixSuccess": "دستیار PhoeniXServ با موفقیت اصلاح شد",
+  "phoenixservHelperInstallFailTips": "نصب دستیار PhoeniXServ ناموفق بود. با حساب اصلی Windows از طریق دکمه تعمیر در تنظیمات دوباره تلاش کنید. اگر باز هم ناموفق بود، جزئیات خطای زیر را ارسال کنید.",
+  "phoenixservHelperInstallTimeout": "مهلت انتظار برای نتیجه نصب به پایان رسید. ممکن است نصب همچنان در پس‌زمینه در حال اجرا باشد. برای بررسی نتیجه دوباره از دکمه تعمیر helper استفاده کنید.",
   "windowsElevationMethod": "روش ارتقای دسترسی",
   "windowsElevationMethodTips": "انتخاب شما ذخیره می‌شود. بعداً می‌توانید آن را در تنظیمات تغییر دهید.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "نوشتن فایل محافظت‌شده",
       "readFileByRoot": "خواندن فایل محافظت‌شده",
       "rm": "حذف فایل محافظت‌شده",
-      "installFlyEnvPowerShellIntegration": "راه‌اندازی یکپارچه‌سازی با PowerShell",
-      "ensureFlyEnvDataDirectory": "ترمیم مجوزهای پوشه داده‌های PhoeniXServ",
+      "installPhoeniXServPowerShellIntegration": "راه‌اندازی یکپارچه‌سازی با PowerShell",
+      "ensurePhoeniXServDataDirectory": "ترمیم مجوزهای پوشه داده‌های PhoeniXServ",
       "setSystemPath": "به‌روزرسانی PATH سیستم",
       "setSystemEnv": "به‌روزرسانی متغیر محیطی سیستم",
       "setAutoStartWin": "به‌روزرسانی اجرای PhoeniXServ هنگام راه‌اندازی سیستم",
@@ -146,5 +146,5 @@
     "detailsMore": "جزئیات {count} عملیات دیگر نمایش داده نشده است."
   },
   "linuxHelperScope": "مجوز هنگام نصب شامل ویرایش کامل فایل hosts، اتصال وب‌سرورهای داخلی به پورت‌های پایین با حساب کاربری عادی شما، اجرای Pure-Ftpd با دسترسی root و ترمیم پوشه PID در PhoeniXServ است. عملیات روزمره کمک‌برنامه دیگر رمز عبور نمی‌خواهند؛ sudo در ترمینال همچنان از احراز هویت سیستم استفاده می‌کند.",
-  "pluginsUpdateFlyEnv": "به‌روزرسانی PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "به‌روزرسانی PhoeniXServ"
 }

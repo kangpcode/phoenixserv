@@ -101,7 +101,7 @@
   "allTasks": "Minden feladat",
   "systemTasks": "Rendszerfeladatok",
   "systemTask": "Rendszerfeladat",
-  "flyenvTask": "PhoeniXServ-feladat",
+  "phoenixservTask": "PhoeniXServ-feladat",
   "otherTask": "Egyéb feladat",
   "taskTrigger": "Indító",
   "deleteSystemTaskTips": "Törli ezt a rendszerütemezett feladatot?",

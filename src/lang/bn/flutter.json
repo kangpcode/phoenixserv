@@ -18,7 +18,7 @@
   "sourcePath": "সিস্টেম PATH",
   "sourceDefault": "ডিফল্ট SDK অবস্থান",
   "sourceCustom": "কনফিগার করা কাস্টম পাথ",
-  "sourceFlyenv": "PhoeniXServ-পরিচালিত SDK",
+  "sourcePhoenixserv": "PhoeniXServ-পরিচালিত SDK",
   "sourceUnknown": "অজানা",
   "createProjectTitle": "Flutter প্রকল্প তৈরি করুন",
   "create": "তৈরি করুন",

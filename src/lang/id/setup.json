@@ -76,11 +76,11 @@
     "licenseTips": "Lisensi tidak ditemukan. Hanya 3 modul/item eksekusi yang dapat dibuat.",
     "outputLog": "Log keluaran"
   },
-  "flyenvHelper": "Perbaikan Program Bantu PhoeniXServ",
-  "flyenvHelperBtn": "Perbaiki",
-  "flyenvHelperFixSuccess": "Perbaikan program bantu PhoeniXServ berhasil",
-  "flyenvHelperInstallFailTips": "Pemasangan PhoeniXServ helper gagal. Coba lagi dengan akun Windows semula melalui tombol perbaikan di Pengaturan. Jika gagal lagi, bagikan detail kesalahan di bawah.",
-  "flyenvHelperInstallTimeout": "Waktu tunggu hasil instalasi habis. Instalasi mungkin masih berjalan di latar belakang. Gunakan kembali tombol perbaikan helper untuk memeriksa hasilnya.",
+  "phoenixservHelper": "Perbaikan Program Bantu PhoeniXServ",
+  "phoenixservHelperBtn": "Perbaiki",
+  "phoenixservHelperFixSuccess": "Perbaikan program bantu PhoeniXServ berhasil",
+  "phoenixservHelperInstallFailTips": "Pemasangan PhoeniXServ helper gagal. Coba lagi dengan akun Windows semula melalui tombol perbaikan di Pengaturan. Jika gagal lagi, bagikan detail kesalahan di bawah.",
+  "phoenixservHelperInstallTimeout": "Waktu tunggu hasil instalasi habis. Instalasi mungkin masih berjalan di latar belakang. Gunakan kembali tombol perbaikan helper untuk memeriksa hasilnya.",
   "windowsElevationMethod": "Metode Peningkatan Hak Akses",
   "windowsElevationMethodTips": "Pilihan Anda akan disimpan. Anda dapat mengubahnya nanti di Pengaturan.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Tulis ke file yang dilindungi",
       "readFileByRoot": "Baca file yang dilindungi",
       "rm": "Hapus file yang dilindungi",
-      "installFlyEnvPowerShellIntegration": "Siapkan integrasi PowerShell",
-      "ensureFlyEnvDataDirectory": "Pulihkan izin direktori data PhoeniXServ",
+      "installPhoeniXServPowerShellIntegration": "Siapkan integrasi PowerShell",
+      "ensurePhoeniXServDataDirectory": "Pulihkan izin direktori data PhoeniXServ",
       "setSystemPath": "Perbarui PATH sistem",
       "setSystemEnv": "Perbarui variabel lingkungan sistem",
       "setAutoStartWin": "Perbarui pengaturan mulai otomatis PhoeniXServ",
@@ -146,5 +146,5 @@
     "detailsMore": "{count} operasi tambahan tidak ditampilkan secara terperinci."
   },
   "linuxHelperScope": "Berikan otorisasi saat pemasangan: penyuntingan penuh hosts, pengikatan port rendah untuk server web bawaan dengan akun pengguna Anda, menjalankan Pure-Ftpd sebagai root, dan perbaikan direktori PID PhoeniXServ. Operasi harian pembantu tidak meminta kata sandi; sudo di terminal tetap menggunakan autentikasi sistem.",
-  "pluginsUpdateFlyEnv": "Perbarui PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "Perbarui PhoeniXServ"
 }

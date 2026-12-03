@@ -558,7 +558,7 @@ const CodePlay: CodePlayType = reactive({
   },
   init() {
     localForage
-      .getItem('flyenv-code-playground')
+      .getItem('phoenixserv-code-playground')
       .then((res: any) => {
         if (res && res?.langBin) {
           CodePlay.langBin = reactive(res.langBin)
@@ -591,7 +591,7 @@ const CodePlay: CodePlayType = reactive({
         toLang: v.toLang
       }
     }
-    localForage.setItem('flyenv-code-playground', {
+    localForage.setItem('phoenixserv-code-playground', {
       langBin: { ...CodePlay.langBin },
       tabs
     })

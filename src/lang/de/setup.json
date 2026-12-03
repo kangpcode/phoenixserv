@@ -76,11 +76,11 @@
     "licenseTips": "Keine Lizenz gefunden. Es können nur 3 Module/Ausführungselemente erstellt werden.",
     "outputLog": "Ausgabeprotokoll"
   },
-  "flyenvHelper": "PhoeniXServ-Helfer reparieren",
-  "flyenvHelperBtn": "Beheben",
-  "flyenvHelperFixSuccess": "PhoeniXServ-Helfer erfolgreich repariert",
-  "flyenvHelperInstallFailTips": "Die Installation des PhoeniXServ-Helpers ist fehlgeschlagen. Versuchen Sie es mit Ihrem ursprünglichen Windows-Konto über die Reparaturschaltfläche in den Einstellungen erneut. Teilen Sie bei erneutem Fehlschlag die folgenden Fehlerdetails mit.",
-  "flyenvHelperInstallTimeout": "Zeitüberschreitung beim Warten auf das Installationsergebnis. Die Installation läuft möglicherweise noch im Hintergrund. Verwenden Sie die Reparatur-Schaltfläche des Hilfsprogramms erneut, um das Ergebnis zu prüfen.",
+  "phoenixservHelper": "PhoeniXServ-Helfer reparieren",
+  "phoenixservHelperBtn": "Beheben",
+  "phoenixservHelperFixSuccess": "PhoeniXServ-Helfer erfolgreich repariert",
+  "phoenixservHelperInstallFailTips": "Die Installation des PhoeniXServ-Helpers ist fehlgeschlagen. Versuchen Sie es mit Ihrem ursprünglichen Windows-Konto über die Reparaturschaltfläche in den Einstellungen erneut. Teilen Sie bei erneutem Fehlschlag die folgenden Fehlerdetails mit.",
+  "phoenixservHelperInstallTimeout": "Zeitüberschreitung beim Warten auf das Installationsergebnis. Die Installation läuft möglicherweise noch im Hintergrund. Verwenden Sie die Reparatur-Schaltfläche des Hilfsprogramms erneut, um das Ergebnis zu prüfen.",
   "windowsElevationMethod": "Erhöhungsmethode",
   "windowsElevationMethodTips": "Ihre Auswahl wird gespeichert. Sie können sie später in den Einstellungen ändern.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Geschützte Datei schreiben",
       "readFileByRoot": "Geschützte Datei lesen",
       "rm": "Geschützte Datei entfernen",
-      "installFlyEnvPowerShellIntegration": "PowerShell-Integration einrichten",
-      "ensureFlyEnvDataDirectory": "Berechtigungen des PhoeniXServ-Datenverzeichnisses wiederherstellen",
+      "installPhoeniXServPowerShellIntegration": "PowerShell-Integration einrichten",
+      "ensurePhoeniXServDataDirectory": "Berechtigungen des PhoeniXServ-Datenverzeichnisses wiederherstellen",
       "setSystemPath": "System-PATH aktualisieren",
       "setSystemEnv": "Systemumgebungsvariable aktualisieren",
       "setAutoStartWin": "Autostart von PhoeniXServ aktualisieren",
@@ -146,5 +146,5 @@
     "detailsMore": "{count} weitere Vorgänge werden nicht aufgeklappt angezeigt."
   },
   "linuxHelperScope": "Bei der Installation autorisieren: vollständige Bearbeitung der hosts-Datei, Bindung integrierter Webserver an niedrige Ports unter Ihrem Benutzerkonto, Ausführung von Pure-Ftpd als root und Reparatur des PID-Verzeichnisses von PhoeniXServ. Für alltägliche Vorgänge des Hilfsprogramms wird kein Passwort abgefragt; sudo im Terminal verwendet weiterhin die Systemauthentifizierung.",
-  "pluginsUpdateFlyEnv": "PhoeniXServ aktualisieren"
+  "pluginsUpdatePhoeniXServ": "PhoeniXServ aktualisieren"
 }

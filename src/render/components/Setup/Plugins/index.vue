@@ -422,7 +422,7 @@
   }
 
   const actionLabel = (item: PluginCatalogItem) => {
-    if (item.compatible === false) return I18nT('setup.pluginsUpdateFlyEnv')
+    if (item.compatible === false) return I18nT('setup.pluginsUpdatePhoeniXServ')
     const action = PluginMarket.actionFor(item)
     if (action === 'update') return I18nT('setup.pluginsUpdate')
     if (action === 'reinstall') return I18nT('setup.pluginsReinstall')
@@ -529,7 +529,7 @@
       cancelButtonText: I18nT('base.cancel'),
       type: 'info'
     })
-      .then(() => window.FlyEnvNodeAPI.ipcSendToMain('application:relaunch', 'plugin-relaunch'))
+      .then(() => window.PhoeniXServNodeAPI.ipcSendToMain('application:relaunch', 'plugin-relaunch'))
       .catch(() => {})
 
   onMounted(refresh)

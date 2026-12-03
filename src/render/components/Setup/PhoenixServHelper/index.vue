@@ -1,6 +1,6 @@
 <template>
   <div class="plant-title flex items-center gap-1">
-    <span>{{ I18nT('setup.flyenvHelper') }}</span>
+    <span>{{ I18nT('setup.phoenixservHelper') }}</span>
     <el-tooltip v-if="isLinux" placement="top">
       <template #content>
         <span class="block max-w-[480px]">{{ I18nT('setup.linuxHelperScope') }}</span>
@@ -9,8 +9,8 @@
     </el-tooltip>
   </div>
   <div class="main reset-pass">
-    <el-button :loading="fixing" :disabled="fixing" @click.stop="FlyEnvHelperFix.doFix()">{{
-      I18nT('setup.flyenvHelperBtn')
+    <el-button :loading="fixing" :disabled="fixing" @click.stop="PhoeniXServHelperFix.doFix()">{{
+      I18nT('setup.phoenixservHelperBtn')
     }}</el-button>
   </div>
 </template>
@@ -18,11 +18,11 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import { I18nT } from '@lang/index'
-  import { FlyEnvHelperFix } from '@/components/Setup/PhoenixServHelper/setup'
-  import { FlyEnvHelperSetup } from '@/components/PhoenixServHelper/setup'
+  import { PhoeniXServHelperFix } from '@/components/Setup/PhoenixServHelper/setup'
+  import { PhoeniXServHelperSetup } from '@/components/PhoenixServHelper/setup'
   import HelperStore from '@/store/helper'
   const isLinux = window.Server.isLinux
   const fixing = computed(
-    () => FlyEnvHelperFix.fixing || FlyEnvHelperSetup.loading || HelperStore.isInstalling()
+    () => PhoeniXServHelperFix.fixing || PhoeniXServHelperSetup.loading || HelperStore.isInstalling()
   )
 </script>

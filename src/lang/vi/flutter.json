@@ -18,7 +18,7 @@
   "sourcePath": "Đường dẫn hệ thống (PATH)",
   "sourceDefault": "Vị trí SDK mặc định",
   "sourceCustom": "Đường dẫn tùy chỉnh đã cấu hình",
-  "sourceFlyenv": "SDK được quản lý bởi PhoeniXServ",
+  "sourcePhoenixserv": "SDK được quản lý bởi PhoeniXServ",
   "sourceUnknown": "Không xác định",
   "createProjectTitle": "Tạo dự án Flutter",
   "create": "Tạo",

@@ -339,7 +339,7 @@ export class Base {
     const pidDir = join(global.Server.BaseDir!, 'pid')
     const probeFile = join(
       pidDir,
-      `.flyenv-write-test-${this.type}-${process.pid}-${Date.now()}.tmp`
+      `.phoenixserv-write-test-${this.type}-${process.pid}-${Date.now()}.tmp`
     )
     let lastError: any
 

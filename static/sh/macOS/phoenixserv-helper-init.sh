@@ -8,11 +8,11 @@ PLIST_SRC="$2"
 ROLE="$3"
 DATA_ROOT="$4"
 LABEL='com.phoenixserv.helper'
-HELPER_DIR='/Library/Application Support/FlyEnv/Helper'
+HELPER_DIR='/Library/Application Support/PhoeniXServ/Helper'
 PLIST_PATH='/Library/LaunchDaemons/com.phoenixserv.helper.plist'
 BIN_DEST="$HELPER_DIR/flyenv-helper"
 
-fail() { echo "FlyEnv helper installation failed: $*" >&2; exit 1; }
+fail() { echo "PhoeniXServ helper installation failed: $*" >&2; exit 1; }
 [ "$(/usr/bin/id -u)" = 0 ] || fail 'administrator authorization is required'
 # Do not permit a direct execution of the desktop-writable installer.
 case "$0" in /private/var/root/flyenv-helper-install.*/*) ;; *) fail 'installer must run from protected staging' ;; esac
@@ -69,4 +69,4 @@ fi
 /usr/bin/xattr -dr com.apple.quarantine "$BIN_DEST" "$PLIST_PATH" 2>/dev/null || true
 /bin/launchctl enable "system/$LABEL"
 /bin/launchctl bootstrap system "$PLIST_PATH"
-echo 'Helper published. FlyEnv will verify the new version and policy health.'
+echo 'Helper published. PhoeniXServ will verify the new version and policy health.'

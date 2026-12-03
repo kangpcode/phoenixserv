@@ -76,11 +76,11 @@
     "licenseTips": "Žádná licence nebyla nalezena. Pouze 3 moduly/exekuční položky.",
     "outputLog": "Výstupní protokol"
   },
-  "flyenvHelper": "Opravit pomocníka PhoeniXServ",
-  "flyenvHelperBtn": "Opravit",
-  "flyenvHelperFixSuccess": "Pomocník PhoeniXServ úspěšně opraven",
-  "flyenvHelperInstallFailTips": "Instalace pomocného programu PhoeniXServ se nezdařila. Zkuste to znovu s původním účtem Windows tlačítkem opravy v nastavení. Pokud chyba přetrvá, sdílejte podrobnosti níže.",
-  "flyenvHelperInstallTimeout": "Vypršel časový limit čekání na výsledek instalace. Instalace může stále běžet na pozadí. Výsledek zkontrolujte opětovným použitím tlačítka opravy pomocníka.",
+  "phoenixservHelper": "Opravit pomocníka PhoeniXServ",
+  "phoenixservHelperBtn": "Opravit",
+  "phoenixservHelperFixSuccess": "Pomocník PhoeniXServ úspěšně opraven",
+  "phoenixservHelperInstallFailTips": "Instalace pomocného programu PhoeniXServ se nezdařila. Zkuste to znovu s původním účtem Windows tlačítkem opravy v nastavení. Pokud chyba přetrvá, sdílejte podrobnosti níže.",
+  "phoenixservHelperInstallTimeout": "Vypršel časový limit čekání na výsledek instalace. Instalace může stále běžet na pozadí. Výsledek zkontrolujte opětovným použitím tlačítka opravy pomocníka.",
   "windowsElevationMethod": "Způsob zvýšení oprávnění",
   "windowsElevationMethodTips": "Volba se uloží. Později ji můžete změnit v Nastavení.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Zapsat chráněný soubor",
       "readFileByRoot": "Přečíst chráněný soubor",
       "rm": "Odstranit chráněný soubor",
-      "installFlyEnvPowerShellIntegration": "Nastavit integraci PowerShell",
-      "ensureFlyEnvDataDirectory": "Obnovit oprávnění datového adresáře PhoeniXServ",
+      "installPhoeniXServPowerShellIntegration": "Nastavit integraci PowerShell",
+      "ensurePhoeniXServDataDirectory": "Obnovit oprávnění datového adresáře PhoeniXServ",
       "setSystemPath": "Aktualizovat systémovou proměnnou PATH",
       "setSystemEnv": "Aktualizovat systémovou proměnnou prostředí",
       "setAutoStartWin": "Aktualizovat automatické spouštění PhoeniXServ",
@@ -146,5 +146,5 @@
     "detailsMore": "Dalších {count} operací není rozbaleno."
   },
   "linuxHelperScope": "Autorizace při instalaci: úplné úpravy souboru hosts, vazba vestavěných webových serverů na nízké porty pod vaším uživatelským účtem, spuštění Pure-Ftpd jako root a oprava adresáře PID aplikace PhoeniXServ. Běžné operace pomocníka nevyžadují heslo; sudo v terminálu nadále používá systémové ověřování.",
-  "pluginsUpdateFlyEnv": "Aktualizovat PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "Aktualizovat PhoeniXServ"
 }

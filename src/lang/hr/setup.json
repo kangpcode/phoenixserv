@@ -76,11 +76,11 @@
     "licenseTips": "Nije pronađena licenca. Mogu se kreirati samo 3 modula/stavke izvršavanja.",
     "outputLog": "Log Izlaza"
   },
-  "flyenvHelper": "Popravak PhoeniXServ Helpera",
-  "flyenvHelperBtn": "Popravi",
-  "flyenvHelperFixSuccess": "PhoeniXServ Helper Uspješno Popravljen",
-  "flyenvHelperInstallFailTips": "Instalacija PhoeniXServ helpera nije uspjela. Pokušajte ponovno s izvornim Windows računom putem gumba za popravak u postavkama. Ako ponovno ne uspije, podijelite pojedinosti pogreške u nastavku.",
-  "flyenvHelperInstallTimeout": "Isteklo je vrijeme čekanja na rezultat instalacije. Instalacija se možda još uvijek izvodi u pozadini. Ponovno upotrijebite gumb za popravak pomoćnog programa da provjerite rezultat.",
+  "phoenixservHelper": "Popravak PhoeniXServ Helpera",
+  "phoenixservHelperBtn": "Popravi",
+  "phoenixservHelperFixSuccess": "PhoeniXServ Helper Uspješno Popravljen",
+  "phoenixservHelperInstallFailTips": "Instalacija PhoeniXServ helpera nije uspjela. Pokušajte ponovno s izvornim Windows računom putem gumba za popravak u postavkama. Ako ponovno ne uspije, podijelite pojedinosti pogreške u nastavku.",
+  "phoenixservHelperInstallTimeout": "Isteklo je vrijeme čekanja na rezultat instalacije. Instalacija se možda još uvijek izvodi u pozadini. Ponovno upotrijebite gumb za popravak pomoćnog programa da provjerite rezultat.",
   "windowsElevationMethod": "Način povišenja ovlasti",
   "windowsElevationMethodTips": "Vaš se odabir sprema. Kasnije ga možete promijeniti u Postavkama.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Zapisivanje u zaštićenu datoteku",
       "readFileByRoot": "Čitanje zaštićene datoteke",
       "rm": "Uklanjanje zaštićene datoteke",
-      "installFlyEnvPowerShellIntegration": "Postavljanje integracije s PowerShellom",
-      "ensureFlyEnvDataDirectory": "Vraćanje dozvola podatkovnog direktorija PhoeniXServa",
+      "installPhoeniXServPowerShellIntegration": "Postavljanje integracije s PowerShellom",
+      "ensurePhoeniXServDataDirectory": "Vraćanje dozvola podatkovnog direktorija PhoeniXServa",
       "setSystemPath": "Ažuriranje sistemske varijable PATH",
       "setSystemEnv": "Ažuriranje sistemske varijable okruženja",
       "setAutoStartWin": "Ažuriranje automatskog pokretanja PhoeniXServa",
@@ -146,5 +146,5 @@
     "detailsMore": "Još {count} radnji nije prošireno."
   },
   "linuxHelperScope": "Autorizacija pri instalaciji: potpuno uređivanje datoteke hosts, vezanje ugrađenih web poslužitelja na portove s niskim brojem pod vašim korisničkim računom, pokretanje Pure-Ftpda kao root i popravak PID direktorija PhoeniXServa. Svakodnevne radnje pomoćnika ne traže lozinku; sudo u terminalu i dalje koristi sistemsku autentifikaciju.",
-  "pluginsUpdateFlyEnv": "Ažuriraj PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "Ažuriraj PhoeniXServ"
 }

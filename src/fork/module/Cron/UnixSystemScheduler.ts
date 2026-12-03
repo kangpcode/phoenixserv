@@ -116,7 +116,7 @@ exit "$EXIT_CODE"
   }
 
   private async writeCrontab(content: string): Promise<void> {
-    const tmpFile = join(tmpdir(), `flyenv-crontab-${uuid()}`)
+    const tmpFile = join(tmpdir(), `phoenixserv-crontab-${uuid()}`)
     await writeFile(tmpFile, content.trimEnd() ? `${content.trimEnd()}\n` : '')
     try {
       await execPromise(`crontab ${shellQuote(tmpFile)}`)
@@ -297,7 +297,7 @@ exit "$EXIT_CODE"
 
         const cronLine = block.map((item) => this.parseCronLine(item)).find(Boolean)
         tasks.push({
-          id: `flyenv:${jobId}`,
+          id: `phoenixserv:${jobId}`,
           platform: 'unix',
           name: systemTaskName(jobId),
           fullName: systemTaskName(jobId),
@@ -306,7 +306,7 @@ exit "$EXIT_CODE"
           nextRunTime: this.nextRunTime(cronLine?.schedule),
           state: 'Enabled',
           enabled: true,
-          isFlyEnv: true,
+          isPhoeniXServ: true,
           jobId,
           raw: block.join('\n')
         })
@@ -331,7 +331,7 @@ exit "$EXIT_CODE"
         nextRunTime: this.nextRunTime(parsed.schedule),
         state: 'Enabled',
         enabled: true,
-        isFlyEnv: false,
+        isPhoeniXServ: false,
         raw: trimmed
       })
     }
@@ -344,9 +344,9 @@ exit "$EXIT_CODE"
       throw new Error('System task id is required')
     }
 
-    const flyEnv = id.match(/^flyenv:(.+)$/)
-    if (flyEnv) {
-      await this.remove(flyEnv[1])
+    const phoenixServ = id.match(/^phoenixserv:(.+)$/)
+    if (phoenixServ) {
+      await this.remove(phoenixServ[1])
       return
     }
 

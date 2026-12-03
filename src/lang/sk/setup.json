@@ -83,12 +83,12 @@
     "temporal": "Spoľahlivá orchestrácia pracovných postupov aplikácií a dlhobežiacich procesov.",
     "temporalCli": "Nástroj na príkazovom riadku na správu a interakciu s Temporal."
   },
-  "flyenvHelper": "Opraviť pomocný program PhoeniXServ",
-  "flyenvHelperBtn": "Opraviť",
+  "phoenixservHelper": "Opraviť pomocný program PhoeniXServ",
+  "phoenixservHelperBtn": "Opraviť",
   "linuxHelperScope": "Autorizácia pri inštalácii: úplná úprava súboru hosts, viazanie na nízke porty pre vstavané webové servery ako váš používateľ, Pure-Ftpd spustený ako root a oprava adresára PID PhoeniXServ. Bežné operácie pomocného programu nevyžadujú heslo; sudo v termináli naďalej používa systémovú autentifikáciu.",
-  "flyenvHelperFixSuccess": "Pomocný program PhoeniXServ bol úspešne opravený",
-  "flyenvHelperInstallFailTips": "Inštalácia pomocného programu PhoeniXServ zlyhala. Ďalej používajte svoj pôvodný účet Windows a skúste opravu pomocného programu tlačidlom v Nastaveniach. Ak zlyhá znova, pošlite podrobnosti o chybe nižšie.",
-  "flyenvHelperInstallTimeout": "Vypršal čas čakania na výsledok inštalácie. Inštalácia môže stále bežať na pozadí. Výsledok skontrolujte znova tlačidlom opravy pomocného programu.",
+  "phoenixservHelperFixSuccess": "Pomocný program PhoeniXServ bol úspešne opravený",
+  "phoenixservHelperInstallFailTips": "Inštalácia pomocného programu PhoeniXServ zlyhala. Ďalej používajte svoj pôvodný účet Windows a skúste opravu pomocného programu tlačidlom v Nastaveniach. Ak zlyhá znova, pošlite podrobnosti o chybe nižšie.",
+  "phoenixservHelperInstallTimeout": "Vypršal čas čakania na výsledok inštalácie. Inštalácia môže stále bežať na pozadí. Výsledok skontrolujte znova tlačidlom opravy pomocného programu.",
   "windowsElevationMethod": "Spôsob autorizácie",
   "windowsElevationMethodTips": "Vyberte, ako autorizovať operácie, ktoré sa nedajú spustiť s bežnými oprávneniami. Ak je PhoeniXServ spustený ako správca, operácie sa vykonajú priamo.",
   "windowsElevationUac": "UAC",
@@ -120,8 +120,8 @@
       "writeBufferBase64ByRoot": "Zapísať chránený súbor",
       "readFileByRoot": "Čítať chránený súbor",
       "rm": "Odstrániť chránený súbor",
-      "installFlyEnvPowerShellIntegration": "Nastaviť integráciu s PowerShell",
-      "ensureFlyEnvDataDirectory": "Obnoviť oprávnenia adresára dát PhoeniXServ",
+      "installPhoeniXServPowerShellIntegration": "Nastaviť integráciu s PowerShell",
+      "ensurePhoeniXServDataDirectory": "Obnoviť oprávnenia adresára dát PhoeniXServ",
       "setSystemPath": "Aktualizovať systémový PATH",
       "setSystemEnv": "Aktualizovať systémovú premennú prostredia",
       "setAutoStartWin": "Aktualizovať spustenie PhoeniXServ",
@@ -146,5 +146,5 @@
     "detailsTitle": "Operácie vyžadujúce autorizáciu",
     "detailsMore": "Ďalších operácií: {count}, nie sú rozbalené."
   },
-  "pluginsUpdateFlyEnv": "Aktualizovať PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "Aktualizovať PhoeniXServ"
 }

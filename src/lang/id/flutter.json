@@ -18,7 +18,7 @@
   "sourcePath": "PATH Sistem",
   "sourceDefault": "Lokasi SDK default",
   "sourceCustom": "Path kustom yang dikonfigurasi",
-  "sourceFlyenv": "SDK yang dikelola PhoeniXServ",
+  "sourcePhoenixserv": "SDK yang dikelola PhoeniXServ",
   "sourceUnknown": "Tidak diketahui",
   "createProjectTitle": "Buat Proyek Flutter",
   "create": "Buat",

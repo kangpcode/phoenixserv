@@ -18,7 +18,7 @@
   "sourcePath": "Sistem PATH",
   "sourceDefault": "Standart SDK yeri",
   "sourceCustom": "Konfiqurasiya edilmiş xüsusi yol",
-  "sourceFlyenv": "PhoeniXServ tərəfindən idarə olunan SDK",
+  "sourcePhoenixserv": "PhoeniXServ tərəfindən idarə olunan SDK",
   "sourceUnknown": "Naməlum",
   "createProjectTitle": "Flutter Layihəsi Yarat",
   "create": "Yarat",

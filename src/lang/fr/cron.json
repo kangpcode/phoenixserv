@@ -101,7 +101,7 @@
   "allTasks": "Toutes les tâches",
   "systemTasks": "Tâches système",
   "systemTask": "Tâche système",
-  "flyenvTask": "Tâche PhoeniXServ",
+  "phoenixservTask": "Tâche PhoeniXServ",
   "otherTask": "Autre tâche",
   "taskTrigger": "Déclencheur",
   "deleteSystemTaskTips": "Supprimer cette tâche planifiée système ?",

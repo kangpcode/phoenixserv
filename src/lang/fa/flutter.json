@@ -18,7 +18,7 @@
   "sourcePath": "PATH سیستم",
   "sourceDefault": "مکان پیش‌فرض SDK",
   "sourceCustom": "مسیر سفارشی پیکربندی‌شده",
-  "sourceFlyenv": "SDK مدیریت‌شده توسط PhoeniXServ",
+  "sourcePhoenixserv": "SDK مدیریت‌شده توسط PhoeniXServ",
   "sourceUnknown": "ناشناخته",
   "createProjectTitle": "ایجاد پروژه فلاتر",
   "create": "ایجاد",

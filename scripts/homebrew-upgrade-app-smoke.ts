@@ -11,7 +11,7 @@ import { buildLanguageAssets } from './build-language-assets'
 const output = resolve('.superpowers/sdd/2026-11-07-homebrew-language-upgrade/app-smoke')
 await mkdir(output, { recursive: true })
 await rm(join(output, 'result.json'), { force: true })
-const root = await realpath(await mkdtemp(join(tmpdir(), 'flyenv-brew-smoke-')))
+const root = await realpath(await mkdtemp(join(tmpdir(), 'phoenixserv-brew-smoke-')))
 const server = await createServer({
   ...viteConfig.serverConfig,
   configFile: false,
@@ -126,7 +126,7 @@ if (isComposer && ['install','uninstall','upgrade'].includes(args[0])) {
   })
   const env = {
     ...process.env,
-    FLYENV_DATA_ROOT: root,
+    PHOENIXSERV_DATA_ROOT: root,
     BREW_SMOKE_ROOT: root,
     BREW_SMOKE_OUTPUT: output,
     BREW_SMOKE_REPO: process.cwd(),

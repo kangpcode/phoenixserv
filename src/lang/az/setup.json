@@ -76,11 +76,11 @@
     "licenseTips": "Lisenziya tapılmadı. Yalnız 3 modul və ya icra elementi yaradıla bilər.",
     "outputLog": "Çıxış Jurnalı"
   },
-  "flyenvHelper": "PhoeniXServ Yardımçı Proqramını Bərpa Et",
-  "flyenvHelperBtn": "Bərpa Et",
-  "flyenvHelperFixSuccess": "PhoeniXServ yardımçı proqramı uğurla bərpa edildi",
-  "flyenvHelperInstallFailTips": "PhoeniXServ köməkçi proqramının quraşdırılması uğursuz oldu. İlkin Windows hesabınızla parametrlərdəki bərpa düyməsi vasitəsilə yenidən cəhd edin. Yenə uğursuz olarsa, aşağıdakı xəta təfərrüatlarını paylaşın.",
-  "flyenvHelperInstallTimeout": "Quraşdırma nəticəsini gözləmə vaxtı bitdi. Quraşdırma hələ də arxa planda davam edə bilər. Nəticəni yoxlamaq üçün köməkçi təmir düyməsini yenidən istifadə edin.",
+  "phoenixservHelper": "PhoeniXServ Yardımçı Proqramını Bərpa Et",
+  "phoenixservHelperBtn": "Bərpa Et",
+  "phoenixservHelperFixSuccess": "PhoeniXServ yardımçı proqramı uğurla bərpa edildi",
+  "phoenixservHelperInstallFailTips": "PhoeniXServ köməkçi proqramının quraşdırılması uğursuz oldu. İlkin Windows hesabınızla parametrlərdəki bərpa düyməsi vasitəsilə yenidən cəhd edin. Yenə uğursuz olarsa, aşağıdakı xəta təfərrüatlarını paylaşın.",
+  "phoenixservHelperInstallTimeout": "Quraşdırma nəticəsini gözləmə vaxtı bitdi. Quraşdırma hələ də arxa planda davam edə bilər. Nəticəni yoxlamaq üçün köməkçi təmir düyməsini yenidən istifadə edin.",
   "windowsElevationMethod": "Yüksəltmə üsulu",
   "windowsElevationMethodTips": "Seçiminiz saxlanacaq. Sonradan Parametrlərdə dəyişə bilərsiniz.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Qorunan fayla yazmaq",
       "readFileByRoot": "Qorunan faylı oxumaq",
       "rm": "Qorunan faylı silmək",
-      "installFlyEnvPowerShellIntegration": "PowerShell inteqrasiyasını qurmaq",
-      "ensureFlyEnvDataDirectory": "PhoeniXServ məlumat qovluğunun icazələrini bərpa etmək",
+      "installPhoeniXServPowerShellIntegration": "PowerShell inteqrasiyasını qurmaq",
+      "ensurePhoeniXServDataDirectory": "PhoeniXServ məlumat qovluğunun icazələrini bərpa etmək",
       "setSystemPath": "Sistem PATH dəyişənini yeniləmək",
       "setSystemEnv": "Sistem mühit dəyişənini yeniləmək",
       "setAutoStartWin": "PhoeniXServ-in avtomatik başlamasını yeniləmək",
@@ -146,5 +146,5 @@
     "detailsMore": "Daha {count} əməliyyatın təfərrüatları göstərilmir."
   },
   "linuxHelperScope": "Quraşdırma zamanı icazə verilir: hosts faylının tam redaktəsi, daxili veb serverlərin sizin istifadəçi hesabınızla aşağı nömrəli portlara bağlanması, Pure-Ftpd-nin root kimi işləməsi və PhoeniXServ-in PID qovluğunun bərpası. Köməkçinin gündəlik əməliyyatları parol tələb etmir; terminaldakı sudo sistem autentifikasiyasından istifadə etməyə davam edir.",
-  "pluginsUpdateFlyEnv": "PhoeniXServ-i yenilə"
+  "pluginsUpdatePhoeniXServ": "PhoeniXServ-i yenilə"
 }

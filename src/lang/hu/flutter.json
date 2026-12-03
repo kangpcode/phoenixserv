@@ -18,7 +18,7 @@
   "sourcePath": "Rendszer PATH",
   "sourceDefault": "Alapértelmezett SDK-hely",
   "sourceCustom": "Beállított egyéni útvonal",
-  "sourceFlyenv": "PhoeniXServ által kezelt SDK",
+  "sourcePhoenixserv": "PhoeniXServ által kezelt SDK",
   "sourceUnknown": "Ismeretlen",
   "createProjectTitle": "Flutter projekt létrehozása",
   "create": "Létrehozás",

@@ -3,7 +3,7 @@ import { reactiveBind } from '@/util/Index'
 import IPC from '@/util/IPC'
 import { appHelperErrorFromIPC, isAppHelperUnavailableError } from '@shared/WindowsHelperState'
 
-export type FlyEnvShellInitResult = {
+export type PhoeniXServShellInitResult = {
   status: 'ready' | 'degraded'
   scriptPath: string
   scriptState: 'updated' | 'unchanged'
@@ -25,13 +25,13 @@ export type FlyEnvShellInitResult = {
 export class ShellInitController {
   running = false
   phase = 'idle'
-  lastResult?: FlyEnvShellInitResult
+  lastResult?: PhoeniXServShellInitResult
   error = ''
-  private inFlight?: Promise<FlyEnvShellInitResult | undefined>
+  private inFlight?: Promise<PhoeniXServShellInitResult | undefined>
   private lastWarningKey = ''
   private lastDirectoryWarningKey = ''
 
-  ensure(): Promise<FlyEnvShellInitResult | undefined> {
+  ensure(): Promise<PhoeniXServShellInitResult | undefined> {
     if (this.inFlight) return this.inFlight
     this.running = true
     this.phase = 'starting'
@@ -95,9 +95,9 @@ export class ShellInitController {
     }
   }
 
-  private invoke(): Promise<FlyEnvShellInitResult> {
+  private invoke(): Promise<PhoeniXServShellInitResult> {
     return new Promise((resolve, reject) => {
-      IPC.send('app-fork:tools', 'initFlyEnvSH').then((key: string, response: any) => {
+      IPC.send('app-fork:tools', 'initPhoeniXServSH').then((key: string, response: any) => {
         if (response?.code === 200) {
           this.phase = response.msg || 'working'
           return
@@ -115,7 +115,7 @@ export class ShellInitController {
           return
         }
         if (response?.code === 0 && response.data) {
-          resolve(response.data as FlyEnvShellInitResult)
+          resolve(response.data as PhoeniXServShellInitResult)
           return
         }
         reject(

@@ -1,15 +1,15 @@
 import { validatePluginMCP, type PluginMCPDeclaration } from './PluginMCP'
 import type { PluginRuntimeDeclaration } from './PluginRuntime'
 
-export const FLYENV_PLUGIN_API_VERSION = 2
-export const FLYENV_SUPPORTED_PLUGIN_API_VERSIONS = [1, 2] as const
+export const PHOENIXSERV_PLUGIN_API_VERSION = 2
+export const PHOENIXSERV_SUPPORTED_PLUGIN_API_VERSIONS = [1, 2] as const
 export const isPluginApiSupported = (version: number = 1) =>
-  (FLYENV_SUPPORTED_PLUGIN_API_VERSIONS as readonly number[]).includes(version)
+  (PHOENIXSERV_SUPPORTED_PLUGIN_API_VERSIONS as readonly number[]).includes(version)
 
-export const FLYENV_PLUGIN_PLATFORMS = ['macOS', 'Windows', 'Linux'] as const
-export const FLYENV_PLUGIN_ARCHITECTURES = ['x64', 'arm64', 'arm', 'ia32'] as const
+export const PHOENIXSERV_PLUGIN_PLATFORMS = ['macOS', 'Windows', 'Linux'] as const
+export const PHOENIXSERV_PLUGIN_ARCHITECTURES = ['x64', 'arm64', 'arm', 'ia32'] as const
 
-type PluginArchitecture = (typeof FLYENV_PLUGIN_ARCHITECTURES)[number]
+type PluginArchitecture = (typeof PHOENIXSERV_PLUGIN_ARCHITECTURES)[number]
 
 /**
  * Plugin text that may be localized: either a plain string (shown as-is for
@@ -17,14 +17,14 @@ type PluginArchitecture = (typeof FLYENV_PLUGIN_ARCHITECTURES)[number]
  * `{ "en": "...", "zh": "..." }`. Locale codes match the app's language
  * directories (`en`, `zh`, `zh-hant`, `pt-br`, ...).
  */
-export type FlyEnvPluginI18nText = string | Record<string, string>
+export type PhoeniXServPluginI18nText = string | Record<string, string>
 
 /**
- * Resolve a FlyEnvPluginI18nText for a locale. Lookup order: exact locale,
+ * Resolve a PhoeniXServPluginI18nText for a locale. Lookup order: exact locale,
  * base language (`pt-br` -> `pt`), `en`, then the first entry.
  */
 export function resolvePluginI18nText(
-  text: FlyEnvPluginI18nText | undefined,
+  text: PhoeniXServPluginI18nText | undefined,
   locale: string
 ): string | undefined {
   if (!text) return undefined
@@ -45,12 +45,12 @@ function isValidI18nText(value: unknown): boolean {
   return entries.length > 0 && entries.every((item) => typeof item === 'string' && !!item)
 }
 
-export type FlyEnvPluginManifest = {
+export type PhoeniXServPluginManifest = {
   apiVersion: number
   id: string
   name: string
   version: string
-  description?: FlyEnvPluginI18nText
+  description?: PhoeniXServPluginI18nText
   author?: string
   homepage?: string
   icon?: string
@@ -72,32 +72,32 @@ export type FlyEnvPluginManifest = {
   }
 }
 
-export type FlyEnvPluginArtifact = {
+export type PhoeniXServPluginArtifact = {
   url: string
   sha256?: string
 }
 
-export type FlyEnvPluginCatalogItem = {
+export type PhoeniXServPluginCatalogItem = {
   apiVersion?: number
   id: string
   name: string
   version: string
-  description?: FlyEnvPluginI18nText
+  description?: PhoeniXServPluginI18nText
   author?: string
   homepage?: string
   icon?: string
-  module?: FlyEnvPluginManifest['module']
-  platforms?: FlyEnvPluginManifest['module']['platform']
-  artifact: FlyEnvPluginArtifact
+  module?: PhoeniXServPluginManifest['module']
+  platforms?: PhoeniXServPluginManifest['module']['platform']
+  artifact: PhoeniXServPluginArtifact
   /** Legacy registry alias accepted for compatibility with the original proposal. */
-  package?: FlyEnvPluginArtifact
+  package?: PhoeniXServPluginArtifact
   official?: boolean
   source?: string
 }
 
-export type FlyEnvPluginCatalog = {
+export type PhoeniXServPluginCatalog = {
   schemaVersion?: number
-  plugins: FlyEnvPluginCatalogItem[]
+  plugins: PhoeniXServPluginCatalogItem[]
 }
 
 const safeId = /^[a-z0-9][a-z0-9._-]*$/i
@@ -114,11 +114,11 @@ function validateRelativeEntry(entry: string) {
   }
 }
 
-export function validatePluginManifest(value: unknown): FlyEnvPluginManifest {
+export function validatePluginManifest(value: unknown): PhoeniXServPluginManifest {
   if (!value || typeof value !== 'object') {
     throw new Error('plugin.json must contain an object')
   }
-  const manifest = value as FlyEnvPluginManifest
+  const manifest = value as PhoeniXServPluginManifest
   if (!isPluginApiSupported(manifest.apiVersion) || manifest.apiVersion === undefined) {
     throw new Error(`Unsupported plugin apiVersion: ${manifest.apiVersion}`)
   }
@@ -142,7 +142,7 @@ export function validatePluginManifest(value: unknown): FlyEnvPluginManifest {
   if (manifest.module.platform) {
     if (
       !Array.isArray(manifest.module.platform) ||
-      manifest.module.platform.some((platform) => !FLYENV_PLUGIN_PLATFORMS.includes(platform))
+      manifest.module.platform.some((platform) => !PHOENIXSERV_PLUGIN_PLATFORMS.includes(platform))
     ) {
       throw new Error('Plugin module.platform is invalid')
     }
@@ -151,7 +151,7 @@ export function validatePluginManifest(value: unknown): FlyEnvPluginManifest {
     if (
       !Array.isArray(manifest.architecture) ||
       manifest.architecture.some(
-        (architecture) => !FLYENV_PLUGIN_ARCHITECTURES.includes(architecture)
+        (architecture) => !PHOENIXSERV_PLUGIN_ARCHITECTURES.includes(architecture)
       )
     ) {
       throw new Error('Plugin architecture is invalid')
@@ -173,7 +173,7 @@ export function validatePluginManifest(value: unknown): FlyEnvPluginManifest {
   return manifest
 }
 
-export function validatePluginCatalog(value: unknown): FlyEnvPluginCatalog {
+export function validatePluginCatalog(value: unknown): PhoeniXServPluginCatalog {
   if (!value || typeof value !== 'object') throw new Error('Plugin registry must contain an object')
   const raw = value as Record<string, any>
   const catalog = (
@@ -190,9 +190,9 @@ export function validatePluginCatalog(value: unknown): FlyEnvPluginCatalog {
             ]
           }
         : raw
-  ) as FlyEnvPluginCatalog
+  ) as PhoeniXServPluginCatalog
   if (!Array.isArray(catalog.plugins)) throw new Error('Plugin registry plugins must be an array')
-  const validated: FlyEnvPluginCatalogItem[] = []
+  const validated: PhoeniXServPluginCatalogItem[] = []
   for (const plugin of catalog.plugins) {
     if (!plugin || !safeId.test(plugin.id) || !plugin.name || !plugin.version) {
       throw new Error('Plugin registry contains an invalid plugin')
@@ -205,14 +205,14 @@ export function validatePluginCatalog(value: unknown): FlyEnvPluginCatalog {
       (!Number.isSafeInteger(plugin.apiVersion) || plugin.apiVersion < 1)
     )
       throw new Error(`Plugin registry apiVersion is invalid: ${plugin.id}`)
-    const candidate = plugin as FlyEnvPluginCatalog['plugins'][number] & {
+    const candidate = plugin as PhoeniXServPluginCatalog['plugins'][number] & {
       url?: string
       downloadUrl?: string
     }
     if (!candidate.artifact && (candidate.url || candidate.downloadUrl)) {
       candidate.artifact = { url: candidate.url ?? candidate.downloadUrl! }
     }
-    const packageArtifact = (plugin as FlyEnvPluginCatalogItem & { package?: FlyEnvPluginArtifact })
+    const packageArtifact = (plugin as PhoeniXServPluginCatalogItem & { package?: PhoeniXServPluginArtifact })
       .package
     if (!candidate.artifact && packageArtifact) candidate.artifact = packageArtifact
     // Draft entries (url intentionally left empty until the release asset is

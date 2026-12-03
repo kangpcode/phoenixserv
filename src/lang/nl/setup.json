@@ -76,11 +76,11 @@
     "licenseTips": "Geen licentie gevonden. Alleen 3 modules/uitvoeringsitems kunnen worden aangemaakt.",
     "outputLog": "Uitvoer Logboek"
   },
-  "flyenvHelper": "Herstel PhoeniXServ Helper",
-  "flyenvHelperBtn": "Repareer",
-  "flyenvHelperFixSuccess": "PhoeniXServ Helper succesvol opgelost",
-  "flyenvHelperInstallFailTips": "De installatie van PhoeniXServ helper is mislukt. Probeer het met uw oorspronkelijke Windows-account opnieuw via de herstelknop in Instellingen. Deel bij een nieuwe fout de onderstaande foutdetails.",
-  "flyenvHelperInstallTimeout": "Time-out bij het wachten op het installatieresultaat. De installatie wordt mogelijk nog steeds op de achtergrond uitgevoerd. Gebruik de herstelknop van de helper opnieuw om het resultaat te controleren.",
+  "phoenixservHelper": "Herstel PhoeniXServ Helper",
+  "phoenixservHelperBtn": "Repareer",
+  "phoenixservHelperFixSuccess": "PhoeniXServ Helper succesvol opgelost",
+  "phoenixservHelperInstallFailTips": "De installatie van PhoeniXServ helper is mislukt. Probeer het met uw oorspronkelijke Windows-account opnieuw via de herstelknop in Instellingen. Deel bij een nieuwe fout de onderstaande foutdetails.",
+  "phoenixservHelperInstallTimeout": "Time-out bij het wachten op het installatieresultaat. De installatie wordt mogelijk nog steeds op de achtergrond uitgevoerd. Gebruik de herstelknop van de helper opnieuw om het resultaat te controleren.",
   "windowsElevationMethod": "Methode voor bevoegdheidsverhoging",
   "windowsElevationMethodTips": "Uw keuze wordt opgeslagen. U kunt deze later wijzigen in Instellingen.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Een beveiligd bestand schrijven",
       "readFileByRoot": "Een beveiligd bestand lezen",
       "rm": "Een beveiligd bestand verwijderen",
-      "installFlyEnvPowerShellIntegration": "PowerShell-integratie instellen",
-      "ensureFlyEnvDataDirectory": "Rechten van de gegevensmap van PhoeniXServ herstellen",
+      "installPhoeniXServPowerShellIntegration": "PowerShell-integratie instellen",
+      "ensurePhoeniXServDataDirectory": "Rechten van de gegevensmap van PhoeniXServ herstellen",
       "setSystemPath": "Systeem-PATH bijwerken",
       "setSystemEnv": "Een systeemomgevingsvariabele bijwerken",
       "setAutoStartWin": "Automatisch starten van PhoeniXServ bijwerken",
@@ -146,5 +146,5 @@
     "detailsMore": "{count} extra bewerkingen zijn niet uitgeklapt."
   },
   "linuxHelperScope": "Autoriseer tijdens de installatie: volledige bewerking van hosts, binding aan lage poorten voor ingebouwde webservers onder uw gebruikersaccount, uitvoering van Pure-Ftpd als root en herstel van de PID-map van PhoeniXServ. Dagelijkse bewerkingen van de Helper vragen niet om een wachtwoord; sudo in de terminal gebruikt nog steeds systeemauthenticatie.",
-  "pluginsUpdateFlyEnv": "PhoeniXServ bijwerken"
+  "pluginsUpdatePhoeniXServ": "PhoeniXServ bijwerken"
 }

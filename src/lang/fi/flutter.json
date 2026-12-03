@@ -18,7 +18,7 @@
   "sourcePath": "Järjestelmän POLKU",
   "sourceDefault": "Oletus SDK sijainti",
   "sourceCustom": "Määritetty mukautettu polku",
-  "sourceFlyenv": "PhoeniXServ hallinnoitu SDK",
+  "sourcePhoenixserv": "PhoeniXServ hallinnoitu SDK",
   "sourceUnknown": "Tuntematon",
   "createProjectTitle": "Luo Flutter-projekti",
   "create": "Luo",

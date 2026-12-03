@@ -76,11 +76,11 @@
     "licenseTips": "Không tìm thấy giấy phép. Chỉ có thể tạo tối đa 3 module/mục thực thi.",
     "outputLog": "Nhật ký đầu ra (stdout)"
   },
-  "flyenvHelper": "Sửa PhoeniXServ Helper",
-  "flyenvHelperBtn": "Sửa",
-  "flyenvHelperFixSuccess": "Sửa PhoeniXServ Helper thành công",
-  "flyenvHelperInstallFailTips": "Quá trình cài đặt trình trợ giúp PhoeniXServ đã thất bại. Thử lại bằng tài khoản Windows ban đầu qua nút sửa chữa trong Cài đặt. Nếu vẫn thất bại, hãy gửi chi tiết lỗi bên dưới.",
-  "flyenvHelperInstallTimeout": "Hết thời gian chờ kết quả cài đặt. Quá trình cài đặt có thể vẫn đang chạy trong nền. Hãy dùng lại nút sửa trợ giúp để kiểm tra kết quả.",
+  "phoenixservHelper": "Sửa PhoeniXServ Helper",
+  "phoenixservHelperBtn": "Sửa",
+  "phoenixservHelperFixSuccess": "Sửa PhoeniXServ Helper thành công",
+  "phoenixservHelperInstallFailTips": "Quá trình cài đặt trình trợ giúp PhoeniXServ đã thất bại. Thử lại bằng tài khoản Windows ban đầu qua nút sửa chữa trong Cài đặt. Nếu vẫn thất bại, hãy gửi chi tiết lỗi bên dưới.",
+  "phoenixservHelperInstallTimeout": "Hết thời gian chờ kết quả cài đặt. Quá trình cài đặt có thể vẫn đang chạy trong nền. Hãy dùng lại nút sửa trợ giúp để kiểm tra kết quả.",
   "windowsElevationMethod": "Phương thức nâng quyền",
   "windowsElevationMethodTips": "Lựa chọn sẽ được lưu. Bạn có thể thay đổi sau trong Cài đặt.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Ghi vào tệp được bảo vệ",
       "readFileByRoot": "Đọc tệp được bảo vệ",
       "rm": "Xóa tệp được bảo vệ",
-      "installFlyEnvPowerShellIntegration": "Thiết lập tích hợp PowerShell",
-      "ensureFlyEnvDataDirectory": "Khôi phục quyền của thư mục dữ liệu PhoeniXServ",
+      "installPhoeniXServPowerShellIntegration": "Thiết lập tích hợp PowerShell",
+      "ensurePhoeniXServDataDirectory": "Khôi phục quyền của thư mục dữ liệu PhoeniXServ",
       "setSystemPath": "Cập nhật PATH hệ thống",
       "setSystemEnv": "Cập nhật biến môi trường hệ thống",
       "setAutoStartWin": "Cập nhật thiết lập tự khởi động PhoeniXServ",
@@ -146,5 +146,5 @@
     "detailsMore": "{count} thao tác bổ sung chưa được hiển thị chi tiết."
   },
   "linuxHelperScope": "Cấp quyền khi cài đặt: chỉnh sửa toàn bộ hosts, gắn các máy chủ web tích hợp vào cổng số thấp bằng tài khoản người dùng của bạn, chạy Pure-Ftpd với quyền root và sửa thư mục PID của PhoeniXServ. Các thao tác hằng ngày của trình trợ giúp không yêu cầu mật khẩu; sudo trong terminal vẫn dùng xác thực hệ thống.",
-  "pluginsUpdateFlyEnv": "Cập nhật PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "Cập nhật PhoeniXServ"
 }

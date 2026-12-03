@@ -347,9 +347,9 @@ assert.match(versionDeleteOperation, /stopped !== true/)
 const redisPage = readFileSync(join(componentsDir, 'Redis/Index.vue'), 'utf-8')
 const redisPanel = readFileSync(join(componentsDir, 'Redis/RedisCommanderPanel.ts'), 'utf-8')
 const pgAdminPythonCandidates = [
-  { version: '3.14.3', bin: 'C:/FlyEnv/python-3.14/python.exe', path: 'C:/FlyEnv/python-3.14' },
-  { version: '3.13.15', bin: 'C:/FlyEnv/python-3.13/python.exe', path: 'C:/FlyEnv/python-3.13' },
-  { version: '3.9.13', bin: 'C:/FlyEnv/python-3.9/python.exe', path: 'C:/FlyEnv/python-3.9' }
+  { version: '3.14.3', bin: 'C:/PhoeniXServ/python-3.14/python.exe', path: 'C:/PhoeniXServ/python-3.14' },
+  { version: '3.13.15', bin: 'C:/PhoeniXServ/python-3.13/python.exe', path: 'C:/PhoeniXServ/python-3.13' },
+  { version: '3.9.13', bin: 'C:/PhoeniXServ/python-3.9/python.exe', path: 'C:/PhoeniXServ/python-3.9' }
 ]
 assert.equal(
   selectPgAdminPython(pgAdminPythonCandidates, (candidate) => candidate.version === '3.13.15')
@@ -460,7 +460,7 @@ assert.match(appNodeFnSource, /appDebugLog\(flag, info\)/)
 assert.match(shellInitControllerSource, /export class ShellInitController\b/)
 assert.match(
   shellInitControllerSource,
-  /private inFlight\?: Promise<FlyEnvShellInitResult \| undefined>/
+  /private inFlight\?: Promise<PhoeniXServShellInitResult \| undefined>/
 )
 assert.match(shellInitControllerSource, /response\?\.code === 200/)
 assert.match(shellInitControllerSource, /IPC\.off\(key\)/)

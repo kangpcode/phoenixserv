@@ -23,7 +23,7 @@
   "sourcePath": "System PATH",
   "sourceDefault": "Default SDK location",
   "sourceCustom": "Configured custom path",
-  "sourceFlyenv": "PhoeniXServ managed SDK",
+  "sourcePhoenixserv": "PhoeniXServ managed SDK",
   "sourceUnknown": "Unknown",
   "createProjectTitle": "Create Flutter Project",
   "create": "Create",

@@ -9,7 +9,7 @@ import {
   syncShellDirectories
 } from '../src/fork/module/Tool.win/GitBashIntegration'
 
-const root = await mkdtemp(join(tmpdir(), "FlyEnv Git Bash [路径] ' $ "))
+const root = await mkdtemp(join(tmpdir(), "PhoeniXServ Git Bash [路径] ' $ "))
 const scriptContent = await readFile(
   new URL('../static/sh/Windows/phoenixserv.sh', import.meta.url),
   'utf8'
@@ -22,15 +22,15 @@ try {
   await mkdir(home)
   assert.equal(await installGitBashIntegration(home, scriptPath, scriptContent), 'updated')
   const bashrc = await readFile(join(home, '.bashrc'), 'utf8')
-  assert.match(bashrc, /FlyEnv Git Bash integration/)
-  assert.match(await readFile(join(home, '.bash_profile'), 'utf8'), /FlyEnv Git Bash integration/)
+  assert.match(bashrc, /PhoeniXServ Git Bash integration/)
+  assert.match(await readFile(join(home, '.bash_profile'), 'utf8'), /PhoeniXServ Git Bash integration/)
   assert.equal(await installGitBashIntegration(home, scriptPath, scriptContent), 'unchanged')
   assert.equal(await readFile(join(home, '.bashrc'), 'utf8'), bashrc)
   assert.equal(await installGitBashIntegration(home, scriptPath, scriptContent + '\n'), 'updated')
 
   const profileHome = join(root, 'profile-home')
   await mkdir(profileHome)
-  const customProfile = 'export FLYENV_LOGIN_SENTINEL=preserved\n'
+  const customProfile = 'export PHOENIXSERV_LOGIN_SENTINEL=preserved\n'
   await writeFile(join(profileHome, '.profile'), customProfile)
   await installGitBashIntegration(profileHome, scriptPath, scriptContent)
   assert.ok((await readFile(join(profileHome, '.profile'), 'utf8')).startsWith(customProfile))
@@ -40,28 +40,28 @@ try {
   await mkdir(brokenHome)
   await writeFile(join(brokenHome, '.bashrc'), '# preserve my configuration\n')
   const brokenProfile =
-    '# <<< FlyEnv Git Bash integration <<<\n# >>> FlyEnv Git Bash integration >>>\n'
+    '# <<< PhoeniXServ Git Bash integration <<<\n# >>> PhoeniXServ Git Bash integration >>>\n'
   await writeFile(join(brokenHome, '.bash_profile'), brokenProfile)
   await assert.rejects(installGitBashIntegration(brokenHome, scriptPath, scriptContent), /invalid/)
   assert.equal(await readFile(join(brokenHome, '.bashrc'), 'utf8'), '# preserve my configuration\n')
   assert.equal(await readFile(join(brokenHome, '.bash_profile'), 'utf8'), brokenProfile)
 
   const failedSync = join(root, 'failed-sync')
-  await mkdir(join(failedSync, '.flyenv-bash.dir'), { recursive: true })
+  await mkdir(join(failedSync, '.phoenixserv-bash.dir'), { recursive: true })
   const partial = await syncShellDirectories(failedSync, ['C:/Projects/Allowed'])
   assert.equal(partial.status, 'degraded')
   assert.match(partial.warnings[0], /Git Bash directory sync failed/)
-  assert.deepEqual(JSON.parse(await readFile(join(failedSync, '.flyenv.dir'), 'utf8')), [
+  assert.deepEqual(JSON.parse(await readFile(join(failedSync, '.phoenixserv.dir'), 'utf8')), [
     'C:/Projects/Allowed'
   ])
   const requiredFailure = join(root, 'required-failure')
-  await mkdir(join(requiredFailure, '.flyenv.dir'), { recursive: true })
+  await mkdir(join(requiredFailure, '.phoenixserv.dir'), { recursive: true })
   await assert.rejects(syncShellDirectories(requiredFailure, ['C:/Projects/Allowed']))
-  assert.equal(existsSync(join(requiredFailure, '.flyenv-bash.dir')), false)
+  assert.equal(existsSync(join(requiredFailure, '.phoenixserv-bash.dir')), false)
   const candidateSync = await syncShellDirectories(bin, ['C:/Valid', 'C:/Invalid\nC:/NotAllowed'])
   assert.equal(candidateSync.status, 'degraded')
-  assert.deepEqual(JSON.parse(await readFile(join(bin, '.flyenv.dir'), 'utf8')), ['C:/Valid'])
-  assert.equal(await readFile(join(bin, '.flyenv-bash.dir'), 'utf8'), 'C:/Valid\n')
+  assert.deepEqual(JSON.parse(await readFile(join(bin, '.phoenixserv.dir'), 'utf8')), ['C:/Valid'])
+  assert.equal(await readFile(join(bin, '.phoenixserv-bash.dir'), 'utf8'), 'C:/Valid\n')
 
   let bash = process.env.GIT_BASH_TEST_BIN
   if (!bash && process.platform === 'win32') {
@@ -111,23 +111,23 @@ try {
       ].map((path) => mkdir(path, { recursive: true }))
     )
     for (const path of [runtimeA, join(runtimeA, 'bin'), join(runtimeA, 'sbin'), runtimeB]) {
-      await writeFile(join(path, 'flyenv-test-runtime'), '#!/usr/bin/env bash\nexit 0\n', {
+      await writeFile(join(path, 'phoenixserv-test-runtime'), '#!/usr/bin/env bash\nexit 0\n', {
         mode: 0o755
       })
     }
     const envLine = (paths: string[]) =>
-      `$env:PATH = '${(paths.join(';') + ';').replaceAll("'", "''")}' + $env:PATH #FlyEnv-ID-test`
+      `$env:PATH = '${(paths.join(';') + ';').replaceAll("'", "''")}' + $env:PATH #PhoeniXServ-ID-test`
     await writeFile(
-      join(projectA, '.flyenv'),
+      join(projectA, '.phoenixserv'),
       envLine([runtimeA, join(runtimeA, 'bin'), join(runtimeA, 'sbin')])
     )
-    await writeFile(join(projectB, '.flyenv'), envLine([runtimeB]))
+    await writeFile(join(projectB, '.phoenixserv'), envLine([runtimeB]))
     await syncShellDirectories(bin, [join(root, 'Missing'), projectA, projectB])
     const a = unixPath(projectA)
     const b = unixPath(projectB)
     const other = unixPath(outside)
-    const expectedA = unixPath(runtimeA) + '/flyenv-test-runtime'
-    const expectedB = unixPath(runtimeB) + '/flyenv-test-runtime'
+    const expectedA = unixPath(runtimeA) + '/phoenixserv-test-runtime'
+    const expectedB = unixPath(runtimeB) + '/phoenixserv-test-runtime'
     const testScript = join(root, 'runtime-test.sh')
     await writeFile(
       testScript,
@@ -142,44 +142,44 @@ source ${shellQuote(unixPath(join(home, '.bashrc')))}
 [[ \${#PROMPT_COMMAND[@]} == 2 ]] || fail 'missing prompt hook'
 baseline="$PATH:${unixPath(join(runtimeA, 'sbin'))}:"
 PATH="$baseline"
-cd ${shellQuote(a)}; flyenv_autoload
-[[ "$(command -v flyenv-test-runtime)" == ${shellQuote(expectedA)} ]] || fail 'reversed PATH priority'
+cd ${shellQuote(a)}; phoenixserv_autoload
+[[ "$(command -v phoenixserv-test-runtime)" == ${shellQuote(expectedA)} ]] || fail 'reversed PATH priority'
 loaded_path="$PATH"
-flyenv_autoload; cd .; flyenv_autoload
+phoenixserv_autoload; cd .; phoenixserv_autoload
 [[ "$PATH" == "$loaded_path" ]] || fail 'repeated PATH growth'
 source ${shellQuote(unixPath(join(home, '.bashrc')))}
 [[ \${#PROMPT_COMMAND[@]} == 2 && "$PATH" == "$loaded_path" ]] || fail 'duplicate source changed state'
-cd ${shellQuote(b)}; flyenv_autoload
-[[ "$(command -v flyenv-test-runtime)" == ${shellQuote(expectedB)} ]] || fail 'project B not active'
+cd ${shellQuote(b)}; phoenixserv_autoload
+[[ "$(command -v phoenixserv-test-runtime)" == ${shellQuote(expectedB)} ]] || fail 'project B not active'
 [[ "$PATH" == ${shellQuote(unixPath(runtimeB))}:"$baseline" ]] || fail 'old injected paths remain or original PATH changed'
-cd ${shellQuote(a.replace('ProjectA', 'projecta'))}; flyenv_autoload
-[[ "$(command -v flyenv-test-runtime)" == ${shellQuote(expectedA)} ]] || fail 'case variant did not load A'
+cd ${shellQuote(a.replace('ProjectA', 'projecta'))}; phoenixserv_autoload
+[[ "$(command -v phoenixserv-test-runtime)" == ${shellQuote(expectedA)} ]] || fail 'case variant did not load A'
 PATH="/external-tool:$PATH"
-cd ${shellQuote(other)}; flyenv_autoload
+cd ${shellQuote(other)}; phoenixserv_autoload
 [[ "$PATH" == "/external-tool:$baseline" ]] || fail 'external PATH edit or trailing entry lost'
 PATH="$baseline"
-cd ${shellQuote(a)}; flyenv_autoload
-printf '' > ${shellQuote(unixPath(join(bin, '.flyenv-bash.dir')))}
-flyenv_autoload
+cd ${shellQuote(a)}; phoenixserv_autoload
+printf '' > ${shellQuote(unixPath(join(bin, '.phoenixserv-bash.dir')))}
+phoenixserv_autoload
 [[ "$PATH" == "$baseline" ]] || fail 'revoked directory still active'
-printf '%s\\n' ${shellQuote(projectA)} > ${shellQuote(unixPath(join(bin, '.flyenv-bash.dir')))}
-printf '%s\\n' ${shellQuote(envLine([join(root, 'MissingRuntime'), runtimeLiteral]))} > .flyenv
-flyenv_autoload
+printf '%s\\n' ${shellQuote(projectA)} > ${shellQuote(unixPath(join(bin, '.phoenixserv-bash.dir')))}
+printf '%s\\n' ${shellQuote(envLine([join(root, 'MissingRuntime'), runtimeLiteral]))} > .phoenixserv
+phoenixserv_autoload
 [[ "$PATH" == ${shellQuote(unixPath(runtimeLiteral))}:* ]] || fail 'valid sibling skipped after missing runtime'
 [[ ! -e INJECTION ]] || fail 'project file executed shell code'
-printf '%s\\n' ${shellQuote(`$env:PATH = "${runtimeB};" + $env:PATH #FlyEnv-ID-legacy`)} > .flyenv
-flyenv_autoload
-[[ "$(command -v flyenv-test-runtime)" == ${shellQuote(expectedB)} ]] || fail 'legacy double-quoted paths not loaded'
-printf '%s\\n' ${shellQuote(envLine([runtimeA]))} ${shellQuote(envLine([runtimeB]))} > .flyenv
-flyenv_autoload
-[[ "$(command -v flyenv-test-runtime)" == ${shellQuote(expectedB)} ]] || fail 'assignment order differs from PowerShell'
-printf '%s\\n' ${shellQuote(envLine([runtimeA]))} > .flyenv
-flyenv_autoload
-[[ "$(command -v flyenv-test-runtime)" == ${shellQuote(expectedA)} ]] || fail 'changed project file not reloaded'
+printf '%s\\n' ${shellQuote(`$env:PATH = "${runtimeB};" + $env:PATH #PhoeniXServ-ID-legacy`)} > .phoenixserv
+phoenixserv_autoload
+[[ "$(command -v phoenixserv-test-runtime)" == ${shellQuote(expectedB)} ]] || fail 'legacy double-quoted paths not loaded'
+printf '%s\\n' ${shellQuote(envLine([runtimeA]))} ${shellQuote(envLine([runtimeB]))} > .phoenixserv
+phoenixserv_autoload
+[[ "$(command -v phoenixserv-test-runtime)" == ${shellQuote(expectedB)} ]] || fail 'assignment order differs from PowerShell'
+printf '%s\\n' ${shellQuote(envLine([runtimeA]))} > .phoenixserv
+phoenixserv_autoload
+[[ "$(command -v phoenixserv-test-runtime)" == ${shellQuote(expectedA)} ]] || fail 'changed project file not reloaded'
 false
-flyenv_autoload
+phoenixserv_autoload
 [[ $? == 1 ]] || fail 'prompt handler overwrote exit status'
-cd ${shellQuote(other)}; flyenv_autoload
+cd ${shellQuote(other)}; phoenixserv_autoload
 [[ "$PATH" == "$baseline" ]] || fail 'leaving project did not restore PATH'
 printf 'Git Bash runtime checks passed\\n'
 `
@@ -195,7 +195,7 @@ printf 'Git Bash runtime checks passed\\n'
         [
           '--login',
           '-c',
-          'type flyenv_autoload >/dev/null && printf "HOOK_READY=%s\\n" "$FLYENV_LOGIN_SENTINEL"'
+          'type phoenixserv_autoload >/dev/null && printf "HOOK_READY=%s\\n" "$PHOENIXSERV_LOGIN_SENTINEL"'
         ],
         { home: loginHome }
       )
@@ -206,7 +206,7 @@ printf 'Git Bash runtime checks passed\\n'
       ['--noprofile', '--rcfile', unixPath(join(home, '.bashrc')), '-i'],
       {
         cwd: outside,
-        input: `cd ${shellQuote(a)}\nprintf 'ACTIVE=%s\\n' "$(command -v flyenv-test-runtime)"\ncd ${shellQuote(other)}\ncommand -v flyenv-test-runtime || printf 'RESTORED\\n'\nexit\n`
+        input: `cd ${shellQuote(a)}\nprintf 'ACTIVE=%s\\n' "$(command -v phoenixserv-test-runtime)"\ncd ${shellQuote(other)}\ncommand -v phoenixserv-test-runtime || printf 'RESTORED\\n'\nexit\n`
       }
     )
     assert.ok(interactive.includes(`ACTIVE=${expectedA}`))
@@ -218,7 +218,7 @@ printf 'Git Bash runtime checks passed\\n'
     console.log('Native Git Bash checks skipped: set GIT_BASH_TEST_BIN to run them')
   }
 } finally {
-  assert.ok(resolve(root).startsWith(resolve(tmpdir()) + sep) && root.includes('FlyEnv Git Bash ['))
+  assert.ok(resolve(root).startsWith(resolve(tmpdir()) + sep) && root.includes('PhoeniXServ Git Bash ['))
   await rm(root, { recursive: true, force: true })
 }
 console.log(

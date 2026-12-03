@@ -76,11 +76,11 @@
     "licenseTips": "Ingen lisens funnet. Bare 3 moduler/utførelseselementer kan opprettes.",
     "outputLog": "Utgang Logg"
   },
-  "flyenvHelper": "Fiks PhoeniXServ Hjelper",
-  "flyenvHelperBtn": "Reparer",
-  "flyenvHelperFixSuccess": "PhoeniXServ Helper Fikset",
-  "flyenvHelperInstallFailTips": "PhoeniXServ-hjelpeprogrammet kunne ikke installeres. Prøv igjen med den opprinnelige Windows-kontoen via reparasjonsknappen i innstillingene. Del feildetaljene nedenfor hvis det mislykkes igjen.",
-  "flyenvHelperInstallTimeout": "Tidsavbrudd ved venting på installasjonsresultatet. Installasjonen kan fortsatt kjøre i bakgrunnen. Bruk reparasjonsknappen for hjelpeprogrammet igjen for å sjekke resultatet.",
+  "phoenixservHelper": "Fiks PhoeniXServ Hjelper",
+  "phoenixservHelperBtn": "Reparer",
+  "phoenixservHelperFixSuccess": "PhoeniXServ Helper Fikset",
+  "phoenixservHelperInstallFailTips": "PhoeniXServ-hjelpeprogrammet kunne ikke installeres. Prøv igjen med den opprinnelige Windows-kontoen via reparasjonsknappen i innstillingene. Del feildetaljene nedenfor hvis det mislykkes igjen.",
+  "phoenixservHelperInstallTimeout": "Tidsavbrudd ved venting på installasjonsresultatet. Installasjonen kan fortsatt kjøre i bakgrunnen. Bruk reparasjonsknappen for hjelpeprogrammet igjen for å sjekke resultatet.",
   "windowsElevationMethod": "Metode for rettighetsheving",
   "windowsElevationMethodTips": "Valget lagres. Du kan endre det senere i Innstillinger.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Skriv en beskyttet fil",
       "readFileByRoot": "Les en beskyttet fil",
       "rm": "Fjern en beskyttet fil",
-      "installFlyEnvPowerShellIntegration": "Sett opp PowerShell-integrasjon",
-      "ensureFlyEnvDataDirectory": "Gjenopprett rettighetene til PhoeniXServs datamappe",
+      "installPhoeniXServPowerShellIntegration": "Sett opp PowerShell-integrasjon",
+      "ensurePhoeniXServDataDirectory": "Gjenopprett rettighetene til PhoeniXServs datamappe",
       "setSystemPath": "Oppdater systemets PATH",
       "setSystemEnv": "Oppdater en systemmiljøvariabel",
       "setAutoStartWin": "Oppdater automatisk oppstart av PhoeniXServ",
@@ -146,5 +146,5 @@
     "detailsMore": "{count} ytterligere handlinger er ikke utvidet."
   },
   "linuxHelperScope": "Godkjenn ved installasjon: full redigering av hosts, binding til lave porter for innebygde webservere under din brukerkonto, kjøring av Pure-Ftpd som root og reparasjon av PhoeniXServs PID-mappe. Daglige hjelperoperasjoner ber ikke om passord; sudo i terminalen bruker fortsatt systemautentisering.",
-  "pluginsUpdateFlyEnv": "Oppdater PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "Oppdater PhoeniXServ"
 }

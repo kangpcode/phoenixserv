@@ -83,11 +83,11 @@
     "temporal": "Orchestration fiable de workflows et de processus applicatifs de longue durée.",
     "temporalCli": "Outil en ligne de commande pour administrer et interagir avec Temporal."
   },
-  "flyenvHelper": "Réparer l'application d'assistance PhoeniXServ",
-  "flyenvHelperBtn": "Réparer",
-  "flyenvHelperFixSuccess": "Réparation de l'application d'assistance PhoeniXServ réussie",
-  "flyenvHelperInstallFailTips": "L'installation de l'assistant PhoeniXServ a échoué. Réessayez avec votre compte Windows habituel via le bouton de réparation dans les paramètres. En cas de nouvel échec, transmettez les détails de l’erreur ci-dessous.",
-  "flyenvHelperInstallTimeout": "Délai d'attente du résultat de l'installation dépassé. L'installation est peut-être encore en cours en arrière-plan. Utilisez à nouveau le bouton de réparation de l'assistant pour vérifier le résultat.",
+  "phoenixservHelper": "Réparer l'application d'assistance PhoeniXServ",
+  "phoenixservHelperBtn": "Réparer",
+  "phoenixservHelperFixSuccess": "Réparation de l'application d'assistance PhoeniXServ réussie",
+  "phoenixservHelperInstallFailTips": "L'installation de l'assistant PhoeniXServ a échoué. Réessayez avec votre compte Windows habituel via le bouton de réparation dans les paramètres. En cas de nouvel échec, transmettez les détails de l’erreur ci-dessous.",
+  "phoenixservHelperInstallTimeout": "Délai d'attente du résultat de l'installation dépassé. L'installation est peut-être encore en cours en arrière-plan. Utilisez à nouveau le bouton de réparation de l'assistant pour vérifier le résultat.",
   "windowsElevationMethod": "Mode d'élévation",
   "windowsElevationMethodTips": "Votre choix sera enregistré. Vous pourrez le modifier dans les Paramètres.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Écrire un fichier protégé",
       "readFileByRoot": "Lire un fichier protégé",
       "rm": "Supprimer un fichier protégé",
-      "installFlyEnvPowerShellIntegration": "Configurer l’intégration PowerShell",
-      "ensureFlyEnvDataDirectory": "Restaurer les permissions du répertoire de données de PhoeniXServ",
+      "installPhoeniXServPowerShellIntegration": "Configurer l’intégration PowerShell",
+      "ensurePhoeniXServDataDirectory": "Restaurer les permissions du répertoire de données de PhoeniXServ",
       "setSystemPath": "Mettre à jour le PATH système",
       "setSystemEnv": "Mettre à jour une variable d’environnement système",
       "setAutoStartWin": "Mettre à jour le démarrage automatique de PhoeniXServ",
@@ -146,5 +146,5 @@
     "detailsMore": "{count} opérations supplémentaires ne sont pas dépliées."
   },
   "linuxHelperScope": "Autorisez lors de l’installation : modification complète du fichier hosts, liaison des serveurs web intégrés aux ports bas sous votre compte utilisateur, exécution de Pure-Ftpd en tant que root et réparation du répertoire PID de PhoeniXServ. Les opérations courantes de l’assistant ne demandent pas de mot de passe ; sudo dans le terminal utilise toujours l’authentification système.",
-  "pluginsUpdateFlyEnv": "Mettre à jour PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "Mettre à jour PhoeniXServ"
 }

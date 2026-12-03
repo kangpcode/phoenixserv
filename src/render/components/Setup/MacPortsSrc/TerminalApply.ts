@@ -4,16 +4,16 @@ const quote = (value: string) => "'" + value.replace(/'/g, "'\\''") + "'"
 
 /** Each config is an independent required write; preserve both outcomes on partial failure. */
 export function sourceApplyCommand(files: SourceFile[], resultFile: string): string {
-  const commands = [`: > ${quote(resultFile)} || exit 1`, 'flyenv_source_result=0']
+  const commands = [`: > ${quote(resultFile)} || exit 1`, 'phoenixserv_source_result=0']
   files.forEach((file, index) => {
     commands.push(`if sudo /usr/bin/install -o root -g wheel -m 644 ${quote(file.snapshot)} ${quote(file.path)}; then
   printf '%s\\n' '${index}:completed' >> ${quote(resultFile)}
 else
   printf '%s\\n' '${index}:failed' >> ${quote(resultFile)}
-  flyenv_source_result=1
+  phoenixserv_source_result=1
 fi`)
   })
-  commands.push('(exit "$flyenv_source_result")')
+  commands.push('(exit "$phoenixserv_source_result")')
   return commands.join('\n')
 }
 

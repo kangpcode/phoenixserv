@@ -76,11 +76,11 @@
     "licenseTips": "Nem található licenc. Csak 3 modul vagy futtatási elem hozható létre.",
     "outputLog": "Kimeneti napló"
   },
-  "flyenvHelper": "PhoeniXServ Helper javítása",
-  "flyenvHelperBtn": "Javítás",
-  "flyenvHelperFixSuccess": "A PhoeniXServ Helper sikeresen javítva",
-  "flyenvHelperInstallFailTips": "A PhoeniXServ Helper telepítése sikertelen. Próbálja újra az eredeti Windows-fiókkal a beállítások javítás gombjával. Újabb hiba esetén ossza meg az alábbi részleteket.",
-  "flyenvHelperInstallTimeout": "Időtúllépés a telepítési eredményre várakozás közben. A telepítés lehet, hogy még mindig fut a háttérben. Az eredmény ellenőrzéséhez használja újra a segédprogram javítás gombot.",
+  "phoenixservHelper": "PhoeniXServ Helper javítása",
+  "phoenixservHelperBtn": "Javítás",
+  "phoenixservHelperFixSuccess": "A PhoeniXServ Helper sikeresen javítva",
+  "phoenixservHelperInstallFailTips": "A PhoeniXServ Helper telepítése sikertelen. Próbálja újra az eredeti Windows-fiókkal a beállítások javítás gombjával. Újabb hiba esetén ossza meg az alábbi részleteket.",
+  "phoenixservHelperInstallTimeout": "Időtúllépés a telepítési eredményre várakozás közben. A telepítés lehet, hogy még mindig fut a háttérben. Az eredmény ellenőrzéséhez használja újra a segédprogram javítás gombot.",
   "windowsElevationMethod": "Jogosultságemelési mód",
   "windowsElevationMethodTips": "A választás mentésre kerül. Később a Beállításokban módosíthatja.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Írás védett fájlba",
       "readFileByRoot": "Védett fájl olvasása",
       "rm": "Védett fájl eltávolítása",
-      "installFlyEnvPowerShellIntegration": "PowerShell-integráció beállítása",
-      "ensureFlyEnvDataDirectory": "A PhoeniXServ adatkönyvtára jogosultságainak helyreállítása",
+      "installPhoeniXServPowerShellIntegration": "PowerShell-integráció beállítása",
+      "ensurePhoeniXServDataDirectory": "A PhoeniXServ adatkönyvtára jogosultságainak helyreállítása",
       "setSystemPath": "A rendszer PATH változójának frissítése",
       "setSystemEnv": "Rendszerszintű környezeti változó frissítése",
       "setAutoStartWin": "A PhoeniXServ automatikus indításának frissítése",
@@ -146,5 +146,5 @@
     "detailsMore": "További {count} művelet részletei nincsenek kibontva."
   },
   "linuxHelperScope": "Telepítéskor engedélyezett műveletek: a hosts teljes szerkesztése, alacsony számú portok kötése a beépített webkiszolgálókhoz az Ön felhasználói fiókjával, a Pure-Ftpd futtatása rootként és a PhoeniXServ PID-könyvtárának javítása. A segédprogram napi műveleteihez nem kell jelszó; a terminálban futó sudo továbbra is a rendszer hitelesítését használja.",
-  "pluginsUpdateFlyEnv": "PhoeniXServ frissítése"
+  "pluginsUpdatePhoeniXServ": "PhoeniXServ frissítése"
 }

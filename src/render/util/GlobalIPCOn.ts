@@ -1,7 +1,7 @@
 import { setupMcpIpc } from '@/util/MCP'
 import IPC from '@/util/IPC'
 import { MessageError, MessageSuccess, MessageWarning } from '@/util/Element'
-import { FlyEnvHelperSetup } from '@/components/PhoenixServHelper/setup'
+import { PhoeniXServHelperSetup } from '@/components/PhoenixServHelper/setup'
 import HelperStore from '@/store/helper'
 import { nativeTheme } from '@/util/NodeFn'
 import { isEqual } from 'lodash-es'
@@ -103,16 +103,16 @@ class GlobalIPCOn {
         if (
           res?.status === 'installFaild' &&
           this.inited &&
-          !FlyEnvHelperSetup.show &&
-          !FlyEnvHelperSetup.loading &&
+          !PhoeniXServHelperSetup.show &&
+          !PhoeniXServHelperSetup.loading &&
           !HelperStore.isInstallResultPending()
         ) {
           MessageError(res?.msg)
           HelperStore.showInstallFailDialog(res?.reason, res?.stderr || res?.msg)
         } else if (
           (!res?.status || res.status === 'needInstall') &&
-          !FlyEnvHelperSetup.show &&
-          !FlyEnvHelperSetup.loading &&
+          !PhoeniXServHelperSetup.show &&
+          !PhoeniXServHelperSetup.loading &&
           !HelperStore.isInstallResultPending() &&
           HelperStore.shouldShowNeedInstallDialog(res?.reason)
         ) {

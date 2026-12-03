@@ -18,7 +18,7 @@
   "sourcePath": "시스템 PATH",
   "sourceDefault": "기본 SDK 위치",
   "sourceCustom": "구성된 사용자 경로",
-  "sourceFlyenv": "PhoeniXServ 관리 SDK",
+  "sourcePhoenixserv": "PhoeniXServ 관리 SDK",
   "sourceUnknown": "알 수 없음",
   "createProjectTitle": "Flutter 프로젝트 생성",
   "create": "생성",

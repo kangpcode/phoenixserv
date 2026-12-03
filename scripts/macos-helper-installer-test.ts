@@ -72,7 +72,7 @@ function executable(path: string, text: string) {
   writeFileSync(path, `#!/bin/sh\nset -eu\n${text}\n`, { mode: 0o755 })
 }
 try {
-  const app = join(root, "FlyEnv's 中文 $literal.app")
+  const app = join(root, "PhoeniXServ's 中文 $literal.app")
   const resources = join(app, 'Contents/Resources')
   const binary = join(resources, 'helper/flyenv-helper')
   const installer = join(resources, 'helper/phoenixserv-helper-init.sh')
@@ -191,7 +191,7 @@ done
 
   // Replay the actual publishing script against disposable paths and executors.
   const library = join(root, 'Library')
-  const helperDir = join(library, 'Application Support/FlyEnv/Helper')
+  const helperDir = join(library, 'Application Support/PhoeniXServ/Helper')
   mkdirSync(helperDir, { recursive: true })
   mkdirSync(join(library, 'LaunchDaemons'))
   const publishingStage = join(stageParent, 'flyenv-helper-install.fixture')

@@ -611,7 +611,7 @@ export default class MCPServer {
   /** Create an MCP server instance and register handlers (one transport per connection, shared server logic) */
   private createMcpServer(): Server {
     const server = new Server(
-      { name: 'flyenv', version: '1.0.0' },
+      { name: 'phoenixserv', version: '1.0.0' },
       { capabilities: { tools: {}, resources: {} } }
     )
 
@@ -715,9 +715,9 @@ export default class MCPServer {
         }
 
         let data: any
-        if (uri === 'flyenv://services') {
+        if (uri === 'phoenixserv://services') {
           data = await this.tools.listServices([...MCP_QUERYABLE_FLAGS])
-        } else if (uri === 'flyenv://sites') {
+        } else if (uri === 'phoenixserv://sites') {
           data = await this.tools.listSites()
         } else {
           throw new Error(`Unknown resource: ${uri}`)

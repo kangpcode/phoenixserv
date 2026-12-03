@@ -32,7 +32,7 @@ Environment (`portal/.env` atau Vercel Project Settings):
 | `PUBLIC_BASE_URL` | URL publik portal |
 | `KV_REST_API_URL` / `KV_REST_API_TOKEN` | Vercel KV / Upstash (storage persisten) |
 | `CRON_SECRET` | Header `Authorization: Bearer` untuk cron harian |
-| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | **GitHub App milik PhoeniXServ** (bukan FlyEnv) |
+| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | **GitHub App milik PhoeniXServ** (bukan PhoeniXServ) |
 
 API key diterbitkan/rotasi di **Dashboard → API Keys**.
 
@@ -63,7 +63,7 @@ Installer: `curl -fsSL .../scripts/install.sh | bash` (idempotent; `.env` lama d
 
 ## 4. GitHub App PhoeniXServ (login GitHub di aplikasi)
 
-App memakai **GitHub App milik PhoeniXServ sendiri** (bukan FlyEnv).
+App memakai **GitHub App milik PhoeniXServ sendiri** (bukan PhoeniXServ).
 
 ### Cara membuat (satu perintah)
 ```bash

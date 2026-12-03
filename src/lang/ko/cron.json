@@ -101,7 +101,7 @@
   "allTasks": "모든 작업",
   "systemTasks": "시스템 작업",
   "systemTask": "시스템 작업",
-  "flyenvTask": "PhoeniXServ 작업",
+  "phoenixservTask": "PhoeniXServ 작업",
   "otherTask": "기타 작업",
   "taskTrigger": "트리거",
   "deleteSystemTaskTips": "이 시스템 예약 작업을 삭제하시겠습니까?",

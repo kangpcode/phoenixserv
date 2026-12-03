@@ -76,11 +76,11 @@
     "licenseTips": "Лицензия не найдена. Можно создать только 3 модуля/исполнитель.",
     "outputLog": "Журнал вывода"
   },
-  "flyenvHelper": "Помощник PhoeniXServ",
-  "flyenvHelperBtn": "Исправить",
-  "flyenvHelperFixSuccess": "Успешная помощь в PhoeniXServ",
-  "flyenvHelperInstallFailTips": "Не удалось установить программу PhoeniXServ Helper. Повторите попытку с исходной учётной записью Windows кнопкой восстановления в настройках. При повторном сбое отправьте сведения об ошибке ниже.",
-  "flyenvHelperInstallTimeout": "Истекло время ожидания результата установки. Установка может всё ещё выполняться в фоновом режиме. Снова воспользуйтесь кнопкой восстановления помощника, чтобы проверить результат.",
+  "phoenixservHelper": "Помощник PhoeniXServ",
+  "phoenixservHelperBtn": "Исправить",
+  "phoenixservHelperFixSuccess": "Успешная помощь в PhoeniXServ",
+  "phoenixservHelperInstallFailTips": "Не удалось установить программу PhoeniXServ Helper. Повторите попытку с исходной учётной записью Windows кнопкой восстановления в настройках. При повторном сбое отправьте сведения об ошибке ниже.",
+  "phoenixservHelperInstallTimeout": "Истекло время ожидания результата установки. Установка может всё ещё выполняться в фоновом режиме. Снова воспользуйтесь кнопкой восстановления помощника, чтобы проверить результат.",
   "windowsElevationMethod": "Способ повышения привилегий",
   "windowsElevationMethodTips": "Выбор будет сохранён. Его можно изменить позже в настройках.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Запись в защищённый файл",
       "readFileByRoot": "Чтение защищённого файла",
       "rm": "Удаление защищённого файла",
-      "installFlyEnvPowerShellIntegration": "Настройка интеграции с PowerShell",
-      "ensureFlyEnvDataDirectory": "Восстановление прав доступа к каталогу данных PhoeniXServ",
+      "installPhoeniXServPowerShellIntegration": "Настройка интеграции с PowerShell",
+      "ensurePhoeniXServDataDirectory": "Восстановление прав доступа к каталогу данных PhoeniXServ",
       "setSystemPath": "Обновление системной переменной PATH",
       "setSystemEnv": "Обновление системной переменной окружения",
       "setAutoStartWin": "Обновление автозапуска PhoeniXServ",
@@ -146,5 +146,5 @@
     "detailsMore": "Сведения о ещё {count} операциях не развёрнуты."
   },
   "linuxHelperScope": "Авторизация при установке: полное редактирование hosts, привязка встроенных веб-серверов к портам с низкими номерами от имени вашего пользователя, запуск Pure-Ftpd от имени root и восстановление каталога PID PhoeniXServ. Повседневные операции помощника не запрашивают пароль; sudo в терминале по-прежнему использует системную аутентификацию.",
-  "pluginsUpdateFlyEnv": "Обновить PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "Обновить PhoeniXServ"
 }

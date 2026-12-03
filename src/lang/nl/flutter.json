@@ -18,7 +18,7 @@
   "sourcePath": "Systeem Pad",
   "sourceDefault": "Standaard SDK locatie",
   "sourceCustom": "Aangepast pad geconfigureerd",
-  "sourceFlyenv": "PhoeniXServ beheerde SDK",
+  "sourcePhoenixserv": "PhoeniXServ beheerde SDK",
   "sourceUnknown": "onbekend",
   "createProjectTitle": "Maak Flutter Project",
   "create": "Aanmaken",

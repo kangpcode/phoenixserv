@@ -76,11 +76,11 @@
     "licenseTips": "لم يتم العثور على ترخيص. يمكن إنشاء 3 وحدات/عناصر تنفيذ فقط.",
     "outputLog": "سجل المخرجات"
   },
-  "flyenvHelper": "إصلاح PhoeniXServ Helper",
-  "flyenvHelperBtn": "إصلاح",
-  "flyenvHelperFixSuccess": "تم إصلاح PhoeniXServ Helper بنجاح",
-  "flyenvHelperInstallFailTips": "فشل تثبيت مساعد PhoeniXServ. أعد المحاولة بحساب Windows الأصلي عبر زر الإصلاح في الإعدادات. إذا تكرر الفشل، شارك تفاصيل الخطأ أدناه.",
-  "flyenvHelperInstallTimeout": "انتهت مهلة انتظار نتيجة التثبيت. قد يكون التثبيت لا يزال قيد التشغيل في الخلفية. استخدم زر إصلاح المساعد مرة أخرى للتحقق من النتيجة.",
+  "phoenixservHelper": "إصلاح PhoeniXServ Helper",
+  "phoenixservHelperBtn": "إصلاح",
+  "phoenixservHelperFixSuccess": "تم إصلاح PhoeniXServ Helper بنجاح",
+  "phoenixservHelperInstallFailTips": "فشل تثبيت مساعد PhoeniXServ. أعد المحاولة بحساب Windows الأصلي عبر زر الإصلاح في الإعدادات. إذا تكرر الفشل، شارك تفاصيل الخطأ أدناه.",
+  "phoenixservHelperInstallTimeout": "انتهت مهلة انتظار نتيجة التثبيت. قد يكون التثبيت لا يزال قيد التشغيل في الخلفية. استخدم زر إصلاح المساعد مرة أخرى للتحقق من النتيجة.",
   "windowsElevationMethod": "طريقة رفع الامتيازات",
   "windowsElevationMethodTips": "سيُحفظ اختيارك ويمكن تغييره لاحقًا في الإعدادات.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "كتابة ملف محمي",
       "readFileByRoot": "قراءة ملف محمي",
       "rm": "حذف ملف محمي",
-      "installFlyEnvPowerShellIntegration": "إعداد التكامل مع PowerShell",
-      "ensureFlyEnvDataDirectory": "إصلاح أذونات دليل بيانات PhoeniXServ",
+      "installPhoeniXServPowerShellIntegration": "إعداد التكامل مع PowerShell",
+      "ensurePhoeniXServDataDirectory": "إصلاح أذونات دليل بيانات PhoeniXServ",
       "setSystemPath": "تحديث PATH للنظام",
       "setSystemEnv": "تحديث متغير بيئة للنظام",
       "setAutoStartWin": "تحديث تشغيل PhoeniXServ عند بدء النظام",
@@ -146,5 +146,5 @@
     "detailsMore": "لم تُعرض تفاصيل {count} عمليات إضافية."
   },
   "linuxHelperScope": "يمنح التفويض أثناء التثبيت صلاحية تحرير ملف hosts بالكامل، وربط خوادم الويب المدمجة بالمنافذ المنخفضة باستخدام حسابك العادي، وتشغيل Pure-Ftpd بصلاحيات root، وإصلاح دليل PID الخاص بـ PhoeniXServ. لا تطلب عمليات المساعد اليومية كلمة مرور؛ أما sudo في الطرفية فيظل يستخدم مصادقة النظام.",
-  "pluginsUpdateFlyEnv": "تحديث PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "تحديث PhoeniXServ"
 }

@@ -76,11 +76,11 @@
     "licenseTips": "Nenhuma licença foi obtida, apenas três módulos e itens de execução de módulos podem ser criados.",
     "outputLog": "Registro de saída"
   },
-  "flyenvHelper": "Reparar PhoeniXServ Helper",
-  "flyenvHelperBtn": "Reparar",
-  "flyenvHelperFixSuccess": "Reparo do PhoeniXServ Helper bem-sucedido",
-  "flyenvHelperInstallFailTips": "Falha na instalação do auxiliar PhoeniXServ. Tente novamente com a sua conta Windows original pelo botão de reparação nas definições. Se voltar a falhar, partilhe os detalhes do erro abaixo.",
-  "flyenvHelperInstallTimeout": "Tempo esgotado ao aguardar o resultado da instalação. A instalação pode ainda estar em execução em segundo plano. Use novamente o botão de reparação do assistente para verificar o resultado.",
+  "phoenixservHelper": "Reparar PhoeniXServ Helper",
+  "phoenixservHelperBtn": "Reparar",
+  "phoenixservHelperFixSuccess": "Reparo do PhoeniXServ Helper bem-sucedido",
+  "phoenixservHelperInstallFailTips": "Falha na instalação do auxiliar PhoeniXServ. Tente novamente com a sua conta Windows original pelo botão de reparação nas definições. Se voltar a falhar, partilhe os detalhes do erro abaixo.",
+  "phoenixservHelperInstallTimeout": "Tempo esgotado ao aguardar o resultado da instalação. A instalação pode ainda estar em execução em segundo plano. Use novamente o botão de reparação do assistente para verificar o resultado.",
   "windowsElevationMethod": "Método de elevação",
   "windowsElevationMethodTips": "A escolha será guardada. Pode alterá-la mais tarde nas Definições.",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "Escrever num ficheiro protegido",
       "readFileByRoot": "Ler um ficheiro protegido",
       "rm": "Remover um ficheiro protegido",
-      "installFlyEnvPowerShellIntegration": "Configurar a integração com o PowerShell",
-      "ensureFlyEnvDataDirectory": "Restaurar as permissões da pasta de dados do PhoeniXServ",
+      "installPhoeniXServPowerShellIntegration": "Configurar a integração com o PowerShell",
+      "ensurePhoeniXServDataDirectory": "Restaurar as permissões da pasta de dados do PhoeniXServ",
       "setSystemPath": "Atualizar a variável PATH do sistema",
       "setSystemEnv": "Atualizar uma variável de ambiente do sistema",
       "setAutoStartWin": "Atualizar o arranque automático do PhoeniXServ",
@@ -146,5 +146,5 @@
     "detailsMore": "Os detalhes de mais {count} operações não estão expandidos."
   },
   "linuxHelperScope": "Autorização durante a instalação: edição completa de hosts, associação dos servidores web integrados a portas de número baixo com a sua conta de utilizador, execução do Pure-Ftpd como root e reparação da pasta PID do PhoeniXServ. As operações diárias do auxiliar não pedem palavra-passe; o sudo no terminal continua a usar a autenticação do sistema.",
-  "pluginsUpdateFlyEnv": "Atualizar PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "Atualizar PhoeniXServ"
 }

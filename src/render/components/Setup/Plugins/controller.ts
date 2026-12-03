@@ -5,7 +5,7 @@ import { AppI18n } from '@lang/index'
 import {
   isPluginApiSupported,
   resolvePluginI18nText,
-  type FlyEnvPluginI18nText
+  type PhoeniXServPluginI18nText
 } from '@shared/plugin/PluginManifest'
 
 export type PluginCatalogItem = {
@@ -14,7 +14,7 @@ export type PluginCatalogItem = {
   id: string
   name: string
   version: string
-  description?: FlyEnvPluginI18nText
+  description?: PhoeniXServPluginI18nText
   author?: string
   artifact: { url: string; sha256?: string }
   official?: boolean
@@ -27,7 +27,7 @@ export type PluginCatalogItem = {
  * Localized plugin description for the current UI language. Reads the
  * reactive vue-i18n locale, so templates re-render on language change.
  */
-export function pluginDescription(item: { description?: FlyEnvPluginI18nText }): string {
+export function pluginDescription(item: { description?: PhoeniXServPluginI18nText }): string {
   return resolvePluginI18nText(item.description, AppI18n().global.locale) ?? ''
 }
 

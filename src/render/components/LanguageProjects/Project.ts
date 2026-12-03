@@ -233,7 +233,7 @@ export class Project {
 
   saveProject() {
     localForage
-      .setItem(`flyenv-${this.flagType}-projects`, JSON.parse(JSON.stringify(this.project)))
+      .setItem(`phoenixserv-${this.flagType}-projects`, JSON.parse(JSON.stringify(this.project)))
       .then()
       .catch()
   }
@@ -243,7 +243,7 @@ export class Project {
     }
     this.fetching = true
     this.fetchProjectPromise = localForage
-      .getItem(`flyenv-${this.flagType}-projects`)
+      .getItem(`phoenixserv-${this.flagType}-projects`)
       .then((res: ProjectItem[]) => {
         if (res) {
           this.project.splice(0)
@@ -298,7 +298,7 @@ export class Project {
     }
     let dirs: string[] | null
     try {
-      dirs = await localForage.getItem<string[]>('flyenv-projects-dirs')
+      dirs = await localForage.getItem<string[]>('phoenixserv-projects-dirs')
     } catch {
       this.allDirs = []
       return false
@@ -314,7 +314,7 @@ export class Project {
     }
   }
   saveDirs(): Promise<any> {
-    return localForage.setItem('flyenv-projects-dirs', JSON.parse(JSON.stringify(this.allDirs)))
+    return localForage.setItem('phoenixserv-projects-dirs', JSON.parse(JSON.stringify(this.allDirs)))
   }
   delProject(index: number) {
     Base._Confirm(I18nT('base.delAlertContent'), undefined, {
@@ -372,7 +372,7 @@ export class Project {
       await measureSetDirEnvStep(timings, context, currentStep, async () => {
         if (window.Server.isWindows) {
           try {
-            const envFile = join(item.path, '.flyenv')
+            const envFile = join(item.path, '.phoenixserv')
             const exists = await fs.existsSync(envFile)
             if (!exists) {
               if (!item.binVersion) {
@@ -397,7 +397,7 @@ export class Project {
                 }
               }
             } else {
-              // 保留用户手写的 .flyenv 内容；读取失败不能当空文件再覆盖。
+              // 保留用户手写的 .phoenixserv 内容；读取失败不能当空文件再覆盖。
               const content = await fs.readFileStrict(envFile)
               const lines = content
                 .trim()
@@ -433,7 +433,7 @@ export class Project {
           }
         } else {
           try {
-            const envFile = join(item.path, '.flyenv')
+            const envFile = join(item.path, '.phoenixserv')
             const exists = await fs.existsSync(envFile)
             if (!exists) {
               if (!item.binVersion) {

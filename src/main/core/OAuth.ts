@@ -18,7 +18,7 @@ class OAuth {
   private readonly PORT = 32481
   private readonly REDIRECT_URI = `http://127.0.0.1:${this.PORT}/callback`
   // PhoeniXServ's own GitHub App OAuth client ID.
-  // Override at build/runtime with PHOENIXSERV_GITHUB_CLIENT_ID; never reuse FlyEnv's app.
+  // Override at build/runtime with PHOENIXSERV_GITHUB_CLIENT_ID; never reuse PhoeniXServ's app.
   private readonly GITHUB_CLIENT_ID =
     process.env.PHOENIXSERV_GITHUB_CLIENT_ID?.trim() || 'Iv23lis9m87SjZbXLqNH'
   private readonly SCOPES = [] // Requested permission scopes

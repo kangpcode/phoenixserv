@@ -101,7 +101,7 @@
   "allTasks": "Tutte le attività",
   "systemTasks": "Attività di sistema",
   "systemTask": "Attività di sistema",
-  "flyenvTask": "Attività PhoeniXServ",
+  "phoenixservTask": "Attività PhoeniXServ",
   "otherTask": "Altra attività",
   "taskTrigger": "Trigger",
   "deleteSystemTaskTips": "Eliminare questa attività pianificata di sistema?",

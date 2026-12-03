@@ -6,14 +6,14 @@ import { updateShellProfiles } from './shellProfiles'
 
 export function initAllowDir(json: string) {
   return new ForkPromise(async (resolve) => {
-    const jsonFile = join(dirname(global.Server.AppDir!), 'bin/.flyenv.dir')
+    const jsonFile = join(dirname(global.Server.AppDir!), 'bin/.phoenixserv.dir')
     await mkdirp(dirname(jsonFile))
     await writeFile(jsonFile, json)
     resolve(true)
   })
 }
 
-export function initFlyEnvSH() {
+export function initPhoeniXServSH() {
   return new ForkPromise(async (resolve) => {
     const shfile = join(global.Server.BaseDir!, 'shell/phoenixserv.sh')
     await mkdirp(dirname(shfile))
@@ -30,7 +30,7 @@ export function initFlyEnvSH() {
       (content) => {
         // Replace the legacy install-directory integration with the user-owned file.
         content = content.replace(
-          /^(?!\s*#)\s*source\s*"[^"\n]*\/(?:resources|Resources)\/helper\/flyenv\.sh".*$/gm,
+          /^(?!\s*#)\s*source\s*"[^"\n]*\/(?:resources|Resources)\/helper\/phoenixserv\.sh".*$/gm,
           ''
         )
         if (!content.split('\n').includes(source)) content = content.trim() + `\n${source}`

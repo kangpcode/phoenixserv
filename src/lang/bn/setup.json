@@ -76,11 +76,11 @@
     "licenseTips": "কোনো লাইসেন্স পাওয়া যায়নি। শুধুমাত্র 3টি মডিউল/এক্সিকিউশন আইটেম তৈরি করা যাবে।",
     "outputLog": "আউটপুট লগ"
   },
-  "flyenvHelper": "PhoeniXServ হেল্পার ঠিক করুন",
-  "flyenvHelperBtn": "ঠিক করুন",
-  "flyenvHelperFixSuccess": "PhoeniXServ হেল্পার সফলভাবে ঠিক করা হয়েছে",
-  "flyenvHelperInstallFailTips": "PhoeniXServ হেল্পার ইনস্টলেশন ব্যর্থ হয়েছে. আপনার মূল Windows অ্যাকাউন্ট থেকে সেটিংসের মেরামত বোতাম দিয়ে আবার চেষ্টা করুন। আবার ব্যর্থ হলে নিচের ত্রুটির বিবরণ পাঠান।",
-  "flyenvHelperInstallTimeout": "ইনস্টলেশন ফলাফলের জন্য অপেক্ষার সময় শেষ হয়েছে। ইনস্টলেশন এখনও ব্যাকগ্রাউন্ডে চলতে পারে। ফলাফল পরীক্ষা করতে আবার হেল্পার মেরামত বোতাম ব্যবহার করুন।",
+  "phoenixservHelper": "PhoeniXServ হেল্পার ঠিক করুন",
+  "phoenixservHelperBtn": "ঠিক করুন",
+  "phoenixservHelperFixSuccess": "PhoeniXServ হেল্পার সফলভাবে ঠিক করা হয়েছে",
+  "phoenixservHelperInstallFailTips": "PhoeniXServ হেল্পার ইনস্টলেশন ব্যর্থ হয়েছে. আপনার মূল Windows অ্যাকাউন্ট থেকে সেটিংসের মেরামত বোতাম দিয়ে আবার চেষ্টা করুন। আবার ব্যর্থ হলে নিচের ত্রুটির বিবরণ পাঠান।",
+  "phoenixservHelperInstallTimeout": "ইনস্টলেশন ফলাফলের জন্য অপেক্ষার সময় শেষ হয়েছে। ইনস্টলেশন এখনও ব্যাকগ্রাউন্ডে চলতে পারে। ফলাফল পরীক্ষা করতে আবার হেল্পার মেরামত বোতাম ব্যবহার করুন।",
   "windowsElevationMethod": "বিশেষাধিকার উন্নীতকরণ পদ্ধতি",
   "windowsElevationMethodTips": "আপনার পছন্দ সংরক্ষিত হবে। পরে সেটিংস থেকে পরিবর্তন করতে পারবেন।",
   "windowsElevationUac": "UAC",
@@ -119,8 +119,8 @@
       "writeBufferBase64ByRoot": "সুরক্ষিত ফাইলে লিখুন",
       "readFileByRoot": "সুরক্ষিত ফাইল পড়ুন",
       "rm": "সুরক্ষিত ফাইল মুছুন",
-      "installFlyEnvPowerShellIntegration": "PowerShell ইন্টিগ্রেশন সেট আপ করুন",
-      "ensureFlyEnvDataDirectory": "PhoeniXServ ডেটা ডিরেক্টরির অনুমতি পুনরুদ্ধার করুন",
+      "installPhoeniXServPowerShellIntegration": "PowerShell ইন্টিগ্রেশন সেট আপ করুন",
+      "ensurePhoeniXServDataDirectory": "PhoeniXServ ডেটা ডিরেক্টরির অনুমতি পুনরুদ্ধার করুন",
       "setSystemPath": "সিস্টেম PATH আপডেট করুন",
       "setSystemEnv": "সিস্টেমের একটি এনভায়রনমেন্ট ভেরিয়েবল আপডেট করুন",
       "setAutoStartWin": "PhoeniXServ-এর স্বয়ংক্রিয় চালুর সেটিং আপডেট করুন",
@@ -146,5 +146,5 @@
     "detailsMore": "আরও {count}টি কাজের বিস্তারিত দেখানো হয়নি।"
   },
   "linuxHelperScope": "ইনস্টল করার সময় অনুমোদন দিন: hosts সম্পূর্ণ সম্পাদনা, আপনার ব্যবহারকারী পরিচয়ে বিল্ট-ইন ওয়েব সার্ভারের জন্য নিম্ন পোর্টে বাইন্ড করা, root হিসেবে Pure-Ftpd চালানো এবং PhoeniXServ-এর PID ডিরেক্টরি মেরামত। হেল্পারের দৈনন্দিন কাজে পাসওয়ার্ড চাওয়া হয় না; টার্মিনালের sudo সিস্টেমের প্রমাণীকরণ ব্যবহার করতে থাকবে।",
-  "pluginsUpdateFlyEnv": "PhoeniXServ আপডেট করুন"
+  "pluginsUpdatePhoeniXServ": "PhoeniXServ আপডেট করুন"
 }

@@ -101,7 +101,7 @@
   "allTasks": "Tất cả tác vụ",
   "systemTasks": "Tác vụ hệ thống",
   "systemTask": "Tác vụ hệ thống",
-  "flyenvTask": "Tác vụ PhoeniXServ",
+  "phoenixservTask": "Tác vụ PhoeniXServ",
   "otherTask": "Tác vụ khác",
   "taskTrigger": "Trình kích hoạt",
   "deleteSystemTaskTips": "Xóa tác vụ hệ thống đã lên lịch này?",

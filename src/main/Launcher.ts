@@ -116,7 +116,7 @@ export default class Launcher extends EventEmitter {
   }
 
   private async loadDebugExtension() {
-    const extensionPath = process.env.FLYENV_DEBUG_EXTENSION_PATH
+    const extensionPath = process.env.PHOENIXSERV_DEBUG_EXTENSION_PATH
     if (!extensionPath) return
     try {
       const extension = await session.defaultSession.extensions.loadExtension(extensionPath, {

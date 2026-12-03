@@ -32,7 +32,7 @@ stop_existing_helper() {
   state=$(systemctl show "$SERVICE_NAME" --property=ActiveState --value) || return 1
   pid=$(systemctl show "$SERVICE_NAME" --property=MainPID --value) || return 1
   if { [ "$state" != inactive ] && [ "$state" != failed ]; } || [ "$pid" != 0 ]; then
-    echo 'Existing FlyEnv helper did not stop; installation aborted' >&2
+    echo 'Existing PhoeniXServ helper did not stop; installation aborted' >&2
     return 1
   fi
 }
@@ -49,7 +49,7 @@ mv -T "$TEMP_BIN" "$BIN_DEST"
 TEMP_UNIT=$(mktemp /etc/systemd/system/.flyenv-helper.XXXXXX)
 cat > "$TEMP_UNIT" <<'UNIT'
 [Unit]
-Description=FlyEnv limited privileged helper
+Description=PhoeniXServ limited privileged helper
 After=local-fs.target
 
 [Service]

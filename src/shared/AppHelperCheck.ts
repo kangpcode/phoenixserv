@@ -13,11 +13,11 @@ import {
   type WindowsHelperIdentity
 } from './WindowsHelperIdentity'
 
-const DARWIN_SOCKET_PATH = '/private/var/run/flyenv-helper/helper.sock'
-const DARWIN_KEY_PATH = '/Library/Application Support/FlyEnv/Helper/client.key'
-const LINUX_SOCKET_PATH = '/run/flyenv-helper/helper.sock'
-const LINUX_KEY_PATH = '/etc/flyenv-helper/client.key'
-const WINDOWS_HELPER_FILE = 'flyenv-helper-windows-amd64-v1.exe'
+const DARWIN_SOCKET_PATH = '/private/var/run/phoenixserv-helper/helper.sock'
+const DARWIN_KEY_PATH = '/Library/Application Support/PhoeniXServ/Helper/client.key'
+const LINUX_SOCKET_PATH = '/run/phoenixserv-helper/helper.sock'
+const LINUX_KEY_PATH = '/etc/phoenixserv-helper/client.key'
+const WINDOWS_HELPER_FILE = 'phoenixserv-helper-windows-amd64-v1.exe'
 const Helper_Check_Timeout = 3000
 
 // 与 src/helper-go/main.go 的 Helper_Version 同步：Go 源码变更必须升级发布版本。
@@ -168,7 +168,7 @@ export const getWindowsHelperBinaryPath = (): string => {
     return ''
   }
   if (is.production()) {
-    return join(pathResolve(staticPath, '../../../../'), 'helper/flyenv-helper.exe')
+    return join(pathResolve(staticPath, '../../../../'), 'helper/phoenixserv-helper.exe')
   }
   const buildDir = pathResolve(staticPath, '../../../build/')
   return pathResolve(buildDir, `../src/helper-go/dist/${WINDOWS_HELPER_FILE}`)
@@ -185,7 +185,7 @@ export const windowsHelperBinaryExists = (): boolean => {
 export const getWindowsHelperValidationBinaryPath = (): string => {
   const primary = getWindowsHelperBinaryPath()
   if (!primary) return ''
-  const backup = join(dirname(primary), 'flyenv-helper-backup.exe')
+  const backup = join(dirname(primary), 'phoenixserv-helper-backup.exe')
   return is.production() && existsSync(backup) ? backup : primary
 }
 
@@ -226,7 +226,7 @@ export const createAppHelperChecker = (deps: Partial<AppHelperCheckDeps> = {}) =
 
   const request = (fn: 'version' | 'health', helperKey: Buffer | null, pipePath: string) =>
     new Promise<HelperResponse>((resolve, reject) => {
-      const key = `flyenv-helper-${fn}-check`
+      const key = `phoenixserv-helper-${fn}-check`
       const buffer: Buffer[] = []
       let settled = false
       let client: ReturnType<typeof createConnection> | undefined
