@@ -722,7 +722,7 @@ export default class Application extends EventEmitter {
     })
   }
 
-  /** 后台只检查健康，交互请求可恢复已有实例；需要安装时先通知 UI 等待用户确认。 */
+  /** Background only checks health; an interactive request may recover an existing instance and notifies the UI before installing. */
   private async ensureWindowsHelper(interactive = true) {
     if (!interactive || this.windowsPrivilege.isClosing()) {
       // Exit only uses an installed, healthy Helper; closing the window must not start an install/repair flow.
@@ -743,7 +743,7 @@ export default class Application extends EventEmitter {
     }
   }
 
-  /** 主进程配置是唯一权威，广播给主窗口、托盘和全部 fork，禁止静默改用户方式。 */
+  /** The main-process config is the single authority; broadcast it to the main window, tray and all forks, never silently change the user method. */
   private publishWindowsPrivilege(snapshot: WindowsPrivilegeSnapshot) {
     applyWindowsPrivilegeSnapshot(snapshot)
     this.forkManager?.broadcastWindowsPrivilege(snapshot)
@@ -1137,7 +1137,7 @@ export default class Application extends EventEmitter {
       this.trayWindow = this.windowManager.openTrayWindow()
       AppNodeFnManager.trayWindow = this.trayWindow
       this.trayWindow.webContents.once('dom-ready', () => {
-        console.log('DOM 已准备好')
+        console.log('DOM is ready')
         const command = 'APP:Tray-Store-Sync'
         this.windowManager.sendCommandTo(
           this.trayWindow!,
