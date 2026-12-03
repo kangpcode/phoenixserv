@@ -10,9 +10,10 @@
       </div>
       <span class="title">{{ title }}</span>
     </div>
-    <el-switch
+    <ServiceSwitch
       v-model="serviceRunning"
       :disabled="serviceDisabled"
+      :disabled-tooltip="serviceDisabledTooltip"
       @click.stop="stopNav"
       @change="switchChange()"
     />
@@ -20,13 +21,22 @@
 </template>
 
 <script lang="ts" setup>
+  import ServiceSwitch from '@/components/Aside/ServiceSwitch.vue'
   import { reactive } from 'vue'
   import { AsideSetup, AppServiceModule } from '@/core/ASide'
   import { icon, title, typeFlag } from './Module'
 
   const aside = AsideSetup(typeFlag)
-  const { showItem, serviceDisabled, serviceRunning, currentPage, switchChange, nav, stopNav } =
-    aside
+  const {
+    showItem,
+    serviceDisabled,
+    serviceDisabledTooltip,
+    serviceRunning,
+    currentPage,
+    switchChange,
+    nav,
+    stopNav
+  } = aside
   AppServiceModule[typeFlag] = reactive({
     showItem,
     serviceDisabled,
