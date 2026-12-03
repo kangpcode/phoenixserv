@@ -10,8 +10,8 @@
  */
 
 html {
-  --pxs-glass-blur: 24px;
-  --pxs-glass-saturate: 180%;
+  --pxs-glass-blur: 18px;
+  --pxs-glass-saturate: 160%;
   --pxs-radius-lg: 18px;
   --pxs-radius-md: 14px;
   --pxs-radius-sm: 10px;
@@ -68,7 +68,6 @@ html.dark #app {
     radial-gradient(780px 580px at 96% 4%, var(--pxs-ambient-2), transparent 58%),
     radial-gradient(840px 660px at 78% 104%, var(--pxs-ambient-3), transparent 60%),
     var(--pxs-canvas) !important;
-  background-attachment: fixed;
 }
 
 html.light #app #container,
