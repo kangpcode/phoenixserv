@@ -9,6 +9,36 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '1.1.3',
+    date: '2026-12-03',
+    title: 'PhoeniXServ Cloud Panel 1.1.3 — Release Sync, Roadmap & Changelog',
+    component: 'cloud',
+    summary:
+      'The phxserv-cloud panel keeps its own version line. 1.1.3 syncs the update checker with the portal and GitHub releases, and publishes the shared roadmap next to the changelog.',
+    changes: [
+      'Panel version bumped to 1.1.3; update checks compare against phxserv-cloud-v1.1.3.',
+      'Portal seed releases and admin defaults advertise cloud 1.1.3 and app 2.3.6.',
+      'Shared roadmap published at /roadmap/ and in ROADMAP.md for both version lines.',
+      'No license or payment schema changes; existing installs update in place.',
+      'Independent cloud version 1.1.3, separate from desktop app 2.3.6.'
+    ]
+  },
+  {
+    version: '2.3.6',
+    date: '2026-12-03',
+    title: 'PhoeniXServ 2.3.6 — Linux Blank-Window Fix, OAuth Defaults & Public Roadmap',
+    component: 'app',
+    summary:
+      'Fixes blank windows on Linux by disabling GPU compositing and hardware acceleration, hardens window re-creation and storage parsing, refreshes GitHub OAuth defaults, and adds a public roadmap alongside the changelog.',
+    changes: [
+      'Linux: GPU compositing and hardware acceleration are disabled to prevent blank/white windows on hybrid-GPU and high-DPI desktops.',
+      'Reopening the main window resets renderer readiness and clears stale window references before rendering.',
+      'Storage reads no longer throw on empty or expired cache entries; Podman and Startup Groups handle missing values safely.',
+      'Updated the default GitHub OAuth client ID and added a GitHub App manifest with an automated creation script.',
+      'New public roadmap at /roadmap/ plus ROADMAP.md; version bumped to 2.3.6 across app, portal and website.'
+    ]
+  },
+  {
     version: '1.1.2',
     date: '2026-12-02',
     title: 'PhoeniXServ Cloud Panel 1.1.2 — One-Shot Install, Native Licensing & Manual Payment',
