@@ -8044,6 +8044,11 @@ router@^2.2.0:
     parseurl "^1.3.3"
     path-to-regexp "^8.0.0"
 
+rpm@^0.0.0:
+  version "0.0.0"
+  resolved "https://registry.npmjs.org/rpm/-/rpm-0.0.0.tgz"
+  integrity sha512-ytx4s/ZWoQFLVkllfSNOYLjdKOVdEP6aIFkbOW7GArUEXZqx/kiF+e1Pl1d4Z7CuyqNyqWuphoBCho+tfpuTZg==
+
 run-parallel@^1.1.9:
   version "1.2.0"
   resolved "https://registry.npmmirror.com/run-parallel/-/run-parallel-1.2.0.tgz"

@@ -80,6 +80,12 @@ const conf: Configuration = {
       }
     ]
   },
+  linux: {
+    // Explicit targets avoid the default rpm/snap requirement (rpmbuild not installed)
+    // which otherwise prints "ERROR: Missing requirements." while still building the deb.
+    target: ['deb', 'AppImage'],
+    category: 'Development'
+  },
   mac: {
     icon: 'build/Icon.icns',
     artifactName: `\${productName}-\${version}-mac-${currentArch}.\${ext}`,
