@@ -5,7 +5,6 @@ import router, { registerPluginRoutes, unregisterPluginRoute } from '@/router'
 import { BrewStore } from '@/store/brew'
 
 const modules = import.meta.glob('@/components/*/Module.ts', { eager: true })
-console.log('modules: ', modules)
 
 // Reactive so the aside menu and other computed consumers update when plugins
 // are installed/enabled/removed without a restart. Items are markRaw: they carry
@@ -85,7 +84,7 @@ async function doSyncRendererPluginModules() {
 
   sortModules()
   registerPluginRoutes()
-  console.log('arr: ', AppModules)
+
 }
 
 /**

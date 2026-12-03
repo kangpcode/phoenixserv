@@ -147,7 +147,9 @@ const buildConfig: UserConfig = {
         }
       }
     },
-    minify: 'esbuild'
+    minify: 'esbuild',
+    sourcemap: false,
+    reportCompressedSize: false
   },
   ...config,
   ...{

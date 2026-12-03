@@ -44,6 +44,7 @@ const conf: Configuration = {
   electronVersion: '39.8.10',
   appId: 'com.phoenixserv.app',
   asar: true,
+  compression: 'maximum',
   directories: {
     output: 'release'
   },
