@@ -334,8 +334,8 @@ $tasks = @(Get-ScheduledTask | Sort-Object TaskPath, TaskName | ForEach-Object {
     }
   } catch {}
   $fullName = "$($_.TaskPath)$($_.TaskName)"
-  $isFlyEnv = $_.TaskName -like 'FlyEnv-Cron-*'
-  $jobId = if ($isFlyEnv) { $_.TaskName.Substring('FlyEnv-Cron-'.Length) } else { $null }
+  $isFlyEnv = $_.TaskName -like 'PhoeniXServ-Cron-*'
+  $jobId = if ($isFlyEnv) { $_.TaskName.Substring('PhoeniXServ-Cron-'.Length) } else { $null }
   [PSCustomObject]@{
     id = $fullName
     platform = 'windows'

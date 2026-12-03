@@ -601,12 +601,12 @@ class Podman extends Base {
   }
 
   getConfigFiles(_version?: SoftInstalled): Array<{ name: string; path: string }> {
-    // Podman 通过系统 CLI 与 machine 管理容器，FlyEnv 未为其维护独立的配置文件
+    // Podman 通过系统 CLI 与 machine 管理容器，PhoeniXServ 未为其维护独立的配置文件
     return []
   }
 
   getLogFiles(_version?: SoftInstalled): Array<{ name: string; path: string }> {
-    // Podman 通过系统 CLI 与 machine 管理容器，FlyEnv 未为其维护独立的日志文件
+    // Podman 通过系统 CLI 与 machine 管理容器，PhoeniXServ 未为其维护独立的日志文件
     return []
   }
 }

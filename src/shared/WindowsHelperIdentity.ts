@@ -50,10 +50,10 @@ export const windowsHelperInstancePaths = (
     throw new Error('ProgramData must be an absolute Windows path')
   }
   const instanceId = windowsHelperInstanceId(sid)
-  const instanceRoot = path.win32.join(programData, 'FlyEnv', 'Helper', 'users', instanceId)
-  const taskFolder = '\\FlyEnv\\Helper'
+  const instanceRoot = path.win32.join(programData, 'PhoeniXServ', 'Helper', 'users', instanceId)
+  const taskFolder = '\\PhoeniXServ\\Helper'
   const taskName = instanceId
-  const pipeName = `FlyEnv.Helper.${instanceId}`
+  const pipeName = `PhoeniXServ.Helper.${instanceId}`
   return {
     instanceId,
     instanceRoot,
@@ -94,7 +94,7 @@ export const getWindowsHelperIdentity = async (): Promise<WindowsHelperIdentity>
     programData: string
   }
   if (!identity.account || !/^S-1-(?:\d+-)+\d+$/.test(identity.sid)) {
-    throw new Error('Could not capture the FlyEnv Windows user identity')
+    throw new Error('Could not capture the PhoeniXServ Windows user identity')
   }
   return {
     account: identity.account,

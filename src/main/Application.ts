@@ -696,7 +696,7 @@ export default class Application extends EventEmitter {
   }
 
   /**
-   * 初始化 FlyEnv Helper
+   * 初始化 PhoeniXServ Helper
    */
   private initAppHelper() {
     Helper.appHelper = AppHelper
@@ -817,7 +817,7 @@ export default class Application extends EventEmitter {
       return
     }
 
-    const key = 'APP-FlyEnv-Helper-Notice'
+    const key = 'APP-PhoeniXServ-Helper-Notice'
     const messages: Record<string, { code: number; msg: string; status?: string }> = {
       needInstall: { code: 1, msg: I18nT('menu.needInstallHelper') },
       installed: { code: 2, msg: I18nT('menu.waitHelper') },
@@ -855,7 +855,7 @@ export default class Application extends EventEmitter {
         return
       }
       // 旧初始化请求只能作用于已确认 Helper 的 Windows 用户，未选择/UAC 不提示安装。
-      if (key === 'App-Need-Init-FlyEnv-Helper') {
+      if (key === 'App-Need-Init-PhoeniXServ-Helper') {
         if (
           !isWindows() ||
           (global.Server.WindowsElevationChoiceVersion === WINDOWS_ELEVATION_CHOICE_VERSION &&

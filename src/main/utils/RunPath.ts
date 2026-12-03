@@ -10,7 +10,7 @@ import is from 'electron-is'
 const getMacOSRunPath = (): string => {
   const userData = app.getPath('userData')
   const oldPath = resolve(userData, '../../PhpWebStudy')
-  const newPath = resolve(userData, '../../FlyEnv')
+  const newPath = resolve(userData, '../../PhoeniXServ')
 
   if (existsSync(oldPath) && oldPath.includes('PhpWebStudy')) {
     return oldPath
@@ -76,7 +76,7 @@ export const DetermineRunPath = (): string => {
   } else if (isWindows()) {
     runpath = getWindowsRunPath()
   } else {
-    runpath = resolve(app.getPath('userData'), '../FlyEnv')
+    runpath = resolve(app.getPath('userData'), '../PhoeniXServ')
   }
 
   return runpath

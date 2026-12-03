@@ -350,7 +350,7 @@ export class PluginManager {
     this.diagnostics = []
     if ((globalThis as any).Server?.DataDirectoryReady === false) {
       throw new Error(
-        'FlyEnv data directory is unavailable; plugin installation records were preserved'
+        'PhoeniXServ data directory is unavailable; plugin installation records were preserved'
       )
     }
     // Token verification must never replace a missing/decryption-failed authority.
@@ -557,7 +557,7 @@ export class PluginManager {
   }
 
   /**
-   * Per-installation random secret used to bind install tokens to this FlyEnv
+   * Per-installation random secret used to bind install tokens to this PhoeniXServ
    * installation. Deliberately not derived from the machine id, which can
    * change. Stored outside both the plugins directory and plugins.json, so
    * copying those to another installation is not enough to forge tokens.
@@ -835,7 +835,7 @@ export class PluginManager {
     source?: string
   }) {
     if (!isPluginApiSupported(input.apiVersion))
-      throw new Error('Update FlyEnv to install this plugin')
+      throw new Error('Update PhoeniXServ to install this plugin')
     this.assertSourceUrl(input.url)
     if (!(await this.licenseCheck())) {
       throw new Error('An active license is required to install or update plugins')

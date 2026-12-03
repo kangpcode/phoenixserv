@@ -42,7 +42,7 @@ const isWindowsPathContainedBy = (candidate: string, root: string): boolean => {
 }
 
 /**
- * Returns whether an absolute PATH entry belongs to a FlyEnv-managed root.
+ * Returns whether an absolute PATH entry belongs to a PhoeniXServ-managed root.
  * Existing paths are resolved together so junction targets are compared only
  * when both sides can be resolved safely.
  */
@@ -62,8 +62,8 @@ export const isFlyEnvManagedPathEntry = (entry: string, root: string): boolean =
 
 /**
  * On Windows, lstat marks both directory junctions and symbolic links as
- * symbolic links. Plain directories under FlyEnv's env directory are not
- * FlyEnv-managed PATH roots.
+ * symbolic links. Plain directories under PhoeniXServ's env directory are not
+ * PhoeniXServ-managed PATH roots.
  */
 export const isWindowsJunctionOrSymlink = (
   stats: Pick<Stats, 'isSymbolicLink'>,
@@ -217,7 +217,7 @@ export const selectFlyEnvPreferredRoots = (
     return currentRoots
   }
   if (junctionExpected) {
-    throw new Error(`FlyEnv junction "${typeFlag}" is missing`)
+    throw new Error(`PhoeniXServ junction "${typeFlag}" is missing`)
   }
 
   // FAT/exFAT cannot host a junction. Promote only this selected installed
@@ -257,7 +257,7 @@ const removeProvenManagedEntries = (entries: string[], managedRoots: string[]): 
 }
 
 /**
- * Builds only explicit FlyEnv priorities. Unresolved junctions stay eligible
+ * Builds only explicit PhoeniXServ priorities. Unresolved junctions stay eligible
  * for cleanup but are never promoted into PATH.
  */
 export const buildFlyEnvPreferredPaths = (
@@ -489,7 +489,7 @@ export function updatePATH(item: SoftInstalled, typeFlag: string) {
       )
 
       if (selectedJunction && !junctionResolvesToInstalledRoot(selectedJunction, item.path)) {
-        throw new Error(`Failed to replace FlyEnv junction "${flagDir}"`)
+        throw new Error(`Failed to replace PhoeniXServ junction "${flagDir}"`)
       }
 
       if (junctionExpected && !selectedJunction) {
@@ -509,7 +509,7 @@ export function updatePATH(item: SoftInstalled, typeFlag: string) {
         if (!junctionResolvesToInstalledRoot(selectedJunction, item.path)) {
           const reason =
             junctionCreationError instanceof Error ? `: ${junctionCreationError.message}` : ''
-          throw new Error(`Failed to create FlyEnv junction "${flagDir}"${reason}`)
+          throw new Error(`Failed to create PhoeniXServ junction "${flagDir}"${reason}`)
         }
       }
 
@@ -535,7 +535,7 @@ export function updatePATH(item: SoftInstalled, typeFlag: string) {
           currentSelectedJunction &&
           !junctionResolvesToInstalledRoot(currentSelectedJunction, item.path)
         ) {
-          throw new Error(`FlyEnv junction "${flagDir}" no longer resolves to the selected install`)
+          throw new Error(`PhoeniXServ junction "${flagDir}" no longer resolves to the selected install`)
         }
         const selectedRoots = selectFlyEnvPreferredRoots(
           currentJunctions,

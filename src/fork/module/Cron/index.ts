@@ -119,7 +119,7 @@ export class Cron extends Base {
       return unix[1]
     }
 
-    const task = systemTaskId.match(/(?:^|[\\/])FlyEnv-Cron-([^\\/]+)$/)
+    const task = systemTaskId.match(/(?:^|[\\/])PhoeniXServ-Cron-([^\\/]+)$/)
     return task?.[1]
   }
 

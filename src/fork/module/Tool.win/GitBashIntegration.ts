@@ -1,8 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 
-const markerBegin = '# >>> FlyEnv Git Bash integration >>>'
-const markerEnd = '# <<< FlyEnv Git Bash integration <<<'
+const markerBegin = '# >>> PhoeniXServ Git Bash integration >>>'
+const markerEnd = '# <<< PhoeniXServ Git Bash integration <<<'
 
 /** PowerShell is required; the companion Bash list reports only its own failure. */
 export async function syncShellDirectories(directory: string, directories: string[]) {
@@ -42,7 +42,7 @@ const managedProfile = (original: string, block: string): string => {
         original.indexOf(markerBegin, start + markerBegin.length) >= 0 ||
         original.indexOf(markerEnd, finish + markerEnd.length) >= 0))
   ) {
-    throw new Error('Git Bash profile contains an invalid FlyEnv integration block')
+    throw new Error('Git Bash profile contains an invalid PhoeniXServ integration block')
   }
   if (start >= 0) {
     return original.slice(0, start) + block + original.slice(finish + markerEnd.length)

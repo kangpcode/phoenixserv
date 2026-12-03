@@ -18,7 +18,7 @@ export type FlyEnvShellInitResult = {
 }
 
 /**
- * Owns the FlyEnv PowerShell integration IPC lifecycle. It deliberately lives
+ * Owns the PhoeniXServ PowerShell integration IPC lifecycle. It deliberately lives
  * in Tools because writing Profiles is not state owned by a language-project
  * page and can outlive that page.
  */

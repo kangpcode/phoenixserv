@@ -119,7 +119,7 @@ public static class FlyEnvActionPipe {
         WriteStage("launcher.child-exited", launchClock);
         if (result.code == 73) {
           result.nativeErrorCode = 73; result.pipeConnectFailed = true;
-          result.message = "The action process could not connect to the FlyEnv result pipe";
+          result.message = "The action process could not connect to the PhoeniXServ result pipe";
         }
       } catch (Exception error) {
         while (error.InnerException != null) error = error.InnerException;

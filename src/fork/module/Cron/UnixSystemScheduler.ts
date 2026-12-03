@@ -178,8 +178,8 @@ exit "$EXIT_CODE"
   }
 
   private removeCronBlock(content: string, jobId: string): string {
-    const start = `# FlyEnv Cron Start ${jobId}`
-    const end = `# FlyEnv Cron End ${jobId}`
+    const start = `# PhoeniXServ Cron Start ${jobId}`
+    const end = `# PhoeniXServ Cron End ${jobId}`
     const result: string[] = []
     let removing = false
 
@@ -203,8 +203,8 @@ exit "$EXIT_CODE"
   private async installCrontab(job: CronJob, scriptPath: string) {
     const current = await this.readCrontab()
     const withoutJob = this.removeCronBlock(current, job.id)
-    const start = `# FlyEnv Cron Start ${job.id}`
-    const end = `# FlyEnv Cron End ${job.id}`
+    const start = `# PhoeniXServ Cron Start ${job.id}`
+    const end = `# PhoeniXServ Cron End ${job.id}`
     const line = `${job.schedule} ${shellQuote(scriptPath)} >/dev/null 2>&1`
     const next = [withoutJob, start, line, end]
       .filter((part) => `${part}`.trim().length > 0)
@@ -229,13 +229,13 @@ exit "$EXIT_CODE"
     const lines = current.split(/\r?\n/)
     for (let index = 0; index < lines.length; index += 1) {
       const line = lines[index]
-      const start = line.trim().match(/^# FlyEnv Cron Start (.+)$/)
+      const start = line.trim().match(/^# PhoeniXServ Cron Start (.+)$/)
       if (start) {
         result.push(line)
         index += 1
         while (index < lines.length) {
           result.push(lines[index])
-          if (lines[index].trim() === `# FlyEnv Cron End ${start[1]}`) {
+          if (lines[index].trim() === `# PhoeniXServ Cron End ${start[1]}`) {
             break
           }
           index += 1
@@ -281,14 +281,14 @@ exit "$EXIT_CODE"
 
     for (let index = 0; index < lines.length; index += 1) {
       const line = lines[index]
-      const start = line.trim().match(/^# FlyEnv Cron Start (.+)$/)
+      const start = line.trim().match(/^# PhoeniXServ Cron Start (.+)$/)
       if (start) {
         const jobId = start[1]
         const block: string[] = []
         index += 1
         while (index < lines.length) {
           const current = lines[index]
-          if (current.trim() === `# FlyEnv Cron End ${jobId}`) {
+          if (current.trim() === `# PhoeniXServ Cron End ${jobId}`) {
             break
           }
           block.push(current)

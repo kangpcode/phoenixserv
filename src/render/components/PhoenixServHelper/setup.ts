@@ -35,7 +35,7 @@ class FlyEnvHelperController {
 
   private executeInstallation(terminal: XTerm): Promise<void> {
     return new Promise((resolve, reject) => {
-      IPC.send('APP:FlyEnv-Helper-Terminal-Install', terminal.ptyKey).then(
+      IPC.send('APP:PhoeniXServ-Helper-Terminal-Install', terminal.ptyKey).then(
         (key: string, res: any) => {
           if (res?.code === 200) {
             this.command = res.command ?? ''

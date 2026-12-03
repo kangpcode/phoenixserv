@@ -144,7 +144,7 @@ export const isAppHelperUnavailableError = (error: unknown): error is AppHelperE
 
 const HELPER_CONNECTION_ERROR_MESSAGE = new RegExp(
   String.raw`(?:(?:AppHelper)?Error:\s*)*connect\s+(?:ENOENT|ECONNREFUSED)\s+` +
-    String.raw`(?:\\\\\.\\pipe\\FlyEnv\.Helper\.[a-f0-9]{32}|/run/flyenv-helper/helper\.sock|/private/var/run/flyenv-helper/helper\.sock)(?=$|[\s'"),;])`,
+    String.raw`(?:\\\\\.\\pipe\\PhoeniXServ\.Helper\.[a-f0-9]{32}|/run/flyenv-helper/helper\.sock|/private/var/run/flyenv-helper/helper\.sock)(?=$|[\s'"),;])`,
   'giu'
 )
 

@@ -386,7 +386,7 @@ export const createAppHelperChecker = (deps: Partial<AppHelperCheckDeps> = {}) =
     }
     const version = await request('version', helperKey, pipePath)
     if (version.data !== HelperVersion) {
-      throw new AppHelperError('helper_version_mismatch', 'Helper version does not match FlyEnv')
+      throw new AppHelperError('helper_version_mismatch', 'Helper version does not match PhoeniXServ')
     }
     if (!runtime.isWindows()) {
       if (runtime.isLinux()) return true
@@ -427,7 +427,7 @@ export const createAppHelperChecker = (deps: Partial<AppHelperCheckDeps> = {}) =
     if (result.sid !== expectedSid || result.instanceId !== expectedInstanceId) {
       throw new AppHelperError(
         'helper_health_invalid',
-        'Helper instance identity does not match the FlyEnv user'
+        'Helper instance identity does not match the PhoeniXServ user'
       )
     }
     return {

@@ -543,7 +543,7 @@ export type CodePlayType = {
   save: () => void
 }
 
-let style: any = localStorage.getItem('FlyEnv-CodePlay-LeftStyle')
+let style: any = localStorage.getItem('PhoeniXServ-CodePlay-LeftStyle')
 if (style) {
   style = JSON.parse(style)
 }

@@ -457,7 +457,7 @@ class N8N extends Base {
       // 1. OS-native default ~/.n8n
       candidates.push(join(homedir(), '.n8n'))
 
-      // 2. N8N_USER_FOLDER env var (set outside FlyEnv)
+      // 2. N8N_USER_FOLDER env var (set outside PhoeniXServ)
       if (process.env['N8N_USER_FOLDER']) {
         candidates.push(process.env['N8N_USER_FOLDER'])
       }

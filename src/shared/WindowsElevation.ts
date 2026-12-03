@@ -250,7 +250,7 @@ export const runWindowsAction = async <T>(
   }
   logResult('started')
   if (stopId) await logStop('action.started', { actionId, elevated })
-  const pipeName = `FlyEnv.Action.${randomUUID()}`
+  const pipeName = `PhoeniXServ.Action.${randomUUID()}`
   const reportTiming = hasOperationTiming()
   const bootstrap = buildWindowsActionBootstrap(pipeName, nonce, digest, reportTiming)
   const args = ['-NoProfile', '-NonInteractive', '-Command', bootstrap]

@@ -85,7 +85,7 @@ class GlobalIPCOn {
       MessageError(message)
     })
 
-    IPC.on('APP-FlyEnv-Helper-Notice').then((key: string, res: any) => {
+    IPC.on('APP-PhoeniXServ-Helper-Notice').then((key: string, res: any) => {
       // 用户取消不应立刻触发第二个安装提示；UAC、未选择、管理员模式不显示 Helper 修复通知。
       if (res?.reason === 'elevation_uac_cancelled' || res?.reason === 'elevation_cancelled') return
       if (

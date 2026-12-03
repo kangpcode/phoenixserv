@@ -28,7 +28,7 @@ const setArrayOrDelete = (object: XMLItem, key: string, values: XMLItem[]) => {
   }
 }
 
-const isFlyEnv = (value: XMLItem | undefined) => value?.appFlag === 'FlyEnv'
+const isFlyEnv = (value: XMLItem | undefined) => value?.appFlag === 'PhoeniXServ'
 const isSSLConnector = (connector: XMLItem) => connector.SSLEnabled === 'true'
 const isRewriteValve = (valve: XMLItem) =>
   valve.className === 'org.apache.catalina.valves.rewrite.RewriteValve'
@@ -43,7 +43,7 @@ const certificate = (cert: string, key: string): XMLItem => ({
 })
 
 const sslHostConfig = (hostName: string, cert: string, key: string): XMLItem => ({
-  appFlag: 'FlyEnv',
+  appFlag: 'PhoeniXServ',
   hostName,
   sslProtocol: 'TLS',
   certificateVerification: 'false',
@@ -51,7 +51,7 @@ const sslHostConfig = (hostName: string, cert: string, key: string): XMLItem => 
 })
 
 const accessLogValve = (host: TomcatSiteHost): XMLItem => ({
-  appFlag: 'FlyEnv',
+  appFlag: 'PhoeniXServ',
   className: 'org.apache.catalina.valves.AccessLogValve',
   directory: join(global.Server.BaseDir!, 'vhost/logs'),
   prefix: `${host.name}-tomcat_access_log`,
@@ -71,7 +71,7 @@ const addOrUpdateHost = (hosts: XMLItem[], name: string, host: TomcatSiteHost) =
   Object.assign(item, {
     name,
     appBase: host.root,
-    appFlag: 'FlyEnv',
+    appFlag: 'PhoeniXServ',
     unpackWARs: 'true',
     deployOnStartup: 'true',
     autoDeploy: 'true'
@@ -98,7 +98,7 @@ const addOrUpdateHost = (hosts: XMLItem[], name: string, host: TomcatSiteHost) =
   const retained = valves.filter((valve) => !(isFlyEnv(valve) && isRewriteValve(valve)))
   if (enabled) {
     retained.push({
-      appFlag: 'FlyEnv',
+      appFlag: 'PhoeniXServ',
       className: 'org.apache.catalina.valves.rewrite.RewriteValve'
     })
   }
@@ -174,7 +174,7 @@ const reconcileConnectors = (
     }
     if (!existing) {
       connectors.push({
-        appFlag: 'FlyEnv',
+        appFlag: 'PhoeniXServ',
         port: String(port),
         protocol: 'HTTP/1.1',
         connectionTimeout: '60000'
@@ -189,7 +189,7 @@ const reconcileConnectors = (
       connectors.push(connector)
     }
     Object.assign(connector, {
-      appFlag: 'FlyEnv',
+      appFlag: 'PhoeniXServ',
       port: String(port),
       protocol: 'org.apache.coyote.http11.Http11NioProtocol',
       maxThreads: '150',
@@ -282,7 +282,7 @@ export const reconcileTomcatBase = async (catalinaBase: string, suppliedHosts?: 
   )
   const configFile = join(catalinaBase, 'conf', 'server.xml')
   let serverContent = await readFile(configFile, 'utf-8')
-  serverContent = serverContent.replaceAll('PhpWebStudy', 'FlyEnv')
+  serverContent = serverContent.replaceAll('PhpWebStudy', 'PhoeniXServ')
   const next = makeTomcatServerXML(join(catalinaBase, 'conf'), serverContent, tomcatHosts, sslHosts)
   await reconcileTomcatSiteFiles(catalinaBase, tomcatHosts)
   await writeFile(configFile, next)

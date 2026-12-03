@@ -18,7 +18,7 @@ export const FlyEnvHelperFix = reactive({
       })
       return
     }
-    IPC.send('APP:FlyEnv-Helper-Check').then((key: string, res: any) => {
+    IPC.send('APP:PhoeniXServ-Helper-Check').then((key: string, res: any) => {
       IPC.off(key)
       if (res?.code === 0) {
         ElMessage.success(I18nT('setup.flyenvHelperFixSuccess'))

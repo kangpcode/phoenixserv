@@ -251,7 +251,7 @@ class MCP {
     })
   }
 
-  /** Register FlyEnv through the shared client-config operation. */
+  /** Register PhoeniXServ through the shared client-config operation. */
   async addToClient(clientFlag: MCPHttpClientFlag) {
     const result = await configureMCPClient(clientFlag, {
       serverUrl: this.serverUrl,

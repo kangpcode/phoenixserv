@@ -596,7 +596,7 @@
     }
   })
 
-  // 系统托盘图标反映 FlyEnv 管理的所有服务的运行状态。
+  // 系统托盘图标反映 PhoeniXServ 管理的所有服务的运行状态。
   const trayIsRunning = computed(
     () =>
       Object.values(AppServiceModule).some((module) => module?.serviceRunning) ||
@@ -853,7 +853,7 @@
       groupDo(false)
       return
     }
-    IPC.send('APP:FlyEnv-Helper-Check').then((key: string, res: any) => {
+    IPC.send('APP:PhoeniXServ-Helper-Check').then((key: string, res: any) => {
       if (res?.code === 0 && res?.data) {
         groupDo()
       } else {

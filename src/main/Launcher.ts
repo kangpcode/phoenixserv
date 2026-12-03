@@ -75,7 +75,7 @@ export default class Launcher extends EventEmitter {
       }
       const message = JSON.stringify(payload)
       logger.error(`[PhoeniXServ][ChildProcessGone] ${message}`)
-      appDebugLog('[FlyEnv-ChildProcessGone]', message).catch()
+      appDebugLog('[PhoeniXServ-ChildProcessGone]', message).catch()
     })
   }
 

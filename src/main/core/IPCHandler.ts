@@ -576,17 +576,17 @@ export default class IPCHandler extends EventEmitter {
           })
         break
 
-      // FlyEnv Helper 相关
-      case 'APP-FlyEnv-Helper-Install':
+      // PhoeniXServ Helper 相关
+      case 'APP-PhoeniXServ-Helper-Install':
         this.handleHelperInstall(command, key)
         break
-      case 'APP:FlyEnv-Helper-Command':
+      case 'APP:PhoeniXServ-Helper-Command':
         this.handleHelperCommand(command, key)
         break
-      case 'APP:FlyEnv-Helper-Terminal-Install':
+      case 'APP:PhoeniXServ-Helper-Terminal-Install':
         this.handleHelperTerminalInstall(command, key, args[0])
         break
-      case 'APP:FlyEnv-Helper-Check':
+      case 'APP:PhoeniXServ-Helper-Check':
         this.handleHelperCheck(command, key, args[0] === true)
         break
 
@@ -827,7 +827,7 @@ export default class IPCHandler extends EventEmitter {
       .catch((error) => this.sendToMainWindow(command, key, { code: 1, msg: String(error) }))
   }
 
-  // ===== FlyEnv Helper 相关 =====
+  // ===== PhoeniXServ Helper 相关 =====
 
   /** 管理员进程无需安装；其他用户必须已明确选 Helper，手动修复也进入统一队列。 */
   private handleHelperInstall(command: string, key: string) {
@@ -985,7 +985,7 @@ export default class IPCHandler extends EventEmitter {
       return
     }
     const pass = args?.[0] ?? ''
-    execPromiseSudo(['-k', 'echo', 'FlyEnv'], undefined, pass)
+    execPromiseSudo(['-k', 'echo', 'PhoeniXServ'], undefined, pass)
       .then(() => {
         this.deps.configManager.setConfig('password', pass)
         global.Server.Password = pass
@@ -1254,7 +1254,7 @@ export default class IPCHandler extends EventEmitter {
       })
   }
 
-  // ===== FlyEnv plugins =====
+  // ===== PhoeniXServ plugins =====
 
   private pluginManagerOrError(command: string, key: string) {
     const manager = this.deps.pluginManager

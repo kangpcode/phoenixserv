@@ -432,11 +432,11 @@ function allowedRootsFilePath(targetUserSid?: string): string {
     try {
       return windowsHelperInstancePaths(targetUserSid).allowedRootsPath
     } catch {
-      helperExecutionFailed('FlyEnv helper target SID is invalid')
+      helperExecutionFailed('PhoeniXServ helper target SID is invalid')
     }
   }
   const programData = process.env.ProgramData || 'C:\\ProgramData'
-  return path.win32.join(programData, 'FlyEnv', 'flyenv.allowed-roots')
+  return path.win32.join(programData, 'PhoeniXServ', 'flyenv.allowed-roots')
 }
 
 function readConfiguredAllowedRoots(scope: WindowsActionScope): ConfiguredAllowedRoots {
@@ -496,7 +496,7 @@ function isConfiguredAllowedRoot(targetPath: string, roots: string[]): boolean {
 
 function validateFlyEnvDataDirectoryRecoveryRoot(value: string, scope: WindowsActionScope): string {
   const targetPath = cleanAbsPath(value, 'ensureFlyEnvDataDirectory data directory')
-  const protectedRoot = path.win32.join(process.env.ProgramData || 'C:\\ProgramData', 'FlyEnv')
+  const protectedRoot = path.win32.join(process.env.ProgramData || 'C:\\ProgramData', 'PhoeniXServ')
   if (pathInDir(targetPath, protectedRoot) || pathInDir(protectedRoot, targetPath)) {
     helperExecutionFailed('Cannot grant user write access to helper installation')
   }
@@ -508,10 +508,10 @@ function validateFlyEnvDataDirectoryRecoveryRoot(value: string, scope: WindowsAc
   }
   const configured = readConfiguredAllowedRoots(scope)
   if (!configured.filePresent || configured.roots.length === 0) {
-    helperExecutionFailed('FlyEnv data-directory roots are unavailable')
+    helperExecutionFailed('PhoeniXServ data-directory roots are unavailable')
   }
   if (!configured.roots.some((root) => pathEqual(targetPath, root))) {
-    helperExecutionFailed(`unexpected FlyEnv data-directory root: ${value}`)
+    helperExecutionFailed(`unexpected PhoeniXServ data-directory root: ${value}`)
   }
   return targetPath
 }
@@ -564,7 +564,7 @@ function validatePathAccess(
     helperExecutionFailed(`sensitive system path is not allowed: ${targetPath}`)
   }
   if (!isBusinessPathAllowed(clean, scope)) {
-    helperExecutionFailed(`path outside FlyEnv allowed scope: ${targetPath}`)
+    helperExecutionFailed(`path outside PhoeniXServ allowed scope: ${targetPath}`)
   }
   if (pathHasSymlinkComponent(clean)) {
     helperExecutionFailed(`${label} contains symlink component`)
@@ -641,7 +641,7 @@ function validateSystemEnvValue(key: string, value: string): string {
   }
   if (path.win32.isAbsolute(value.trim())) {
     // 这里只把路径作为白名单环境键的字符串值写入注册表，并不写入该路径。
-    // JAVA_HOME 等必须能够引用 FlyEnv junction 和自定义安装目录；复用文件写入
+    // JAVA_HOME 等必须能够引用 PhoeniXServ junction 和自定义安装目录；复用文件写入
     // 校验会误拒绝 junction/allowed-root 外的版本。保留完整路径语法检查，实际
     // 文件写入、删除及 profile 的 allowed-root/reparse 防护不作放宽。
     return cleanAbsPath(value, `environment variable value for ${key}`)
@@ -718,15 +718,15 @@ function validateFlyEnvPowerShellScriptPath(value: string, scope: WindowsActionS
     path.win32.basename(scriptPath).toLowerCase() !== 'flyenv.ps1' ||
     path.win32.basename(path.win32.dirname(scriptPath)).toLowerCase() !== 'bin'
   ) {
-    helperExecutionFailed(`invalid FlyEnv runtime script path: ${scriptPath}`)
+    helperExecutionFailed(`invalid PhoeniXServ runtime script path: ${scriptPath}`)
   }
   const configured = readConfiguredAllowedRoots(scope)
   if (!configured.filePresent || configured.roots.length === 0) {
-    helperExecutionFailed('FlyEnv runtime script roots are unavailable')
+    helperExecutionFailed('PhoeniXServ runtime script roots are unavailable')
   }
   const expectedPaths = configured.roots.map((root) => path.win32.join(root, 'bin', 'flyenv.ps1'))
   if (!expectedPaths.some((expected) => pathEqual(scriptPath, expected))) {
-    helperExecutionFailed(`unexpected FlyEnv runtime script path: ${scriptPath}`)
+    helperExecutionFailed(`unexpected PhoeniXServ runtime script path: ${scriptPath}`)
   }
   return scriptPath
 }
@@ -749,7 +749,7 @@ function validateFlyEnvPowerShellIntegrationArgs(
     'installFlyEnvPowerShellIntegration scriptBase64'
   )
   if (!scriptBase64 || Buffer.from(scriptBase64, 'base64').length > 1024 * 1024) {
-    helperExecutionFailed('invalid FlyEnv runtime script content')
+    helperExecutionFailed('invalid PhoeniXServ runtime script content')
   }
   if (!Array.isArray(request.profiles) || request.profiles.length === 0) {
     helperExecutionFailed('installFlyEnvPowerShellIntegration requires at least one profile')
@@ -885,7 +885,7 @@ function validateSetAutoStartArgs(
     helperExecutionFailed(`invalid auto-start executable: ${exeBasename}`)
   }
   if (!isBusinessPathAllowed(exePath, scope) && !isManagedDirectoryByName(exePath)) {
-    helperExecutionFailed(`auto-start executable outside FlyEnv allowed scope: ${exePath}`)
+    helperExecutionFailed(`auto-start executable outside PhoeniXServ allowed scope: ${exePath}`)
   }
   return { enabled, taskName, exePath }
 }
@@ -1027,12 +1027,12 @@ function Assert-FlyEnvShellNoReparsePoint([string]$Path, [bool]$AllowCloudProfil
       $item = Get-Item -LiteralPath $current -Force
       if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
         # Cloud 例外只允许 profile 调用显式启用，不能一律放行 ReparsePoint。
-        if (-not $AllowCloudProfile) { throw "FlyEnv shell path contains a reparse point: $Path" }
+        if (-not $AllowCloudProfile) { throw "PhoeniXServ shell path contains a reparse point: $Path" }
         if (-not ('FlyEnvProfileCloudTag' -as [type])) {
           Add-Type -TypeDefinition ${powerShellString(cloudTagReader)} -ErrorAction Stop
         }
         if (-not [FlyEnvProfileCloudTag]::IsCloudPlaceholder($current)) {
-          throw "FlyEnv shell path contains a reparse point: $Path"
+          throw "PhoeniXServ shell path contains a reparse point: $Path"
         }
       }
     }
@@ -1089,7 +1089,7 @@ function Assert-FlyEnvAllowedRootsObjectSecurity([string]$Path) {
 function Assert-FlyEnvAllowedRootsSecurity([string]$AllowedRootsFile) {
   $parent = Split-Path -Parent $AllowedRootsFile
   if ([string]::IsNullOrWhiteSpace($parent)) {
-    throw 'FlyEnv runtime script roots parent is unavailable'
+    throw 'PhoeniXServ runtime script roots parent is unavailable'
   }
   Assert-FlyEnvShellNoReparsePoint $parent
   Assert-FlyEnvShellNoReparsePoint $AllowedRootsFile
@@ -1104,10 +1104,10 @@ function Assert-FlyEnvPowerShellIntegrationPayload($Request) {
       ? `$allowedRootValues = @(${options.runtimeRoots.map(powerShellString).join(', ')})`
       : `$allowedRootsFile = Normalize-FlyEnvShellPath ${powerShellString(options.allowedRootsPath ?? allowedRootsFilePath())} 'allowed roots path'
   if (-not (Test-Path -LiteralPath $allowedRootsFile -PathType Leaf)) {
-    throw 'FlyEnv runtime script roots are unavailable'
+    throw 'PhoeniXServ runtime script roots are unavailable'
   }
   if ([IO.FileInfo]::new($allowedRootsFile).Length -gt 65536) {
-    throw 'FlyEnv runtime script roots are too large'
+    throw 'PhoeniXServ runtime script roots are too large'
   }
   Assert-FlyEnvAllowedRootsSecurity $allowedRootsFile
   $allowedRootValues = @(Get-Content -LiteralPath $allowedRootsFile -Encoding UTF8)`
@@ -1118,23 +1118,23 @@ function Assert-FlyEnvPowerShellIntegrationPayload($Request) {
     if ([string]::IsNullOrWhiteSpace($root) -or $root.TrimStart().StartsWith('#')) {
       continue
     }
-    $expectedScript = Join-Path (Normalize-FlyEnvShellPath $root 'allowed FlyEnv root') 'bin\\flyenv.ps1'
+    $expectedScript = Join-Path (Normalize-FlyEnvShellPath $root 'allowed PhoeniXServ root') 'bin\\flyenv.ps1'
     if (Test-FlyEnvShellPathEqual $scriptPath $expectedScript) {
       $allowed = $true
       break
     }
   }
   if (-not $allowed) {
-    throw "unexpected FlyEnv runtime script path: $scriptPath"
+    throw "unexpected PhoeniXServ runtime script path: $scriptPath"
   }
   try {
     [byte[]]$scriptBytes = [Convert]::FromBase64String([string]$Request.scriptBase64)
   }
   catch {
-    throw 'invalid FlyEnv runtime script content'
+    throw 'invalid PhoeniXServ runtime script content'
   }
   if ($scriptBytes.Length -eq 0 -or $scriptBytes.Length -gt 1048576) {
-    throw 'invalid FlyEnv runtime script content'
+    throw 'invalid PhoeniXServ runtime script content'
   }
   $seen = @{}
   $profiles = @()
@@ -1170,7 +1170,7 @@ function Assert-FlyEnvPowerShellIntegrationPayload($Request) {
     $profiles += [PSCustomObject]@{ edition = $edition; path = $profilePath }
   }
   if ($profiles.Count -eq 0) {
-    throw 'FlyEnv PowerShell integration requires at least one profile'
+    throw 'PhoeniXServ PowerShell integration requires at least one profile'
   }
   return [PSCustomObject]@{ scriptPath = $scriptPath; scriptBase64 = [string]$Request.scriptBase64; profiles = $profiles }
 }
@@ -1257,13 +1257,13 @@ foreach ($profile in @($payload.profiles)) {
   $document = Get-FlyEnvProfileDocument $profilePath
   $source = [regex]::Replace(
     $document.Text,
-    '(?im)^[\\t ]*# FlyEnv Auto-Load\\r?\\n[\\t ]*\\.[\\t ]+["''][^"''\\r\\n]*[\\\\/]bin[\\\\/]flyenv\\.ps1["''][\\t ]*(?:\\r?\\n)?',
+    '(?im)^[\\t ]*# PhoeniXServ Auto-Load\\r?\\n[\\t ]*\\.[\\t ]+["''][^"''\\r\\n]*[\\\\/]bin[\\\\/]flyenv\\.ps1["''][\\t ]*(?:\\r?\\n)?',
     ''
   )
-  $beginCount = [regex]::Matches($source, [regex]::Escape('# >>> FlyEnv shell integration >>>')).Count
-  $endCount = [regex]::Matches($source, [regex]::Escape('# <<< FlyEnv shell integration <<<')).Count
+  $beginCount = [regex]::Matches($source, [regex]::Escape('# >>> PhoeniXServ shell integration >>>')).Count
+  $endCount = [regex]::Matches($source, [regex]::Escape('# <<< PhoeniXServ shell integration <<<')).Count
   if ($beginCount -ne $endCount -or $beginCount -gt 1) {
-    throw "ambiguous FlyEnv PowerShell profile marker blocks: $profilePath"
+    throw "ambiguous PhoeniXServ PowerShell profile marker blocks: $profilePath"
   }
   $newline = if ($source.Contains("\`r\`n")) { "\`r\`n" } else { "\`n" }
   $profileLine = [string]::Concat(
@@ -1273,20 +1273,20 @@ foreach ($profile in @($payload.profiles)) {
     [char]39
   )
   $block = @(
-    '# >>> FlyEnv shell integration >>>',
+    '# >>> PhoeniXServ shell integration >>>',
     $profileLine,
     'if (Test-Path -LiteralPath $flyenvScript) {',
     '  . $flyenvScript',
     '}',
-    '# <<< FlyEnv shell integration <<<'
+    '# <<< PhoeniXServ shell integration <<<'
   ) -join $newline
-  $start = $source.IndexOf('# >>> FlyEnv shell integration >>>')
-  $end = $source.IndexOf('# <<< FlyEnv shell integration <<<')
+  $start = $source.IndexOf('# >>> PhoeniXServ shell integration >>>')
+  $end = $source.IndexOf('# <<< PhoeniXServ shell integration <<<')
   if (($start -lt 0) -xor ($end -lt 0) -or ($end -ge 0 -and $end -lt $start)) {
-    throw "incomplete FlyEnv PowerShell profile marker block: $profilePath"
+    throw "incomplete PhoeniXServ PowerShell profile marker block: $profilePath"
   }
   if ($start -ge 0) {
-    $next = $source.Substring(0, $start) + $block + $source.Substring($end + '# <<< FlyEnv shell integration <<<'.Length)
+    $next = $source.Substring(0, $start) + $block + $source.Substring($end + '# <<< PhoeniXServ shell integration <<<'.Length)
   }
   elseif ([string]::IsNullOrWhiteSpace($source)) {
     $next = $block + $newline
@@ -1478,15 +1478,15 @@ function buildFlyEnvDataDirectoryRecoveryScript(dataDirectory: string, userSid: 
 $dataPath = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String(${powerShellString(dataDirectoryBase64)}))
 $userSid = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String(${powerShellString(userSidBase64)}))
 if ([string]::IsNullOrWhiteSpace($dataPath) -or [string]::IsNullOrWhiteSpace($userSid)) {
-  throw 'FlyEnv data-directory recovery arguments are invalid'
+  throw 'PhoeniXServ data-directory recovery arguments are invalid'
 }
 if (Test-Path -LiteralPath $dataPath) {
   $item = Get-Item -LiteralPath $dataPath -Force -ErrorAction Stop
   if (-not $item.PSIsContainer) {
-    throw 'FlyEnv data-directory recovery target is not a directory'
+    throw 'PhoeniXServ data-directory recovery target is not a directory'
   }
   if (($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
-    throw 'FlyEnv data-directory recovery target is a reparse point'
+    throw 'PhoeniXServ data-directory recovery target is a reparse point'
   }
 }
 else {
@@ -1494,7 +1494,7 @@ else {
 }
 $item = Get-Item -LiteralPath $dataPath -Force -ErrorAction Stop
 if (-not $item.PSIsContainer -or ($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
-  throw 'FlyEnv data-directory recovery target is invalid after creation'
+  throw 'PhoeniXServ data-directory recovery target is invalid after creation'
 }
 $acl = Get-Acl -LiteralPath $dataPath -ErrorAction Stop
 $userIdentity = New-Object System.Security.Principal.SecurityIdentifier($userSid)
@@ -1525,7 +1525,7 @@ export function buildFlyEnvDataDirectoryRecoveryUacPlan(
   userSid: string
 ): WindowsHelperFallbackPlan {
   if (!WINDOWS_SID_PATTERN.test(userSid)) {
-    helperExecutionFailed('FlyEnv data-directory recovery user SID is invalid')
+    helperExecutionFailed('PhoeniXServ data-directory recovery user SID is invalid')
   }
   const scope: WindowsActionScope = { targetUserSid: userSid }
   const validatedDirectory = validateFlyEnvDataDirectoryRecoveryRoot(dataDirectory, scope)
@@ -1637,7 +1637,7 @@ catch {
   const commandLength =
     powershellPath.length + launcherArgs.reduce((total, arg) => total + arg.length + 3, 0)
   if (commandLength >= MAX_DIRECT_UAC_COMMAND_LENGTH) {
-    helperExecutionFailed('FlyEnv PowerShell integration is too large for direct UAC invocation')
+    helperExecutionFailed('PhoeniXServ PowerShell integration is too large for direct UAC invocation')
   }
   return {
     powershellPath,
@@ -1740,30 +1740,30 @@ export function parseFlyEnvPowerShellIntegrationFallbackResult(
   try {
     result = JSON.parse(stdout)
   } catch {
-    helperExecutionFailed('FlyEnv PowerShell integration fallback returned invalid JSON')
+    helperExecutionFailed('PhoeniXServ PowerShell integration fallback returned invalid JSON')
   }
   if (typeof result !== 'object' || result === null || Array.isArray(result)) {
-    helperExecutionFailed('FlyEnv PowerShell integration fallback returned an invalid result')
+    helperExecutionFailed('PhoeniXServ PowerShell integration fallback returned an invalid result')
   }
   const data = result as Record<string, unknown>
   if (data.scriptState !== 'updated' && data.scriptState !== 'unchanged') {
-    helperExecutionFailed('FlyEnv PowerShell integration fallback returned an invalid script state')
+    helperExecutionFailed('PhoeniXServ PowerShell integration fallback returned an invalid script state')
   }
   if (!Array.isArray(data.profiles)) {
-    helperExecutionFailed('FlyEnv PowerShell integration fallback returned invalid profiles')
+    helperExecutionFailed('PhoeniXServ PowerShell integration fallback returned invalid profiles')
   }
   const profiles = data.profiles.map((profile, index) => {
     if (typeof profile !== 'object' || profile === null || Array.isArray(profile)) {
-      helperExecutionFailed(`FlyEnv PowerShell integration fallback profile ${index} is invalid`)
+      helperExecutionFailed(`PhoeniXServ PowerShell integration fallback profile ${index} is invalid`)
     }
     const item = profile as Record<string, unknown>
     if (item.edition !== 'windows-powershell' && item.edition !== 'pwsh') {
       helperExecutionFailed(
-        `FlyEnv PowerShell integration fallback profile ${index} has an invalid edition`
+        `PhoeniXServ PowerShell integration fallback profile ${index} has an invalid edition`
       )
     }
     if (typeof item.path !== 'string' || (item.state !== 'updated' && item.state !== 'unchanged')) {
-      helperExecutionFailed(`FlyEnv PowerShell integration fallback profile ${index} is invalid`)
+      helperExecutionFailed(`PhoeniXServ PowerShell integration fallback profile ${index} is invalid`)
     }
     const edition =
       item.edition as FlyEnvPowerShellIntegrationFallbackResult['profiles'][number]['edition']
@@ -1782,20 +1782,20 @@ function parseFlyEnvPowerShellIntegrationUacResult(
   try {
     envelope = JSON.parse(stdout)
   } catch {
-    helperExecutionFailed('FlyEnv PowerShell integration UAC fallback returned invalid JSON')
+    helperExecutionFailed('PhoeniXServ PowerShell integration UAC fallback returned invalid JSON')
   }
   if (typeof envelope !== 'object' || envelope === null || Array.isArray(envelope)) {
-    helperExecutionFailed('FlyEnv PowerShell integration UAC fallback returned an invalid result')
+    helperExecutionFailed('PhoeniXServ PowerShell integration UAC fallback returned an invalid result')
   }
   const data = envelope as Record<string, unknown>
   if (data.nonce !== nonce) {
-    helperExecutionFailed('FlyEnv PowerShell integration UAC fallback returned an invalid nonce')
+    helperExecutionFailed('PhoeniXServ PowerShell integration UAC fallback returned an invalid nonce')
   }
   if (typeof data.error === 'string' && data.error.trim()) {
     helperExecutionFailed(data.error)
   }
   if (!Object.hasOwn(data, 'result')) {
-    helperExecutionFailed('FlyEnv PowerShell integration UAC fallback returned no result')
+    helperExecutionFailed('PhoeniXServ PowerShell integration UAC fallback returned no result')
   }
   return parseFlyEnvPowerShellIntegrationFallbackResult(JSON.stringify(data.result))
 }
@@ -1825,7 +1825,7 @@ async function runFlyEnvPowerShellIntegrationUacFallback(
     try {
       stdout = await fs.readFile(plan.resultPath, 'utf8')
     } catch {
-      helperExecutionFailed('FlyEnv PowerShell integration UAC fallback returned no result')
+      helperExecutionFailed('PhoeniXServ PowerShell integration UAC fallback returned no result')
     }
     return parseFlyEnvPowerShellIntegrationUacResult(stdout, plan.nonce)
   } finally {
@@ -1854,10 +1854,10 @@ export async function runWindowsHelperFallback(
     try {
       userSid = (await getWindowsHelperIdentity()).sid
     } catch {
-      helperExecutionFailed('failed to determine the FlyEnv user SID')
+      helperExecutionFailed('failed to determine the PhoeniXServ user SID')
     }
     const plan = buildFlyEnvDataDirectoryRecoveryUacPlan(dataDirectory, userSid)
-    await Sudo(plan.command, { name: 'FlyEnv' })
+    await Sudo(plan.command, { name: 'PhoeniXServ' })
     return true
   }
   const { default: EnvSync } = await import('./EnvSync')
@@ -1869,7 +1869,7 @@ export async function runWindowsHelperFallback(
     if (plan.tempFilePath && plan.tempFileContent !== undefined) {
       await fs.writeFile(plan.tempFilePath, plan.tempFileContent, 'utf8')
     }
-    await Sudo(plan.command, { name: 'FlyEnv' })
+    await Sudo(plan.command, { name: 'PhoeniXServ' })
     // 仅返回脚本执行结果；实际环境业务处理 clean，并在自身 resolve/reject 后通知。
     // 独立 fallback 不能提前启动广播，否则会抢占后续列表刷新的 worker。
     return true
@@ -1922,7 +1922,7 @@ export function buildWindowsPrivilegeAction(
       '$global:FlyEnvActionResult = $flyEnvResult'
     )
   }
-  // 仅恢复 FlyEnv 的精确业务根目录 ACL，拒绝系统目录、Helper 安装目录及其祖先。
+  // 仅恢复 PhoeniXServ 的精确业务根目录 ACL，拒绝系统目录、Helper 安装目录及其祖先。
   if (module === 'tools' && fn === 'ensureFlyEnvDataDirectory') {
     ensureArgCount(args, 1, fn)
     const root = cleanAbsPath(ensureString(args[0], 'data directory'), 'data directory')
@@ -1931,7 +1931,7 @@ export function buildWindowsPrivilegeAction(
       pathHasSymlinkComponent(root)
     ) {
       helperExecutionFailed(
-        'FlyEnv data-directory recovery target is outside the application roots'
+        'PhoeniXServ data-directory recovery target is outside the application roots'
       )
     }
     validateFlyEnvDataDirectoryRecoveryRoot(root, scope)

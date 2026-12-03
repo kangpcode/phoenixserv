@@ -46,7 +46,7 @@ export type MarkdownPreviewType = {
   save: () => void
 }
 
-let style: any = localStorage.getItem('FlyEnv-MarkdownPreview-LeftStyle')
+let style: any = localStorage.getItem('PhoeniXServ-MarkdownPreview-LeftStyle')
 if (style) {
   style = JSON.parse(style)
 }

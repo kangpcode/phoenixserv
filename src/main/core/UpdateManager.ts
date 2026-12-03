@@ -9,8 +9,8 @@ import { getAppResourcePath } from '../utils/AppRuntimePath'
 
 const { autoUpdater } = _updater
 
-// PhoeniXServ is an independent fork: the upstream FlyEnv release feed must never
-// be used, otherwise an update would silently replace this build with FlyEnv.
+// PhoeniXServ is an independent fork: the upstream PhoeniXServ release feed must never
+// be used, otherwise an update would silently replace this build with PhoeniXServ.
 const UPDATES_ENABLED = false
 
 if (is.dev()) {

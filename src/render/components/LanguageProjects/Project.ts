@@ -392,7 +392,7 @@ export class Project {
                 if (arr.length) {
                   await fs.writeFile(
                     envFile,
-                    `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8\n$env:PATH = ${windowsProjectPathLiteral(arr)} + $env:PATH #FlyEnv-ID-${item.id}`
+                    `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8\n$env:PATH = ${windowsProjectPathLiteral(arr)} + $env:PATH #PhoeniXServ-ID-${item.id}`
                   )
                 }
               }
@@ -404,7 +404,7 @@ export class Project {
                 .split('\n')
                 .filter((s: string) => {
                   const line = s.trim()
-                  return !!line && !line.includes(`#FlyEnv-ID-${item.id}`)
+                  return !!line && !line.includes(`#PhoeniXServ-ID-${item.id}`)
                 })
               if (item.binVersion) {
                 const arr: string[] = []
@@ -420,7 +420,7 @@ export class Project {
                   throw new Error('Selected project version directory is unavailable')
                 if (arr.length) {
                   lines.push(
-                    `$env:PATH = ${windowsProjectPathLiteral(arr)} + $env:PATH #FlyEnv-ID-${item.id}`
+                    `$env:PATH = ${windowsProjectPathLiteral(arr)} + $env:PATH #PhoeniXServ-ID-${item.id}`
                   )
                 }
               }
@@ -450,7 +450,7 @@ export class Project {
                 if (arr.length) {
                   await fs.writeFile(
                     envFile,
-                    `#!/bin/zsh\nexport PATH="${arr.join(':')}:$PATH" #FlyEnv-ID-${item.id}`
+                    `#!/bin/zsh\nexport PATH="${arr.join(':')}:$PATH" #PhoeniXServ-ID-${item.id}`
                   )
                 }
               }
@@ -461,7 +461,7 @@ export class Project {
                 .split('\n')
                 .filter((s: string) => {
                   const line = s.trim()
-                  return !!line && !line.includes(`#FlyEnv-ID-${item.id}`)
+                  return !!line && !line.includes(`#PhoeniXServ-ID-${item.id}`)
                 })
               if (item.binVersion) {
                 const arr: string[] = []
@@ -473,7 +473,7 @@ export class Project {
                   }
                 }
                 if (arr.length) {
-                  lines.push(`export PATH="${arr.join(':')}:$PATH" #FlyEnv-ID-${item.id}`)
+                  lines.push(`export PATH="${arr.join(':')}:$PATH" #PhoeniXServ-ID-${item.id}`)
                 }
               }
               await fs.writeFile(envFile, lines.join('\n'))

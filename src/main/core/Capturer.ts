@@ -145,7 +145,7 @@ class Capturer {
     this.needCheckWindowInPoint = true
 
     let base64Image = ''
-    const title = 'FlyEnv-Capturer-Window-I3MCDmGbp2IJy9T69RHFs7p0mwGg1WHB'
+    const title = 'PhoeniXServ-Capturer-Window-I3MCDmGbp2IJy9T69RHFs7p0mwGg1WHB'
     const display = screen.getPrimaryDisplay()
     console.log('scaleFactor: ', display.scaleFactor)
     console.log('原始bounds:', display.bounds)
