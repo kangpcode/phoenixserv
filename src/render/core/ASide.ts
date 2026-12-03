@@ -29,19 +29,17 @@ export const AsideSetup = (flag: AllAppModule) => {
   })
 
   const nav = () => {
-    return new Promise((resolve, reject) => {
-      const path = `/${flag}`
+    const path = `/${flag}`
+    if (appStore.currentPage === path) {
+      return Promise.reject(new Error('Path Not Change'))
+    }
+    appStore.currentPage = path
+    return Router.push({ path }).catch((error) => {
+      // Keep the sidebar and route state consistent if navigation fails.
       if (appStore.currentPage === path) {
-        reject(new Error('Path Not Change'))
-        return
+        appStore.currentPage = appStore.currentPage
       }
-      Router.push({
-        path
-      })
-        .then()
-        .catch()
-      appStore.currentPage = path
-      resolve(true)
+      throw error
     })
   }
 
