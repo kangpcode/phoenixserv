@@ -130,6 +130,7 @@
 
 <script lang="ts" setup>
   import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+  import { Search } from '@element-plus/icons-vue'
   import IPC from '@/util/IPC'
   import { AppStore } from '@/store/app'
   import { I18nT } from '@lang/index'
@@ -379,6 +380,36 @@
     return [consoleItem.value, firstItem.value, ...customerList.value, ...allList.value].filter(
       (f): f is AsideGroup => !!f
     )
+  })
+
+  const moduleLabel = (item: AsideEntry): string => {
+    if (isCustomerModule(item)) {
+      return item.label || item.typeFlag
+    }
+    const label = item.label
+    return typeof label === 'function' ? label() : (label ?? item.typeFlag)
+  }
+
+  const moduleKey = (item: AsideEntry): string =>
+    isCustomerModule(item) ? `customer:${item.typeFlag}` : item.typeFlag
+
+  // 侧边栏条目多且分组深，搜索只过滤可见条目，不改变模块注册/服务状态。
+  const searchText = ref('')
+  const searching = computed(() => searchText.value.trim().length > 0)
+  const visibleModule = computed<AsideGroup[]>(() => {
+    const keyword = searchText.value.trim().toLowerCase()
+    if (!keyword) return allModule.value
+    return allModule.value
+      .map((group) => ({
+        ...group,
+        sub: group.sub.filter((item) => {
+          return (
+            moduleLabel(item).toLowerCase().includes(keyword) ||
+            item.typeFlag.toLowerCase().includes(keyword)
+          )
+        })
+      }))
+      .filter((group) => group.sub.length > 0)
   })
 
   const isRouteCurrent = computed(() => {
