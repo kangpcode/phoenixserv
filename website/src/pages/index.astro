@@ -59,6 +59,39 @@ const steps = [
   }
 ]
 
+const cloudFeatures = [
+  {
+    title: 'Powerful file manager',
+    body: 'Browse, edit, upload, download, copy, move, rename, chmod, search, zip and unzip — aaPanel-style file operations scoped to each tenant.',
+    icon: 'M3 7h18M3 12h18M3 17h18'
+  },
+  {
+    title: 'Database manager',
+    body: 'Create databases and users, rotate passwords, import/export SQL and jump into phpMyAdmin or pgAdmin — cPanel-grade database control.',
+    icon: 'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3Zm0 0v18c0 1.7 3.6 3 8 3s8-1.3 8-3V3'
+  },
+  {
+    title: 'Sites, SSL & DNS',
+    body: 'Multi-site hosting with Nginx/Caddy/Apache, one-click Let’s Encrypt SSL, DNS zones and email accounts per domain.',
+    icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 0v20M2 12h20'
+  },
+  {
+    title: 'WHMCS-style billing',
+    body: 'Plans, orders, invoices, promo codes and a reseller chain with commission wallets — billing runs natively, no external gateway.',
+    icon: 'M3 6h18v12H3zM3 10h18'
+  },
+  {
+    title: 'Backups & cron',
+    body: 'Snapshot backups, scheduled cron jobs with run history, firewall rules and service control from one panel.',
+    icon: 'M12 7v5l3 2M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9Z'
+  },
+  {
+    title: 'Multi-tenant & reseller',
+    body: 'Individual or business mode, tenant isolation, reseller branding and a client portal — the panel scales from one user to many.',
+    icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.9'
+  }
+]
+
 const faqs = [
   {
     q: 'Is PhoeniXServ free?',
@@ -224,6 +257,40 @@ const faqSchema = {
         <li><strong>AI Coding</strong> — wire Claude Code, Codex, Copilot CLI and others in one click.</li>
         <li><strong>License page</strong> — project license first, activation state second.</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="section" id="cloud">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow"><span class="dot"></span> Cloud Panel</span>
+        <h2>phxserv-cloud — a hosting panel in <span class="grad-text">aaPanel + WHMCS + cPanel</span> form</h2>
+        <p class="lead">
+          The desktop app is for your own machine. <strong>phxserv-cloud</strong> is the server-side
+          panel: multi-tenant hosting, a powerful file &amp; database manager, sites and SSL, plus
+          native WHMCS-style billing — versioned independently from the app.
+        </p>
+      </div>
+
+      <div class="grid cols-3">
+        {cloudFeatures.map((feature) => (
+          <article class="card" data-reveal>
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d={feature.icon} stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>{feature.title}</h3>
+            <p>{feature.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="hero-cta" style="margin-top: 22px">
+        <a class="btn btn-primary" href={withBase('/changelog/#cloud-v1.1.2')}>Cloud panel changelog</a>
+        <a class="btn btn-ghost" href={withBase('/docs/license/')}>Licensing &amp; plans</a>
+        <a class="btn btn-ghost" href={`${SITE.portal}/login`} rel="noopener">Open Portal</a>
+      </div>
     </div>
   </section>
 
