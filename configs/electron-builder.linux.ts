@@ -2,7 +2,7 @@ import type { Configuration } from 'electron-builder'
 import { readFileSync } from 'node:fs'
 import AfterPack from '../build/afterPack'
 
-const pkgVersion = JSON.parse(readFileSync('package.json', 'utf8')).version || '2.3.5'
+const pkgVersion = JSON.parse(readFileSync('package.json', 'utf8')).version || '2.3.6'
 const linuxTargets = (process.env.PHOENIXSERV_LINUX_TARGETS || 'deb')
   .split(',')
   .map((t) => t.trim())

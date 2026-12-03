@@ -610,7 +610,7 @@ class App extends Base {
           responseType: 'stream',
           timeout: 60000,
           headers: {
-            'User-Agent': `PhoeniXServ/${global.Server?.APPVersion || '2.3.5'}`
+            'User-Agent': `PhoeniXServ/${global.Server?.APPVersion || '2.3.6'}`
           }
         })
         const contentType = String(response.headers?.['content-type'] || '').toLowerCase()
@@ -677,7 +677,7 @@ class App extends Base {
   checkCloudVersionUpdate(currentCloudVersion?: string, cloudDir?: string) {
     return new ForkPromise(async (resolve, reject) => {
       const local = this.detectLocalCloudPanel(cloudDir)
-      const currentVersion = local.version || normalizeVersionTag(currentCloudVersion) || '1.1.2'
+      const currentVersion = local.version || normalizeVersionTag(currentCloudVersion) || '1.1.3'
       const proxy = this.getAxiosProxy()
 
       const appVer = this.getInstalledAppVersion()

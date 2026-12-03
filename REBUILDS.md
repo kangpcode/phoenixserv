@@ -12,7 +12,7 @@ The repository contains tagged real source milestones at:
 | 1.1.0 | commit `112bbf13f` (initial PhoeniXServ release) |
 | 1.3.6 | commit `7fba546e7` (rebrand pass, icons & installer) |
 | 2.1.0 | commit `403218874` (auto-update popup & cloud node sync) |
-| 2.3.5 | current `phoenixserv` branch (`v2.3.5` latest release) |
+| 2.3.6 | current `phoenixserv` branch (`v2.3.6` latest release) |
 
 Versions `1.2.0` through `1.3.5` and `2.0.0` existed as changelog milestones without separate multi-platform historical source packages.
 
@@ -29,5 +29,5 @@ The script patches `package.json` cleanly around each build, forwards the versio
 
 ## Publishing
 
-- Tagging `v2.3.5` (or triggering `workflow_dispatch` with `2.3.5`) and pushing publishes the real multi-platform latest release through `.github/workflows/release.yml`.
+- Tagging `v2.3.6` (or triggering `workflow_dispatch` with `2.3.6`) and pushing publishes the real multi-platform latest release through `.github/workflows/release.yml`.
 - Previous versions (`1.1.0` – `2.1.0`) can be published per-version (`per-version-tags`) on demand via `.github/workflows/retro-release.yml` (`workflow_dispatch` or `retro-sync-*` tag push).

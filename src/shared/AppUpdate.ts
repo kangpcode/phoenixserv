@@ -302,7 +302,7 @@ export function selectBestCloudUpdateCandidate(
   installed = false,
   dir = CLOUD_DEFAULT_DIR
 ): CloudUpdateInfo {
-  const cleanCurrent = normalizeVersionTag(currentVersion) || '1.1.2'
+  const cleanCurrent = normalizeVersionTag(currentVersion) || '1.1.3'
   const valid = candidates.filter((c) => {
     const clean = normalizeVersionTag(c.version)
     if (!clean) return false

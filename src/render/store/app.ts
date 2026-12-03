@@ -258,8 +258,8 @@ const state: State = {
   cloudUpdateLogs: '',
   cloudUpdateError: '',
   cloudVersion: {
-    current: '1.1.2',
-    online: '1.1.2',
+    current: '1.1.3',
+    online: '1.1.3',
     check: 0,
     installed: false,
     dir: CLOUD_DEFAULT_DIR,
@@ -456,7 +456,7 @@ export const AppStore = defineStore('app', {
       }
       this.checkingCloudUpdate = true
       const currentCloud =
-        localStorage.getItem('phoenixserv-cloud-version') || this.cloudVersion?.current || '1.1.2'
+        localStorage.getItem('phoenixserv-cloud-version') || this.cloudVersion?.current || '1.1.3'
       const targetDir =
         (cloudDir ?? localStorage.getItem('phoenixserv-cloud-dir') ?? '').trim() ||
         CLOUD_DEFAULT_DIR
