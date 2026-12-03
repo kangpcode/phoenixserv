@@ -160,9 +160,15 @@
   .about-hero {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 20px;
     padding: 4px 4px 16px;
     border-bottom: 1px solid var(--el-border-color-lighter);
+  }
+
+  .about-heading {
+    min-width: 0;
+    flex: 1 1 260px;
   }
 
   .about-icon {
@@ -221,6 +227,11 @@
 
   .about-info {
     margin: 0 0 16px;
+
+    :deep(.el-descriptions__content) {
+      word-break: break-word;
+      user-select: text;
+    }
   }
 
   .about-links {
@@ -230,6 +241,28 @@
     padding: 0 4px 16px;
     font-size: 13px;
     line-height: 1.6;
+
+    a {
+      color: var(--el-color-primary);
+      text-decoration: none;
+      word-break: break-all;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    .about-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+    }
+
+    .about-title {
+      font-size: 22px;
+    }
   }
 
   .about-feedback {
