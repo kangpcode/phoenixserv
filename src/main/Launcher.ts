@@ -43,6 +43,12 @@ export default class Launcher extends EventEmitter {
       app.commandLine.appendSwitch('disable-gpu-sandbox')
       app.commandLine.appendSwitch('--no-sandbox')
     }
+    if (isLinux()) {
+      // Linux/Electron blank-window + "Persistent cache error" fix: force software
+      // compositing so the renderer paints reliably on Mesa/VM/odd GPUs.
+      app.commandLine.appendSwitch('disable-gpu-compositing')
+      app.disableHardwareAcceleration()
+    }
     if (isWindows()) {
       // Enable high DPI support
       app.commandLine.appendSwitch('high-dpi-support', '1')
