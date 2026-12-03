@@ -84,13 +84,13 @@ export default class Application extends EventEmitter {
   languageCoordinator: LanguageCoordinator
   pluginManager: PluginManager
 
-  // 新提取的管理器
+  // Managers extracted in this pass
   private serverManager: ServerManager
   private ipcHandler!: IPCHandler
   private stopPromise?: Promise<void>
   private serverDirectoryInitialization!: Promise<boolean>
   private serverDirectoryRetry?: Promise<boolean>
-  // 权限选择必须等待主窗口 mount/IPC 完成；冷启动阶段仅保留待处理选择。
+  // The privilege choice must wait for the main window to mount and finish IPC; a cold start only keeps the pending choice.
   private rendererReady = false
   private windowsPrivilege!: WindowsPrivilegeCoordinator
   private serverDirectoryHelperInstall = createDeferredHelperInstallRequest(
@@ -104,7 +104,7 @@ export default class Application extends EventEmitter {
     super()
     this.setupInitialConfig()
     this.configManager = new ConfigManager()
-    // 在数据目录初始化之前挂接 provider；启动恢复也走同一分流，禁止直接安装 Helper。
+    // Wire the provider before the data directory is initialized; startup recovery follows the same split and never installs Helper directly.
     this.windowsPrivilege = new WindowsPrivilegeCoordinator({
       read: () => ({
         method: this.configManager.getConfig('setup.windowsElevationMethod'),
@@ -140,8 +140,8 @@ export default class Application extends EventEmitter {
         acquire: () => this.windowsPrivilege.acquire(this),
         release: (lease) => this.windowsPrivilege.release(lease, this)
       })
-      // before-quit 会被 Launcher 延迟以等待 stop；此时释放协调器会让 hosts
-      // 清理无法申请 UAC。正常路径在 doStop 末尾释放，真正退出时再幂等兜底。
+      // Launcher delays before-quit until stop finishes; disposing the coordinator here
+      // would make hosts cleanup unable to request UAC. The normal path disposes at the end of doStop with an idempotent fallback on real exit.
       app.once('will-quit', () => this.windowsPrivilege.dispose())
     }
     this.mcpConfigManager = new MCPConfigManager()
@@ -299,7 +299,7 @@ export default class Application extends EventEmitter {
   }
 
   /**
-   * 设置初始全局配置
+   * Set up the initial global configuration
    */
   private setupInitialConfig() {
     global.Server = reactive({
@@ -311,7 +311,7 @@ export default class Application extends EventEmitter {
   }
 
   /**
-   * 初始化窗口管理器事件
+   * Initialize window manager events
    */
   private initWindowManager() {
     this.windowManager.on('window-resized', (data) => {
@@ -332,8 +332,8 @@ export default class Application extends EventEmitter {
   }
 
   private async stopPluginServicesImpl(moduleId: string): Promise<{ stopped: true }> {
-    // statusOf 只用于界面展示，会隐藏单独打开的伴随面板；插件卸载/禁用必须清掉原始登记中的
-    // 服务和 companion 两类进程，否则模块代码被移除后仍可能遗留一个无法再管理的面板。
+    // statusOf is display-only and hides separately opened companion panels; uninstalling or disabling a plugin must clear both services
+    // and companions from the original registration, otherwise a panel that can no longer be managed stays behind after the module code is removed.
     const registered = [...(ServiceProcessManager.servicePID[moduleId] ?? [])].filter(
       ({ pid }) => !!pid
     )
@@ -344,8 +344,8 @@ export default class Application extends EventEmitter {
     }
     if (!this.forkManager) throw new Error(`Fork manager is not ready for ${moduleId}`)
 
-    // 模块屏障已等待所有旧生命周期请求；与退出/MCP 共用并行停止及派发代次保护。
-    // 全部项结算后才决定是否允许卸载，不能因一项失败提前撤掉其他项的模块代码。
+    // The module barrier already waited for all previous lifecycle requests; parallel stop and dispatch-generation guards are shared with exit/MCP.
+    // Uninstall is allowed only after every item settles; one failure must not remove the module code of the other items.
     const results = await ServiceProcessManager.stopRegisteredInstances([moduleId])
     const failures = results
       .filter(({ status }) => status === 'failed')
@@ -424,8 +424,8 @@ export default class Application extends EventEmitter {
         throw new Error(`Fork plugin version scan did not return v1: ${JSON.stringify(versions)}`)
       }
       checkpoints.push('fork-version-scan')
-      // 烟雾验证也走正式服务登记链：start 终态拿到 PID 与原样 stop 参数后先登记，随后
-      // 才发送 stop。退出若恰好并发开始，会等待整个消费者；stop 失败则登记保留给退出重试。
+      // The smoke check uses the real service registration chain as well: register after start returns the PID and the original stop args, then
+      // send stop. If exit starts concurrently it waits for the whole consumer; a failed stop keeps the registration for the exit retry.
       await ServiceProcessManager.runLifecycle('runtime-smoke-plugin', 'start', async () => {
         const startItem = { version: '1.0.0', bin: 'runtime-smoke' }
         const startResult = await this.runPluginRuntimeFork('startService', startItem)
@@ -683,7 +683,7 @@ export default class Application extends EventEmitter {
   }
 
   /**
-   * 存储窗口状态
+   * Persist window state
    */
   private storeWindowState(data: any = {}) {
     const state = this.configManager.getConfig('window-state', {})
@@ -696,7 +696,7 @@ export default class Application extends EventEmitter {
   }
 
   /**
-   * 初始化 PhoeniXServ Helper
+   * Initialize the PhoeniXServ Helper
    */
   private initAppHelper() {
     Helper.appHelper = AppHelper
@@ -706,7 +706,7 @@ export default class Application extends EventEmitter {
     })
 
     AppHelper.onSuduExecSuccess(() => {
-      // Windows 安装由当前权限请求持有租约；此回调再恢复目录会递归申请租约而死锁。
+      // The Windows installation holds a lease for the current privilege request; recovering the directory from this callback would take a lease recursively and deadlock.
       if (isWindows()) return
       return this.serverManager.initServerDir().then((ready) => {
         global.Server.DataDirectoryReady = ready
@@ -725,13 +725,13 @@ export default class Application extends EventEmitter {
   /** 后台只检查健康，交互请求可恢复已有实例；需要安装时先通知 UI 等待用户确认。 */
   private async ensureWindowsHelper(interactive = true) {
     if (!interactive || this.windowsPrivilege.isClosing()) {
-      // 退出只使用已安装且健康的 Helper；不能在关闭窗口时启动安装/修复流程。
+      // Exit only uses an installed, healthy Helper; closing the window must not start an install/repair flow.
       await AppHelperCheck()
       return
     }
     const lease = await this.windowsPrivilege.acquire(this)
     try {
-      // 排队期间设置可能已经改变；准备前重新读取主进程配置，禁止旧请求复活 Helper。
+      // Settings may have changed while the request was queued; re-read the main-process config before preparing so an old request cannot revive the Helper.
       if (
         (await this.windowsPrivilege.resolve({ operation: 'helper/install', interactive })) !==
         'helper'
@@ -748,11 +748,11 @@ export default class Application extends EventEmitter {
     applyWindowsPrivilegeSnapshot(snapshot)
     this.forkManager?.broadcastWindowsPrivilege(snapshot)
     const command = 'APP-Windows-Elevation-Method-Changed'
-    // 权限控制器只在主窗口注册；托盘通过自己的状态广播获得展示数据。
+    // The privilege controller is registered on the main window only; the tray gets display data from its own status broadcast.
     for (const win of [this.mainWindow]) {
       if (!win || win.isDestroyed()) continue
       try {
-        // 某个窗口发送失败时继续通知其他窗口；各接收者自行过滤旧 revision。
+        // A failed send to one window still notifies the rest; every receiver filters stale revisions itself.
         this.windowManager.sendCommandTo(win, command, command, snapshot)
       } catch (error) {
         void appDebugLog('[WindowsPrivilege][publish]', String(error)).catch(() => {})
@@ -801,7 +801,7 @@ export default class Application extends EventEmitter {
   }
 
   /**
-   * 处理 Helper 状态消息
+   * Handle Helper status messages
    */
   private handleHelperStatusMessage(message: {
     state: string
@@ -809,9 +809,9 @@ export default class Application extends EventEmitter {
     stderr?: string
     installationPerformed?: boolean
   }) {
-    // Windows 业务请求会反复确认 Helper 健康；检查/恢复成功不等于又安装了一次。
-    // 设置切换/修复由其控制器在响应成功后提示“已就绪”；首次业务的真实安装仍
-    // 广播成功，保留原 renderer 的 busy 过滤，避免设置操作得到两份成功提示。
+    // Windows business requests re-check Helper health constantly; a successful check or recovery is not another installation.
+    // Switching or repairing the setting is reported as ready by its controller after the response; the first real installation still
+    // broadcasts success, keeping the renderer busy filter so settings operations never show two success notices.
     if (isWindows() && message.state === 'checkSuccess' && !message.installationPerformed) return
     if (!this.mainWindow) {
       return
@@ -830,7 +830,7 @@ export default class Application extends EventEmitter {
     if (base) {
       this.windowManager.sendCommandTo(this.mainWindow!, key, key, {
         ...base,
-        // renderer 结合显式选择过滤通知，不再由失败通知触发隐式 UAC 切换。
+        // The renderer filters notices by the explicit choice; a failure notice no longer triggers an implicit UAC switch.
         status: message.state,
         reason: message.reason,
         ...(message.stderr ? { stderr: message.stderr } : {})
@@ -839,22 +839,22 @@ export default class Application extends EventEmitter {
   }
 
   /**
-   * 初始化 Fork 管理器
+   * Initialize the fork manager
    */
   private initForkManager() {
     this.forkManager = new ForkManager(getElectronResourcePath('fork.mjs'))
-    // 在惰性创建任何 worker 前注入桥接层，否则早期 worker 无法等待首次权限选择。
+    // Inject the bridge before any worker is created lazily, otherwise early workers cannot wait for the first privilege choice.
     this.forkManager.windowsPrivilegeBridge = new WindowsPrivilegeBridge(
       this.windowsPrivilege,
       (interactive) => this.ensureWindowsHelper(interactive)
     )
     this.forkManager.setLanguageSnapshotProvider(() => this.languageCoordinator.snapshot())
     this.forkManager.on(({ key, info }: { key: string; info: any }) => {
-      // 兼容旧事件但不再应用自动 fallback；模式变化只能通过显式选择提交。
+      // Kept for compatibility but no automatic fallback is applied; a mode change only comes from an explicit choice.
       if (key === 'App-Windows-Elevation-Method-Fallback') {
         return
       }
-      // 旧初始化请求只能作用于已确认 Helper 的 Windows 用户，未选择/UAC 不提示安装。
+      // A legacy init request only applies to Windows users with a confirmed Helper; no choice or UAC means no install prompt.
       if (key === 'App-Need-Init-PhoeniXServ-Helper') {
         if (
           !isWindows() ||
@@ -868,7 +868,7 @@ export default class Application extends EventEmitter {
     })
     ServiceProcessManager.forkManager = this.forkManager
 
-    // 服务运行态变更时，广播给 render，使「非本端发起」（MCP / 托盘 / 其它窗口）的启停也能同步到 UI
+    // Broadcast service state changes to the renderer so starts/stops from elsewhere (MCP / tray / other windows) also reach the UI
     ServiceProcessManager.onStatusChange((status) => {
       if (!this.mainWindow) {
         return
@@ -879,7 +879,7 @@ export default class Application extends EventEmitter {
       })
     })
 
-    // MCP Server 需要 forkManager 句柄；仅在自动启动或首次手动启动时加载实现。
+    // The MCP server needs the forkManager handle; load the implementation only on auto start or the first manual start.
     const pluginMCP = new PluginMCPRegistry(this.forkManager.pluginWorkers, (key, fallback) =>
       this.mcpConfigManager.getConfig(key, fallback)
     )
@@ -903,7 +903,7 @@ export default class Application extends EventEmitter {
     })
     void this.mcpRuntime.startOnLaunch()
 
-    // MCP 通知统一通过 ServiceVersionManager 中转，再广播给渲染进程
+    // MCP notifications go through ServiceVersionManager and are then broadcast to the renderer process
     ServiceVersionManager.onMcpNotify((payload) => {
       if (this.mainWindow) {
         this.windowManager.sendCommandTo(
@@ -917,10 +917,10 @@ export default class Application extends EventEmitter {
   }
 
   /**
-   * 设置事件处理器
+   * Set up event handlers
    */
   private setupEventHandlers() {
-    // 应用命令事件
+    // Application command events
     this.ipcHandler.on('application:save-preference', (config) => {
       console.log('application:save-preference.config====>', config)
       this.configManager.setConfig(config)
@@ -941,7 +941,7 @@ export default class Application extends EventEmitter {
       this.windowManager.setWillQuit(true)
       this?.mainWindow?.hide()
       this?.trayWindow?.hide()
-      // 清理抛错也必须真正退出，否则窗口已隐藏而进程留在后台成为僵尸。
+      // Cleanup errors must still exit, otherwise the hidden window leaves a zombie process behind.
       this.stop()
         .catch((error) => {
           logger.error('[PhoeniXServ] exit stop error:', error)
@@ -984,7 +984,7 @@ export default class Application extends EventEmitter {
     })
 
     this.ipcHandler.on('application:renderer-initialized', () => {
-      // 延后呈现选择及目录恢复，避免启动时窗口还不存在导致授权请求失去宿主。
+      // Delay presenting the choice and restoring the directory so an authorization request never loses its host at startup.
       this.rendererReady = true
       this.windowsPrivilege.present()
       this.serverDirectoryHelperInstall.markReady()
@@ -992,7 +992,7 @@ export default class Application extends EventEmitter {
   }
 
   /**
-   * 初始化字体访问权限
+   * Initialize font access permission
    */
   private initFontAccessPermission() {
     session.defaultSession.setPermissionCheckHandler((webContents, permission: any) => {
@@ -1010,7 +1010,7 @@ export default class Application extends EventEmitter {
     })
   }
 
-  // ===== 窗口管理 =====
+  // ===== Window management =====
 
   start(page: string) {
     this.showPage(page)
@@ -1048,7 +1048,7 @@ export default class Application extends EventEmitter {
     ScreenManager.repositionAllWindows()
     this.initTrayManager()
 
-    // 更新 IPC 处理器的窗口引用
+    // Update the window references held by the IPC handler
     this.ipcHandler.updateDependencies({
       mainWindow: this.mainWindow,
       trayWindow: this.trayWindow
@@ -1056,7 +1056,7 @@ export default class Application extends EventEmitter {
   }
 
   /**
-   * 发送全局服务器配置更新
+   * Send the global server configuration update
    */
   private sendGlobalServerUpdate() {
     if (!this.windowManager || !this.mainWindow || !this.serverManager) {
@@ -1103,7 +1103,7 @@ export default class Application extends EventEmitter {
     this.windowManager.destroyWindow(page)
   }
 
-  // ===== 托盘管理 =====
+  // ===== Tray management =====
 
   private initTrayManager() {
     this.trayManager.on('style-changed', (style: 'modern' | 'classic') => {
@@ -1153,11 +1153,11 @@ export default class Application extends EventEmitter {
           this.languageCoordinator.snapshot()
         )
         this.trayManager.addModernStyleListener()
-        // 首次显示前先把弹窗方向/箭头同步给渲染层
+        // Sync the popup direction/arrow to the renderer before its first show
         this.trayManager.pushPopupLayout()
       })
 
-      // 更新 IPC 处理器的 trayWindow 引用
+      // Update the trayWindow reference held by the IPC handler
       this.ipcHandler.updateDependencies({ trayWindow: this.trayWindow })
     }
   }
@@ -1177,7 +1177,7 @@ export default class Application extends EventEmitter {
     side: TrayPopupSide
   ) {
     if (show) {
-      // 布局同步、移动、显示及失焦关闭统一由 TrayManager 管理
+      // Layout sync, move, show and blur-close are all owned by TrayManager
       this.trayManager.openPopup(x, y, side, arrowOffset)
     } else {
       this.trayManager.closePopup()
@@ -1222,7 +1222,7 @@ export default class Application extends EventEmitter {
     }
   }
 
-  // ===== 应用生命周期 =====
+  // ===== Application lifecycle =====
 
   async stop() {
     if (this.stopPromise) {
@@ -1234,28 +1234,28 @@ export default class Application extends EventEmitter {
   }
 
   private async doStop() {
-    // 只创建本轮退出的诊断 ID；已有 stopPromise 继续防重，不引入退出状态机或批次协议。
+    // Create a diagnostic id for this exit only; stopPromise still prevents duplicates and no exit state machine or batch protocol is added.
     const quitId = randomUUID()
     const quitStarted = performanceDiagnosticNow()
     const quitData = { quitId }
     logServiceStopBoundary('quit.begin', quitData)
     logger.info('[PhoeniXServ] application stop !!!')
-    // 菜单退出、app.quit 和 relaunch 共用此顺序；已确认授权在并行清理期间继续有效。
+    // Menu exit, app.quit and relaunch share this order; confirmed authorizations stay valid during parallel cleanup.
     this.windowManager?.setWillQuit(true)
-    // Node 函数的旧异步回调直接发送 IPC，退出时解除其 UI 响应目标。
+    // Old async callbacks of Node functions send IPC directly, so drop their UI targets on exit.
     AppNodeFnManager.mainWindow = undefined
     AppNodeFnManager.trayWindow = undefined
     this.windowsPrivilege.beginShutdown()
-    // 同步关闭两层入口，再等待已接纳请求的完整终态消费者；尤其要等迟到的 start PID
-    // 登记完成后才允许并行停止取得最终表。排队请求靠 AsyncLocalStorage 通行证继续运行；
-    // 尚未完成首次权限方式选择的请求由 beginShutdown 取消并结算，已选方式的请求可收尾。
+    // Close both entry layers synchronously, then wait for the full terminal consumers of accepted requests; in particular a late start PID
+    // must be registered before parallel stop can take its final table. Queued requests keep running with an AsyncLocalStorage permit;
+    // requests that never chose a privilege method are cancelled and settled by beginShutdown, while chosen ones may finish.
     ServiceProcessManager.beginLifecycleShutdown()
     this.forkManager?.beginServiceLifecycleShutdown()
     await timeServiceStopBoundary('quit.service-drain', quitData, () =>
       ServiceProcessManager.drainLifecycleRequests()
     )
-    // 保留两个屏障的先后关系：服务终态消费者可能继续派发配置/hosts 等原始请求。
-    // 只有消费者结束后再 drain fork，才能保证随后并行清理 hosts 时没有旧写入回流。
+    // Keep the order of the two barriers: service terminal consumers may still dispatch config/hosts requests.
+    // Draining forks only after those consumers finish guarantees no old writes flow back during the parallel hosts cleanup.
     await timeServiceStopBoundary('quit.fork-drain', quitData, () =>
       this.forkManager?.drainServiceLifecycleRequests()
     )
@@ -1289,11 +1289,11 @@ export default class Application extends EventEmitter {
     } catch (e) {
       console.log('Capturer.stopCapturer e: ', e)
     }
-    // 门禁及 drain 已完成：HTTP/MCP 关闭、服务停止和 main 的 hosts 清理互不依赖。
-    // 每个任务保留自己的计时及错误接收者；allSettled 等全部收尾，即使某个任务或
-    // 错误日志意外拒绝，也不能提前销毁其他任务正在使用的 worker/权限协调器。
-    // parallel-cleanup.completed 仅表示整组等待结束，单项失败仍看对应 failed 日志。
-    // 快捷键/屏幕/PTY 等上面的同步清理没有可重叠的 await，继续直接执行。
+    // Gates and drains are done: HTTP/MCP shutdown, service stop and main hosts cleanup are independent.
+    // Each task keeps its own timing and error receiver; allSettled waits for all of them, and an unexpected rejection in one task or
+    // error log must not tear down the worker/privilege coordinator still used by the other tasks.
+    // parallel-cleanup.completed only means the group finished waiting; per-item failures are still recorded in the matching failed log.
+    // The synchronous cleanup above (shortcuts/screen/PTY) has no await to overlap, so it keeps running directly.
     try {
       await timeServiceStopBoundary('quit.parallel-cleanup', quitData, () =>
         Promise.allSettled([
@@ -1317,8 +1317,8 @@ export default class Application extends EventEmitter {
           })(),
           (async () => {
             try {
-              // 仍使用普通权限执行 Windows 服务 kill；hosts 的 UAC 独立计时。
-              // 服务实例本身已并行，继续复用既有首表与停止结果登记。
+              // Windows services are still killed with regular privileges; hosts UAC is timed separately.
+              // Service instances are already parallel, reusing the existing first table and stop-result registration.
               await timeServiceStopBoundary('quit.services-stop', quitData, () =>
                 withWindowsPrivilegeInteraction(true, () => this.serverManager.stopServer())
               )
@@ -1328,24 +1328,24 @@ export default class Application extends EventEmitter {
           })(),
           (async () => {
             try {
-              // 用户主动退出可申请已选 UAC；closing 禁止新的权限方式选择。
-              // main 的文件操作不使用服务 worker；drain 已收口旧 hosts 写入，所以
-              // 可以与服务停止重叠。诊断/交互上下文只绑定本分支，不串到其他任务。
+              // A user-initiated exit may request the chosen UAC; closing forbids new privilege choices.
+              // Main-process file operations do not use service workers; the drain closed old hosts writes, so this
+              // can overlap with service stop. Diagnostic/interaction context is bound to this branch only.
               await withServiceStopDiagnostics({ module: 'quit-hosts', quitId }, () =>
                 timeServiceStopBoundary('quit.hosts-cleanup', quitData, () =>
                   withWindowsPrivilegeInteraction(true, () => this.serverManager.cleanHosts())
                 )
               )
             } catch (error) {
-              // UAC 取消、拒绝或未知结果仍记录真实失败并继续退出，不自动重放写入。
+              // A cancelled, rejected or unknown UAC still records the real failure and keeps exiting without replaying the write.
               logger.warn('[PhoeniXServ][quit][hosts-cleanup]', error)
             }
           })()
         ])
       )
       try {
-        // 服务停止依赖 worker；destroy 还会释放 EnvSync provider。等并行组全部
-        // 结算后再回收，避免截断停止请求或改变 hosts 清理中的依赖生命周期。
+        // Service stop depends on workers; destroy also releases the EnvSync provider. Reclaim only after the parallel group
+        // settles, so no stop request is truncated or hosts dependency lifecycle changed mid-cleanup.
         await timeServiceStopBoundary('quit.forks-destroy', quitData, () =>
           this.forkManager?.destroy()
         )
@@ -1353,8 +1353,8 @@ export default class Application extends EventEmitter {
         console.log('forkManager.destroy e: ', e)
       }
     } finally {
-      // hosts 可能先于服务结束；不能在单个 hosts 分支的 finally 中撤销其他任务的
-      // 提权租约。并行组和 fork 回收均已收尾后，才统一释放退出权限资源。
+      // hosts may finish before services; a single hosts branch must not revoke the elevation lease of the other tasks in its
+      // finally. Release the exit privilege resources only after the parallel group and fork reclaim are done.
       this.windowsPrivilege.dispose()
     }
     try {
@@ -1362,7 +1362,7 @@ export default class Application extends EventEmitter {
     } catch (e) {
       console.log('trayManager.destroy e: ', e)
     }
-    // returned 仅表示 doStop 已收尾，不把被原 catch 记录的失败解释为所有服务/hosts 成功。
+    // returned only means doStop finished; failures recorded by the original catch are not reported as a full service/hosts success.
     logServiceStopBoundary('quit.returned', {
       quitId,
       durationMs: performanceDiagnosticElapsed(quitStarted)
