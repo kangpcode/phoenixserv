@@ -54,7 +54,7 @@
         Native · https://kangpcode.github.io/phoenixserv/docs/license/
       </el-descriptions-item>
       <el-descriptions-item label="Portal &amp; Activation">
-        Centralized via PhoeniXServ Portal (https://portal-phxserv.vercel.app).
+        Centralized via PhoeniXServ Portal.
       </el-descriptions-item>
     </el-descriptions>
 

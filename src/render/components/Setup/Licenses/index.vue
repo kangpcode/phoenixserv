@@ -317,7 +317,7 @@
             <el-form-item label="Portal API URL">
               <el-input
                 v-model.trim="apiUrl"
-                placeholder="https://portal-phxserv.vercel.app (fallback: https://api-phxserv.pcode.my.id)"
+                placeholder="https://your-portal.example.com"
                 clearable
               />
             </el-form-item>
