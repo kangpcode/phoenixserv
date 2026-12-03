@@ -347,7 +347,7 @@ debug('process.loaded', { cwd: process.cwd(), argv: process.argv.slice(1), node:
         "global.__FLYENV_DBGATE_DEBUG?.('serve.start.begin');\\ntry {\\n  global.__FLYENV_DBGATE_DEBUG?.('serve.main.require.begin');\\n  const mainModule = dbgateApi.getMainModule();\\n  global.__FLYENV_DBGATE_DEBUG?.('serve.main.require.done');\\n  mainModule.start();\\n  global.__FLYENV_DBGATE_DEBUG?.('serve.start.returned');\\n} catch (error) {\\n  global.__FLYENV_DBGATE_DEBUG?.('serve.start.error', global.__FLYENV_DBGATE_DEBUG.errorData(error));\\n  throw error;\\n}"
       ]
     ])
-    await appendFile(debugFile, `[FlyEnv] instrumented ${new Date().toISOString()}\n`)
+    await appendFile(debugFile, `[PhoeniXServ] instrumented ${new Date().toISOString()}\n`)
   }
 
   private async defaultHealth(port: number, credentials: DbGateCredentials): Promise<boolean> {

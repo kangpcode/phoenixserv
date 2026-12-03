@@ -253,10 +253,10 @@ body {
     align-self: flex-start;
     gap: 2px;
     padding: 4px;
-    border: 1px solid var(--flyenv-segmented-border);
+    border: 1px solid var(--phoenixserv-segmented-border);
     border-radius: 8px;
-    background: var(--flyenv-segmented-background);
-    box-shadow: var(--flyenv-segmented-shadow);
+    background: var(--phoenixserv-segmented-background);
+    box-shadow: var(--phoenixserv-segmented-shadow);
 
     .el-radio-button {
       height: 28px;
@@ -292,7 +292,7 @@ body {
       background: var(--el-color-primary);
       color: var(--el-color-white);
       opacity: 1;
-      box-shadow: var(--flyenv-segmented-active-shadow) !important;
+      box-shadow: var(--phoenixserv-segmented-active-shadow) !important;
     }
 
     .el-radio-button__original-radio:focus-visible +.el-radio-button__inner {
@@ -2443,7 +2443,7 @@ body {
   }
   .setup-menu {
     flex-shrink: 0;
-    border-top: 1px solid var(--flyenv-sidebar-divider-color);
+    border-top: 1px solid var(--phoenixserv-sidebar-divider-color);
   }
   .bottom-menu {
     margin-bottom: 24px;

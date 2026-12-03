@@ -226,7 +226,7 @@
 
         .tray-menu-separator {
           margin: 4px 18px;
-          border-top: 1px solid var(--flyenv-sidebar-divider-color);
+          border-top: 1px solid var(--phoenixserv-sidebar-divider-color);
         }
 
         > .bottom-tool {
@@ -337,16 +337,16 @@
   html.light {
     #app {
       .popper-arrow {
-        background: var(--flyenv-light-sidebar);
-        border: 1px solid var(--flyenv-light-sidebar);
+        background: var(--phoenixserv-light-sidebar);
+        border: 1px solid var(--phoenixserv-light-sidebar);
       }
     }
     .tray-aside-inner {
-      background: var(--flyenv-light-sidebar);
-      color: var(--flyenv-light-text);
+      background: var(--phoenixserv-light-sidebar);
+      color: var(--phoenixserv-light-text);
 
       > .top-tool {
-        border-bottom: 1px solid var(--flyenv-light-border);
+        border-bottom: 1px solid var(--phoenixserv-light-border);
         > li {
           &:hover {
             background: var(--base-bg-color-2);
@@ -356,7 +356,7 @@
       }
 
       .menu {
-        color: var(--flyenv-light-text);
+        color: var(--phoenixserv-light-text);
 
         li {
           &:hover {
@@ -365,16 +365,16 @@
         }
 
         svg {
-          color: var(--flyenv-light-text);
+          color: var(--phoenixserv-light-text);
         }
       }
 
       > .bottom-tool {
-        border-top: 1px solid var(--flyenv-light-border);
-        color: var(--flyenv-light-text);
+        border-top: 1px solid var(--phoenixserv-light-border);
+        color: var(--phoenixserv-light-text);
 
         > li:hover {
-          color: var(--flyenv-light-primary);
+          color: var(--phoenixserv-light-primary);
         }
       }
     }

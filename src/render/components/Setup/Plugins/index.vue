@@ -15,7 +15,7 @@
         </div>
         <div class="flex items-center gap-3">
           <div
-            class="inline-flex items-center gap-0.5 rounded-lg border border-[var(--flyenv-light-border)] bg-[var(--flyenv-light-surface-muted)] p-1 shadow-[0_2px_8px_var(--flyenv-light-shadow)] dark:border-white/10 dark:bg-[var(--base-bg-color-1)] dark:shadow-none"
+            class="inline-flex items-center gap-0.5 rounded-lg border border-[var(--phoenixserv-light-border)] bg-[var(--phoenixserv-light-surface-muted)] p-1 shadow-[0_2px_8px_var(--phoenixserv-light-shadow)] dark:border-white/10 dark:bg-[var(--base-bg-color-1)] dark:shadow-none"
           >
             <button
               v-for="t in tabs"
@@ -23,7 +23,7 @@
               class="cursor-pointer h-7 rounded-lg border-0 bg-transparent px-3 py-1 text-xs transition-all active:scale-[0.98]"
               :class="
                 tab === t.value
-                  ? '!bg-[var(--el-color-primary)] !text-white shadow-[0_2px_6px_var(--flyenv-light-primary-shadow)]'
+                  ? '!bg-[var(--el-color-primary)] !text-white shadow-[0_2px_6px_var(--phoenixserv-light-primary-shadow)]'
                   : 'text-[var(--el-text-color-primary)] opacity-60 hover:bg-[var(--el-color-primary-light-9)] hover:opacity-90'
               "
               @click="tab = t.value"
@@ -62,7 +62,7 @@
       <!-- Official catalog -->
       <template v-if="tab === 'official'">
         <div
-          class="min-h-0 flex-1 rounded-lg border border-[var(--flyenv-light-border)] bg-[var(--flyenv-light-surface)] p-4 shadow-[0_2px_10px_var(--flyenv-light-shadow)] dark:border-white/10 dark:bg-[var(--main-panel-bg-color)] dark:shadow-none"
+          class="min-h-0 flex-1 rounded-lg border border-[var(--phoenixserv-light-border)] bg-[var(--phoenixserv-light-surface)] p-4 shadow-[0_2px_10px_var(--phoenixserv-light-shadow)] dark:border-white/10 dark:bg-[var(--main-panel-bg-color)] dark:shadow-none"
         >
           <el-scrollbar class="h-full" view-style="height: 100%">
             <div class="h-full pr-2">
@@ -71,7 +71,7 @@
                 class="flex h-full flex-col items-center justify-center px-4 py-16 text-center"
               >
                 <div
-                  class="w-[88px] h-[88px] rounded-lg flex items-center justify-center text-[var(--el-color-primary)] bg-[var(--el-color-primary-light-9)] shadow-[0_8px_24px_var(--flyenv-light-shadow-strong)] dark:shadow-none"
+                  class="w-[88px] h-[88px] rounded-lg flex items-center justify-center text-[var(--el-color-primary)] bg-[var(--el-color-primary-light-9)] shadow-[0_8px_24px_var(--phoenixserv-light-shadow-strong)] dark:shadow-none"
                 >
                   <Box class="w-10 h-10" />
                 </div>
@@ -93,7 +93,7 @@
                 <div
                   v-for="item in official"
                   :key="item.id"
-                  class="flex items-start gap-4 rounded-lg border border-[var(--flyenv-light-border-light)] bg-[var(--flyenv-light-surface)] p-5 shadow-[0_1px_3px_var(--flyenv-light-shadow)] transition hover:border-[var(--el-color-primary-light-5)] hover:shadow-[0_6px_18px_var(--flyenv-light-shadow-strong)] dark:border-white/5 dark:bg-[var(--main-panel-bg-color)] dark:shadow-none dark:hover:border-[var(--el-color-primary-light-3)] dark:hover:shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
+                  class="flex items-start gap-4 rounded-lg border border-[var(--phoenixserv-light-border-light)] bg-[var(--phoenixserv-light-surface)] p-5 shadow-[0_1px_3px_var(--phoenixserv-light-shadow)] transition hover:border-[var(--el-color-primary-light-5)] hover:shadow-[0_6px_18px_var(--phoenixserv-light-shadow-strong)] dark:border-white/5 dark:bg-[var(--main-panel-bg-color)] dark:shadow-none dark:hover:border-[var(--el-color-primary-light-3)] dark:hover:shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
                 >
                   <div
                     class="w-12 h-12 rounded-lg flex-shrink-0 flex items-center justify-center text-white text-xl font-bold select-none shadow-[0_2px_6px_rgba(0,0,0,0.15)]"
@@ -147,7 +147,7 @@
       <!-- Installed plugins -->
       <template v-else-if="tab === 'installed'">
         <div
-          class="min-h-0 flex-1 rounded-lg border border-[var(--flyenv-light-border)] bg-[var(--flyenv-light-surface)] p-4 shadow-[0_2px_10px_var(--flyenv-light-shadow)] dark:border-white/10 dark:bg-[var(--main-panel-bg-color)] dark:shadow-none"
+          class="min-h-0 flex-1 rounded-lg border border-[var(--phoenixserv-light-border)] bg-[var(--phoenixserv-light-surface)] p-4 shadow-[0_2px_10px_var(--phoenixserv-light-shadow)] dark:border-white/10 dark:bg-[var(--main-panel-bg-color)] dark:shadow-none"
         >
           <el-scrollbar class="h-full" view-style="height: 100%">
             <div class="h-full pr-2">
@@ -156,7 +156,7 @@
                 class="flex h-full flex-col items-center justify-center px-4 py-16 text-center"
               >
                 <div
-                  class="w-[88px] h-[88px] rounded-lg flex items-center justify-center text-[var(--el-color-primary)] bg-[var(--el-color-primary-light-9)] shadow-[0_8px_24px_var(--flyenv-light-shadow-strong)] dark:shadow-none"
+                  class="w-[88px] h-[88px] rounded-lg flex items-center justify-center text-[var(--el-color-primary)] bg-[var(--el-color-primary-light-9)] shadow-[0_8px_24px_var(--phoenixserv-light-shadow-strong)] dark:shadow-none"
                 >
                   <Box class="w-10 h-10" />
                 </div>
@@ -169,7 +169,7 @@
                 <div
                   v-for="item in PluginMarket.installed"
                   :key="item.id"
-                  class="flex items-start gap-4 rounded-lg border border-[var(--flyenv-light-border-light)] bg-[var(--flyenv-light-surface)] p-5 shadow-[0_1px_3px_var(--flyenv-light-shadow)] transition hover:border-[var(--el-color-primary-light-5)] hover:shadow-[0_6px_18px_var(--flyenv-light-shadow-strong)] dark:border-white/5 dark:bg-[var(--main-panel-bg-color)] dark:shadow-none dark:hover:border-[var(--el-color-primary-light-3)] dark:hover:shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
+                  class="flex items-start gap-4 rounded-lg border border-[var(--phoenixserv-light-border-light)] bg-[var(--phoenixserv-light-surface)] p-5 shadow-[0_1px_3px_var(--phoenixserv-light-shadow)] transition hover:border-[var(--el-color-primary-light-5)] hover:shadow-[0_6px_18px_var(--phoenixserv-light-shadow-strong)] dark:border-white/5 dark:bg-[var(--main-panel-bg-color)] dark:shadow-none dark:hover:border-[var(--el-color-primary-light-3)] dark:hover:shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
                   :class="{ 'opacity-[0.55]': !item.enabled }"
                 >
                   <div
@@ -255,7 +255,7 @@
             />
 
             <div
-              class="rounded-lg border border-[var(--flyenv-light-border)] bg-[var(--flyenv-light-surface)] p-4 shadow-[0_2px_10px_var(--flyenv-light-shadow)] dark:border-white/10 dark:bg-[var(--main-panel-bg-color)] dark:shadow-none"
+              class="rounded-lg border border-[var(--phoenixserv-light-border)] bg-[var(--phoenixserv-light-surface)] p-4 shadow-[0_2px_10px_var(--phoenixserv-light-shadow)] dark:border-white/10 dark:bg-[var(--main-panel-bg-color)] dark:shadow-none"
             >
               <div class="text-base font-semibold">{{ I18nT('setup.pluginsAddSourceTitle') }}</div>
               <div class="mt-0.5 text-xs opacity-50">{{ I18nT('setup.pluginsAddSourceDesc') }}</div>
@@ -283,7 +283,7 @@
                 <div
                   v-for="source in PluginMarket.sources"
                   :key="source.url"
-                  class="flex items-center gap-3 rounded-lg border border-[var(--flyenv-light-border-light)] bg-[var(--flyenv-light-surface)] px-4 py-3 transition-colors hover:border-[var(--el-color-primary-light-5)] dark:border-white/5 dark:bg-[var(--main-panel-bg-color)]"
+                  class="flex items-center gap-3 rounded-lg border border-[var(--phoenixserv-light-border-light)] bg-[var(--phoenixserv-light-surface)] px-4 py-3 transition-colors hover:border-[var(--el-color-primary-light-5)] dark:border-white/5 dark:bg-[var(--main-panel-bg-color)]"
                 >
                   <div
                     class="flex h-[34px] w-[34px] flex-shrink-0 items-center justify-center rounded-lg bg-[var(--el-color-primary-light-9)] text-[var(--el-color-primary)]"
@@ -322,7 +322,7 @@
                 <div
                   v-for="item in thirdParty"
                   :key="item.id"
-                  class="flex items-start gap-4 rounded-lg border border-[var(--flyenv-light-border-light)] bg-[var(--flyenv-light-surface)] p-5 shadow-[0_1px_3px_var(--flyenv-light-shadow)] transition hover:border-[var(--el-color-primary-light-5)] hover:shadow-[0_6px_18px_var(--flyenv-light-shadow-strong)] dark:border-white/5 dark:bg-[var(--main-panel-bg-color)] dark:shadow-none dark:hover:border-[var(--el-color-primary-light-3)] dark:hover:shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
+                  class="flex items-start gap-4 rounded-lg border border-[var(--phoenixserv-light-border-light)] bg-[var(--phoenixserv-light-surface)] p-5 shadow-[0_1px_3px_var(--phoenixserv-light-shadow)] transition hover:border-[var(--el-color-primary-light-5)] hover:shadow-[0_6px_18px_var(--phoenixserv-light-shadow-strong)] dark:border-white/5 dark:bg-[var(--main-panel-bg-color)] dark:shadow-none dark:hover:border-[var(--el-color-primary-light-3)] dark:hover:shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
                 >
                   <div
                     class="w-12 h-12 rounded-lg flex-shrink-0 flex items-center justify-center text-white text-xl font-bold select-none shadow-[0_2px_6px_rgba(0,0,0,0.15)]"

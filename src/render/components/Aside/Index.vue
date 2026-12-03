@@ -93,7 +93,7 @@
               <span class="shrink-0">{{ item.label }}</span>
               <span
                 aria-hidden="true"
-                class="h-px flex-1 bg-[var(--flyenv-sidebar-divider-color)]"
+                class="h-px flex-1 bg-[var(--phoenixserv-sidebar-divider-color)]"
               ></span>
             </li>
             <template v-for="(i, _j) in item.sub" :key="moduleKey(i)">

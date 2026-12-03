@@ -944,7 +944,7 @@ export default class Application extends EventEmitter {
       // 清理抛错也必须真正退出，否则窗口已隐藏而进程留在后台成为僵尸。
       this.stop()
         .catch((error) => {
-          logger.error('[FlyEnv] exit stop error:', error)
+          logger.error('[PhoeniXServ] exit stop error:', error)
         })
         .finally(() => {
           app.exit(0)
@@ -1239,7 +1239,7 @@ export default class Application extends EventEmitter {
     const quitStarted = performanceDiagnosticNow()
     const quitData = { quitId }
     logServiceStopBoundary('quit.begin', quitData)
-    logger.info('[FlyEnv] application stop !!!')
+    logger.info('[PhoeniXServ] application stop !!!')
     // 菜单退出、app.quit 和 relaunch 共用此顺序；已确认授权在并行清理期间继续有效。
     this.windowManager?.setWillQuit(true)
     // Node 函数的旧异步回调直接发送 IPC，退出时解除其 UI 响应目标。
@@ -1338,7 +1338,7 @@ export default class Application extends EventEmitter {
               )
             } catch (error) {
               // UAC 取消、拒绝或未知结果仍记录真实失败并继续退出，不自动重放写入。
-              logger.warn('[FlyEnv][quit][hosts-cleanup]', error)
+              logger.warn('[PhoeniXServ][quit][hosts-cleanup]', error)
             }
           })()
         ])

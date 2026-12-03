@@ -74,7 +74,7 @@ export default class Launcher extends EventEmitter {
         gpuInfo
       }
       const message = JSON.stringify(payload)
-      logger.error(`[FlyEnv][ChildProcessGone] ${message}`)
+      logger.error(`[PhoeniXServ][ChildProcessGone] ${message}`)
       appDebugLog('[FlyEnv-ChildProcessGone]', message).catch()
     })
   }
@@ -93,7 +93,7 @@ export default class Launcher extends EventEmitter {
           Menu.setApplicationMenu(null)
         }
       } catch (error) {
-        logger.error('[FlyEnv] Startup failed:', error)
+        logger.error('[PhoeniXServ] Startup failed:', error)
         dialog.showErrorBox('PhoeniXServ', error instanceof Error ? error.message : String(error))
         app.quit()
       }
@@ -102,7 +102,7 @@ export default class Launcher extends EventEmitter {
     app.on('activate', () => {
       console.log('app on activate !!!!!!')
       if (global.application) {
-        logger.info('[FlyEnv] activate')
+        logger.info('[PhoeniXServ] activate')
         global.application.showPage('index')
       }
     })
@@ -115,9 +115,9 @@ export default class Launcher extends EventEmitter {
       const extension = await session.defaultSession.extensions.loadExtension(extensionPath, {
         allowFileAccess: true
       })
-      console.log(`[FlyEnv] loaded debug extension: ${extension.name} ${extension.version}`)
+      console.log(`[PhoeniXServ] loaded debug extension: ${extension.name} ${extension.version}`)
     } catch (error) {
-      logger.error(`[FlyEnv] failed to load debug extension: ${extensionPath}`, error)
+      logger.error(`[PhoeniXServ] failed to load debug extension: ${extensionPath}`, error)
     }
   }
 
@@ -128,15 +128,15 @@ export default class Launcher extends EventEmitter {
       event.preventDefault()
       if (this.isQuitting) return
       this.isQuitting = true
-      logger.info('[FlyEnv] before-quit')
+      logger.info('[PhoeniXServ] before-quit')
       try {
         if (global.application) {
           await this.waitForStop(global.application)
         } else {
-          logger.info('[FlyEnv] global.application is null !!!')
+          logger.info('[PhoeniXServ] global.application is null !!!')
         }
       } catch (e) {
-        logger.error('[FlyEnv] before-quit stop error:', e)
+        logger.error('[PhoeniXServ] before-quit stop error:', e)
       }
       this.quitReady = true
       app.quit()
@@ -159,7 +159,7 @@ export default class Launcher extends EventEmitter {
       ])
       if (result === 'timeout') {
         logger.warn(
-          `[FlyEnv] shutdown cleanup exceeded ${timeoutMs}ms; quitting with pending cleanup`
+          `[PhoeniXServ] shutdown cleanup exceeded ${timeoutMs}ms; quitting with pending cleanup`
         )
       }
     } finally {
