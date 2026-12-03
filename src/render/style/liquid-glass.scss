@@ -360,6 +360,16 @@ html.dark .app-chat .nav {
   }
 }
 
+@media (prefers-reduced-transparency: reduce) {
+  html {
+    --pxs-glass-blur: 0px;
+    --pxs-glass-saturate: 100%;
+  }
+  .el-overlay {
+    backdrop-filter: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .el-card,
   .el-button,
