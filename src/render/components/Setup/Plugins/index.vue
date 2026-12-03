@@ -215,7 +215,9 @@
                           : I18nT('common.state.disabled')
                       }}</span>
                     </div>
-                    <div class="text-xs opacity-40 mt-1">{{ item.id }} · {{ pluginAuthor(item) }}</div>
+                    <div class="text-xs opacity-40 mt-1"
+                      >{{ item.id }} · {{ pluginAuthor(item) }}</div
+                    >
                     <p
                       v-if="pluginDescription(item)"
                       class="mt-2 text-[13px] leading-relaxed opacity-60 line-clamp-2"
@@ -540,7 +542,9 @@
       cancelButtonText: I18nT('base.cancel'),
       type: 'info'
     })
-      .then(() => window.PhoeniXServNodeAPI.ipcSendToMain('application:relaunch', 'plugin-relaunch'))
+      .then(() =>
+        window.PhoeniXServNodeAPI.ipcSendToMain('application:relaunch', 'plugin-relaunch')
+      )
       .catch(() => {})
 
   onMounted(refresh)

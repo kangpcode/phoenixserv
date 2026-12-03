@@ -63,12 +63,7 @@
         {{ contributorsState }}
       </p>
       <div class="creator-actions">
-        <el-button
-          size="small"
-          plain
-          :loading="contributorsLoading"
-          @click="loadContributors"
-        >
+        <el-button size="small" plain :loading="contributorsLoading" @click="loadContributors">
           {{ I18nT('common.action.refresh') }}
         </el-button>
         <el-button
