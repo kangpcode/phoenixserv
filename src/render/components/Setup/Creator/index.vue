@@ -62,14 +62,23 @@
       <p v-else class="creator-text creator-contributors-empty">
         {{ contributorsState }}
       </p>
-      <el-button
-        size="small"
-        plain
-        class="mt-2"
-        @click="open('https://github.com/kangpcode/phoenixserv/graphs/contributors')"
-      >
-        Open contributor graph
-      </el-button>
+      <div class="creator-actions">
+        <el-button
+          size="small"
+          plain
+          :loading="contributorsLoading"
+          @click="loadContributors"
+        >
+          {{ I18nT('common.action.refresh') }}
+        </el-button>
+        <el-button
+          size="small"
+          plain
+          @click="open('https://github.com/kangpcode/phoenixserv/graphs/contributors')"
+        >
+          Open contributor graph
+        </el-button>
+      </div>
     </el-card>
 
     <el-card class="creator-card">
@@ -107,6 +116,7 @@
 
 <script lang="ts" setup>
   import { onMounted, ref } from 'vue'
+  import { I18nT } from '@lang/index'
   import { app, shell } from '@/util/NodeFn'
   import logo from '../../../../../build/icons/256x256.png'
 
@@ -126,8 +136,10 @@
     'https://api.github.com/repos/kangpcode/phoenixserv/contributors?per_page=100'
   const contributors = ref<Contributor[]>([])
   const contributorsState = ref('Loading contributors from GitHub…')
+  const contributorsLoading = ref(false)
 
   const loadContributors = async () => {
+    contributorsLoading.value = true
     try {
       const res = await fetch(CONTRIBUTORS_API, {
         headers: { Accept: 'application/vnd.github+json' }
@@ -151,6 +163,8 @@
       contributorsState.value = `Contributors could not be loaded right now (${
         error instanceof Error ? error.message : String(error)
       }).`
+    } finally {
+      contributorsLoading.value = false
     }
   }
 
@@ -183,7 +197,31 @@
   .creator-head {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 20px;
+  }
+
+  .creator-meta {
+    min-width: 0;
+    flex: 1 1 240px;
+  }
+
+  .creator-meta :deep(a),
+  .creator-text a {
+    color: var(--el-color-primary);
+    text-decoration: none;
+    word-break: break-all;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .creator-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
   }
 
   .creator-avatar {
@@ -274,6 +312,24 @@
     font-size: 13px;
     line-height: 1.7;
     opacity: 0.85;
+    user-select: text;
+  }
+
+  :deep(.el-descriptions__content) {
+    word-break: break-word;
+    user-select: text;
+  }
+
+  @media (max-width: 640px) {
+    .creator-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+    }
+
+    .creator-name {
+      font-size: 19px;
+    }
   }
 
   .creator-text:last-child {
