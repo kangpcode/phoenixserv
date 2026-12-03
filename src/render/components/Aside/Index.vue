@@ -5,6 +5,22 @@
     :class="{ fold: !appStore.asideExpanded, expanded: appStore.asideExpanded }"
   >
     <div class="aside-inner">
+      <div
+        class="aside-brand"
+        role="button"
+        tabindex="0"
+        :title="brandTooltip"
+        @click="showAbout"
+        @keydown.enter="showAbout"
+      >
+        <div class="aside-brand-mark">
+          <img :src="logo" alt="PhoeniXServ" />
+        </div>
+        <div class="aside-brand-text">
+          <span class="aside-brand-name">PhoeniXServ</span>
+          <span class="aside-brand-version">v{{ appVersion }}</span>
+        </div>
+      </div>
       <ul class="top-tool mt-3 pt-2" :style="topToolStyle as any">
         <el-popover
           width="auto"
@@ -152,6 +168,8 @@
   import { BrewStore } from '@/store/brew'
   import { ElMessageBox } from 'element-plus'
   import { StartupGroupManager } from '@/components/StartupGroup/class/StartupGroupManager'
+  import { SetupStore } from '@/components/Setup/store'
+  import logo from '../../../../build/icons/256x256.png'
   import { buildStartupGroupTrayItems } from '@/components/StartupGroup/tray'
   import type { StartupGroup } from '@/components/StartupGroup/class/StartupGroup'
   import type {
@@ -164,6 +182,7 @@
 
   const appStore = AppStore()
   const brewStore = BrewStore()
+  const setupStore = SetupStore()
   const startupGroupStore = StartupGroupManager.store
   startupGroupStore.init().catch()
 
@@ -194,6 +213,17 @@
   const currentPage = computed(() => {
     return appStore.currentPage
   })
+
+  // The brand block is an identity entry only: it opens Settings → About and
+  // leaves the navigation state machine untouched.
+  const appVersion = ref(window.Server?.APPVersion || '')
+  const brandTooltip = computed(
+    () => `PhoeniXServ ${appVersion.value ? `v${appVersion.value}` : ''} · About`
+  )
+  const showAbout = () => {
+    setupStore.tab = 'about'
+    nav('/setup')
+  }
 
   const topToolStyle = computed(() => {
     if (window.Server.isMacOS) {
