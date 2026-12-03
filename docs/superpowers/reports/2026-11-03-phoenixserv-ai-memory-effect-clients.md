@@ -13,7 +13,7 @@
 | kimi | baseline | 8/8 | not requested |
 | kimi | memory | 8/8 | ea45a2c2-c2fd-4d11-a7d4-0de48a9e6bb8 / revision 1; verified by get |
 
-memory 场景额外执行 Explicit store/get，所以 token 总量与 baseline 不能直接用于节省比例；本次不声称节省 token。原始 query 与手写别名的 40 题结果见 [检索报告](2026-11-03-flyenv-ai-memory-effect.md)。实际 MCP 调用记录单独保存在本计划忽略目录，未写入用户库。
+memory 场景额外执行 Explicit store/get，所以 token 总量与 baseline 不能直接用于节省比例；本次不声称节省 token。原始 query 与手写别名的 40 题结果见 [检索报告](2026-11-03-phoenixserv-ai-memory-effect.md)。实际 MCP 调用记录单独保存在本计划忽略目录，未写入用户库。
 
 ## Automatic 短任务
 
@@ -37,4 +37,4 @@ memory 场景额外执行 Explicit store/get，所以 token 总量与 baseline �
 
 ## 后续正式插件验收
 
-本文保留阶段 A 的临时内存服务器结果。生产文件存储、跨客户端反向共享、宿主重启、拒绝写入/未知回执及长日志/新会话结果见[最终验收](2026-11-03-flyenv-ai-memory-acceptance.md)，不与阶段 A 的短样例混算。
+本文保留阶段 A 的临时内存服务器结果。生产文件存储、跨客户端反向共享、宿主重启、拒绝写入/未知回执及长日志/新会话结果见[最终验收](2026-11-03-phoenixserv-ai-memory-acceptance.md)，不与阶段 A 的短样例混算。

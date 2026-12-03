@@ -1,10 +1,10 @@
 # PhoeniXServ AI Memory 插件：JSON + Markdown 轻量方案
 
-初稿：2026-11-02；修订：2026-11-03。状态：V1 开发者预览已实现；完成范围与验证局限见[验收报告](../reports/2026-11-03-flyenv-ai-memory-acceptance.md)。
+初稿：2026-11-02；修订：2026-11-03。状态：V1 开发者预览已实现；完成范围与验证局限见[验收报告](../reports/2026-11-03-phoenixserv-ai-memory-acceptance.md)。
 
-**开发范围以 [V1 范围与验收](2026-11-02-flyenv-ai-memory-v1.md) 为准。** V1 定位为开发者预览：先验证记忆效果，再完成可靠共享；手工安装规则不等于最终一键接入体验。正文分页、项目别名、路径重绑定和完整历史界面后置，可靠写入、项目隔离和退出确认仍是多 Agent 日常使用的前提。
+**开发范围以 [V1 范围与验收](2026-11-02-phoenixserv-ai-memory-v1.md) 为准。** V1 定位为开发者预览：先验证记忆效果，再完成可靠共享；手工安装规则不等于最终一键接入体验。正文分页、项目别名、路径重绑定和完整历史界面后置，可靠写入、项目隔离和退出确认仍是多 Agent 日常使用的前提。
 
-依据：`docs/task/flyenv-ai-mem-task.md`、同目录四份讨论稿、当前插件/MCP/fork 代码，以及文末原始资料。
+依据：`docs/task/phoenixserv-ai-mem-task.md`、同目录四份讨论稿、当前插件/MCP/fork 代码，以及文末原始资料。
 
 ## 1. 判断与设计边界
 
@@ -20,7 +20,7 @@
 
 ## 2. 从已有讨论中保留什么
 
-`flyenv-ai-mem-1.md` 的分层读取、来源和生命周期，`-2.md` 的类型、范围、原文与摘要分离，`-3.md` 的 Agent 自主提取及 Memory Rules，`-4.md` 的并发、幂等、版本冲突值得保留；不沿用这些能力所对应的重型基础设施。
+`phoenixserv-ai-mem-1.md` 的分层读取、来源和生命周期，`-2.md` 的类型、范围、原文与摘要分离，`-3.md` 的 Agent 自主提取及 Memory Rules，`-4.md` 的并发、幂等、版本冲突值得保留；不沿用这些能力所对应的重型基础设施。
 
 原稿中“PhoeniXServ 使用 Flutter”等例子与本仓库 Electron + Vue 事实不符，不能导入为真实项目记忆。原稿中的产品性能数字、协议弃用断言也不作为本方案依据。
 
@@ -155,7 +155,7 @@ V1 仅保留摘要搜索分页，以便管理页可遍历超过 Top-K 的记录�
 
 ## 8. MCP 最小接口
 
-建议五个工具，使用 `flyenv_memory_` 前缀避免冲突：
+建议五个工具，使用 `phoenixserv_memory_` 前缀避免冲突：
 
 1. **search**：`scope`、`project_path`、`queries?`、`type/topic/tags?`、`include_global?`、`status?`、`include_expired?`、`limit?`、`cursor?`。空 queries 即列表，不再增加 list 工具；过期记录只在显式要求时返回并标记。
 2. **get**：范围、`id`、`revision?`。默认 current，已知 revision 可追溯；一次返回完整正文、元数据及 change_reason，不接受正文 cursor，不提供完整历史浏览/差异接口。
@@ -361,18 +361,18 @@ V1 提供打开数据目录和离线备份/恢复步骤入口：停用、排空�
 
 ## 15. Kimi 审阅意见处理
 
-审阅原文保留在 [设计审查](2026-11-02-flyenv-ai-memory-design-review.md)。以下按最新版本说明处理结果：
+审阅原文保留在 [设计审查](2026-11-02-phoenixserv-ai-memory-design-review.md)。以下按最新版本说明处理结果：
 
 - 详情版本一致性：最初补齐了分页版本绑定；第二轮进一步缩小内容边界，V1 改成最多 16 KiB、整条返回，删除正文分页协议。仍保留 revision 与完整快照（§6–7）。
 - forget：明确永久最小回执、pending → complete、同请求重放/参数冲突以及不同请求重复删除（§9.3–9.4）。
 - worker：补实际 exit、宿主崩溃后的目录锁和派发代次校验；稳定互斥键不包含 generation，代次只标识 owner（§9.1、§10）。
 - 工具目录和规则：V1 采用刷新/重连及规则复制/下载；主动通知、自动规则安装后置（§10–12）。
 - 修改原因：每个 revision 持久保存 change_reason（§6）。
-- 范围收敛：独立定义 V1，后置别名/重绑定、完整历史 UI、精细缓存、自动接入、备份界面和大规模性能优化；保留一致性和故障验收（[V1 文档](2026-11-02-flyenv-ai-memory-v1.md)）。
+- 范围收敛：独立定义 V1，后置别名/重绑定、完整历史 UI、精细缓存、自动接入、备份界面和大规模性能优化；保留一致性和故障验收（[V1 文档](2026-11-02-phoenixserv-ai-memory-v1.md)）。
 
 ## 16. 第二轮审阅意见处理
 
-[第二轮 review](2026-11-02-flyenv-ai-memory-design-review-1.md) 的意见已落实为：
+[第二轮 review](2026-11-02-phoenixserv-ai-memory-design-review-1.md) 的意见已落实为：
 
 - 效果优先：增加 30～50 条标注问题、MEMORY.md 对照、Explicit 回执与 Automatic 覆盖率；85% 是待校准目标，不提前强制上语义服务。
 - 简化协议：正文 16 KiB 整条返回；摘要搜索仍保留管理页所需分页。撤回未经测量的容量组合，限额由字节、history 和加载样本确定，保留有界资源控制。

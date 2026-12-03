@@ -136,8 +136,8 @@ plugins/opensearch/
 关键机制（插件路径下**不需要**改动的宿主代码）：
 
 - **fork 分发**：`src/fork/BaseManager.ts:648-655` 内置模块不匹配时兜底走 `PluginLoader.load(module)`，插件默认导出的 Base 子类直接参与调度，无需注册表。render 端照常 `IPC.send('app-fork:opensearch', ...)`。
-- **renderer 加载**：`src/render/core/Plugin.ts` 把 render 产物包成 Blob URL 动态 import 进 `AppModules`；宿主运行时包（vue/element-plus/IPC/ASide/ServiceManager 等）经 `__FLYENV_PLUGIN_HOST__` 桥接。
-- **构建**：`yarn plugin:dev opensearch`（构建到 `tmp/plugins/` 并以 `FLYENV_PLUGIN_PATH` 启动 PhoeniXServ 调试）、`yarn plugin:build opensearch`（产物 `dist/plugins/opensearch/`，`--archive` 打成 `.flyenv-plugin` 并自动 upsert `plugins/registry.json`）。
+- **renderer 加载**：`src/render/core/Plugin.ts` 把 render 产物包成 Blob URL 动态 import 进 `AppModules`；宿主运行时包（vue/element-plus/IPC/ASide/ServiceManager 等）经 `__PHOENIXSERV_PLUGIN_HOST__` 桥接。
+- **构建**：`yarn plugin:dev opensearch`（构建到 `tmp/plugins/` 并以 `PHOENIXSERV_PLUGIN_PATH` 启动 PhoeniXServ 调试）、`yarn plugin:build opensearch`（产物 `dist/plugins/opensearch/`，`--archive` 打成 `.phoenixserv-plugin` 并自动 upsert `plugins/registry.json`）。
 - **安装/更新**：Plugin Market 从 registry 条目 `artifact.url` 下载 7z 归档，SHA-256 校验 + installToken 安全门，用户侧无需任何手动目录操作。
 - **typeFlag 唯一性**：PluginManager 拒绝重复 typeFlag；与内置 `elasticsearch` 不冲突，可共存。
 

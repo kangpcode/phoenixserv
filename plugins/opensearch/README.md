@@ -10,7 +10,7 @@ You can also select a CA created by PhoeniXServ's SSL certificate tool, or mkcer
 **Generate and configure TLS** signs separate node and administrator certificates.
 Node certificates cover `localhost`, the computer hostname, `127.0.0.1` and `::1`,
 and support both server and client authentication. Private keys use PKCS#8.
-Files are written under `config/flyenv-tls/<generation>/`; OpenSearch receives
+Files are written under `config/phoenixserv-tls/<generation>/`; OpenSearch receives
 relative paths. The CA private key remains at its original location.
 The previous `opensearch.yml` is backed up beside the configuration file.
 Start OpenSearch after configuration and connect using `https://localhost:9200`

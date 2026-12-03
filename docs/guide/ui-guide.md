@@ -169,7 +169,7 @@ PhoeniXServ 的大部分标准服务模块（Nginx、Apache、PHP、MySQL、Redi
 操作路径：`PHP 模块 -> 点击 Extension 按钮`
 
 - 以抽屉形式打开。
-- **平台感知 Tab**：macOS 显示 Homebrew / MacPorts / Flyenv / Default；Windows 显示 Local / Lib。不同平台看到的入口不同。
+- **平台感知 Tab**：macOS 显示 Homebrew / MacPorts / Phoenixserv / Default；Windows 显示 Local / Lib。不同平台看到的入口不同。
 
 ### 3.4 Node.js 项目管理
 

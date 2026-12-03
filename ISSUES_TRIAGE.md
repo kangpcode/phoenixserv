@@ -85,7 +85,7 @@
 
 ### #687 / #442 CLI 支持 + 框架自动检测
 **方向认可，工作量大，建议分期。**
-- #687 提议 `flyenv php park / use 8.4 / host add / reload` 等运行时导向 CLI，并对 Laravel(`/public`)、Symfony(`/public`)、Yii(`/web`)、Tomcat、Node 等做 docroot 默认值检测。
+- #687 提议 `phoenixserv php park / use 8.4 / host add / reload` 等运行时导向 CLI，并对 Laravel(`/public`)、Symfony(`/public`)、Yii(`/web`)、Tomcat、Node 等做 docroot 默认值检测。
 - #442（葡萄牙语）提供了 Laravel 项目创建的 PowerShell 脚本，本质是“建站时更多定制项（starter kit / DB / migrations）”。
 - **建议**：先做“框架自动检测 docroot”这一可独立落地的小切片（建站时按项目特征推荐根目录），CLI 体系作为中长期规划单独立项。
 
@@ -121,7 +121,7 @@
 | #725 | 减少启动时的支持提醒弹窗（不要每次开浏览器） | 合理 UX 诉求。但**当前仓库代码未找到“每次启动弹窗并打开浏览器”的逻辑**（可能存在于已发布版本或已部分移除）。需先定位实际触发处再改：建议改为非阻塞提示（可关闭横幅）+ 仅新版本发布/间隔一段时间才提示，并提供关闭开关。归入待定位后实现。 |
 | #675 | 波斯语 (Persian) 支持 | 引导至 Crowdin（见 #457）。波斯语需注意 RTL。 |
 | #546 | 保加利亚语支持 | 同上，走 Crowdin 流程。 |
-| #457 | Crowdin 翻译项目 | 已有 https://crowdin.com/project/flyenv 。建议在 README/文档显著位置引导贡献者，新增语言统一走 Crowdin。 |
+| #457 | Crowdin 翻译项目 | 已有 https://crowdin.com/project/phoenixserv 。建议在 README/文档显著位置引导贡献者，新增语言统一走 Crowdin。 |
 | #655 | 采用 Gitflow 分支模型 | 流程改进建议（master/develop/feature/release/hotfix）。利于翻译与发布解耦。由维护者决策是否采纳；可先引入 `develop` 集成分支 + release 冻结期供翻译跟进。 |
 
 ---

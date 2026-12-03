@@ -77,9 +77,9 @@ Automatic 以实际成功 store 回执计数，未把口头承诺算作保存。
 
 ## 可靠性及平台范围
 
-仅声明 macOS ARM64。锁、原子替换、目录同步、进程崩溃和原生依赖 ASAR 布局的证据见[运行时报告](2026-11-03-flyenv-ai-memory-runtime.md)。未执行 Windows/Linux/其他架构原生验收，也未模拟存储设备断电；不得据进程 SIGKILL 结果承诺任意断电不丢失。
+仅声明 macOS ARM64。锁、原子替换、目录同步、进程崩溃和原生依赖 ASAR 布局的证据见[运行时报告](2026-11-03-phoenixserv-ai-memory-runtime.md)。未执行 Windows/Linux/其他架构原生验收，也未模拟存储设备断电；不得据进程 SIGKILL 结果承诺任意断电不丢失。
 
-容量默认值来自[容量报告](2026-11-03-flyenv-ai-memory-capacity.md)，千条数据均为生成样例；冷加载指插件缓存为空，没有清空 OS 文件缓存，不代表实际个人长期库或独立精确堆上界。
+容量默认值来自[容量报告](2026-11-03-phoenixserv-ai-memory-capacity.md)，千条数据均为生成样例；冷加载指插件缓存为空，没有清空 OS 文件缓存，不代表实际个人长期库或独立精确堆上界。
 
 未知回执场景由测试 HTTP 代理将一个已提交的 store 成功响应替换为 `unknown`，客户端随后按规则确认原请求；不是生产开关，也不等于穷尽所有网络断线/重连时序。文件系统真实提交故障另由 Engine/AtomicFile 测试覆盖。
 
@@ -91,6 +91,6 @@ Automatic 以实际成功 store 回执计数，未把口头承诺算作保存。
 
 ## 最终分支审查
 
-一次独立审查后的修复、RED→GREEN 证据及未验证范围见[审查处理](2026-11-05-flyenv-ai-memory-review.md)。最终公开工具名保持已批准的 `flyenv_memory_*`；审查后的完整客户端验收从头运行，包含全部共享/重启/未知/自动/对照场景。
+一次独立审查后的修复、RED→GREEN 证据及未验证范围见[审查处理](2026-11-05-phoenixserv-ai-memory-review.md)。最终公开工具名保持已批准的 `phoenixserv_memory_*`；审查后的完整客户端验收从头运行，包含全部共享/重启/未知/自动/对照场景。
 
 本地最终构建保留在 `tmp/ai-memory-preview-package/`，脱敏调用证据、界面截图和检查日志保留在 `tmp/ai-memory-preview-evidence/final-acceptance/`；这些是当前工作区的忽略产物，不随 Git 分发。复现入口为上方脚本。

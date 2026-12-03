@@ -69,8 +69,8 @@ test(
         port: base + n,
         socket:
           platform === 'Windows'
-            ? `flyenv_native_${group}_${n}`
-            : `/tmp/flyenv-native-${group}_${n}.sock`,
+            ? `phoenixserv_native_${group}_${n}`
+            : `/tmp/phoenixserv-native-${group}_${n}.sock`,
         dataDir: join(root, 'data', `${group}_${n}`),
         serverId: base + n
       }))

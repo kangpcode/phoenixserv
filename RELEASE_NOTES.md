@@ -241,12 +241,12 @@ PhoeniXServ's Windows shell initialization now integrates with **Git Bash**, all
 
 This integration provides:
 
-- **Automatic Project PATH Loading**: Load runtime paths from a configured project's `.flyenv` file when opening Git Bash in that directory or navigating into it
+- **Automatic Project PATH Loading**: Load runtime paths from a configured project's `.phoenixserv` file when opening Git Bash in that directory or navigating into it
 - **Environment Switching**: Remove the previous project's injected paths when switching projects or leaving a configured directory
 - **Shell Profile Integration**: Configure interactive and login shells while preserving existing profile content and prompt handlers
 - **Setup Feedback**: Report Git Bash setup problems while allowing PowerShell initialization to complete
 
-Run **Shell Initialization** in PhoeniXServ and open a new Git Bash session to activate the integration. The script reads supported PATH assignments from Windows `.flyenv` files without executing their PowerShell commands.
+Run **Shell Initialization** in PhoeniXServ and open a new Git Bash session to activate the integration. The script reads supported PATH assignments from Windows `.phoenixserv` files without executing their PowerShell commands.
 
 Thanks to [@Ray123fa](https://github.com/Ray123fa) for the contribution! [Pull Request #930](https://github.com/kangpcode/phoenixserv/pull/930)
 
@@ -527,7 +527,7 @@ This integration provides:
 
 ### **3. Improved Podman Rosetta Setting on Apple Silicon**
 
-The Rosetta switch for Podman machines is now disabled with an explanatory tip when the installed Podman version is known to be too old (below 5.1.0, which introduced the `[machine] rosetta` containers.conf option), while unknown versions no longer false-disable the control. The setting is also clearly documented as a global Podman preference rather than a per-VM option, and the PhoeniXServ-managed `flyenv-podman.conf` drop-in now carries a header comment explaining its origin and safe removal.
+The Rosetta switch for Podman machines is now disabled with an explanatory tip when the installed Podman version is known to be too old (below 5.1.0, which introduced the `[machine] rosetta` containers.conf option), while unknown versions no longer false-disable the control. The setting is also clearly documented as a global Podman preference rather than a per-VM option, and the PhoeniXServ-managed `phoenixserv-podman.conf` drop-in now carries a header comment explaining its origin and safe removal.
 
 Thanks to [@YoloCyber](https://github.com/YoloCyber) for the contribution! [Pull Request #863](https://github.com/kangpcode/phoenixserv/pull/863)
 
@@ -1639,9 +1639,9 @@ the n8n service with just a single click directly from the UI.
 Thanks to [@ibraimfarag](https://github.com/ibraimfarag) for the contribution! [PR #584](https://github.com/xpf0000/Fl
 yEnv/pull/584)
 
-<img width="2586" height="1778" alt="flyenv-capturer-1774008386" src="https://github.com/user-attachments/assets/3fc39d4b-1182-4959-acc2-c0d5300687ff" />
-<img width="2586" height="1778" alt="flyenv-capturer-1774008402" src="https://github.com/user-attachments/assets/70e8b94b-682d-41b8-8aad-e6ceb9c6ca0f" />
-<img width="2586" height="1778" alt="flyenv-capturer-1774013135" src="https://github.com/user-attachments/assets/cbc39d7d-145f-45f7-8c18-2b03289f7745" />
+<img width="2586" height="1778" alt="phoenixserv-capturer-1774008386" src="https://github.com/user-attachments/assets/3fc39d4b-1182-4959-acc2-c0d5300687ff" />
+<img width="2586" height="1778" alt="phoenixserv-capturer-1774008402" src="https://github.com/user-attachments/assets/70e8b94b-682d-41b8-8aad-e6ceb9c6ca0f" />
+<img width="2586" height="1778" alt="phoenixserv-capturer-1774013135" src="https://github.com/user-attachments/assets/cbc39d7d-145f-45f7-8c18-2b03289f7745" />
 
   ---
 
@@ -1654,8 +1654,8 @@ y within the UI, making it easier to customize your OpenClaw setup.
 #### **2.2 Quick Command Shortcuts**
 Added quick access shortcuts for all OpenClaw commands, streamlining your workflow and improving productivity.
 
-<img width="2586" height="1778" alt="flyenv-capturer-1774013359" src="https://github.com/user-attachments/assets/e93fd474-612f-492f-87d5-0da3628a1051" />
-<img width="2586" height="1778" alt="flyenv-capturer-1774013332" src="https://github.com/user-attachments/assets/a8f340a3-3772-438f-8292-fdd2bba8a682" />
+<img width="2586" height="1778" alt="phoenixserv-capturer-1774013359" src="https://github.com/user-attachments/assets/e93fd474-612f-492f-87d5-0da3628a1051" />
+<img width="2586" height="1778" alt="phoenixserv-capturer-1774013332" src="https://github.com/user-attachments/assets/a8f340a3-3772-438f-8292-fdd2bba8a682" />
 
   ---
 

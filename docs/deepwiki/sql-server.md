@@ -98,7 +98,7 @@ PhoeniXServ 的工程结构(fork 模块 + Base 基类 + 插件机制)可以容�
 | `/SQLUSERDBDIR` / `/SQLUSERDBLOGDIR` | `server/mssql/data-<实例名>/` 下(用户库数据/日志) |
 | `/SQLTEMPDBDIR` / `/SQLTEMPDBLOGDIR` | `server/mssql/data-<实例名>/temp/<每次安装的 UUID>/`，避免重装时与已保留的 tempdb 文件冲突 |
 | `/SQLBACKUPDIR` | `server/mssql/backup-<实例名>/` |
-| `/INSTANCENAME` | 预填 `FLYENV` 之类可识别实例名(用户可改);扫描安装信息不依赖固定实例名 |
+| `/INSTANCENAME` | 预填 `PHOENIXSERV` 之类可识别实例名(用户可改);扫描安装信息不依赖固定实例名 |
 
    注意:`/INSTANCEDIR` 与 `/SQLUSERDBDIR` 不能同目录(官方明确的权限坑,SQL Agent/全文搜索会失败);`/INSTALLSHAREDDIR`(共享组件)建议**保持默认不预填**——共享组件是整机级、多实例共用的,塞进 PhoeniXServ 目录会在卸载/多版本场景产生歧义。用户若在向导里改掉预填路径,扫描安装信息阶段以注册表实际值为准,不受影响。
 3. **扫描安装信息**:安装完成后通过注册表(`HKLM\SOFTWARE\Microsoft\Microsoft SQL Server\Instance Names`,实例名 → `MSSQLxx.<实例ID>`,再读对应 `Setup` 键拿版本与路径)发现实例与版本,走现有 `versionLocalFetch` 本地扫描模式注册为本地版本,之后由 fork 模块管理 PhoeniXServ 自己启动的服务；不接管外部已运行实例。

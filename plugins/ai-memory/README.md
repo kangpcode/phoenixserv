@@ -5,10 +5,10 @@ Local JSON metadata and immutable Markdown bodies for AI agents, with a project-
 ## Connect
 
 1. Install and enable the plugin in a PhoeniXServ build supporting plugin API 2. It is a non-service plugin; there is no software version to start.
-2. In **MCP settings**, start the server, enable `flyenv_memory_search`, `flyenv_memory_get`, `flyenv_memory_store`, `flyenv_memory_update`, `flyenv_memory_forget`, and select approval policies. New tools are disabled by default; mutations default to confirmation.
+2. In **MCP settings**, start the server, enable `phoenixserv_memory_search`, `phoenixserv_memory_get`, `phoenixserv_memory_store`, `phoenixserv_memory_update`, `phoenixserv_memory_forget`, and select approval policies. New tools are disabled by default; mutations default to confirmation.
 3. From AI Memory → **Connection & maintenance**, configure Codex or Kimi, or use the existing MCP settings page for other clients. Configuration writes only register the connection. Reconnect the client to refresh its tool list.
 4. Copy or download [Memory Rules](assets/memory-rules.md) ([中文](assets/memory-rules.zh.md)) into the instruction file/system prompt supported by your client. This is a manual step: copying is not installation or proof of a working call.
-5. Ask the client to save a harmless sample. Verify its actual ID/revision with `flyenv_memory_get`. Automatic saving is an agent behavior, not a guarantee. Only Codex and Kimi are acceptance targets for this work.
+5. Ask the client to save a harmless sample. Verify its actual ID/revision with `phoenixserv_memory_get`. Automatic saving is an agent behavior, not a guarantee. Only Codex and Kimi are acceptance targets for this work.
 
 The host owns a dedicated worker and an exclusive OS lock on the stable data root. UI and MCP use the same worker/engine. PhoeniXServ must remain running. Disabling/uninstalling drains work and waits for actual worker exit; uninstall preserves data. Clients may need to reconnect after tool changes.
 

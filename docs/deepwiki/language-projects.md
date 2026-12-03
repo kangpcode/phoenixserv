@@ -10,7 +10,7 @@ LanguageProjects 是 PhoeniXServ 中用于管理**多语言运行时项目**（N
 
 - 每个项目绑定一个独立目录、一个可选的语言版本（`binBin`）、一组环境变量和启动命令
 - 核心痛点解决：在多版本语言环境中，不同项目依赖不同运行时版本，传统全局 PATH 会导致版本冲突
-- 通过**项目目录级 `.flyenv` 文件 + Shell 钩子（chpwd/Prompt）+ 白名单目录校验**的三层机制，实现"进入项目目录即自动切换环境"的隔离效果
+- 通过**项目目录级 `.phoenixserv` 文件 + Shell 钩子（chpwd/Prompt）+ 白名单目录校验**的三层机制，实现"进入项目目录即自动切换环境"的隔离效果
 - 启动时通过 Fork 进程的 `customerServiceStartExec`/`customerServiceStartExecWin` 生成临时 Shell 脚本，在子进程中注入隔离后的 PATH 与环境变量
 
 Sources: `src/fork/module/LanguageProject/index.ts:1-313`, `src/render/components/LanguageProjects/Project.ts:1-281`, `src/render/core/LanguageProjectRunner.ts:1-239`
@@ -32,7 +32,7 @@ graph TD
     G -->|module='language-project'| H[LanguageProject/index.ts<br/>startService / stopService]
     H -->|生成脚本| I[临时 .sh/.ps1 文件]
     I -->|spawn / exec| J[操作系统子进程]
-    D -->|setDirEnv| K[项目目录 .flyenv 文件]
+    D -->|setDirEnv| K[项目目录 .phoenixserv 文件]
     K -->|Shell Hook| L[.zshrc / .bashrc / PowerShell Profile]
 ```
 
@@ -118,21 +118,21 @@ Sources: `src/render/components/LanguageProjects/ProjectItem.ts:11-39`, `src/ren
 
 ### 3.1 项目级环境隔离（Project-Level Environment Isolation）
 
-> **机制概述**: 解决多版本语言运行时在同一系统中的冲突问题。通过"项目目录 `.flyenv` 文件 + Shell 自动加载钩子 + PhoeniXServ 内部 PATH 注入"的三层防御，确保每个项目在启动时和终端交互时都使用正确的运行时版本。
+> **机制概述**: 解决多版本语言运行时在同一系统中的冲突问题。通过"项目目录 `.phoenixserv` 文件 + Shell 自动加载钩子 + PhoeniXServ 内部 PATH 注入"的三层防御，确保每个项目在启动时和终端交互时都使用正确的运行时版本。
 
 #### 3.1.1 调用链：环境隔离文件生成
 
-**场景**: 用户为一个项目选择语言版本后，PhoeniXServ 自动生成/更新项目目录下的 `.flyenv` 文件
+**场景**: 用户为一个项目选择语言版本后，PhoeniXServ 自动生成/更新项目目录下的 `.phoenixserv` 文件
 
-**路径**: `index.vue` -> `docClick()` 行内编辑版本切换→ `Project.ts` -> `setDirEnv(item)` → `fs.writeFile(join(item.path, '.flyenv'), ...)`
+**路径**: `index.vue` -> `docClick()` 行内编辑版本切换→ `Project.ts` -> `setDirEnv(item)` → `fs.writeFile(join(item.path, '.phoenixserv'), ...)`
 
 **关键代码解析**（`src/render/components/LanguageProjects/Project.ts:160-273`）：
 
 ```typescript
 async setDirEnv(item: ProjectItem) {
-  // Windows: 生成 PowerShell 语法的 .flyenv 文件
+  // Windows: 生成 PowerShell 语法的 .phoenixserv 文件
   if (window.Server.isWindows) {
-    const envFile = join(item.path, '.flyenv')
+    const envFile = join(item.path, '.phoenixserv')
     // 检测已存在的行，按 #PhoeniXServ-ID-{item.id} 标签过滤旧配置
     const lines = content
       .trim()
@@ -148,8 +148,8 @@ async setDirEnv(item: ProjectItem) {
     }
     await fs.writeFile(envFile, lines.join('\n'))
   } else {
-    // macOS/Linux: 生成 Shell 语法的 .flyenv 文件
-    const envFile = join(item.path, '.flyenv')
+    // macOS/Linux: 生成 Shell 语法的 .phoenixserv 文件
+    const envFile = join(item.path, '.phoenixserv')
     lines.push(`export PATH="${arr.join(':')}:$PATH" #PhoeniXServ-ID-${item.id}`)
     await fs.writeFile(envFile, lines.join('\n'))
   }
@@ -158,7 +158,7 @@ async setDirEnv(item: ProjectItem) {
 
 **核心设计点**：
 
-- **ID 标签过滤**：每个项目的 PATH 注入行末尾带有 `#PhoeniXServ-ID-${item.id}` 注释。当用户切换版本时，`setDirEnv` 先读取现有 `.flyenv`，用正则过滤掉带当前项目 ID 的旧行，再追加新行。实现版本切换的无残留更新。
+- **ID 标签过滤**：每个项目的 PATH 注入行末尾带有 `#PhoeniXServ-ID-${item.id}` 注释。当用户切换版本时，`setDirEnv` 先读取现有 `.phoenixserv`，用正则过滤掉带当前项目 ID 的旧行，再追加新行。实现版本切换的无残留更新。
 - **路径探测**：不只是 `binPath`，还会探测 `binPath/bin` 和 `binPath/sbin`，确保绝大多数语言安装结构的 PATH 覆盖。
 - **幂等写入**：如果 `binVersion` 为空（使用系统版本），则写入空文件或清空对应 ID 的行。
 
@@ -168,20 +168,20 @@ async setDirEnv(item: ProjectItem) {
 
 **路径**:
 
-- macOS/Linux：`Project.ts` -> `initDirs()` / `setDirEnv()` → `IPC.send('app-fork:tools', 'initFlyEnvSH')` → `src/fork/module/Tool/index.ts` -> `initFlyEnvSH()`；
-- Windows：`Project.ts` -> `initDirs()` → `ShellInitController.syncAllowedDirs()`，同步成功后 `ShellInitController.ensure()` → `IPC.send('app-fork:tools', 'initFlyEnvSH')` → `src/fork/module/Tool.win/init.ts` -> `initFlyEnvSH()` → Go Helper 或受限 UAC fallback。
+- macOS/Linux：`Project.ts` -> `initDirs()` / `setDirEnv()` → `IPC.send('app-fork:tools', 'initPhoeniXServSH')` → `src/fork/module/Tool/index.ts` -> `initPhoeniXServSH()`；
+- Windows：`Project.ts` -> `initDirs()` → `ShellInitController.syncAllowedDirs()`，同步成功后 `ShellInitController.ensure()` → `IPC.send('app-fork:tools', 'initPhoeniXServSH')` → `src/fork/module/Tool.win/init.ts` -> `initPhoeniXServSH()` → Go Helper 或受限 UAC fallback。
 
 Windows controller 是 module-local 单例，拥有 IPC 监听、进度、错误提示和 `inFlight` 合并；`Project.ts` 不再直接持有这段操作的 IPC 生命周期。
 
 **macOS/Linux 实现**（`src/fork/module/Tool/index.ts:642-721`）：
 
 ```typescript
-initFlyEnvSH() {
+initPhoeniXServSH() {
   const file = join(global.Server.UserHome!, isMacOS() ? '.zshrc' : '.bashrc')
-  // macOS: 将 flyenv.sh 拷贝到 /Applications/PhoeniXServ.app/Contents/Resources/helper/flyenv.sh
-  // Linux: 将 flyenv.sh 拷贝到 AppDir/helper/flyenv.sh
+  // macOS: 将 phoenixserv.sh 拷贝到 /Applications/PhoeniXServ.app/Contents/Resources/helper/phoenixserv.sh
+  // Linux: 将 phoenixserv.sh 拷贝到 AppDir/helper/phoenixserv.sh
   const regex = new RegExp(
-    `^(?!\\s*#)\\s*source\\s*"/Applications/PhoeniXServ\\.app/Contents/Resources/helper/flyenv\\.sh"`,
+    `^(?!\\s*#)\\s*source\\s*"/Applications/PhoeniXServ\\.app/Contents/Resources/helper/phoenixserv\\.sh"`,
     'gmu'
   )
   if (!content.match(regex) && existsSync(file)) {
@@ -194,34 +194,34 @@ initFlyEnvSH() {
 **`fly-env.sh` 核心逻辑**（`static/sh/macOS/fly-env.sh:1-81`）：
 
 ```bash
-_flyenv_reload() {
-  # 读取 ~/.flyenv.dir（白名单目录列表，由 initAllowDir 生成）
-  config_file="$HOME/Library/PhoeniXServ/bin/.flyenv.dir"
-  new_hash=$(_flyenv_hash "$config_file") || return
-  [[ "$new_hash" == "$_flyenv_config_hash" ]] && return
-  # 缓存目录列表到数组 _flyenv_allowed_paths
+_phoenixserv_reload() {
+  # 读取 ~/.phoenixserv.dir（白名单目录列表，由 initAllowDir 生成）
+  config_file="$HOME/Library/PhoeniXServ/bin/.phoenixserv.dir"
+  new_hash=$(_phoenixserv_hash "$config_file") || return
+  [[ "$new_hash" == "$_phoenixserv_config_hash" ]] && return
+  # 缓存目录列表到数组 _phoenixserv_allowed_paths
 }
 
-flyenv_autoload() {
-  _flyenv_reload || return
+phoenixserv_autoload() {
+  _phoenixserv_reload || return
   local current_path="${PWD}" found=0
-  for allow_path in "${_flyenv_allowed_paths[@]}"; do
+  for allow_path in "${_phoenixserv_allowed_paths[@]}"; do
     [[ "$allow_path" == "$current_path" ]] && { found=1; break; }
   done
   (( found )) || return
-  # 只有在白名单目录中，才 source .flyenv
-  if [[ -f ".flyenv" ]]; then
-    source ".flyenv"
+  # 只有在白名单目录中，才 source .phoenixserv
+  if [[ -f ".phoenixserv" ]]; then
+    source ".phoenixserv"
   fi
 }
 
 # zsh: 通过 chpwd 钩子触发
 autoload -Uz add-zsh-hook
-add-zsh-hook chpwd flyenv_autoload
+add-zsh-hook chpwd phoenixserv_autoload
 
 # bash: 通过覆盖 cd 命令触发
 cd() {
-  builtin cd "$@" && flyenv_autoload
+  builtin cd "$@" && phoenixserv_autoload
 }
 ```
 
@@ -238,10 +238,10 @@ const profiles = buildPowerShellProfileTargets(
 // 这里只写固定配置，不发现或启动 pwsh.exe；UAC 负载才使用系统 Windows PowerShell 启动器。
 // 初始化另行检查 CurrentUser 执行策略，Restricted 时设置 RemoteSigned。
 
-initFlyEnvSH() {
-  // 以 initFlyEnvSHInFlight 合并并发调用，并记录各步骤耗时。
-  const integration = await Helper.send('tools', 'installFlyEnvPowerShellIntegration', {
-    scriptPath: join(dirname(global.Server.AppDir!), 'bin/flyenv.ps1'),
+initPhoeniXServSH() {
+  // 以 initPhoeniXServSHInFlight 合并并发调用，并记录各步骤耗时。
+  const integration = await Helper.send('tools', 'installPhoeniXServPowerShellIntegration', {
+    scriptPath: join(dirname(global.Server.AppDir!), 'bin/phoenixserv.ps1'),
     scriptBase64: Buffer.from(await readFile(join(global.Server.Static!, 'sh/fly-env.ps1'))).toString('base64'),
     profiles
   })
@@ -249,15 +249,15 @@ initFlyEnvSH() {
 }
 ```
 
-`tools/installFlyEnvPowerShellIntegration` 是独立 Helper 合约。它只允许 `<allowed-root>\\bin\\flyenv.ps1` 与 Electron `app.getPath('documents')` 派生的两个固定 Profile 目标；Go Helper 与 UAC 回退都会拒绝 reparse point、路径遍历、重复 edition 和超过 1 MiB 的脚本，但不检查 Profile 或祖先目录 Owner，也不要求 Documents 位于用户 home 内。UAC 回退把校验后的 payload 直接嵌入提升进程参数，不复用通用临时 data-file；提升后还会复验 allowed-roots 文件及父目录的 owner/DACL。返回的 JSON 状态由 renderer 保留，不会以文件存在与否猜测成功。
+`tools/installPhoeniXServPowerShellIntegration` 是独立 Helper 合约。它只允许 `<allowed-root>\\bin\\phoenixserv.ps1` 与 Electron `app.getPath('documents')` 派生的两个固定 Profile 目标；Go Helper 与 UAC 回退都会拒绝 reparse point、路径遍历、重复 edition 和超过 1 MiB 的脚本，但不检查 Profile 或祖先目录 Owner，也不要求 Documents 位于用户 home 内。UAC 回退把校验后的 payload 直接嵌入提升进程参数，不复用通用临时 data-file；提升后还会复验 allowed-roots 文件及父目录的 owner/DACL。返回的 JSON 状态由 renderer 保留，不会以文件存在与否猜测成功。
 
 Profile block 由固定 marker 管理。旧的 `# PhoeniXServ Auto-Load` 两行 block 会迁移；不完整、重复或歧义 marker 会失败而不是覆盖用户 Profile：
 
 ```powershell
 # >>> PhoeniXServ shell integration >>>
-$flyenvScript = '...\\bin\\flyenv.ps1'
-if (Test-Path -LiteralPath $flyenvScript) {
-  . $flyenvScript
+$phoenixservScript = '...\\bin\\phoenixserv.ps1'
+if (Test-Path -LiteralPath $phoenixservScript) {
+  . $phoenixservScript
 }
 # <<< PhoeniXServ shell integration <<<
 ```
@@ -268,42 +268,42 @@ if (Test-Path -LiteralPath $flyenvScript) {
 function global:Prompt {
   $currentPath = $PWD.Path.Replace('/', '\').TrimEnd('\')
   $isAllowed = $script:allowedPathsCache -contains $currentPath
-  if ($isAllowed -and (Test-Path ".flyenv") -and ($currentPath -ne $script:lastFlyenvDir)) {
-    Get-Content ".flyenv" -Encoding UTF8 | Invoke-Expression
-    $script:lastFlyenvDir = $currentPath
+  if ($isAllowed -and (Test-Path ".phoenixserv") -and ($currentPath -ne $script:lastPhoenixservDir)) {
+    Get-Content ".phoenixserv" -Encoding UTF8 | Invoke-Expression
+    $script:lastPhoenixservDir = $currentPath
   }
   # ... 返回正常 prompt
 }
 
-function Get-FlyEnvAllowedPaths {
-  $configFile = Join-Path $PSScriptRoot ".flyenv.dir"
+function Get-PhoeniXServAllowedPaths {
+  $configFile = Join-Path $PSScriptRoot ".phoenixserv.dir"
   $jsonContent = Get-Content $configFile -Encoding UTF8 | ConvertFrom-Json
 }
 ```
 
 **关键差异**：
 
-- **macOS**: 使用 `add-zsh-hook chpwd` 监听目录切换，触发 `source .flyenv`
-- **Linux**: 覆盖 `cd` 内置命令，切换目录后触发 `source .flyenv`
-- **Windows**: 重写 `global:Prompt` 函数，每次显示提示符时检测当前目录是否在白名单中，首次进入时执行 `.flyenv` 中的 PowerShell 命令
+- **macOS**: 使用 `add-zsh-hook chpwd` 监听目录切换，触发 `source .phoenixserv`
+- **Linux**: 覆盖 `cd` 内置命令，切换目录后触发 `source .phoenixserv`
+- **Windows**: 重写 `global:Prompt` 函数，每次显示提示符时检测当前目录是否在白名单中，首次进入时执行 `.phoenixserv` 中的 PowerShell 命令
 
 #### 3.1.3 调用链：白名单目录同步
 
 **场景**: 项目目录列表变更时，更新 Shell 可识别的白名单
 
-**路径**: `Project.ts` -> `saveDirs()` / `initDirs()` → `IPC.send('app-fork:tools', 'initAllowDir', dirs)` → `src/fork/module/Tool/index.ts` -> `initAllowDir(json)` → `writeFile(join(dirname(global.Server.AppDir!), 'bin/.flyenv.dir'), json)`
+**路径**: `Project.ts` -> `saveDirs()` / `initDirs()` → `IPC.send('app-fork:tools', 'initAllowDir', dirs)` → `src/fork/module/Tool/index.ts` -> `initAllowDir(json)` → `writeFile(join(dirname(global.Server.AppDir!), 'bin/.phoenixserv.dir'), json)`
 
 **平台差异**：
 
 | 平台    | 白名单文件路径                     | 格式                               |
 | :------ | :--------------------------------- | :--------------------------------- |
-| macOS   | `~/Library/PhoeniXServ/bin/.flyenv.dir` | 每行一个绝对路径（`\n` 分隔）      |
-| Linux   | `~/.config/PhoenixServ/bin/.flyenv.dir` | 每行一个绝对路径（`\n` 分隔）      |
-| Windows | `{AppDir}/bin/.flyenv.dir`         | JSON 数组（`JSON.stringify(res)`） |
+| macOS   | `~/Library/PhoeniXServ/bin/.phoenixserv.dir` | 每行一个绝对路径（`\n` 分隔）      |
+| Linux   | `~/.config/PhoenixServ/bin/.phoenixserv.dir` | 每行一个绝对路径（`\n` 分隔）      |
+| Windows | `{AppDir}/bin/.phoenixserv.dir`         | JSON 数组（`JSON.stringify(res)`） |
 
 **边缘情况处理**：
 
-- `flyenv_autoload` 在读取 `.flyenv.dir` 前先计算 SHA256 hash，若文件未变更则直接返回，避免重复解析
+- `phoenixserv_autoload` 在读取 `.phoenixserv.dir` 前先计算 SHA256 hash，若文件未变更则直接返回，避免重复解析
 - 路径过滤：忽略不以 `/` 开头的行，去除尾部 `/`，Linux 使用 `realpath -m` 规范化
 
 Sources: `src/render/components/LanguageProjects/Project.ts:121-139`, `src/fork/module/Tool/index.ts:633-639`, `static/sh/macOS/fly-env.sh:1-81`, `static/sh/Linux/fly-env.sh:1-98`, `static/sh/Windows/fly-env.ps1:1-45`
@@ -379,7 +379,7 @@ export async function customerServiceStartExec(version: ModuleExecItem, isServic
   await mkdirp(baseDir)
 
   // 生成启动脚本
-  let psScript = await readFile(join(global.Server.Static!, 'sh/flyenv-async-exec.sh'), 'utf8')
+  let psScript = await readFile(join(global.Server.Static!, 'sh/phoenixserv-async-exec.sh'), 'utf8')
   let bin = ''
   if (version.commandType === 'file') {
     bin = version.commandFile
@@ -415,7 +415,7 @@ export async function customerServiceStartExec(version: ModuleExecItem, isServic
 }
 ```
 
-**脚本模板**（`static/sh/macOS/flyenv-async-exec.sh`）：
+**脚本模板**（`static/sh/macOS/phoenixserv-async-exec.sh`）：
 
 ```bash
 #!/bin/zsh
@@ -440,7 +440,7 @@ if (match) {
 
 ```typescript
 export async function customerServiceStartExec(version: ModuleExecItem, isService: boolean) {
-  let psScript = await readFile(join(global.Server.Static!, 'sh/flyenv-customer-exec.ps1'), 'utf8')
+  let psScript = await readFile(join(global.Server.Static!, 'sh/phoenixserv-customer-exec.ps1'), 'utf8')
   let bin = ''
   if (version.commandType === 'file') {
     bin = version.commandFile
@@ -462,7 +462,7 @@ export async function customerServiceStartExec(version: ModuleExecItem, isServic
 }
 ```
 
-**Windows 脚本模板**（`static/sh/Windows/flyenv-customer-exec.ps1`）：
+**Windows 脚本模板**（`static/sh/Windows/phoenixserv-customer-exec.ps1`）：
 
 ```powershell
 $process = Start-Process -FilePath "powershell.exe" `
@@ -542,7 +542,7 @@ await execPromise(`powershell.exe -ExecutionPolicy Bypass -File "${exePS}" "${co
 - 按优先级尝试 `wt` (Windows Terminal), `pwsh` (PowerShell 7), `powershell` (PowerShell 5.1)
 - 终端保持打开状态，执行完毕后提示"Press any key to close"
 
-Sources: `src/fork/module/LanguageProject/index.ts:71-309`, `src/fork/util/ServiceStart.ts:181-335`, `src/fork/util/ServiceStart.win.ts:316-434`, `static/sh/macOS/flyenv-async-exec.sh`, `static/sh/Windows/flyenv-customer-exec.ps1`, `static/sh/Linux/exec-by-terminal.sh`, `static/sh/Windows/exec-by-terminal.ps1`
+Sources: `src/fork/module/LanguageProject/index.ts:71-309`, `src/fork/util/ServiceStart.ts:181-335`, `src/fork/util/ServiceStart.win.ts:316-434`, `static/sh/macOS/phoenixserv-async-exec.sh`, `static/sh/Windows/phoenixserv-customer-exec.ps1`, `static/sh/Linux/exec-by-terminal.sh`, `static/sh/Windows/exec-by-terminal.ps1`
 
 ---
 
@@ -600,11 +600,11 @@ Sources: `src/fork/module/LanguageProject/index.ts:34-69`, `src/shared/Process.t
 
 ### 3.4 多版本运行时路由（Multi-Version Runtime Routing）
 
-> **机制概述**: 同一台机器上安装了多个版本的 Node.js / PHP / Python 等，不同项目需要绑定不同版本。LanguageProjects 通过三层 PATH 注入实现运行时路由：Shell 脚本 ENV 注入 → .flyenv 文件注入 → 前端版本选择绑定。
+> **机制概述**: 同一台机器上安装了多个版本的 Node.js / PHP / Python 等，不同项目需要绑定不同版本。LanguageProjects 通过三层 PATH 注入实现运行时路由：Shell 脚本 ENV 注入 → .phoenixserv 文件注入 → 前端版本选择绑定。
 
 #### 3.4.1 调用链：版本选择到 PATH 注入
 
-**路径**: `ProjectEdit.vue` -> `el-select v-model="item.binBin"` → `watch(() => item.value.binBin, ...)` 更新 `binVersion` / `binPath` → 保存后 `index.vue` -> `docClick()` 检测到 `nodeChanged` → `Project.setDirEnv(item)` 重写 `.flyenv` → 启动时 `customerServiceStartExec` 再次在脚本中注入 `export PATH="${dirname(binBin)}:$PATH"`
+**路径**: `ProjectEdit.vue` -> `el-select v-model="item.binBin"` → `watch(() => item.value.binBin, ...)` 更新 `binVersion` / `binPath` → 保存后 `index.vue` -> `docClick()` 检测到 `nodeChanged` → `Project.setDirEnv(item)` 重写 `.phoenixserv` → 启动时 `customerServiceStartExec` 再次在脚本中注入 `export PATH="${dirname(binBin)}:$PATH"`
 
 **前端版本列表构建**（`index.vue:355-361`）：
 
@@ -623,8 +623,8 @@ const binVersions = computed(() => {
 
 | 层级 | 注入位置 | 生效范围 | 代码位置 |
 | :-- | :-- | :-- | :-- |
-| L1 - 运行时脚本 | `flyenv-async-exec.sh` 的 `#ENV#` 占位符 | 当前服务进程 | `src/fork/util/ServiceStart.ts:228-230` |
-| L2 - 终端自动加载 | 项目目录 `.flyenv` 文件 | 用户在该目录打开的终端会话 | `src/render/components/LanguageProjects/Project.ts:240-266` |
+| L1 - 运行时脚本 | `phoenixserv-async-exec.sh` 的 `#ENV#` 占位符 | 当前服务进程 | `src/fork/util/ServiceStart.ts:228-230` |
+| L2 - 终端自动加载 | 项目目录 `.phoenixserv` 文件 | 用户在该目录打开的终端会话 | `src/render/components/LanguageProjects/Project.ts:240-266` |
 | L3 - 终端手动打开 | `openInTerminal` 模式下的命令前缀 | 单次终端会话 | `src/fork/module/LanguageProject/index.ts:134-136` |
 
 **关键代码**：
@@ -637,7 +637,7 @@ if (version.binBin && existsSync(version.binBin)) {
 }
 psScript = psScript.replace('#ENV#', env)
 
-// L2: 项目目录 .flyenv 文件注入（macOS/Linux）
+// L2: 项目目录 .phoenixserv 文件注入（macOS/Linux）
 lines.push(`export PATH="${arr.join(':')}:$PATH" #PhoeniXServ-ID-${item.id}`)
 
 // L3: 终端模式直接前缀命令
@@ -765,8 +765,8 @@ Sources: `src/render/components/LanguageProjects/ProjectItem.ts:124-220`, `src/r
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | `app-fork:language-project:startService` | `{ project: RunProjectItem, typeFlag: string, password?: string, openInTerminal?: boolean }` | `{ 'APP-Service-Start-PID': string }` | `src/fork/module/LanguageProject/index.ts:71` | 解析 env → 生成脚本 → `spawnPromiseWithEnv` / `execPromiseSudo` / 终端模式 | 更新 `ProjectItem.state.isRun/pid` |
 | `app-fork:language-project:stopService` | `{ pid: string, typeFlag: string }` | `{ 'APP-Service-Stop-PID': string[] }` | `src/fork/module/LanguageProject/index.ts:34` | `ProcessPidsByPid` / `ProcessPidListByPid` → `ProcessKill` | 更新 `ProjectItem.state.isRun=false, pid=''` |
-| `app-fork:tools:initAllowDir` | `dirs: string`（Windows JSON / Unix 换行分隔） | `boolean` | `src/fork/module/Tool/index.ts:633` | 写入 `.flyenv.dir` 白名单文件 | Shell 钩子下次读取时生效 |
-| `app-fork:tools:initFlyEnvSH` | 无 | Unix：`boolean`；Windows：`FlyEnvShellInitResult` | `src/fork/module/Tool/index.ts` / `src/fork/module/Tool.win/init.ts` | Unix 修改 shell rc；Windows 推导固定 Profile、调用 Helper/UAC | Windows 返回 runtime/Profile 实际状态与降级 warning |
+| `app-fork:tools:initAllowDir` | `dirs: string`（Windows JSON / Unix 换行分隔） | `boolean` | `src/fork/module/Tool/index.ts:633` | 写入 `.phoenixserv.dir` 白名单文件 | Shell 钩子下次读取时生效 |
+| `app-fork:tools:initPhoeniXServSH` | 无 | Unix：`boolean`；Windows：`PhoeniXServShellInitResult` | `src/fork/module/Tool/index.ts` / `src/fork/module/Tool.win/init.ts` | Unix 修改 shell rc；Windows 推导固定 Profile、调用 Helper/UAC | Windows 返回 runtime/Profile 实际状态与降级 warning |
 | `app:password-check` | `password: string` | `{ code: 0, data: string }` | Main Process（非 Fork） | 验证 sudo 密码 | 设置 `window.Server.Password` |
 
 Sources: `src/fork/module/LanguageProject/index.ts:20-313`, `src/fork/module/Tool/index.ts:633-721`, `src/fork/module/Tool.win/index.ts:970-1028`
@@ -779,11 +779,11 @@ Sources: `src/fork/module/LanguageProject/index.ts:20-313`, `src/fork/module/Too
 
 | 功能域 | macOS | Linux | Windows | 关键文件 |
 | :-- | :-- | :-- | :-- | :-- |
-| **.flyenv 文件语法** | `export PATH="..."` | `export PATH="..."` | `$env:PATH = "..."` | `Project.ts:192-268` |
+| **.phoenixserv 文件语法** | `export PATH="..."` | `export PATH="..."` | `$env:PATH = "..."` | `Project.ts:192-268` |
 | **Shell 钩子机制** | `add-zsh-hook chpwd` | 覆盖 `cd` 内置命令 | 重写 `global:Prompt` | `fly-env.sh`, `fly-env.ps1` |
-| **白名单文件路径** | `~/Library/PhoeniXServ/bin/.flyenv.dir` | `~/.config/PhoenixServ/bin/.flyenv.dir` | `{AppDir}/bin/.flyenv.dir` | `Tool/index.ts:635`, `Tool.win/index.ts:972` |
+| **白名单文件路径** | `~/Library/PhoeniXServ/bin/.phoenixserv.dir` | `~/.config/PhoenixServ/bin/.phoenixserv.dir` | `{AppDir}/bin/.phoenixserv.dir` | `Tool/index.ts:635`, `Tool.win/index.ts:972` |
 | **白名单文件格式** | 换行分隔 | 换行分隔 | JSON 数组 | `Project.ts:127`, `fly-env.ps1:35` |
-| **标准启动脚本模板** | `flyenv-async-exec.sh` (zsh) | `flyenv-async-exec.sh` (bash) | `flyenv-customer-exec.ps1` | `static/sh/macOS/`, `static/sh/Linux/`, `static/sh/Windows/` |
+| **标准启动脚本模板** | `phoenixserv-async-exec.sh` (zsh) | `phoenixserv-async-exec.sh` (bash) | `phoenixserv-customer-exec.ps1` | `static/sh/macOS/`, `static/sh/Linux/`, `static/sh/Windows/` |
 | **终端打开方式** | `osascript` + `Terminal.app` | `exec-by-terminal.sh` 遍历桌面终端 | `exec-by-terminal.ps1` 打开 WT/PowerShell | `LanguageProject/index.ts:127-293` |
 | **PID 提取正则** | `PhoeniXServ-Process-ID(.*?)PhoeniXServ-Process-ID` | 同上 | 同上 | `ServiceStart.ts:128`, `ServiceStart.win.ts:397` |
 | **进程停止信号** | `SIGTERM` → 500ms → `SIGINT` | 同上 | `ProcessKill('-INT', pids)` | `LanguageProject/index.ts:34-69` |
@@ -799,7 +799,7 @@ Sources: `src/fork/module/LanguageProject/index.ts:20-313`, `src/fork/module/Too
 
 **在服务启动中**：
 
-- macOS/Linux 使用 `nohup` + `&` 后台运行，通过 `$!` 获取 PID；Windows 使用 `Start-Process -PassThru` 获取进程对象，再提取 `$process.Id`。Windows 的 `flyenv-customer-exec.ps1` 额外启动一层 `powershell.exe` 子进程来执行用户命令，而 macOS/Linux 直接执行用户命令。
+- macOS/Linux 使用 `nohup` + `&` 后台运行，通过 `$!` 获取 PID；Windows 使用 `Start-Process -PassThru` 获取进程对象，再提取 `$process.Id`。Windows 的 `phoenixserv-customer-exec.ps1` 额外启动一层 `powershell.exe` 子进程来执行用户命令，而 macOS/Linux 直接执行用户命令。
 
 **在终端模式中**：
 

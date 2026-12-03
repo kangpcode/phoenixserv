@@ -21,7 +21,7 @@ The user explicitly authorized registration in the existing `AppStore.config.set
 - Installation records: `<BaseDir>/dameng/installations/<installId>.json`.
 - Cross-worker admission: `<BaseDir>/dameng/locks/`; one global install/uninstall lock plus per-install lifecycle locks.
 - Linux startup output: `<BaseDir>/dameng/logs/`; vendor event logs remain in the official program log directory.
-- Windows ownership proof: `<program>/.flyenv-windows-global.json`; exact global-config hashes, companion identities and service-registration intent.
+- Windows ownership proof: `<program>/.phoenixserv-windows-global.json`; exact global-config hashes, companion identities and service-registration intent.
 
 Only owned records authorize management. Exact executable/configuration and process birth identity are checked; process name or installation directory alone does not authorize stopping a database. Linux uses the existing `serviceStartSpawn` with `stdin=ignore`, detached mode and `-noconsole`, and Base's SIGINT/exit-confirmation machinery with its candidate set restricted to the proven PID. It does not depend on a worker retaining stdin. Windows uses the vendor `dmsvc.exe database <instance>` service binding and normal SCM control; it never uses `taskkill /F` for database shutdown. SCM completion is followed by owned process-tree exit confirmation.
 

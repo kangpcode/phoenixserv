@@ -54,7 +54,7 @@ GGUF 检查读取有界元数据和张量目录，不加载模型权重；识别
 
 ## 保存、应用与恢复
 
-配置通过 `StorageGetAsync` / `StorageSetAsync` 存于 `flyenv-llama-cpp-settings-v2`，下载目录保留原键；首次迁移保留旧配置。没有新增 Pinia、共享 `config.setup` 或宿主代码。草稿属于组件，离页可保存、放弃或继续编辑；恢复默认只修改当前草稿。
+配置通过 `StorageGetAsync` / `StorageSetAsync` 存于 `phoenixserv-llama-cpp-settings-v2`，下载目录保留原键；首次迁移保留旧配置。没有新增 Pinia、共享 `config.setup` 或宿主代码。草稿属于组件，离页可保存、放弃或继续编辑；恢复默认只修改当前草稿。
 
 controller 拥有预览、能力检查、应用、下载及删除操作，串行提交不会覆盖其他模型的配置。应用使用进入操作时的不可变快照，先预检、再保存、再走既有通用 start/restart；预检失败不停止旧服务。保存完成而重启失败显示部分完成，保存结果保留，不宣称已经应用。停止失败不继续启动。
 

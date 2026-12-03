@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * FlyEnv MCP stdio bridge
+ * PhoeniXServ MCP stdio bridge
  *
- * Thin proxy that exposes FlyEnv's MCP HTTP endpoint over stdio.
+ * Thin proxy that exposes PhoeniXServ's MCP HTTP endpoint over stdio.
  * AI clients (Claude Desktop, Cursor, Cline, Windsurf, ...) can add this script
- * as an MCP server; it forwards JSON-RPC messages to the running FlyEnv app.
+ * as an MCP server; it forwards JSON-RPC messages to the running PhoeniXServ app.
  *
  * Environment variables:
- *   FLYENV_MCP_URL   - FlyEnv MCP HTTP endpoint, default http://127.0.0.1:7682
- *   FLYENV_MCP_TOKEN - Bearer token for authentication
+ *   PHOENIXSERV_MCP_URL   - PhoeniXServ MCP HTTP endpoint, default http://127.0.0.1:7682
+ *   PHOENIXSERV_MCP_TOKEN - Bearer token for authentication
  */
 
 import { Server } from '@modelcontextprotocol/sdk/server/index.js'
@@ -22,11 +22,11 @@ import {
   ReadResourceRequestSchema
 } from '@modelcontextprotocol/sdk/types.js'
 
-const url = process.env.FLYENV_MCP_URL || 'http://127.0.0.1:7682'
-const token = process.env.FLYENV_MCP_TOKEN
+const url = process.env.PHOENIXSERV_MCP_URL || 'http://127.0.0.1:7682'
+const token = process.env.PHOENIXSERV_MCP_TOKEN
 
 if (!token) {
-  console.error('[phoenixserv-mcp-stdio] FLYENV_MCP_TOKEN is not set.')
+  console.error('[phoenixserv-mcp-stdio] PHOENIXSERV_MCP_TOKEN is not set.')
   console.error('[phoenixserv-mcp-stdio] Please copy the token from the PhoeniXServ MCP panel.')
   process.exit(1)
 }
@@ -34,7 +34,7 @@ if (!token) {
 async function main() {
   let client
   try {
-    client = new Client({ name: 'flyenv-mcp-bridge', version: '1.0.0' })
+    client = new Client({ name: 'phoenixserv-mcp-bridge', version: '1.0.0' })
     const fetchWithAuth = (target, init) => {
       const headers = new Headers(init?.headers)
       headers.set('Authorization', `Bearer ${token}`)
@@ -43,8 +43,8 @@ async function main() {
     const transport = new StreamableHTTPClientTransport(new URL(url), { fetch: fetchWithAuth })
     await client.connect(transport)
   } catch (e) {
-    console.error(`[phoenixserv-mcp-stdio] Cannot connect to FlyEnv at ${url}: ${e?.message || e}`)
-    console.error('[phoenixserv-mcp-stdio] Make sure FlyEnv is running and the MCP Server is started.')
+    console.error(`[phoenixserv-mcp-stdio] Cannot connect to PhoeniXServ at ${url}: ${e?.message || e}`)
+    console.error('[phoenixserv-mcp-stdio] Make sure PhoeniXServ is running and the MCP Server is started.')
     process.exit(1)
   }
 

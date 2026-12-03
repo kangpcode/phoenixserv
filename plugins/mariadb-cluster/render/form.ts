@@ -24,8 +24,8 @@ export function createDraftRequest(draft: Draft, platform: Platform): CreateRequ
       port: draft.startPort + n,
       socket:
         platform === 'Windows'
-          ? `FlyEnvMDBC_${draft.id}_${n + 1}`
-          : `/tmp/flyenv-mdbc-${draft.id.slice(0, 12)}-${n + 1}.sock`,
+          ? `PhoeniXServMDBC_${draft.id}_${n + 1}`
+          : `/tmp/phoenixserv-mdbc-${draft.id.slice(0, 12)}-${n + 1}.sock`,
       dataDir:
         draft.dataDirs?.[id] ??
         `${draft.rootDir.replace(/\\/g, '/').replace(/\/$/, '')}/${draft.id}/node-${n + 1}`,

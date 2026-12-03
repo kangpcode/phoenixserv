@@ -32,7 +32,7 @@ AI Memory 的 MCP 调用同时产生两类记录：
 
 ## 详细调用记录
 
-覆盖 `flyenv_memory_search`、`get`、`store`、`update` 和 `forget` 的全部调用终态。
+覆盖 `phoenixserv_memory_search`、`get`、`store`、`update` 和 `forget` 的全部调用终态。
 
 通用字段包括时间、工具名、插件 ID、客户端、耗时、结果、错误码，以及安全的结果元数据。
 

@@ -8,7 +8,7 @@
 
 **Tech Stack:** 仓库现有 TypeScript、Vue 3、Element Plus、Electron utilityProcess、Node 文件 API、MCP SDK、tsx/node:test；不引入数据库、向量服务或额外常驻进程。进程持有的锁原语在 Task 2 实测选定。
 
-**Spec:** [目标设计](../specs/2026-11-02-flyenv-ai-memory-design.md)；[V1 范围与验收](../specs/2026-11-02-flyenv-ai-memory-v1.md)。冲突时以 V1 范围为准，可靠性语义仍遵循目标设计。
+**Spec:** [目标设计](../specs/2026-11-02-phoenixserv-ai-memory-design.md)；[V1 范围与验收](../specs/2026-11-02-phoenixserv-ai-memory-v1.md)。冲突时以 V1 范围为准，可靠性语义仍遵循目标设计。
 
 状态：2026-11-03 编写；设计已获用户认可，本计划尚未执行。测试命令与通过条件是实施要求，不是已取得的结果。
 
@@ -17,7 +17,7 @@
 - 数据根由宿主确定为 `<BaseDir>/plugins-data/ai-memory`，不随插件代码版本变化，不接受 MCP 指定数据目录，不向项目仓库写记忆。卸载默认保留数据。
 - 只有 `project`、`global`；project 使用绝对根路径、realpath 与稳定 UUID。同名目录和 worktree 隔离，未知子目录只返回祖先候选，独立新建须显式 `create_project=true`；搜索不登记项目。
 - 八种类型固定为 `preference/fact/event/procedure/project_state/decision/observation/note`。标题 120 字符、摘要 600 字符、最多 12 个 tag、正文最多 **16 KiB UTF-8**；超限拒绝，不截断。字符限额按 Unicode code point 计数，字节限额按 UTF-8 计数。
-- 五个 MCP 工具固定为 `flyenv_memory_search/get/store/update/forget`。get 一次返回一个完整 revision，无正文 cursor；search 默认 8 条、最多 20 条，文本预算默认 8 KiB、最大 32 KiB，保留摘要分页。
+- 五个 MCP 工具固定为 `phoenixserv_memory_search/get/store/update/forget`。get 一次返回一个完整 revision，无正文 cursor；search 默认 8 条、最多 20 条，文本预算默认 8 KiB、最大 32 KiB，保留摘要分页。
 - 唯一 worker、稳定数据根互斥键、进程持有的目录排他锁、稳定 scope 协调队列缺一不可。generation 是 owner 属性，不能成为互斥键；PID 文件、超时删锁不能替代内核锁。
 - JSON 为提交边界，正文先落盘；projects 主映射覆盖前保存上一有效快照。成功后才发布缓存，结果未知时阻止依赖写入；原子替换不等于所有断电场景保证。
 - revision、request_id、历史快照与无内容 tombstone 均为 V1 必须项。不能裁剪幂等凭据、自动合并记录、静默重试冲突或用新 ID 重放未知操作。
@@ -72,7 +72,7 @@
 | `src/render/components/MCP/setup.ts`、`Tools.vue`；`src/render/components/Setup/Plugins/controller.ts`、`index.vue` | 修改 | 动态工具开关、兼容提示，不往静态内置工具表加入 Memory 名称 |
 | `src/render/components/MCP/clientConfig.ts` | 新增 | 从既有 addToClient 提取可复用的客户端配置请求；复用现有配置构造和 fork 方法 |
 | `scripts/plugin-mcp-runtime-smoke.ts`、`scripts/plugin-memory-runtime-probe.ts`、`scripts/ai-memory-acceptance.ts` | 新增 | 临时数据根下的宿主集成、原生原型、完整插件验收；不碰用户数据 |
-| `docs/superpowers/reports/2026-11-03-flyenv-ai-memory-*.md` | 新增 | 实际执行后填写 effect/runtime/capacity/acceptance 四份报告，不预写通过结论 |
+| `docs/superpowers/reports/2026-11-03-phoenixserv-ai-memory-*.md` | 新增 | 实际执行后填写 effect/runtime/capacity/acceptance 四份报告，不预写通过结论 |
 
 ### 接口约定
 
@@ -110,7 +110,7 @@
 
 ## Task 1：协议、检索与记忆规则的效果实验（阶段 A）
 
-**Files — 新增：** `plugins/ai-memory/shared.ts`、`plugins/ai-memory/core/validation.ts`、`plugins/ai-memory/core/search.ts`、`plugins/ai-memory/core/limits.ts`、`plugins/ai-memory/assets/memory-rules.md`；`plugins/ai-memory/tests/fixtures/memories.json`、`plugins/ai-memory/tests/fixtures/queries.json`、`plugins/ai-memory/tests/evaluation.test.ts`、`plugins/ai-memory/tests/validation.test.ts`；`plugins/ai-memory/scripts/evaluate.ts`；`docs/superpowers/reports/2026-11-03-flyenv-ai-memory-effect.md`。
+**Files — 新增：** `plugins/ai-memory/shared.ts`、`plugins/ai-memory/core/validation.ts`、`plugins/ai-memory/core/search.ts`、`plugins/ai-memory/core/limits.ts`、`plugins/ai-memory/assets/memory-rules.md`；`plugins/ai-memory/tests/fixtures/memories.json`、`plugins/ai-memory/tests/fixtures/queries.json`、`plugins/ai-memory/tests/evaluation.test.ts`、`plugins/ai-memory/tests/validation.test.ts`；`plugins/ai-memory/scripts/evaluate.ts`；`docs/superpowers/reports/2026-11-03-phoenixserv-ai-memory-effect.md`。
 
 **Interfaces:** 产出上述 MemoryAPI/types/schema；`rankMetadata(records, input): SearchHit[]` 只接收已解析元数据；测试 harness 用同接口和临时单进程 Map，不提供真实持久写入服务。
 
@@ -120,12 +120,12 @@
 - [ ] 实现插件局部类型、输入校验与纯检索器：英文词、中文子串/双字、技术标识、queries 扩词；明确排序规则，不增加 Provider/Embedding 框架。`limits.ts` 为实验显式给定有限测试预算，标记为测试值，不宣称预览默认。
 - [ ] 编写规则：先确认根目录/检索，Explicit 必须返回真实 ID/revision 或失败/未知；Automatic 及时保存稳定事实，source 不编造；冲突重新读、超时不换 ID；规则保存在 builder 会复制的 `assets/`。
 - [ ] 实现 `evaluate.ts`，以单进程临时工具 harness 执行原始 query 与扩词 query 两组；与 MEMORY.md 在相同资料/模型/上下文预算下对照。报告有答案项 Recall@5、无答案误召回、Explicit 回执、Automatic 机会覆盖率/误存和实际 token 数据，缺少实测项标记未执行。
-- [ ] 重跑两个测试并运行 `yarn tsx plugins/ai-memory/scripts/evaluate.ts --fixtures plugins/ai-memory/tests/fixtures --report docs/superpowers/reports/2026-11-03-flyenv-ai-memory-effect.md`。关键场景失败先归因和修正；85% 不是未经校准的硬门槛，不能把 harness 成功当实际 Agent 规则成功。
+- [ ] 重跑两个测试并运行 `yarn tsx plugins/ai-memory/scripts/evaluate.ts --fixtures plugins/ai-memory/tests/fixtures --report docs/superpowers/reports/2026-11-03-phoenixserv-ai-memory-effect.md`。关键场景失败先归因和修正；85% 不是未经校准的硬门槛，不能把 harness 成功当实际 Agent 规则成功。
 - [ ] 仅暂存本任务已列文件，提交 `feat(ai-memory): define protocol and evaluate retrieval rules`。阶段 A 报告需要真实 Agent 对照证据；未取得时保留门槛未通过，不标记整体实验完成。
 
 ## Task 2：目录锁与原子文件提交的原生验证（阶段 B 前置）
 
-**Files — 新增：** `src/fork/runtime/DataRootLease.ts`；`plugins/ai-memory/fork/AtomicFile.ts`；`plugins/ai-memory/tests/atomic-file.test.ts`；`scripts/plugin-memory-runtime-probe.ts`；`test/fixtures/plugin-memory-runtime-probe-worker.ts`；`docs/superpowers/reports/2026-11-03-flyenv-ai-memory-runtime.md`。**条件修改：** 选定小型锁依赖后才修改 `package.json`、`yarn.lock` 和 `configs/esbuild.config.ts` 中其打包项。
+**Files — 新增：** `src/fork/runtime/DataRootLease.ts`；`plugins/ai-memory/fork/AtomicFile.ts`；`plugins/ai-memory/tests/atomic-file.test.ts`；`scripts/plugin-memory-runtime-probe.ts`；`test/fixtures/plugin-memory-runtime-probe-worker.ts`；`docs/superpowers/reports/2026-11-03-phoenixserv-ai-memory-runtime.md`。**条件修改：** 选定小型锁依赖后才修改 `package.json`、`yarn.lock` 和 `configs/esbuild.config.ts` 中其打包项。
 
 **Interfaces:** 产出 `DataRootLease.acquire()`；`AtomicFile.replace(path, bytes): Promise<'committed'>`，失败用结构化错误携带 `failed | unknown` 提交状态；注入文件 IO/fault hook 仅供测试，无生产任意故障开关。
 
@@ -172,7 +172,7 @@
 - [ ] 注册表独立于 MCPServer 实例维护快照；接入既有 enabledTools/approval 配置。每次真正派发检查启用、安装/worker 代次，审批 await 后重验；UI 通用 fork 路由与 MCP 使用 Task 4 同入口。
 - [ ] 在任何 `MCPAudit.log` 或错误日志前执行声明式审计策略：只允许工具、时间、经格式验证的 UUID/版本、结果/耗时/命中数/截断/错误码与标记来源的客户端身份；不保存 raw args、raw error。未知工具走无内容策略；停用/换代保留其日志策略，不能掉回旧参数日志分支。Memory 策略不再重复写 audit.log；带该策略的 dedicated worker 在 `ForkItem.onError` 也投影元数据，不能把原始 report 写进 fork.error.txt。仅收紧该声明路径，不顺手改造无关服务日志。
 - [ ] 设置页改为读取运行时工具描述，保留内置翻译与动态 description 回退；开关/审批使用名称字符串，不把 Memory 名称塞入 `mcpToolCatalog.ts`。提示客户端刷新/重连，不能声称主动通知已实现。
-- [ ] smoke 在独立 `FLYENV_DATA_ROOT` 下构建/安装极简 fixture，通过真实 UI IPC 与 HTTP 交替读写同一计数器，验证禁用拒绝、审批竞态、等待实际退出、升级和保留目录；复用现有 runtime-smoke 隔离方式，不操作用户服务。
+- [ ] smoke 在独立 `PHOENIXSERV_DATA_ROOT` 下构建/安装极简 fixture，通过真实 UI IPC 与 HTTP 交替读写同一计数器，验证禁用拒绝、审批竞态、等待实际退出、升级和保留目录；复用现有 runtime-smoke 隔离方式，不操作用户服务。
 - [ ] 运行两项新测试、`yarn tsx test/mcp-tool-metadata.test.ts`、`yarn tsx --test test/mcp-http-stop.test.ts`、`yarn tsx scripts/plugin-mcp-runtime-smoke.ts`。全部通过后更新 runtime 报告；仅暂存本任务文件，提交 `feat(mcp): expose plugin tools with private diagnostics`。这是接入真实存储前的阶段 B 门槛。
 
 ## Task 6：项目登记、上一版映射与显式恢复检查（阶段 C）
@@ -216,7 +216,7 @@
 
 ## Task 9：有界懒加载、搜索分页与容量实测
 
-**Files — 新增：** `plugins/ai-memory/fork/ScopeCache.ts`；`plugins/ai-memory/tests/scope-cache.test.ts`、`plugins/ai-memory/tests/search-pagination.test.ts`；`plugins/ai-memory/scripts/measure-capacity.ts`；`docs/superpowers/reports/2026-11-03-flyenv-ai-memory-capacity.md`。**修改：** `plugins/ai-memory/core/search.ts`、`plugins/ai-memory/core/limits.ts`、`plugins/ai-memory/fork/RecordStore.ts`（插件内）。
+**Files — 新增：** `plugins/ai-memory/fork/ScopeCache.ts`；`plugins/ai-memory/tests/scope-cache.test.ts`、`plugins/ai-memory/tests/search-pagination.test.ts`；`plugins/ai-memory/scripts/measure-capacity.ts`；`docs/superpowers/reports/2026-11-03-phoenixserv-ai-memory-capacity.md`。**修改：** `plugins/ai-memory/core/search.ts`、`plugins/ai-memory/core/limits.ts`、`plugins/ai-memory/fork/RecordStore.ts`（插件内）。
 
 **Interfaces:** `ScopeCache.withSnapshot(lease, fn)` 在已有 ScopeLease 内加载/固定元数据，不重复入队；`publish(lease, current)` 只在已提交后调用，`invalidate(scopeKey)` 用于无法发布时失效。SearchPage 含 results/truncated/next_cursor/warnings，各 scope generation 绑定游标。
 
@@ -224,7 +224,7 @@
 - [ ] 写生命周期测试：忙 scope 不被淘汰、全忙返回 busy，按插入顺序释放空闲缓存但不创建第二队列；变更/淘汰重载产生新 generation；pending 恢复不进入常驻搜索 Map，超预算仍可走 Task 8 按 ID 通路。
 - [ ] 写分页测试：默认 8/最多 20 条、8 KiB 默认/32 KiB 最大输出预算；完整序列化文本计字节；游标绑定过滤/范围/generation，更新或重载后 cursor_invalid；include_global 每个范围独立校验，不承诺跨范围原子快照；预算不足不可无限返回相同游标。
 - [ ] 运行 `yarn tsx --test plugins/ai-memory/tests/scope-cache.test.ts plugins/ai-memory/tests/search-pagination.test.ts` 确认 RED；实现元数据 Map、单次加载、有限队列/读取、分页与提交后缓存发布。坏文件原因只返回受控代码，原始内容不进入日志。
-- [ ] 编写容量脚本，运行 `yarn tsx plugins/ai-memory/scripts/measure-capacity.ts --records 1000 --report docs/superpowers/reports/2026-11-03-flyenv-ai-memory-capacity.md`；另跑 Task 1 真实样例，记录总 JSON 字节、current/history 比例、冷加载/热搜索、峰值内存及文件并发。
+- [ ] 编写容量脚本，运行 `yarn tsx plugins/ai-memory/scripts/measure-capacity.ts --records 1000 --report docs/superpowers/reports/2026-11-03-phoenixserv-ai-memory-capacity.md`；另跑 Task 1 真实样例，记录总 JSON 字节、current/history 比例、冷加载/热搜索、峰值内存及文件并发。
 - [ ] 根据报告在 `limits.ts` 固定单 JSON、scope 读取、缓存元数据字节和读取并发的预览默认值，再做上下边界测试。扩写前预算不足保留旧版，不裁剪历史；若 history 已主导不可接受成本，先反馈布局问题，不静默扩大预算。
 - [ ] 重跑相关单测和效果验收集，记录限额选择依据；仅暂存本任务文件，提交 `feat(ai-memory): bound metadata caching and search pagination`。
 
@@ -258,7 +258,7 @@
 
 ## Task 12：完整集成、真实 Agent 与平台验收（阶段 D）
 
-**Files — 新增：** `scripts/ai-memory-acceptance.ts`；`plugins/ai-memory/tests/acceptance.test.ts`；`docs/superpowers/reports/2026-11-03-flyenv-ai-memory-acceptance.md`。**修改：** 插件 README、effect/runtime/capacity 报告，必要时修复对应已实现文件并补有意义的回归测试。
+**Files — 新增：** `scripts/ai-memory-acceptance.ts`；`plugins/ai-memory/tests/acceptance.test.ts`；`docs/superpowers/reports/2026-11-03-phoenixserv-ai-memory-acceptance.md`。**修改：** 插件 README、effect/runtime/capacity 报告，必要时修复对应已实现文件并补有意义的回归测试。
 
 **Interfaces:** acceptance 脚本复用隔离宿主/插件构建入口与 MemoryAPI，不启动第二套长期 MCP。输入只有测试场景/临时根，输出结构化检查结果及证据位置，不导出真实记忆内容。
 

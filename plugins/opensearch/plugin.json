@@ -7,7 +7,7 @@
     "en": "OpenSearch search & analytics engine (Apache 2.0 fork of Elasticsearch).",
     "zh": "OpenSearch 搜索与分析引擎（Elasticsearch 的 Apache 2.0 分支）。"
   },
-  "author": "FlyEnv",
+  "author": "PhoeniXServ",
   "module": {
     "typeFlag": "opensearch",
     "moduleType": "searchEngine",

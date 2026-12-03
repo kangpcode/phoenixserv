@@ -2,9 +2,9 @@
 
 日期：2026-11-02。
 
-审查对象：`docs/superpowers/specs/2026-11-02-flyenv-ai-memory-design.md`。
+审查对象：`docs/superpowers/specs/2026-11-02-phoenixserv-ai-memory-design.md`。
 
-任务依据：`docs/task/flyenv-ai-mem-task.md`。
+任务依据：`docs/task/phoenixserv-ai-mem-task.md`。
 
 ## 1. 总体结论
 

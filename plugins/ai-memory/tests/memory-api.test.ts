@@ -25,11 +25,11 @@ const draft = (): MemoryInputs['store'] => ({
   source: { kind: 'user_statement', agent: 'fixture', description: 'Constructed choice' }
 })
 
-test('public MCP names retain the approved flyenv_memory prefix', async () => {
+test('public MCP names retain the approved phoenixserv_memory prefix', async () => {
   const manifest = JSON.parse(await readFile(new URL('../plugin.json', import.meta.url), 'utf8'))
   assert.deepEqual(
     manifest.mcp.tools.map((tool: any) => tool.name),
-    ['search', 'get', 'store', 'update', 'forget'].map((method) => `flyenv_memory_${method}`)
+    ['search', 'get', 'store', 'update', 'forget'].map((method) => `phoenixserv_memory_${method}`)
   )
 })
 
@@ -82,7 +82,7 @@ test('accepted large UTF-8 or escaped metadata remains searchable with bounded p
   }
 })
 async function fixture(options: ConstructorParameters<typeof MemoryEngine>[1] = {}) {
-  const temp = await mkdtemp(join(tmpdir(), 'flyenv-api-'))
+  const temp = await mkdtemp(join(tmpdir(), 'phoenixserv-api-'))
   const root = join(temp, 'data')
   const project = join(temp, 'project')
   await mkdir(project)
@@ -137,7 +137,7 @@ test('one engine preserves receipts across restart, history/reasons and global l
     const failedRead = memoryToolResult('get', await restarted.call('get', args))
     assert.equal(failedRead.error_code, 'project_unregistered')
     const audit = new PluginMCPAudit()
-    const getTool = 'flyenv_memory_get'
+    const getTool = 'phoenixserv_memory_get'
     audit.register('ai-memory', [getTool])
     audit.log(getTool, { args, result: failedRead })
     audit.log(getTool, { args, result: { ...failedRead, error_code: 'unexpected raw error' } })
@@ -365,11 +365,11 @@ test('unknown JSON commit is reported, then reconciled from disk before a depend
 test('manifest exposes exactly five valid schemas and classifies MCP failures without losing machine fields', async () => {
   const manifest = JSON.parse(await readFile(new URL('../plugin.json', import.meta.url), 'utf8'))
   assert.deepEqual(manifest.mcp.tools.map((tool: any) => tool.name).sort(), [
-    'flyenv_memory_forget',
-    'flyenv_memory_get',
-    'flyenv_memory_search',
-    'flyenv_memory_store',
-    'flyenv_memory_update'
+    'phoenixserv_memory_forget',
+    'phoenixserv_memory_get',
+    'phoenixserv_memory_search',
+    'phoenixserv_memory_store',
+    'phoenixserv_memory_update'
   ])
   const valid: Record<MemoryMethod, any> = {
     search: { scope: 'global' },

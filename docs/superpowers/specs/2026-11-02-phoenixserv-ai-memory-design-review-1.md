@@ -2,9 +2,9 @@
 
 我认真看了你提供的三份文档：
 
-- `flyenv-ai-mem-task.md`：最初的想法和需求。
-- `2026-11-02-flyenv-ai-memory-design.md`：完整设计方案。
-- `2026-11-02-flyenv-ai-memory-v1.md`：第一版实现范围与验收标准。
+- `phoenixserv-ai-mem-task.md`：最初的想法和需求。
+- `2026-11-02-phoenixserv-ai-memory-design.md`：完整设计方案。
+- `2026-11-02-phoenixserv-ai-memory-v1.md`：第一版实现范围与验收标准。
 
 也核对了方案参考的 [memory skill](https://github.com/lokikill123/codex-token-skills/blob/main/skills/memory/SKILL.md?utm_source=chatgpt.com) 的基本实现思路。
 
@@ -102,7 +102,7 @@ P0 · 产品效果
 
 文档对这种方法的局限性已有清楚说明，这是好的。
 
-2026-11-02-flyenv-ai-memory-design.md
+2026-11-02-phoenixserv-ai-memory-design.md
 
 
 
@@ -186,7 +186,7 @@ P0 · 产品效果
 
 这些规则本身没有问题。
 
-2026-11-02-flyenv-ai-memory-design.md
+2026-11-02-phoenixserv-ai-memory-design.md
 
 
 
@@ -261,7 +261,7 @@ P1 · 使用体验
 
 同名不同路径隔离、worktree 独立、不自动匹配父目录，这些处理都比较严谨。
 
-2026-11-02-flyenv-ai-memory-design.md
+2026-11-02-phoenixserv-ai-memory-design.md
 
 
 
@@ -305,7 +305,7 @@ Codex 可能在项目根目录工作，而 Claude Code 可能从 `plugins/ai-mem
 
 还有一个问题：V1 将项目搬家后的新路径直接视为新项目，项目重绑定放到后续。
 
-2026-11-02-flyenv-ai-memory-v1.md
+2026-11-02-phoenixserv-ai-memory-v1.md
 
 
 
@@ -336,7 +336,7 @@ P1 · 工程复杂度
 
 从可靠性角度看，这些机制大多有合理的理由。
 
-2026-11-02-flyenv-ai-memory-design.md
+2026-11-02-phoenixserv-ai-memory-design.md
 
 
 
@@ -479,7 +479,7 @@ T5：Agent A 的响应才发送到客户端
 
 对应的方案是：保留 PhoeniXServ 原有 MCP 网关，新增声明式插件 MCP 工具注册和专属 worker 路由。&#x20;
 
-2026-11-02-flyenv-ai-memory-design.md
+2026-11-02-phoenixserv-ai-memory-design.md
 
 
 
@@ -542,7 +542,7 @@ P1 · 产品体验
 
 文档明确将规则自动安装放到后续。
 
-2026-11-02-flyenv-ai-memory-v1.md
+2026-11-02-phoenixserv-ai-memory-v1.md
 
 
 
@@ -681,7 +681,7 @@ Memory Diagnostics 对第一版的价值，可能比 Memory Dashboard 更大。
 
 但当前只有约 10 条真实问题用于检索和 Agent 使用验证。
 
-2026-11-02-flyenv-ai-memory-v1.md
+2026-11-02-phoenixserv-ai-memory-v1.md
 
 
 

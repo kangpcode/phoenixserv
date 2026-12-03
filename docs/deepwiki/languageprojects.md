@@ -38,7 +38,7 @@ graph TD
 渲染层状态以 **Vue reactive** 驱动：
 - `ProjectItem._state` 是一个 `reactive({ running: boolean, isRun: boolean, pid: string })` 对象，通过 `get state()` 暴露给 UI。
 - `ProjectSetup(typeFlag)` 在 `setup.ts` 中通过 `reactiveBind(new Project(typeFlag))` 创建单例，确保同一 `typeFlag` 在应用生命周期内状态唯一。
-- 项目列表持久化到 **localForage**，key 为 `flyenv-${typeFlag}-projects`。
+- 项目列表持久化到 **localForage**，key 为 `phoenixserv-${typeFlag}-projects`。
 
 Fork 层通过 `ForkPromise` + `IPC` 回调回写状态：
 - `startService` 成功时返回 `{ 'APP-Service-Start-PID': pid }`，渲染层在 `ProjectItem.start().then()` 中将 `this._state.isRun = true` 并写入 `pid`。
@@ -113,7 +113,7 @@ Sources: `src/shared/LanguageProjectRunner.ts:1-27`, `src/render/components/Lang
 - **UI 触发**: `LanguageProjects/index.vue` 中点击 `<FolderAdd />` 触发 `project.addProject()` (`index.vue:26`).
 - **Store 层**: `Project.addProject()` (`Project.ts:100-120`) 弹出 `ProjectEdit.vue` 抽屉，用户保存后通过 `AsyncComponentShow` 回调拿到 `ProjectItemType`。
 - **状态绑定**: `reactiveBind(new ProjectItem(res))` 将原始对象转为响应式，并压入 `this.project` 数组。
-- **持久化**: `Project.saveProject()` 调用 `localForage.setItem('flyenv-${this.flagType}-projects', JSON.parse(JSON.stringify(this.project)))`。
+- **持久化**: `Project.saveProject()` 调用 `localForage.setItem('phoenixserv-${this.flagType}-projects', JSON.parse(JSON.stringify(this.project)))`。
 - **加载**: `Project.fetchProject()` 在初始化时从 localForage 反序列化并重建响应式对象。
 
 **边缘情况处理**:
@@ -161,27 +161,27 @@ Sources: `src/render/components/LanguageProjects/ProjectItem.ts:93-178`, `src/fo
 
 ---
 
-### 3.3 环境变量与 PATH 隔离（按项目 ID 的 .flyenv 文件机制）
+### 3.3 环境变量与 PATH 隔离（按项目 ID 的 .phoenixserv 文件机制）
 
-**机制概述**: 每个语言项目可绑定特定版本运行时，PhoeniXServ 需要确保在该项目目录下打开终端时，PATH 优先指向选定的版本。该机制通过在每个项目目录生成 `.flyenv` 文件实现，并按 `#PhoeniXServ-ID-${item.id}` 注释隔离，防止多项目共目录时配置冲突。
+**机制概述**: 每个语言项目可绑定特定版本运行时，PhoeniXServ 需要确保在该项目目录下打开终端时，PATH 优先指向选定的版本。该机制通过在每个项目目录生成 `.phoenixserv` 文件实现，并按 `#PhoeniXServ-ID-${item.id}` 注释隔离，防止多项目共目录时配置冲突。
 
 **调用链**:
 - **UI 触发**: `index.vue` 中用户修改版本（QuickEdit 的 `binBin`）后触发 `project.setDirEnv(item)` (`index.vue:491`).
 - **Store 层**: `Project.setDirEnv(item)` (`Project.ts:160-273`).
-  - 先调用 `IPC.send('app-fork:tools', 'initFlyEnvSH')` 初始化全局脚本。
+  - 先调用 `IPC.send('app-fork:tools', 'initPhoeniXServSH')` 初始化全局脚本。
   - 将 `item.path` 加入 `allDirs` 并调用 `initDirs()` 向 Fork 进程注册允许访问的目录。
 - **文件写入逻辑**:
-  - **Windows** (`Project.ts:173-222`): 写入 `.flyenv`，内容为 PowerShell 语法：
+  - **Windows** (`Project.ts:173-222`): 写入 `.phoenixserv`，内容为 PowerShell 语法：
     ```powershell
     [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
     $env:PATH = "${arr.join(';')};" + $env:PATH #PhoeniXServ-ID-${item.id}
     ```
-  - **macOS/Linux** (`Project.ts:223-273`): 写入 `.flyenv`，内容为 Shell 语法：
+  - **macOS/Linux** (`Project.ts:223-273`): 写入 `.phoenixserv`，内容为 Shell 语法：
     ```bash
     #!/bin/zsh
     export PATH="${arr.join(':')}:$PATH" #PhoeniXServ-ID-${item.id}
     ```
-- **冲突避免**: 读取已有 `.flyenv` 后，按行过滤掉包含 `#PhoeniXServ-ID-${item.id}` 的旧记录，再追加新记录。
+- **冲突避免**: 读取已有 `.phoenixserv` 后，按行过滤掉包含 `#PhoeniXServ-ID-${item.id}` 的旧记录，再追加新记录。
 
 **数据清洗**:
 - 路径数组 `arr` 的构建逻辑：遍历 `[item.binPath, join(item.binPath, 'bin'), join(item.binPath, 'sbin')]`，仅当 `fs.existsSync(s)` 为真时才加入数组。
@@ -246,11 +246,11 @@ Sources: `src/fork/Fn.ts:354-393`
 
 ---
 
-### 3.6 启动脚本模板引擎（flyenv-async-exec 占位符替换）
+### 3.6 启动脚本模板引擎（phoenixserv-async-exec 占位符替换）
 
 **机制概述**: PhoeniXServ 不直接执行用户命令，而是将其填充到预置的脚本模板中，以统一处理 `nohup`、日志重定向、环境变量注入、工作目录切换等底层细节。
 
-#### macOS/Linux 模板 (`static/sh/macOS|Linux/flyenv-async-exec.sh`)
+#### macOS/Linux 模板 (`static/sh/macOS|Linux/phoenixserv-async-exec.sh`)
 ```bash
 #!/bin/zsh  # macOS
 #!/bin/bash # Linux
@@ -260,7 +260,7 @@ nohup "#BIN#" #ARGS# > "#OUTLOG#" 2>"#ERRLOG#" &
 echo "##PhoeniXServ-Process-ID$!PhoeniXServ-Process-ID##"
 ```
 
-#### Windows 模板 (`static/sh/Windows/flyenv-customer-exec.ps1`)
+#### Windows 模板 (`static/sh/Windows/phoenixserv-customer-exec.ps1`)
 ```powershell
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 #ENV#
@@ -289,7 +289,7 @@ const match = regex.exec(stdout)
 if (match) { pid = match[1] }
 ```
 
-Sources: `src/fork/util/ServiceStart.ts:181-335`, `src/fork/util/ServiceStart.win.ts:316-434`, `static/sh/macOS/flyenv-async-exec.sh:1-7`, `static/sh/Windows/flyenv-customer-exec.ps1:1-28`
+Sources: `src/fork/util/ServiceStart.ts:181-335`, `src/fork/util/ServiceStart.win.ts:316-434`, `static/sh/macOS/phoenixserv-async-exec.sh:1-7`, `static/sh/Windows/phoenixserv-customer-exec.ps1:1-28`
 
 ---
 
@@ -351,8 +351,8 @@ Sources: `src/fork/BaseManager.ts:480-486`, `src/render/components/LanguageProje
 | **macOS/Linux** | 服务停止 | 使用 `ProcessListFetch` 获取进程列表，`ProcessPidsByPid` 递归找子进程，先 `TERM` 再等 500ms 后 `INT` | `src/fork/module/LanguageProject/index.ts:48-67` |
 | **Windows** | 标准启动 | `customerServiceStartExecWin` 使用 `.ps1` 脚本 + `Start-Process` + 日志重定向 | `src/fork/util/ServiceStart.win.ts:316-434` |
 | **macOS/Linux** | 标准启动 | `customerServiceStartExec` 使用 `.sh` 脚本 + `nohup` + `zsh`/`bash` | `src/fork/util/ServiceStart.ts:181-335` |
-| **Windows** | 环境变量隔离 | `.flyenv` 文件生成 PowerShell `$env:PATH = "..."` 语法 | `src/render/components/LanguageProjects/Project.ts:173-222` |
-| **macOS/Linux** | 环境变量隔离 | `.flyenv` 文件生成 `export PATH="..."` 语法（macOS 用 `#!/bin/zsh`） | `src/render/components/LanguageProjects/Project.ts:223-273` |
+| **Windows** | 环境变量隔离 | `.phoenixserv` 文件生成 PowerShell `$env:PATH = "..."` 语法 | `src/render/components/LanguageProjects/Project.ts:173-222` |
+| **macOS/Linux** | 环境变量隔离 | `.phoenixserv` 文件生成 `export PATH="..."` 语法（macOS 用 `#!/bin/zsh`） | `src/render/components/LanguageProjects/Project.ts:223-273` |
 | **macOS** | 终端打开 | 生成 `.scpt` AppleScript，调用 `osascript` 打开 Terminal.app | `src/fork/module/LanguageProject/index.ts:127-182` |
 | **Linux** | 终端打开 | 调用 `exec-by-terminal.sh` 自动探测 gnome-terminal/kitty/konsole 等 | `src/fork/module/LanguageProject/index.ts:184-233` |
 | **Windows** | 终端打开 | 调用 `exec-by-terminal.ps1` 自动探测 wt/pwsh/powershell | `src/fork/module/LanguageProject/index.ts:235-293` |
@@ -373,9 +373,9 @@ Sources: `src/fork/module/LanguageProject/index.ts:34-293`, `src/fork/util/Servi
 ### 数据从哪里来？
 
 1. **UI 输入**: `ProjectEdit.vue` 收集用户填写的路径、命令、端口、环境变量等。
-2. **配置文件**: `.flyenv` 文件从磁盘读取并过滤旧记录后重写。
+2. **配置文件**: `.phoenixserv` 文件从磁盘读取并过滤旧记录后重写。
 3. **Shell 输出**: 
-   - `flyenv-async-exec.sh` / `.ps1` 的 stdout 通过正则 `/PhoeniXServ-Process-ID(.*?)PhoeniXServ-Process-ID/g` 提取 PID。
+   - `phoenixserv-async-exec.sh` / `.ps1` 的 stdout 通过正则 `/PhoeniXServ-Process-ID(.*?)PhoeniXServ-Process-ID/g` 提取 PID。
    - PID 文件内容由子进程写入，PhoeniXServ 通过 `waitPidFile` 轮询读取。
    - 错误日志写入 `${version.id}-error.log`，启动失败时作为错误消息回显。
 

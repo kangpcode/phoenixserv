@@ -1,8 +1,8 @@
 # PhoeniXServ AI Memory V1：开发者预览范围与验收
 
-初稿：2026-11-02；修订：2026-11-03。状态：开发者预览已实现；逐项证据与未验证范围见[验收报告](../reports/2026-11-03-flyenv-ai-memory-acceptance.md)。
+初稿：2026-11-02；修订：2026-11-03。状态：开发者预览已实现；逐项证据与未验证范围见[验收报告](../reports/2026-11-03-phoenixserv-ai-memory-acceptance.md)。
 
-本文限定第一版做什么；数据与生命周期细节见 [目标设计](2026-11-02-flyenv-ai-memory-design.md)。后续能力不因目标设计提及就自动进入 V1。
+本文限定第一版做什么；数据与生命周期细节见 [目标设计](2026-11-02-phoenixserv-ai-memory-design.md)。后续能力不因目标设计提及就自动进入 V1。
 
 ## 1. 第一版要完成的使用闭环
 

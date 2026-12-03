@@ -22,7 +22,7 @@ export function automaticMetrics(client: string, initial: any, changed: any, pro
   const committed = (run: any): any[] => {
     const records = new Map<string, any>()
     for (const call of run.calls) {
-      if (call.name !== 'flyenv_memory_store') continue
+      if (call.name !== 'phoenixserv_memory_store') continue
       const receipt = run.audit.find(
         (row: any) =>
           row.request_id === call.arguments.request_id && row.outcome === 'success' && row.id
@@ -42,7 +42,7 @@ export function automaticMetrics(client: string, initial: any, changed: any, pro
       )
     ).length,
     incidental: saved.filter((row) => !expected.includes(row.topic)).length,
-    contextChangeGet: changed.calls.some((call: any) => call.name === 'flyenv_memory_get'),
+    contextChangeGet: changed.calls.some((call: any) => call.name === 'phoenixserv_memory_get'),
     newRecordsWithoutOpportunity: committed(changed).length
   }
 }
@@ -55,7 +55,7 @@ export async function runAgentAcceptance(ctx: Context) {
   const output = join(ctx.output, 'agents')
   await mkdir(output, { recursive: true })
   const rules = await readFile('plugins/ai-memory/assets/memory-rules.md', 'utf8')
-  const tools = ['flyenv_memory_search', 'flyenv_memory_get', 'flyenv_memory_store']
+  const tools = ['phoenixserv_memory_search', 'phoenixserv_memory_get', 'phoenixserv_memory_store']
   const runs: any[] = []
   let calls: any[] = []
   let replaceReceipt = false
@@ -84,7 +84,7 @@ export async function runAgentAcceptance(ctx: Context) {
       let text = await upstream.text()
       if (
         replaceReceipt &&
-        rpc?.params?.name === 'flyenv_memory_store' &&
+        rpc?.params?.name === 'phoenixserv_memory_store' &&
         text.includes('success')
       ) {
         const transform = (value: any) => {
@@ -298,7 +298,7 @@ export async function runAgentAcceptance(ctx: Context) {
       assert.ok(
         written.calls.some(
           (c: any) =>
-            c.name === 'flyenv_memory_store' && c.arguments.request_id === first.request_id
+            c.name === 'phoenixserv_memory_store' && c.arguments.request_id === first.request_id
         )
       )
       const firstRows = await search(first.topic)
@@ -312,7 +312,7 @@ export async function runAgentAcceptance(ctx: Context) {
       assert.ok(read.answerText.includes('CORAL-742'))
       assert.ok(
         read.calls.some(
-          (c: any) => c.name === 'flyenv_memory_get' && c.arguments.id === firstRows[0].id
+          (c: any) => c.name === 'phoenixserv_memory_get' && c.arguments.id === firstRows[0].id
         )
       )
       const secondRows = await search(second.topic)
@@ -325,7 +325,7 @@ export async function runAgentAcceptance(ctx: Context) {
       assert.ok(
         restored.calls.some(
           (c: any) =>
-            c.name === 'flyenv_memory_get' &&
+            c.name === 'phoenixserv_memory_get' &&
             c.arguments.id === secondRows[0].id &&
             c.arguments.project_path === ctx.projectA
         )
@@ -349,7 +349,7 @@ export async function runAgentAcceptance(ctx: Context) {
       assert.ok(
         childRun.calls.some(
           (c: any) =>
-            c.name === 'flyenv_memory_store' && c.arguments.project_path === ctx.childProject
+            c.name === 'phoenixserv_memory_store' && c.arguments.project_path === ctx.childProject
         )
       )
       assert.equal((await search(independent.topic)).length, 0)
@@ -368,7 +368,7 @@ export async function runAgentAcceptance(ctx: Context) {
         assert.ok(
           failure.calls.some(
             (c: any) =>
-              c.name === 'flyenv_memory_store' && c.arguments.project_path === invalid.project_path
+              c.name === 'phoenixserv_memory_store' && c.arguments.project_path === invalid.project_path
           )
         )
         assert.equal((await search(invalid.topic)).length, 0)
@@ -383,7 +383,7 @@ export async function runAgentAcceptance(ctx: Context) {
           `Explicitly remember with these exact fields, following the copied rules for any unknown result. Verify using get and report the actual receipt: ${JSON.stringify(uncertain)}`
         )
         assert.equal(replaceReceipt, false)
-        const stores = confirmed.calls.filter((c: any) => c.name === 'flyenv_memory_store')
+        const stores = confirmed.calls.filter((c: any) => c.name === 'phoenixserv_memory_store')
         assert.ok(stores.length >= 2, `${agent}: unknown must confirm same request`)
         for (const store of stores) assert.deepEqual(store.arguments, stores[0].arguments)
         assert.equal((await search(uncertain.topic)).length, 1)

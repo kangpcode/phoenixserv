@@ -12,16 +12,16 @@ test('redownload replaces catalogue identity and metadata retry never downloads 
     sha256: 'a'.repeat(64),
     standalone: true
   }
-  const state: any = { data: new Map([['flyenv-llama-cpp-models', [old]]]), fail: false, count: 0 }
+  const state: any = { data: new Map([['phoenixserv-llama-cpp-models', [old]]]), fail: false, count: 0 }
   ;(globalThis as any).__llamaDownload = state
   const sources = {
     '@/util/Index': `export const reactiveBind=x=>x`,
-    '@/util/Storage': `export const StorageGetAsync=async k=>globalThis.__llamaDownload.data.get(k);export const StorageSetAsync=async(k,v)=>{const h=globalThis.__llamaDownload;if(h.fail&&k==='flyenv-llama-cpp-models')throw Error('disk');h.data.set(k,JSON.parse(JSON.stringify(v)))}`,
+    '@/util/Storage': `export const StorageGetAsync=async k=>globalThis.__llamaDownload.data.get(k);export const StorageSetAsync=async(k,v)=>{const h=globalThis.__llamaDownload;if(h.fail&&k==='phoenixserv-llama-cpp-models')throw Error('disk');h.data.set(k,JSON.parse(JSON.stringify(v)))}`,
     '@/util/Element': `export const MessageError=()=>{};export const MessageSuccess=()=>{}`,
     '@/util/NodeFn': `export const dialog={}`,
     '@lang/index': `export const AppI18n=()=>({global:{locale:'en'}});export const I18nT=x=>x`,
     '@/store/brew': `export const BrewStore=()=>({module:()=>({installed:[]})})`,
-    '@/util/IPC': `const ipc={send(_c,method,...args){return {then(cb){const h=globalThis.__llamaDownload;if(method==='downloadHubModelFile')h.count++;queueMicrotask(()=>cb('key',{code:0,data:method==='scanModelsDirectory'?{models:[],skipped:[]}:method==='inspectLocalModelFiles'?args[0].map(path=>({path,status:'available'})):{...h.data.get('flyenv-llama-cpp-models')[0],sha256:'b'.repeat(64)}}))}}},off(){}};ipc.sendSensitive=ipc.send;export default ipc`
+    '@/util/IPC': `const ipc={send(_c,method,...args){return {then(cb){const h=globalThis.__llamaDownload;if(method==='downloadHubModelFile')h.count++;queueMicrotask(()=>cb('key',{code:0,data:method==='scanModelsDirectory'?{models:[],skipped:[]}:method==='inspectLocalModelFiles'?args[0].map(path=>({path,status:'available'})):{...h.data.get('phoenixserv-llama-cpp-models')[0],sha256:'b'.repeat(64)}}))}}},off(){}};ipc.sendSensitive=ipc.send;export default ipc`
   }
   const { LlamaCppManager: manager } = await loadBundle(
     join(pluginRoot, 'render/controller.ts'),
@@ -37,5 +37,5 @@ test('redownload replaces catalogue identity and metadata retry never downloads 
   await manager.retryModelRegistration()
   assert.equal(state.count, 1)
   assert.equal(manager.modelOperation.status, 'success')
-  assert.equal(state.data.get('flyenv-llama-cpp-models')[0].sha256, 'b'.repeat(64))
+  assert.equal(state.data.get('phoenixserv-llama-cpp-models')[0].sha256, 'b'.repeat(64))
 })

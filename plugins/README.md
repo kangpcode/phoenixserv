@@ -41,7 +41,7 @@ Each side binds the factory to its host i18n instance:
   `@lang/runtime` in render code, that would bundle a second i18n instance).
 - `plugins/<plugin-name>/fork/lang.ts` — same factory with `AppI18n` from `@lang/runtime`.
   On the Fork side `@lang/runtime` is also host-bridged: the fork process exposes its live
-  i18n instance on `globalThis.__FLYENV_PLUGIN_HOST__.lang` (`src/fork/index.ts`) and the
+  i18n instance on `globalThis.__PHOENIXSERV_PLUGIN_HOST__.lang` (`src/fork/index.ts`) and the
   builder rewrites `@lang/runtime` imports to that bridge, so fork bundles share the host
   instance instead of bundling a stale copy that never receives language updates. Guard the
   call (`AppI18n?.()?.global?.locale ?? 'en'`) so the plugin still loads on hosts that
@@ -128,9 +128,9 @@ Reference rules for plugin module code:
   (app factory), `@/core/App` and `@/core/AppModules` (built-in module registry), `@/router`,
   `@/core/Plugin`. Bundling any of these would drag the entire built-in renderer (via
   `import.meta.glob`) and a second plugin-host runtime into the artifact, and a bundled
-  `core/Plugin` copy would overwrite the host's `globalThis.__FLYENV_PLUGIN_HOST__` at load
+  `core/Plugin` copy would overwrite the host's `globalThis.__PHOENIXSERV_PLUGIN_HOST__` at load
   time. The bridge list is verified against the built artifact (`render/index.mjs` must not
-  contain `__FLYENV_PLUGIN_HOST__ = pluginHost`, `__vite_glob`, or `createWebHashHistory`).
+  contain `__PHOENIXSERV_PLUGIN_HOST__ = pluginHost`, `__vite_glob`, or `createWebHashHistory`).
 - **Host runtime packages** `vue`, `pinia`, `vue-router`, `element-plus`, and
   `@element-plus/icons-vue` are also served from the host so the plugin does not ship a second,
   divergent copy.
@@ -206,9 +206,9 @@ yarn plugin:runtime-smoke
 ```
 
 - `plugin:dev` builds an unminified plugin into `tmp/plugins/<id>` and launches PhoeniXServ with only that development plugin registered. The dev directory is outside `dist`, so a normal development clean does not remove it.
-- `plugin:build` creates the minified distributable plugin under the per-plugin-folder output directory `dist/plugins/<plugin-folder>/`: the plugin payload in `dist/plugins/<plugin-folder>/<id>`, a `.flyenv-plugin` archive beside it, an upserted entry in the official `plugins/registry.json`, and a copy of that registry at `dist/plugins/<plugin-folder>/registry.json` next to the archive. Default-path builds wipe the plugin's own `dist/plugins/<plugin-folder>/` first, so stale versioned archives never accumulate; other plugins' folders are untouched.
+- `plugin:build` creates the minified distributable plugin under the per-plugin-folder output directory `dist/plugins/<plugin-folder>/`: the plugin payload in `dist/plugins/<plugin-folder>/<id>`, a `.phoenixserv-plugin` archive beside it, an upserted entry in the official `plugins/registry.json`, and a copy of that registry at `dist/plugins/<plugin-folder>/registry.json` next to the archive. Default-path builds wipe the plugin's own `dist/plugins/<plugin-folder>/` first, so stale versioned archives never accumulate; other plugins' folders are untouched.
 - `plugin:build:all` (or `yarn plugin:build --all`) builds every folder under `plugins/` that contains a `plugin.json`, serially, printing a success/failure summary; any failure exits non-zero.
-- `plugin:release <name> [...more]` (or `--all`) builds the plugin(s) and assembles an upload-ready directory at `dist/plugins-release/` containing only the `.flyenv-plugin` archives and a `registry.json` — upload its contents to the hosting bucket as-is. Artifact URLs in that registry are derived as `--base-url` + `<id>-<version>.flyenv-plugin` (default base `https://oss.macphpstudy.com/plugins/`); entries whose archives were published earlier keep their existing URL, and entries never published and not built now are dropped with a warning. `--all` wipes the release directory first; a partial release updates it in place, replacing stale archives of the same plugin id. Note archives are byte-different on every build (embedded timestamps change the sha256), so always upload the archive together with the `registry.json` produced in the same run.
+- `plugin:release <name> [...more]` (or `--all`) builds the plugin(s) and assembles an upload-ready directory at `dist/plugins-release/` containing only the `.phoenixserv-plugin` archives and a `registry.json` — upload its contents to the hosting bucket as-is. Artifact URLs in that registry are derived as `--base-url` + `<id>-<version>.phoenixserv-plugin` (default base `https://oss.macphpstudy.com/plugins/`); entries whose archives were published earlier keep their existing URL, and entries never published and not built now are dropped with a warning. `--all` wipes the release directory first; a partial release updates it in place, replacing stale archives of the same plugin id. Note archives are byte-different on every build (embedded timestamps change the sha256), so always upload the archive together with the `registry.json` produced in the same run.
 - `plugin:debug` launches PhoeniXServ against the already-built artifact in `dist/plugins/<plugin-folder>/<id>` (run `plugin:build` first).
 - `plugin:test` builds the Mailpit example, inspects the archive, and checks the runtime wiring.
 - `plugin:runtime-smoke` starts a real Electron process twice against an isolated data directory. It verifies install, relaunch, renderer route registration, Fork version discovery, start/stop, update, disable/re-enable, uninstall, deferred cleanup, and runtime data preservation.
@@ -230,7 +230,7 @@ secret is deliberately not derived from the machine id, which can change. State 
 written before install tokens existed (version 1) are migrated only while an active license
 is available; a missing or unreadable install secret never skips verification. Once all legacy
 records have tokens, the state file is rewritten at the current version. Development mode
-(`FLYENV_PLUGIN_PATH`) bypasses this guard.
+(`PHOENIXSERV_PLUGIN_PATH`) bypasses this guard.
 
 Plugin changes take effect **without restarting PhoeniXServ**. Install, update, disable, re-enable,
 and uninstall all broadcast the refreshed plugin snapshot to the fork process (whose loader
@@ -272,7 +272,7 @@ The release checklist is:
 ```bash
 yarn plugin:build mailpit        # builds archive + upserts registry.json (sha256 included)
 yarn plugin:runtime-smoke
-# upload dist/plugins/mailpit/mailpit-example-<version>.flyenv-plugin as a release asset
+# upload dist/plugins/mailpit/mailpit-example-<version>.phoenixserv-plugin as a release asset
 # fill the asset URL into the entry's artifact.url in plugins/registry.json
 # verify the URL is reachable over HTTPS, then commit
 ```

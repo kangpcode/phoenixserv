@@ -7,7 +7,7 @@
     "en": "Apache Kafka service module. Runs a single-node KRaft Kafka broker and requires a Java 17+ runtime.",
     "zh": "Apache Kafka 服务模块。以单节点 KRaft 模式运行 Kafka 服务，需要 Java 17+ 运行时。"
   },
-  "author": "FlyEnv",
+  "author": "PhoeniXServ",
   "module": {
     "typeFlag": "kafka",
     "moduleType": "cacheAndQueue",

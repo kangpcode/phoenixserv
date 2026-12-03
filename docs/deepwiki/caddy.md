@@ -64,7 +64,7 @@ Main Process
              │
              ├──► [Windows] serviceStartExecCMD()
              └──► [Unix] serviceStartExec(root: isLinux)
-                  └──► Spawn flyenv-async-exec.sh
+                  └──► Spawn phoenixserv-async-exec.sh
                   └──► Wait for PID file
    │
    ▼

@@ -7,7 +7,7 @@
     "en": "Run a local NTP server with upstream sync, frozen time, or a running time offset for development and testing.",
     "zh": "本地 NTP 服务，支持上游校时、冻结时间和持续走时的时间偏移，用于开发与测试。"
   },
-  "author": "FlyEnv",
+  "author": "PhoeniXServ",
   "module": {
     "typeFlag": "ntp-server",
     "moduleType": "other",

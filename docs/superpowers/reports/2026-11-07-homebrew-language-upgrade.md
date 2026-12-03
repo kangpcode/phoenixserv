@@ -46,7 +46,7 @@
 
 追加回归命令仍为 `npm run test:homebrew-upgrade`。另运行：
 
-`FLYENV_TEST_PHP_FPM=/opt/homebrew/opt/php/sbin/php-fpm npx tsx scripts/homebrew-upgrade-php-stop-test.ts`
+`PHOENIXSERV_TEST_PHP_FPM=/opt/homebrew/opt/php/sbin/php-fpm npx tsx scripts/homebrew-upgrade-php-stop-test.ts`
 
 它只启动临时私有 FPM 实例，不重启/停止日常服务或升级安装。全部测试进程已退出。修复后 Application smoke 五个检查点、既有 StartupGroup/启动诊断/renderer 边界/窗口展示（36/36）、main/fork/renderer 构建通过；定向 lint 0 errors / 10 warnings，全量类型仍为 61 个既有诊断，0 新增。
 

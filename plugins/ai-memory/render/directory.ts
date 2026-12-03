@@ -3,6 +3,6 @@ export async function openMemoryDirectory(
   path: string
 ): Promise<void> {
   const result = await openPath(path)
-  // FlyEnv's shell bridge acknowledges dispatch with true; Electron returns an empty string.
+  // PhoeniXServ's shell bridge acknowledges dispatch with true; Electron returns an empty string.
   if (result !== true && result !== '') throw new Error('directory_unavailable')
 }

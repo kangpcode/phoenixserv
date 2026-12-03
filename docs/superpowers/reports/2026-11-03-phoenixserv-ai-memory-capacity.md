@@ -24,4 +24,4 @@ History dominates the thirty-revision workload and has a visible cold-load cost,
 
 ## Acceptance linkage
 
-The preview uses these measured budgets unchanged. Exact/above-limit record and scope cases, bounded concurrent reads, cache eviction during activity, history growth rejection, cursor invalidation, and direct-ID cleanup above the search budget pass the final related suite. See [acceptance](2026-11-03-flyenv-ai-memory-acceptance.md). The production HTTP/client fixtures are small constructed corpora; they do not establish thousand-record Electron peak memory or real long-term user-library performance.
+The preview uses these measured budgets unchanged. Exact/above-limit record and scope cases, bounded concurrent reads, cache eviction during activity, history growth rejection, cursor invalidation, and direct-ID cleanup above the search budget pass the final related suite. See [acceptance](2026-11-03-phoenixserv-ai-memory-acceptance.md). The production HTTP/client fixtures are small constructed corpora; they do not establish thousand-record Electron peak memory or real long-term user-library performance.

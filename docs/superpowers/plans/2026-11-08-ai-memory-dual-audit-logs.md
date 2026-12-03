@@ -39,8 +39,8 @@ Add a search call containing two queries, filters, two result summaries and a ne
 ```ts
 test('detailed calls retain queries and summaries but recursively exclude content', () => {
   const audit = new PluginMCPAudit()
-  audit.register('ai-memory', ['flyenv_memory_search'])
-  audit.log('flyenv_memory_search', {
+  audit.register('ai-memory', ['phoenixserv_memory_search'])
+  audit.log('phoenixserv_memory_search', {
     args: {
       scope: 'project', project_path: '/work/PhoeniXServ', queries: ['没有命中', 'MCP'],
       topic: 'audit', tags: ['mcp'], limit: 8
@@ -90,11 +90,11 @@ const withoutContent = (value: any): any => {
 const requestSnapshot = (tool: string, args: any) => {
   const common = ['scope', 'project_path', 'id', 'request_id', 'expected_revision']
   const fields: Record<string, string[]> = {
-    flyenv_memory_search: [...common, 'queries', 'type', 'topic', 'tags', 'include_global', 'status', 'include_expired', 'limit'],
-    flyenv_memory_get: [...common, 'revision'],
-    flyenv_memory_store: [...common, 'type', 'topic', 'title', 'summary', 'tags', 'source', 'status', 'pinned', 'expires_at', 'occurred_at', 'create_project'],
-    flyenv_memory_update: [...common, 'reason', 'changes'],
-    flyenv_memory_forget: common
+    phoenixserv_memory_search: [...common, 'queries', 'type', 'topic', 'tags', 'include_global', 'status', 'include_expired', 'limit'],
+    phoenixserv_memory_get: [...common, 'revision'],
+    phoenixserv_memory_store: [...common, 'type', 'topic', 'title', 'summary', 'tags', 'source', 'status', 'pinned', 'expires_at', 'occurred_at', 'create_project'],
+    phoenixserv_memory_update: [...common, 'reason', 'changes'],
+    phoenixserv_memory_forget: common
   }
   return Object.fromEntries(
     (fields[tool] ?? ['request_id'])
@@ -131,14 +131,14 @@ git commit -m "feat: add detailed AI memory call diagnostics"
 Set `global.Server.BaseDir` to a temporary directory, call `MCPAudit.logPlugin()` with private query, summary and content markers, and read `mcp/audit.log`. Assert one JSON line includes tool, plugin, outcome, UUID, revision, duration and client but none of the private markers.
 
 ```ts
-await MCPAudit.logPlugin('flyenv_memory_store', 'ai-memory', {
+await MCPAudit.logPlugin('phoenixserv_memory_store', 'ai-memory', {
   args: { request_id: id, queries: [secret], summary: secret, content: secret },
   result: { outcome: 'success', data: { id, revision: 1 } },
   durationMs: 7,
   client: { name: 'Codex', version: '0.167.0' }
 })
 const row = JSON.parse((await readFile(join(root, 'mcp/audit.log'), 'utf8')).trim())
-assert.equal(row.tool, 'flyenv_memory_store')
+assert.equal(row.tool, 'phoenixserv_memory_store')
 assert.equal(row.pluginId, 'ai-memory')
 assert.equal(row.id, id)
 assert.equal(row.revision, 1)
@@ -263,7 +263,7 @@ Expected: all tests pass and the production plugin contract succeeds.
 
 - [ ] **Step 3: Exercise real MCP calls and inspect both logs**
 
-Run the existing AI Memory app smoke/acceptance path against the modified host, or perform a real `flyenv_memory_search` through a configured PhoeniXServ MCP client. Confirm the simplified file row exists without queries/summary/content and the calls tab shows the same search with queries, filters, hit summaries and no content. Verify a no-hit query has `queries` plus `hit_count: 0` and a successful write retains its receipt metadata.
+Run the existing AI Memory app smoke/acceptance path against the modified host, or perform a real `phoenixserv_memory_search` through a configured PhoeniXServ MCP client. Confirm the simplified file row exists without queries/summary/content and the calls tab shows the same search with queries, filters, hit summaries and no content. Verify a no-hit query has `queries` plus `hit_count: 0` and a successful write retains its receipt metadata.
 
 - [ ] **Step 4: Review failure boundaries and clean artifacts**
 

@@ -4,7 +4,7 @@
 
 ## 选型与实现
 
-使用固定版本 fs-native-extensions 1.5.3 的 tryLock/unlock，锁对象为数据根下固定 .flyenv-owner.lock。独立文件描述符持有排他锁，不删除锁文件，不使用 PID/心跳超时接管；正常释放关闭句柄，崩溃由内核释放。上游为 Apache-2.0，包包含原生预构建产物；当前实测 macOS arm64 的 Electron utilityProcess 可加载。
+使用固定版本 fs-native-extensions 1.5.3 的 tryLock/unlock，锁对象为数据根下固定 .phoenixserv-owner.lock。独立文件描述符持有排他锁，不删除锁文件，不使用 PID/心跳超时接管；正常释放关闭句柄，崩溃由内核释放。上游为 Apache-2.0，包包含原生预构建产物；当前实测 macOS arm64 的 Electron utilityProcess 可加载。
 
 依据：[上游 API 与源码](https://github.com/holepunchto/fs-native-extensions)。其他平台存在预构建文件不代表 PhoeniXServ 已完成验收。
 
@@ -51,7 +51,7 @@ AtomicFile 先写同目录临时文件、文件 sync/关闭、rename，再同步
 
 ## 阶段 B：通用宿主闭环
 
-2026-11-03，在同一 macOS ARM64 / Electron 39.8.10 环境运行 `yarn tsx scripts/plugin-mcp-runtime-smoke.ts`，使用临时 `FLYENV_DATA_ROOT`、Electron `userData`、本机样例包下载地址及临时 MCP token；未访问正式插件目录、记忆库或客户端配置。测试结束删除临时数据。
+2026-11-03，在同一 macOS ARM64 / Electron 39.8.10 环境运行 `yarn tsx scripts/plugin-mcp-runtime-smoke.ts`，使用临时 `PHOENIXSERV_DATA_ROOT`、Electron `userData`、本机样例包下载地址及临时 MCP token；未访问正式插件目录、记忆库或客户端配置。测试结束删除临时数据。
 
 通过的真实进程检查：
 
@@ -67,4 +67,4 @@ AtomicFile 先写同目录临时文件、文件 sync/关闭、rename，再同步
 
 ## 正式插件与完整页面
 
-阶段 D 已增加生产 AI Memory 插件的 HTTP/renderer IPC 双向读写、真实宿主退出后同数据根恢复，以及完整 Application 的分页/保存后页面重入和深浅色/中文页面冒烟。详见[最终验收](2026-11-03-flyenv-ai-memory-acceptance.md)。原生平台支持范围仍为 macOS ARM64；未因 TypeScript 测试通过扩大平台声明。
+阶段 D 已增加生产 AI Memory 插件的 HTTP/renderer IPC 双向读写、真实宿主退出后同数据根恢复，以及完整 Application 的分页/保存后页面重入和深浅色/中文页面冒烟。详见[最终验收](2026-11-03-phoenixserv-ai-memory-acceptance.md)。原生平台支持范围仍为 macOS ARM64；未因 TypeScript 测试通过扩大平台声明。

@@ -1315,7 +1315,7 @@ git commit -m "feat(samwaf-plugin): fork module with lifecycle, install verifica
 </script>
 ```
 
-- [ ] **Step 2: `AdminPanel.vue`** — icon button in the Service tab's `#tool-left` slot (same idiom as Mailpit's web-UI button), visible only while a version is running; on fresh installs it shows the random initial password **once**, then the fork writes a `.flyenv-initial-password-shown` marker in the install dir (upstream never deletes `initial_password.txt`, so existence alone cannot mean "fresh install"; the marker lives in the install dir so reinstalling a version resets it):
+- [ ] **Step 2: `AdminPanel.vue`** — icon button in the Service tab's `#tool-left` slot (same idiom as Mailpit's web-UI button), visible only while a version is running; on fresh installs it shows the random initial password **once**, then the fork writes a `.phoenixserv-initial-password-shown` marker in the install dir (upstream never deletes `initial_password.txt`, so existence alone cannot mean "fresh install"; the marker lives in the install dir so reinstalling a version resets it):
 
 ```vue
 <template>

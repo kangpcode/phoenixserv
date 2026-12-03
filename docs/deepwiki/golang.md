@@ -186,21 +186,21 @@ Sources: src/fork/module/GoLang/index.ts:102-113
 | `saveProject()` | Persist projects to localForage |
 | `addProject()` | Create new project (license check) |
 | `delProject()` | Remove project with cleanup |
-| `setDirEnv()` | Configure .flyenv environment file |
+| `setDirEnv()` | Configure .phoenixserv environment file |
 | `stopAll()` | Stop all running projects |
 | `startAll()` | Start all projects |
 
 #### Environment File Generation
 
-The `setDirEnv()` method creates `.flyenv` files for PATH configuration:
+The `setDirEnv()` method creates `.phoenixserv` files for PATH configuration:
 
-**Windows (.flyenv)**:
+**Windows (.phoenixserv)**:
 ```powershell
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $env:PATH = "C:\Go\bin;" + $env:PATH #PhoeniXServ-ID-{uuid}
 ```
 
-**macOS/Linux (.flyenv)**:
+**macOS/Linux (.phoenixserv)**:
 ```zsh
 #!/bin/zsh
 export PATH="/usr/local/go/bin:$PATH" #PhoeniXServ-ID-{uuid}
@@ -368,7 +368,7 @@ Sources: src/render/components/ServiceManager/base.vue
 | Archive format | `.tar.gz` | `.zip` | `.tar.gz` |
 | Package manager | Homebrew, MacPorts | - | - |
 | PATH separator | `:` | `;` | `:` |
-| Shell script | `.flyenv` (zsh) | `.flyenv` (PowerShell) | `.flyenv` (zsh) |
+| Shell script | `.phoenixserv` (zsh) | `.phoenixserv` (PowerShell) | `.phoenixserv` (zsh) |
 | Version detection | `gofmt` + `go` | `go.exe` | `gofmt` + `go` |
 
 ### Windows-Specific Handling

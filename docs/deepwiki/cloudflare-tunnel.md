@@ -480,7 +480,7 @@ CloudflareTunnel 支持配置多个 API Token（即多个隧道组），所有�
 
 `src/render/core/CloudflareTunnel/CloudflareTunnelStore.ts:1-32`:
 ```typescript
-const storeKey = 'flyenv-cloudflare-tunnel-store'
+const storeKey = 'phoenixserv-cloudflare-tunnel-store'
 
 class CloudflareTunnelStore {
   items: CloudflareTunnel[] = []

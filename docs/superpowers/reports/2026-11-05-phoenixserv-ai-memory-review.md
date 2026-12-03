@@ -11,9 +11,9 @@
 | 更新回滚后旧版本永久被 gate 阻断 | PluginManager 只在确认停止且成功恢复旧状态/文件后请求重新开放懒加载派发。Registry 拒绝尚有 owner/opening、正在全局退出或代次不符的恢复；旧 worker 的已捕获请求仍被拒绝。包移动、注册表写入、停用写入故障及实际 exit 测试 RED→GREEN；回滚失败不重新开放。 |
 | 页面重入后详情与目标范围分离 | 页面挂载先清空并失效旧详情请求，再恢复范围偏好。完整 Application 中选择项目记录、切页返回的失败用例 RED→GREEN；项目搜索中的 global 记录同样验证。 |
 | 删除后晚到 get 重新显示正文 | Controller 保存正在读取的范围/ID；确认逻辑删除后，即使当前 detail 为空也失效同一记录的读取序列。不同 ID/范围的读取继续。延迟 IPC 回包用例 RED→GREEN。 |
-| 工具名偏离已批准公开契约 | 将审查者的 Minor 重新分为 Important：这是公开接口约定，而非文字润色。恢复五个 `flyenv_memory_search/get/store/update/forget` 名称，配置、测试、README 同步；manifest 契约用例 RED→GREEN，真实 Codex/Kimi 再跑最终接口。 |
+| 工具名偏离已批准公开契约 | 将审查者的 Minor 重新分为 Important：这是公开接口约定，而非文字润色。恢复五个 `phoenixserv_memory_search/get/store/update/forget` 名称，配置、测试、README 同步；manifest 契约用例 RED→GREEN，真实 Codex/Kimi 再跑最终接口。 |
 
-相关回归 **143/143** 通过。完整应用冒烟通过 6 个检查点，包括项目详情和项目搜索中的全局详情重入。检查说明及实际客户端最终结果见[验收报告](2026-11-03-flyenv-ai-memory-acceptance.md)。没有剩余的已确认 Important/Critical；没有另留 Minor 润色项。
+相关回归 **143/143** 通过。完整应用冒烟通过 6 个检查点，包括项目详情和项目搜索中的全局详情重入。检查说明及实际客户端最终结果见[验收报告](2026-11-03-phoenixserv-ai-memory-acceptance.md)。没有剩余的已确认 Important/Critical；没有另留 Minor 润色项。
 
 恢复失败不会把更新失败改成成功，也不会在退出或回滚状态不明时解除 gate。新恢复入口只影响已有模块的 worker 派发，不启动用户服务、不新增 renderer 生命周期或配置存储。
 

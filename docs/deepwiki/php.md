@@ -412,7 +412,7 @@ PHP 扩展管理是 PhoeniXServ 中最复杂的子系统。扩展来源涵盖：
 1. `fetchLib(item)` → `IPC.send('app-fork:php', 'fetchLibExtend')`
 2. Fork 层：`src/fork/module/Php.win/index.ts:536-549` → `fetchLibExtend()`
    - HTTP POST `https://api.macphpstudy.com/api/version/php_extension`
-   - 有 24 小时 localStorage 缓存（`flyenv-php-extend`）
+   - 有 24 小时 localStorage 缓存（`phoenixserv-php-extend`）
 
 3. `libExec(item, version)` → `IPC.send('app-fork:php', 'libExec', item, version)`
 4. Fork 层：`src/fork/module/Php.win/index.ts:551-694` → `libExec(item, version)`

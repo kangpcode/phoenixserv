@@ -16,7 +16,7 @@
 
 ### 参考资料
 
-- 原始任务：[flyenv-ai-mem-star-map.md](../../task/flyenv-ai-mem-star-map.md)。
+- 原始任务：[phoenixserv-ai-mem-star-map.md](../../task/phoenixserv-ai-mem-star-map.md)。
 - 前一轮结构方案：[全息记忆体问题分析与优化方案](2026-11-10-ai-memory-holographic-refinement-design.md)。
 - 前一轮光感方案：[光感与结构细节优化方案](2026-11-10-ai-memory-holographic-lighting-detail-design.md)。
 - 视频：`/Users/x/Desktop/Kapture 2026-11-09 at 21.57.41.mp4`；[本地连续帧](../../../tmp/neural-visual-analysis/reference-contact.png)。

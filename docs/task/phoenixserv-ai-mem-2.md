@@ -371,7 +371,7 @@ Episode 不限于聊天消息，也可以是：
   "tenant_id": "tenant_001",
   "scope": {
     "type": "project",
-    "id": "flyenv"
+    "id": "phoenixserv"
   },
   "source": {
     "type": "conversation",
@@ -409,7 +409,7 @@ Episode 是原始信息，Memory Record 则是从中提取出来的记忆。
 
   "scope": {
     "type": "project",
-    "id": "flyenv"
+    "id": "phoenixserv"
   },
 
   "type": "decision",
@@ -443,7 +443,7 @@ Episode 是原始信息，Memory Record 则是从中提取出来的记忆。
   ],
 
   "tags": [
-    "flyenv",
+    "phoenixserv",
     "strategy",
     "plugin"
   ]
@@ -557,7 +557,7 @@ PhoeniXServ
 ```
 {
   "id": "fact_001",
-  "subject_id": "entity_flyenv",
+  "subject_id": "entity_phoenixserv",
   "predicate": "uses_framework",
   "object_id": "entity_flutter",
 

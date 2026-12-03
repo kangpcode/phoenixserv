@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
-const root = process.env.FLYENV_DATA_ROOT!
+const root = process.env.PHOENIXSERV_DATA_ROOT!
 app.setPath('userData', root)
 app.setPath('logs', join(root, 'logs'))
 app.on('window-all-closed', () => {})
@@ -135,7 +135,7 @@ void app.whenReady().then(async () => {
     assert.equal(denied.status, 403)
     assert.equal(denied.headers.get('access-control-allow-origin'), null)
     await denied.text()
-    const browserClient = new Client({ name: 'flyenv-browser-fixture', version: '1.0.0' })
+    const browserClient = new Client({ name: 'phoenixserv-browser-fixture', version: '1.0.0' })
     await browserClient.connect(
       new StreamableHTTPClientTransport(new URL(endpoint), {
         requestInit: { headers: { Origin: browserOrigin, Authorization: 'Bearer temporary-smoke-token' } }
@@ -149,7 +149,7 @@ void app.whenReady().then(async () => {
     await missingToken.text()
     config.setConfig('token', 'temporary-smoke-token')
     checkpoints.push('browser-preflight-origin-and-bearer-auth')
-    const client = new Client({ name: 'flyenv', version: '1.0.0' })
+    const client = new Client({ name: 'phoenixserv', version: '1.0.0' })
     await client.connect(
       new StreamableHTTPClientTransport(new URL(endpoint), {
         requestInit: { headers: { Authorization: 'Bearer temporary-smoke-token' } }

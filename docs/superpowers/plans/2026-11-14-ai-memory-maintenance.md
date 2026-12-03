@@ -26,7 +26,7 @@
 
 ## Implementation review decisions
 
-- Restore keeps the data root and `.flyenv-owner.lock` inode fixed. Only payload children move through a version-2 moving/installing/committed journal. The runtime lease is excluded from snapshots. This replaces the first directory-swap approach after real native-lock review exposed split ownership.
+- Restore keeps the data root and `.phoenixserv-owner.lock` inode fixed. Only payload children move through a version-2 moving/installing/committed journal. The runtime lease is excluded from snapshots. This replaces the first directory-swap approach after real native-lock review exposed split ownership.
 - Rollback first moves installed incoming children back into stage, then returns originals. Repeating recovery after an interrupted rollback remains safe for overlapping names. Cleanup failures preserve warning receipts and never disable a committed store.
 - Returning to Memories reloads the selected scope. The maintenance controller captures the reactive operation proxy before awaiting dialogs/backend/refresh; a Vue computed regression covers terminal-stage notification and re-enabled buttons.
 - Focused types for the UI/controller are clean. Including the backend reports only the same two pre-existing ProjectRegistry.ts:292 `never` diagnostics as the unchanged main-workspace backend; no new diagnostics.
