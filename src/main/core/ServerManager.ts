@@ -21,7 +21,7 @@ export default class ServerManager {
   }
 
   /**
-   * 初始化服务器目录
+   * Initialize the server directory
    */
   initServerDir(): Promise<boolean> {
     const runpath = DetermineRunPath()
@@ -29,7 +29,7 @@ export default class ServerManager {
   }
 
   /**
-   * 设置代理
+   * Set the proxy
    */
   setProxy(): Record<string, string> | undefined {
     const proxy = this.configManager.getConfig('setup.proxy')
@@ -44,23 +44,23 @@ export default class ServerManager {
   }
 
   /**
-   * 获取代理配置
+   * Get the proxy configuration
    */
   getProxy(): Record<string, string> | undefined {
     return global.Server.Proxy
   }
 
   /**
-   * 停止服务器
+   * Stop the server
    */
   async stopServer() {
-    // 这里只停服务。Application 先关闭入口并 drain 已受理站点/服务请求，再将
-    // stopServer 与 cleanHosts 并行；旧请求不会在 hosts 清理后写回托管域名。
+    // Only services are stopped here. Application closes the entries and drains accepted site/service requests first, then runs
+    // stopServer in parallel with cleanHosts; old requests cannot write hosted domains back after the hosts cleanup.
     await this.stopServices()
   }
 
   /**
-   * 停止服务
+   * Stop services
    */
   private async stopServices() {
     try {
@@ -71,17 +71,17 @@ export default class ServerManager {
   }
 
   /**
-   * 清理 Hosts 文件。调用者负责退出交互上下文及权限协调器的生命周期；
-   * 直接读取系统文件，不依赖 host.json 是否存在，也不根据当前站点列表重建。
-   * 退出时先等待已有 hosts 请求收尾，随后可与服务停止并行；文件操作由 main
-   * 完成，无需等服务进程退出。权限和 EnvSync 资源仍由 Application 在整组后释放。
+   * Clean the hosts file. The caller owns the exit interaction context and the privilege coordinator lifecycle;
+   * read the system file directly, regardless of host.json and without rebuilding from the current site list.
+   * On exit wait for existing hosts requests to settle first, then run in parallel with service stop; the file operation is done by main,
+   * so it does not need the service process to exit. Privilege and EnvSync resources are still released by Application after the whole group.
    */
   async cleanHosts() {
     let file = ''
     if (isMacOS()) {
       file = HostsFileMacOS
     } else if (isWindows()) {
-      // 使用 main 初始化的实际路径，退出清理与站点写入必须指向同一系统文件。
+      // Use the real path initialized by main; exit cleanup and site writes must point at the same system file.
       file = global.Server.WindowsHostsFile ?? ''
     } else {
       file = HostsFileLinux
@@ -97,12 +97,12 @@ export default class ServerManager {
       await syncUnixHosts()
       return
     }
-    // 不记录 hosts 内容；各阶段沿用 Application 的 quitId/stopId，后续 action 可直接关联。
+    // Do not log hosts content; each phase reuses Application's quitId/stopId so follow-up actions can be correlated.
     const hosts = await timeServiceStopBoundary('quit.hosts-read', { file }, () =>
       readFileFixed(file)
     )
-    // 删除全部完整的 PhoeniXServ 托管块，保留块外内容；没有变化时不能写入或请求 UAC。
-    // 没有完整标记对时不截断文件；块的范围仍沿用既有 PhoeniXServ 标记协议。
+    // Delete every complete PhoeniXServ managed block and keep content outside it; write or request UAC only when something changed.
+    // Without a complete marker pair do not truncate the file; block boundaries still follow the existing PhoeniXServ marker protocol.
     const cleaned = hosts.replace(/(#X-HOSTS-BEGIN#)([\s\S]*?)(#X-HOSTS-END#)/g, '')
     if (cleaned === hosts) {
       logServiceStopBoundary('quit.hosts-skipped', { file, reason: 'no-managed-block-change' })
@@ -113,9 +113,9 @@ export default class ServerManager {
       { file, operation: 'tools.writeFileByRoot' },
       () => writeFileByRoot(file, cleaned)
     )
-    // 文件写入成功后启动刷新即可；不等待结果，不为 DNS 创建提权 broker。
-    // 刷新失败由共享执行器记录并返回 false，不否定已完成的文件清理。
-    // launch.completed 只代表尝试已返回；真实启动结果看 dns.refresh-spawned/failed。
+    // Start the refresh after the file write succeeds; do not wait for the result and do not create a privilege broker for DNS.
+    // A failed refresh is logged by the shared executor and returns false, without negating the completed file cleanup.
+    // launch.completed only means the attempt returned; the real result is in dns.refresh-spawned/failed.
     if (isWindows()) {
       await timeServiceStopBoundary(
         'quit.dns-refresh-launch',
@@ -126,14 +126,14 @@ export default class ServerManager {
   }
 
   /**
-   * 获取全局服务器配置
+   * Get the global server configuration
    */
   getGlobalServer(): typeof global.Server {
     return JSON.parse(JSON.stringify(global.Server))
   }
 
   /**
-   * 更新全局配置
+   * Update the global configuration
    */
   updateGlobalConfig() {
     global.Server.ForceStart = this.configManager.getConfig('setup.forceStart')
@@ -144,7 +144,7 @@ export default class ServerManager {
     global.Server.WindowsElevationMethod = resolveWindowsElevationMethod(
       this.configManager.getConfig('setup.windowsElevationMethod')
     )
-    // 默认方法与用户确认标记分开广播；其他模块不可把旧默认值当成授权。
+    // The default method and the user confirmation marker are broadcast separately; no module may treat an old default as authorization.
     global.Server.WindowsElevationChoiceVersion = this.configManager.getConfig(
       'setup.windowsElevationChoiceVersion'
     )

@@ -42,9 +42,9 @@ export type ForkItemOptions = {
 }
 
 type ForkItemCallback = {
-  /** 只关联停止请求的传输耗时，不保存首表或业务扩展参数。 */
+  /** Only transport timing for stop requests; no first table or business extension args are stored. */
   stopTrace?: { module: string; started: number }
-  /** 捕获原 PATH 请求范围；terminal/worker 退休回调不能借用后来请求的诊断上下文。 */
+  /** Capture the original PATH request scope; retiring terminal/worker callbacks must not borrow the diagnostic context of a later request. */
   pathTrace?: ReturnType<typeof bindWindowsPathLogger>
   resolve: Callback
   on: Callback
@@ -79,9 +79,9 @@ export class ForkItem {
     string,
     { resolve: (value: boolean) => void; timer: NodeJS.Timeout }
   >()
-  // 标记已退休的实际进程对象；迟到 spawn/message 不得让异常 worker 恢复或领取新租约。
+  // Marks the real process object as retired; a late spawn/message must not let a broken worker recover or take a new lease.
   private readonly retiredChildren = new WeakSet<UtilityProcess>()
-  // 整个 ForkItem 销毁后不允许终态 hook 重新创建进程；正常 worker 退休仍允许后续重试。
+  // After the whole ForkItem is destroyed, terminal hooks may not recreate the process; a normal worker retirement still allows retries.
   private disposed = false
   private readonly dedicated: boolean
   private readonly closeTimeoutMs: number
@@ -165,7 +165,7 @@ export class ForkItem {
     private readonly stopProcessListBridge: StopProcessListBridge,
     private readonly binVersionCacheBridge: BinVersionCacheBridge,
     private readonly languageSnapshotProvider: () => LanguageRuntimePayload | undefined,
-    // owner 使用真实 UtilityProcess 对象，重启 worker 后不能复用旧租约/请求缓存。
+    // The owner is the real UtilityProcess object; after a worker restart the old lease/request cache must not be reused.
     private readonly windowsPrivilegeBridge?: WindowsPrivilegeBridge
   ) {
     this.dedicated = options.dedicated === true
@@ -210,7 +210,7 @@ export class ForkItem {
   }
 
   onMessage(child: UtilityProcess, message: any) {
-    // 在所有 bridge 前检查身份，否则旧 worker 的请求已入队而响应却被静默丢弃。
+    // Check identity before every bridge call, otherwise a request from the old worker is queued while its response is silently dropped.
     if (child !== this.child || this.childExited || this.retiredChildren.has(child)) {
       this.windowsPrivilegeBridge?.detach(child)
       return
@@ -220,13 +220,13 @@ export class ForkItem {
         this.windowsPrivilegeBridge?.handle(message, child, (response) => {
           if (child !== this.child || this.childExited || this.retiredChildren.has(child))
             throw new Error('Fork authorization owner has retired')
-          // 让桥接层统一处理发送异常并回收 owner 的租约，禁止吞掉断连故障。
+          // Let the bridge layer handle send failures and reclaim the owner lease; never swallow a disconnect error.
           child.postMessage(response)
         })
       )
         return
     } catch (error) {
-      // 认证桥同步异常必须结算此 worker 的等待请求并回收租约，不能从 message 回调逃逸。
+      // An auth-bridge sync error must settle this worker's pending requests and reclaim the lease, never escape from the message callback.
       this.destroyChild({ code: 1, msg: `Fork authorization failed: ${String(error)}` })
       return
     }
@@ -294,7 +294,7 @@ export class ForkItem {
           durationMs: performanceDiagnosticElapsed(fn.stopTrace.started)
         })
       }
-      // 先提交本请求的终态，再执行可重入 hook；hook 销毁/重建 worker 不影响新任务计数。
+      // Commit this request's terminal state first, then run re-entrant hooks; hooks destroying/rebuilding the worker do not affect the new task count.
       delete this.callback[key]
       if (fn.timer) clearTimeout(fn.timer)
       fn.cancelSubscription?.()
@@ -345,7 +345,7 @@ export class ForkItem {
     this.destroyChild()
   }
 
-  /** 退出预算到期收口传输；不能将未收到终态的服务/写操作解释成已取消或已成功。 */
+  /** The exit budget ends the transport; a service/write operation without a terminal state is never reported as cancelled or successful. */
   cancelPendingRequests(reason: string) {
     if (Object.keys(this.callback).length) this.destroyChild({ code: 1, msg: reason })
   }
@@ -360,7 +360,7 @@ export class ForkItem {
       const pathTrace = isWindowsPathCommand(args[0], args[1])
         ? bindWindowsPathLogger({ requestKey: thenKey, command: args[1] })
         : undefined
-      // 在选定 worker 后、可能的重建/初始化/序列化之前开始计时，覆盖原日志空档。
+      // Start timing after the worker is chosen and before a possible rebuild/init/serialization, covering the original log gap.
       const stopTrace = performanceDiagnosticValue(
         () =>
           args[1] === 'stopService'
@@ -371,7 +371,7 @@ export class ForkItem {
       const trace = (stage: string, data: Record<string, unknown> = {}) =>
         runPerformanceDiagnostic(() => {
           const pathDetails = { ...data }
-          delete pathDetails.error // 原错误仍走业务回包；新增诊断不复制自由错误文本。
+          delete pathDetails.error // the original error still goes through the business reply; the new diagnostic does not copy free-form error text
           pathTrace?.(stage, { workerPid: this.child?.pid, ...pathDetails })
           if (stopTrace) {
             logServiceStopBoundary(stage, {
@@ -395,10 +395,10 @@ export class ForkItem {
         let child = this.child
         if (this.dedicated && this.isChildDisabled()) throw new Error('plugin_worker_exited')
         if (this.isChildDisabled()) {
-          // 先结束旧 worker 和其任务，再登记新任务；旧清理不得清空新任务计数。
+          // Finish the old worker and its tasks first, then register the new task; old cleanup must not clear the new task count.
           this.destroyChild()
           if (this.disposed) throw new Error('Fork item has been destroyed')
-          // 旧任务的 terminal hook 可能已同步重建进程，复用该进程避免再次替换。
+          // The old task's terminal hook may already have rebuilt the process; reuse it instead of replacing it again.
           child = this.child
           if (this.isChildDisabled()) {
             this.loading = true
@@ -420,8 +420,8 @@ export class ForkItem {
           }
         })
         if (serviceLifecycleAction(args[0], args[1])) {
-          // 服务请求永不回终态时结束等待并退休真实 worker。旧消息不能恢复登记，
-          // 同 worker 其他请求亦返回失败；底层 OS 服务可能仍在，结果保持 unknown。
+          // End the wait and retire the real worker when a service request never returns; old messages cannot restore the registration,
+          // and the other requests of the same worker fail too; the underlying OS service may still run, so the result stays unknown.
           callback.timer = setTimeout(() => {
             if (this.callback[thenKey] === callback) {
               this.destroyChild({
@@ -434,8 +434,8 @@ export class ForkItem {
         trace('fork.main-initialization-send-begin')
         this.postInitialization(child, args[0], thenKey, args[1])
         trace('fork.main-initialization-sent')
-        // stopService 参数（完整首表/退出原因）与命令一次发送，省去之后请求列表的 IPC。
-        // 仍使用独立字段，dispatcher 统一插入第二参数，避免混入模块的可变业务参数。
+        // Send the stopService args (full first table/exit reason) with the command, saving the follow-up list IPC.
+        // Keep a separate field; the dispatcher inserts the second argument uniformly so mutable module args never mix in.
         const stopContext = currentServiceStopContext()
         trace('fork.main-command-send-begin', {
           snapshotCount: stopContext?.processList.length,
@@ -454,9 +454,9 @@ export class ForkItem {
         pending?.cancelSubscription?.()
         delete this.callback[thenKey]
         if (started) this.lifecycle.taskSettled()
-        // postMessage 已失败时不再复用该连接，立即回收其权限 owner 和其他等待任务。
+        // When postMessage already failed, do not reuse the connection: reclaim its privilege owner and other pending tasks immediately.
         if (started) this.destroyChild()
-        // 创建失败也必须允许下次请求重新创建，不能永久停留在 loading。
+        // A failed creation must allow the next request to create again and never stay in loading forever.
         if (this.childExited) this.loading = false
         reject(error)
       }
@@ -470,7 +470,7 @@ export class ForkItem {
     command?: string
   ) {
     const server = JSON.parse(JSON.stringify(Server))
-    // 每次命令发送前捕获当前 AsyncLocalStorage 意图，不能沿用上一条任务的交互标志。
+    // Capture the current AsyncLocalStorage intent before each command send; never reuse the interaction flag of the previous task.
     server.WindowsPrivilegeInteractive = getWindowsPrivilegeInteraction()
     child.postMessage({
       Server: server,
@@ -479,7 +479,7 @@ export class ForkItem {
         () => (module && requestKey ? { ForkModule: module, ForkRequestKey: requestKey } : {}),
         {}
       ),
-      // 仅诊断元数据，不参与命令路由或授权；公开 stopService/插件参数保持不变。
+      // Diagnostic metadata only; it takes no part in command routing or authorization, and public stopService/plugin args stay unchanged.
       ...(isWindowsPathCommand(module, command) ? { ForkPathCommand: command } : {})
     })
   }
@@ -508,7 +508,7 @@ export class ForkItem {
       : JSON.stringify({ type, location, report })
     if (!this.dedicated)
       appendFile(join(global.Server.BaseDir!, 'fork.error.txt'), `\n${error}`).catch(() => {})
-    // error 不保证随后会有 exit；主动退休并终止 worker，立即归还全部权限 owner 资源。
+    // error does not guarantee a later exit; retire proactively and terminate the worker, returning all privilege owner resources immediately.
     this.destroyChild({ code: 1, msg: error })
   }
 
@@ -517,9 +517,9 @@ export class ForkItem {
     this.childExits.get(child)?.resolve()
     if (child === this.child) this.rejectPluginInitialization()
     logServiceStopBoundary('fork.main-worker-exited', { workerPid: child.pid })
-    // 即使是已经被替换的旧 worker，仍需清理其权限请求和排队租约。
+    // Even a replaced old worker still needs its privilege requests and queued leases cleaned up.
     this.windowsPrivilegeBridge?.detach(child)
-    // 主动退休后的 exit 只是迟到确认，不能重置 terminal hook 已创建的新请求。
+    // The exit after a proactive retirement is only a late confirmation; it must not reset requests created by the terminal hook.
     if (this.retiredChildren.has(child)) return
     this.retiredChildren.add(child)
     if (child !== this.child) return
@@ -540,7 +540,7 @@ export class ForkItem {
     this.childExited = false
     this.pid = child.pid
     this.loading = false
-    // spawn 仅表示 OS worker 已创建；fork.entry-ready 才证明静态导入及监听器已就绪。
+    // spawn only means the OS worker exists; fork.entry-ready proves the static import and listeners are ready.
     logServiceStopBoundary('fork.main-worker-spawned', {
       workerPid: child.pid,
       primary: this.isPrimary,
@@ -559,8 +559,8 @@ export class ForkItem {
 
   private settleCallbacks(info: any) {
     info = { ...info, outcome: 'unknown' }
-    // 生命周期已在退休前重置。先摘除整批旧回调，再调用可重入的 terminal hook；
-    // hook 新建的任务使用新 map，不能被旧清理删除或扣减 activeTaskCount。
+    // The lifecycle was reset before retirement. Detach the whole old callback batch first, then call the re-entrant terminal hook;
+    // tasks created by the hook use the new map and cannot be deleted or decremented by old cleanup.
     const callbacks = this.callback
     this.callback = {}
     for (const [requestKey, callback] of Object.entries(callbacks)) {
@@ -568,7 +568,7 @@ export class ForkItem {
         workerPid: this.child?.pid,
         code: info.code
       })
-      // worker 退出/超时也会结算原 callback；与真实成功终态区别记录，不补造成功。
+      // Worker exit/timeout also settles the original callback; record it separately from a real success and never fabricate success.
       if (callback.stopTrace) {
         logServiceStopBoundary('fork.main-request-retired', {
           requestKey,
@@ -589,7 +589,7 @@ export class ForkItem {
 
   private destroyChild(info = { code: 1, msg: 'Fork process destroyed' }) {
     const child = this.child
-    // 即使 exit 已发生也重复清理 owner；WeakSet 与 bridge.detach 都是幂等的。
+    // Clean the owner even if exit already happened; WeakSet and bridge.detach are both idempotent.
     this.windowsPrivilegeBridge?.detach(child)
     if (this.childExited) return
     this.retiredChildren.add(child)
@@ -599,7 +599,7 @@ export class ForkItem {
     this.pid = undefined
     this.loading = false
     this.lifecycle.childExited()
-    // 主动销毁与自然退出共用 owner 清理，防止后台权限请求阻塞全局队列。
+    // Proactive destroy and natural exit share owner cleanup, preventing a background privilege request from blocking the global queue.
     this.resolveLanguageAcks()
     this.rejectPluginInitialization()
     this.settleCallbacks(

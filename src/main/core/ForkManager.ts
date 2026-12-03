@@ -117,7 +117,7 @@ export class ForkManager {
   )
   private readonly binVersionCacheBridge = new BinVersionCacheBridge(this.binVersionCacheStore)
   private languageSnapshotProvider?: () => LanguageRuntimePayload
-  // 注入主进程唯一协调器；独立服务 fork 与普通池共享授权队列。
+  // Inject the single main-process coordinator; standalone service forks share the authorization queue with the normal pool.
   windowsPrivilegeBridge?: WindowsPrivilegeBridge
   private brewTerminalId?: string
   private readonly brewFlights = new Set<Promise<unknown>>()
@@ -286,14 +286,14 @@ export class ForkManager {
     this.languageSnapshotProvider = provider
   }
 
-  /** 启动/登记及批量边界清表，不触发查询；后续各 fork 仍共用同一新查询。 */
+  /** Start/register and clear the batch boundary without a query; later forks still share one new query. */
   invalidateStopProcessList(reason: string) {
     this.stopProcessListCache.invalidate(reason)
   }
 
   /**
-   * 批量停止先失效短缓存，再只调用一次取表；返回列表由调用方局部变量持有，
-   * 随各 stopService 请求直接发送，不再维护批次 ID/Map 或 finally 释放协议。
+   * A batch stop invalidates the short cache first and takes the table only once; the returned list lives in the caller's local variable,
+   * is sent with each stopService request, and no batch ID/Map or finally-release protocol is kept.
    */
   fetchStopProcessListSnapshot() {
     return this.stopProcessListCache.get()
@@ -352,7 +352,7 @@ export class ForkManager {
     this._on = fn
   }
 
-  /** 偏好变更覆盖普通池及专用 worker；退出中的 worker 不影响其他进程同步。 */
+  /** Preference changes cover the normal pool and dedicated workers; a worker that is exiting does not affect other processes. */
   broadcastWindowsPrivilege(snapshot: WindowsPrivilegeSnapshot) {
     for (const fork of new Set([
       this.ftpsrvFork,
@@ -370,12 +370,12 @@ export class ForkManager {
 
   send(...args: any[]) {
     const selectionStarted = performanceDiagnosticNow()
-    // stopService 参数必须由调用方在派发时绑定；这里不能按稍后的当前 PID/bin
-    // 重新解析，否则迟到的旧停止响应可能针对替换后注册的新实例。
+    // stopService args must be bound by the caller at dispatch; never re-resolve here by a later current PID/bin,
+    // otherwise a late old stop response may target a new instance registered after a replacement.
     const param = [...args]
     const module = param.shift()
-    // 主入口关门后拒绝全部新的 raw 请求（包含配置/hosts 写入）；仅已有异步许可的
-    // 排队请求和退出自己的清理可以继续，避免 drain 后再次启动服务或提交系统写入。
+    // Once the main entry closes it rejects all new raw requests (including config/hosts writes); only requests already holding an async permit
+    // and the exit's own cleanup may continue, so no service start or system write happens after the drain.
     if (
       isServiceLifecycleContextExpired() ||
       (this.serviceLifecycleClosing && !hasServiceLifecyclePermit())
@@ -425,8 +425,8 @@ export class ForkManager {
           }
         })
     }
-    // 启动（含伴随服务 open*）可能增加进程：受理前和终态都撤销旧列表。
-    // stop 不在此清表，才能让同一轮并行停止共享首次发现；退出确认仍使用新查询。
+    // A start (including companion open*) may add processes: invalidate the old list before admission and at the terminal state.
+    // stop does not clear the list here, so one parallel stop round can share the first discovery; exit confirmation still uses a new query.
     const lifecycleAction = serviceLifecycleAction(module, param[0])
     const lifecycleTarget = param[1]
     const rawStart = lifecycleAction === 'start' && !hasServiceLifecyclePermit()
@@ -437,8 +437,8 @@ export class ForkManager {
       this.unknownServiceStarts.set(JSON.stringify([module, bin]), { module, item: { bin } })
     }
     const track = (request: any) => {
-      // 退出也等待已受理 hosts/配置等非生命周期请求，避免直接销毁 worker 截断写入。
-      // then 回调在微任务中执行，届时 settled 已完成初始化，可安全引用自身做清理。
+      // Exit also waits for accepted non-lifecycle requests such as hosts/config, avoiding truncating a write by destroying the worker directly.
+      // The then callback runs in a microtask after settled is initialized, so it can safely reference itself for cleanup.
       const settled: Promise<void> = Promise.resolve(request).then(
         (info: any) => {
           // Raw starts have no IPC/MCP registration consumer. Consume the fork's
@@ -534,7 +534,7 @@ export class ForkManager {
       }
     }
     find._on = this._on
-    // 与调用方诊断范围共用 rendererKey；后续 ForkItem 日志补上真正的后端 requestKey。
+    // Shares rendererKey with the caller's diagnostic scope; later ForkItem logs add the real backend requestKey.
     logWindowsPath('fork.main-worker-selected', {
       workerPid: find.child?.pid,
       primary: find.isPrimary,
@@ -542,8 +542,8 @@ export class ForkManager {
       activeTaskCount: find.activeTaskCount,
       durationMs: performanceDiagnosticElapsed(selectionStarted)
     })
-    // 选池/创建 worker 在 ForkItem.dispatch 之前发生，单独计时避免把这段遗漏成 IPC 空档。
-    // 这里只记模块与选中的 worker 状态；原 requestKey 随后由 ForkItem 生成，不另建 ID。
+    // Pool selection/worker creation happens before ForkItem.dispatch; time it separately so it is not left as an IPC gap.
+    // Only module and selected worker state are recorded here; the original requestKey is created later by ForkItem, so no extra ID is built.
     if (fn === 'stopService') {
       logServiceStopBoundary('fork.main-worker-selected', {
         module,
@@ -557,7 +557,7 @@ export class ForkManager {
     return track(find.send(...args))
   }
 
-  /** 关闭全部原始请求入口，已受理操作仍可凭异步许可完成。 */
+  /** Close every original request entry; accepted operations may still finish with their async permit. */
   beginServiceLifecycleShutdown() {
     this.serviceLifecycleClosing = true
     this.pluginWorkers.beginShutdown()
@@ -579,13 +579,13 @@ export class ForkManager {
       const reason = error instanceof Error ? error.message : String(error)
       this.cancelPendingRequests(reason)
       await Promise.allSettled([...this.serviceLifecycleRequests])
-      // 超时写入可能部分完成；明确记录未知状态，不能自动重放或假报已清理。
+      // A timed-out write may be partially done; record the unknown state explicitly, never replay or claim cleanup.
       const { appDebugLog } = await import('@shared/utils')
       await appDebugLog('[ForkManager][quit][drain-unknown]', reason).catch(() => {})
     }
   }
 
-  /** 只结束仍有请求的 worker；之后退出自己的 stop 可以创建新 worker 重试已登记实例。 */
+  /** End only workers that still have requests; a later exit stop may create a new worker to retry registered instances. */
   cancelPendingRequests(reason: string) {
     for (const fork of new Set([
       this.ftpsrvFork,

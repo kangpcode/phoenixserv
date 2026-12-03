@@ -23,24 +23,24 @@ type Deps = {
 }
 
 /**
- * 主进程唯一的权限协调器。配置保存、首次选择和执行租约都在此串联，
- * renderer/fork 只发送意图，避免多个服务各自弹选择框或同时启动 UAC。
- * elevated 仅供界面展示；真正执行时仍由执行进程检查自己的有效令牌。
+ * The single privilege coordinator in the main process. Config saving, the first choice and execution leases are chained here;
+ * renderer/fork only send intents, so several services never open their own choice dialog or start UAC at once.
+ * elevated is display-only; execution still checks the effective token in the executing process.
  */
 export class WindowsPrivilegeCoordinator {
   private revision = 0
   private choice?: {
     id: string
     operation: string
-    /** 首次触发动作的显示快照；后续合并请求不会悄悄改掉用户正在阅读的原因。 */
+    /** Snapshot shown when the action first triggers; later merged requests never silently change the reason the user is reading. */
     reason?: WindowsPrivilegeReason
     promise: Promise<WindowsElevationMethod>
     resolve: (method: WindowsElevationMethod) => void
     reject: (error: Error) => void
   }
   private disposed = false
-  // 正常退出仍需用已保存方式清理 hosts；closing 只关闭首次选择/设置入口，
-  // 不能像 dispose 一样提前删除正在执行及退出清理所需的租约。
+  // A normal exit still cleans hosts with the saved method; closing only closes the first choice/settings entries,
+  // and must not delete leases needed by running work or exit cleanup like dispose does.
   private closing = false
   private leases = new Map<
     string,
@@ -50,7 +50,7 @@ export class WindowsPrivilegeCoordinator {
 
   constructor(private readonly deps: Deps) {}
 
-  /** 读取一致的偏好和版本快照；令牌探测失败不阻止主窗口启动。 */
+  /** Read a consistent preference and version snapshot; a failed token probe does not block the main window from starting. */
   async snapshot(): Promise<WindowsPrivilegeSnapshot> {
     return {
       ...this.deps.read(),
@@ -59,7 +59,7 @@ export class WindowsPrivilegeCoordinator {
     }
   }
 
-  /** 窗口通知属于显示副作用，不能让已经提交的选择或取消悬空。 */
+  /** Window notifications are a display side effect; they must not leave a committed choice or cancellation pending. */
   private notify(action: () => unknown) {
     try {
       action()
@@ -67,14 +67,14 @@ export class WindowsPrivilegeCoordinator {
       try {
         this.deps.onNotificationError?.(error)
       } catch {
-        // 日志系统异常也不能改变权限请求的终态。
+        // A logging failure must not change the terminal state of a privilege request.
       }
     }
   }
 
   /**
-   * 只有明确点击一种方式才写入 choiceVersion。先同步提交再解除等待，
-   * 防止配置保存失败被当成授权成功；旧窗口的 choiceId 不能覆盖新选择。
+   * Only an explicit click writes choiceVersion. Commit synchronously before releasing the waiters,
+   * so a failed config save is never treated as a successful authorization; a choiceId from an old window cannot override the new choice.
    */
   async select(method: unknown, choiceId?: string): Promise<WindowsPrivilegeSnapshot> {
     if (method !== 'uac' && method !== 'helper')
@@ -82,13 +82,13 @@ export class WindowsPrivilegeCoordinator {
     if (choiceId && choiceId !== this.choice?.id)
       throw new Error('Authorization choice has expired')
     if (this.disposed || this.closing) throw new Error('Application is closing')
-    // 两个字段原子保存；失败时保留原来的选择窗口和所有等待请求。
+    // The two fields are saved atomically; on failure the original choice window and every waiting request are kept.
     this.deps.save(method, WINDOWS_ELEVATION_CHOICE_VERSION)
     this.revision += 1
     const pending = this.choice
     this.choice = undefined
     if (pending) {
-      // 终态先于异步令牌读取和窗口通知；退出/通知异常不能遗失这批等待者。
+      // The terminal state precedes the async token read and window notification; an exit/notify failure must not lose these waiters.
       pending.resolve(method)
       this.notify(() => this.deps.dismiss?.(pending.id))
     }
@@ -97,7 +97,7 @@ export class WindowsPrivilegeCoordinator {
     return snapshot
   }
 
-  /** 取消只结束当前这批请求，既不保存默认值，也不自动改成另一种方式。 */
+  /** Cancel ends only the current batch of requests; it saves no default value and does not switch to another method. */
   cancel(choiceId?: string) {
     if (!this.choice || (choiceId && choiceId !== this.choice.id)) return
     const pending = this.choice
@@ -111,7 +111,7 @@ export class WindowsPrivilegeCoordinator {
     this.notify(() => this.deps.dismiss?.(pending.id))
   }
 
-  /** renderer 尚未就绪时保留选择，窗口完成初始化后再次调用呈现。 */
+  /** Keep the choice when the renderer is not ready; present() is called again after the window has initialized. */
   present() {
     if (this.closing || this.disposed) return
     const choice = this.choice
@@ -127,9 +127,9 @@ export class WindowsPrivilegeCoordinator {
   }
 
   /**
-   * 后台请求只能使用已明确选择的 Helper；UAC/首次选择必须来自交互请求。
-   * 多个真实权限失败合并为一个窗口；阅读/离开期间不自动取消，等待用户决定。
-   * 选择、取消或 dispose 才结束这批请求；实际执行和租约的超时由各自所有者负责。
+   * A background request may only use an explicitly chosen Helper; UAC/first choice must come from an interactive request.
+   * Several real privilege failures merge into one window; reading/leaving does not cancel automatically, the user decides.
+   * Only a choice, cancellation or dispose ends this batch; execution and lease timeouts belong to their owners.
    */
   resolve(request: WindowsPrivilegeRequest): Promise<WindowsElevationMethod> {
     if (this.disposed) return Promise.reject(new Error('Application is closing'))
@@ -150,8 +150,8 @@ export class WindowsPrivilegeCoordinator {
     ) {
       return Promise.resolve(saved.method)
     }
-    // 退出清理可以使用已确认的方式，但不能让尚未选择的用户在退出期间
-    // 等待一个新的无限期首次弹窗。普通/管理员能完成的文件操作不经过这里。
+    // Exit cleanup may use a confirmed method, but a user who has not chosen must not be made to
+    // wait for a new, indefinite first prompt during exit. File operations a normal/admin process can finish do not go through here.
     if (this.closing)
       return Promise.reject(
         new AppHelperError(
@@ -167,7 +167,7 @@ export class WindowsPrivilegeCoordinator {
       reject = no
     })
     const id = randomUUID()
-    // main 自身的文件写入不经过 fork 桥，也必须经过同样的原因载荷校验/复制。
+    // File writes in main itself bypass the fork bridge but must still validate/copy the same reason payload.
     this.choice = {
       id,
       operation: request.operation,
@@ -180,7 +180,7 @@ export class WindowsPrivilegeCoordinator {
     return promise
   }
 
-  /** FIFO 租约跨所有 fork 串行化安装、停用及权限执行；持有者必须 finally 释放。 */
+  /** FIFO leases serialize install, disable and privileged execution across all forks; the holder must release in finally. */
   acquire(owner: object): Promise<string> {
     if (this.disposed) return Promise.reject(new Error('Application is closing'))
     const id = randomUUID()
@@ -190,7 +190,7 @@ export class WindowsPrivilegeCoordinator {
     })
   }
 
-  /** UUID 不是唯一保护，必须同时匹配持有此租约的 UtilityProcess/主进程对象。 */
+  /** A UUID is not enough; it must also match the UtilityProcess/main object holding the lease. */
   release(id: string, owner: object) {
     if (this.leases.get(id)?.owner !== owner) return
     this.leases.delete(id)
@@ -199,8 +199,8 @@ export class WindowsPrivilegeCoordinator {
   }
 
   /**
-   * 先批量移除退出者的全部租约再唤醒队列。逐个 release 会在清理过程中
-   * 错误授予同一退出者的下一份租约，使已断开的请求仍进入执行阶段。
+   * Remove every lease of the exiting owner in one batch before waking the queue. Releasing one by one during cleanup
+   * could wrongly hand the next lease to the same exiting owner and let a disconnected request reach execution.
    */
   releaseOwner(owner: object) {
     for (const [id, lease] of [...this.leases]) {
@@ -221,18 +221,18 @@ export class WindowsPrivilegeCoordinator {
     next[1].resolve(next[0])
   }
 
-  /** 退出第一阶段：结束首次选择，保留已选授权与租约直到服务/hosts 并行清理全部结束。 */
+  /** Exit phase one: end the first choice and keep the chosen authorization and leases until service/hosts cleanup finishes. */
   beginShutdown() {
     this.closing = true
     this.cancel()
   }
 
-  /** Helper 准备在退出期间只能检查已有实例，不能为清理重新弹安装或修复。 */
+  /** Preparing the Helper during exit may only check an existing instance; it must not prompt an install or repair for cleanup. */
   isClosing() {
     return this.closing || this.disposed
   }
 
-  /** 应用关闭使所有尚未授予的请求结束，不依赖 renderer 再返回取消消息。 */
+  /** Closing the app ends every request that was never granted, without waiting for the renderer to send a cancellation. */
   dispose() {
     this.disposed = true
     this.cancel()

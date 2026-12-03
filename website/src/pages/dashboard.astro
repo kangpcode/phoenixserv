@@ -24,7 +24,7 @@ const channels = [
   { name: 'Desktop app', value: `v${SITE.appVersion}`, note: 'Windows · macOS · Linux' },
   { name: 'Cloud panel', value: `v${SITE.cloudVersion}`, note: 'phxserv-cloud · independent line' },
   { name: 'Source branch', value: 'phoenixserv', note: 'github.com/kangpcode/phoenixserv' },
-  { name: 'Portal API', value: 'Dual-endpoint', note: 'Vercel primary + pcode.my.id fallback' }
+  { name: 'Portal API', value: 'Online', note: 'portal-phxserv.vercel.app' }
 ]
 ---
 
@@ -114,10 +114,10 @@ const channels = [
       </div>
       <p class="muted small">
         Software version catalogs, AI prompts, update checks and device licenses use the primary
-        Portal with automatic fallback. Override in <strong>Settings → License</strong> or via
+        Portal. Override in <strong>Settings → License</strong> or via
         <code>PHOENIXSERV_API_URL</code> and <code>PHOENIXSERV_API_KEY</code>.
       </p>
-      <div class="grid cols-2 portal-grid">
+      <div class="portal-grid">
         <div class="card portal-card">
           <div class="portal-row">
             <span class="dash-label">Primary endpoint</span>
@@ -126,15 +126,6 @@ const channels = [
             </span>
           </div>
           <code>{SITE.portal}</code>
-        </div>
-        <div class="card portal-card">
-          <div class="portal-row">
-            <span class="dash-label">Fallback endpoint</span>
-            <span class="status-badge" id="portal-fallback-status" data-url={SITE.portalFallback}>
-              Checking…
-            </span>
-          </div>
-          <code>{SITE.portalFallback}</code>
         </div>
       </div>
     </section>
@@ -413,7 +404,6 @@ const channels = [
   }
 
   probeHealth(document.getElementById('portal-primary-status'))
-  probeHealth(document.getElementById('portal-fallback-status'))
 </script>
 
 <style>

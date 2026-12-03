@@ -15,7 +15,7 @@ function callFork(
     forkManager
       .send(module, fn, ...args)
       .on(() => {
-        // 进度消息忽略
+        // Progress messages are ignored
       })
       .then((res: any) => {
         if (settled) return
@@ -35,13 +35,13 @@ function callFork(
 }
 
 /**
- * ServiceVersionManager —— 主进程缓存各服务的已安装版本。
+ * ServiceVersionManager - caches installed versions of every service in the main process.
  *
- * 设计要点：
- *   - 一次 fork 调用批量拉取多个 flag 的 allInstalledVersions，避免每个 flag 一次往返
- *   - 结果缓存在主进程内存，MCP 查询直接从缓存读
- *   - 安装/卸载后可通过 refresh(flag) 主动刷新
- *   - 单个模块报错不会阻塞其它模块（由 fork 侧 Version.allInstalledVersions 兜底）
+ * Design notes:
+ *   - One fork call pulls allInstalledVersions for several flags, avoiding one round trip per flag
+ *   - Results are cached in main-process memory and MCP queries read the cache directly
+ *   - After install/uninstall, refresh(flag) can update it proactively
+ *   - One failing module does not block others (fork-side Version.allInstalledVersions is the fallback)
  */
 type McpNotifyPayload = { type: string; [key: string]: any }
 type McpNotifyCallback = (payload: McpNotifyPayload) => void
@@ -55,12 +55,12 @@ class ServiceVersionManager {
     this.forkManager = fm
   }
 
-  /** 注册 MCP 需要向渲染进程发送通知的回调 */
+  /** Register the callback MCP needs to notify the renderer process */
   onMcpNotify(cb: McpNotifyCallback) {
     this.notifyCallbacks.push(cb)
   }
 
-  /** MCP 侧通知渲染进程（例如安装完成需要刷新已安装版本） */
+  /** Notify the renderer process from the MCP side (e.g. an install finished and installed versions must refresh) */
   notifyRenderer(payload: McpNotifyPayload) {
     for (const cb of this.notifyCallbacks) {
       try {
@@ -71,17 +71,17 @@ class ServiceVersionManager {
     }
   }
 
-  /** 当前完整缓存（浅拷贝） */
+  /** The full current cache (shallow copy) */
   getCache(): Record<string, SoftInstalled[]> {
     return { ...this.cache }
   }
 
-  /** 当前缓存里已有的 flag 列表 */
+  /** Flags currently present in the cache */
   getCacheKeys(): string[] {
     return Object.keys(this.cache)
   }
 
-  /** 把已有数据（如前端 IPC 返回的结果）直接写入缓存 */
+  /** Write existing data (e.g. the result returned by renderer IPC) straight into the cache */
   updateCache(data: Record<string, SoftInstalled[]>) {
     if (!data || typeof data !== 'object') return
     for (const f in data) {
@@ -90,7 +90,7 @@ class ServiceVersionManager {
     }
   }
 
-  /** 读取某个 flag 的已安装版本；缓存缺失时触发一次刷新 */
+  /** Read installed versions of a flag; a cache miss triggers one refresh */
   async getVersions(flag: string): Promise<SoftInstalled[]> {
     if (this.cache[flag]) {
       return this.cache[flag]!
@@ -99,7 +99,7 @@ class ServiceVersionManager {
     return this.cache[flag] ?? []
   }
 
-  /** 批量读取；优先命中缓存，缺失的 flag 一起刷新 */
+  /** Bulk read; hit the cache first and refresh missing flags together */
   async getVersionsBatch(flags: string[]): Promise<Record<string, SoftInstalled[]>> {
     const missing = flags.filter((f) => !this.cache[f])
     if (missing.length) {
@@ -112,7 +112,7 @@ class ServiceVersionManager {
     return out
   }
 
-  /** 批量只读缓存；绝不触发刷新 */
+  /** Bulk read the cache only; never trigger a refresh */
   getCachedVersionsBatch(flags: string[]): Record<string, SoftInstalled[]> {
     const out: Record<string, SoftInstalled[]> = {}
     for (const f of flags) {
@@ -122,8 +122,8 @@ class ServiceVersionManager {
   }
 
   /**
-   * 刷新指定 flag 的已安装版本；不传 flags 时刷新全部模块。
-   * 不再做全局锁合并：某个 flag 卡住不应阻塞其它 flag 的查询。
+   * Refresh installed versions of the given flag; without flags every module is refreshed
+   * No global lock merge any more: one stuck flag must not block queries of the other flags
    */
   async refresh(flags?: string[]): Promise<Record<string, SoftInstalled[]>> {
     const fm = this.forkManager

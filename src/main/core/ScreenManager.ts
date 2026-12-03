@@ -1,11 +1,11 @@
 import { BrowserWindow, screen, Display } from 'electron'
 
 class ScreenManager {
-  // 配置常量
-  private readonly SCREEN_SAFE_MARGIN = 50 // 屏幕边缘安全间距（像素）
-  private readonly DEBOUNCE_TIME = 500 // 防抖时间（毫秒）
+  // Configuration constants
+  private readonly SCREEN_SAFE_MARGIN = 50 // screen edge safe margin (pixels)
+  private readonly DEBOUNCE_TIME = 500 // debounce time (milliseconds)
 
-  // 状态管理
+  // State management
   private boundHandlers: { [event: string]: () => void } = {}
   private debounceTimer: NodeJS.Timeout | null = null
   private lastValidBounds?: { x: number; y: number; width: number; height: number }
@@ -13,7 +13,7 @@ class ScreenManager {
   private window: BrowserWindow | undefined
 
   /**
-   * 初始化显示器监听
+   * Initialize display listeners
    */
   initWatch() {
     this.boundHandlers['display-added'] = this.handleDisplayChange.bind(this)
@@ -30,7 +30,7 @@ class ScreenManager {
   }
 
   /**
-   * 销毁监听（防止内存泄漏）
+   * Destroy listeners (prevent memory leaks)
    */
   destroy() {
     Object.entries(this.boundHandlers).forEach(([event, handler]) => {
@@ -40,7 +40,7 @@ class ScreenManager {
   }
 
   /**
-   * 处理显示器变化事件（防抖优化）
+   * Handle display change events (debounced)
    */
   private handleDisplayChange() {
     if (this.debounceTimer) clearTimeout(this.debounceTimer)
@@ -51,7 +51,7 @@ class ScreenManager {
   }
 
   /**
-   * 重新定位所有窗口
+   * Reposition all windows
    */
   repositionAllWindows() {
     if (!this.window) {
@@ -63,49 +63,49 @@ class ScreenManager {
   }
 
   /**
-   * 安全重置窗口位置和尺寸
+   * Safely reset window position and size
    */
   private safeReposition(win: BrowserWindow) {
     const display = this.getBestDisplayForWindow(win)
     if (!display) return
 
-    // 1. 修正窗口尺寸
+    // 1. Fix the window size
     const [maxWidth, maxHeight] = this.getMaxWindowSize(display)
     const [winWidth, winHeight] = win.getSize()
 
     const newWidth = Math.min(winWidth, maxWidth)
     const newHeight = Math.min(winHeight, maxHeight)
 
-    // 2. 修正窗口位置
+    // 2. Fix the window position
     const [x, y] = this.getSafePosition(win, display, newWidth, newHeight)
 
-    // 3. 应用新尺寸和位置
+    // 3. Apply the new size and position
     if (newWidth !== winWidth || newHeight !== winHeight) {
       win.setSize(newWidth, newHeight)
     }
     win.setPosition(x, y)
 
-    // 记录最后有效位置
+    // Record the last valid position
     this.lastValidBounds = { x, y, width: newWidth, height: newHeight }
   }
 
   /**
-   * 检查窗口是否完全在安全区域内（任意部分超出即返回false）
+   * Check whether the window is fully inside the safe area (any overflow returns false)
    */
   private isWindowInSafeArea(win: BrowserWindow): boolean {
     const displays = screen.getAllDisplays()
     const [winX, winY] = win.getPosition()
     const [winWidth, winHeight] = win.getSize()
 
-    // 窗口的四个角坐标
+    // The four corner coordinates of the window
     const winCorners = [
-      { x: winX, y: winY }, // 左上角
-      { x: winX + winWidth, y: winY }, // 右上角
-      { x: winX, y: winY + winHeight }, // 左下角
-      { x: winX + winWidth, y: winY + winHeight } // 右下角
+      { x: winX, y: winY }, // top-left
+      { x: winX + winWidth, y: winY }, // top-right
+      { x: winX, y: winY + winHeight }, // bottom-left
+      { x: winX + winWidth, y: winY + winHeight } // bottom-right
     ]
 
-    // 检查所有角是否至少在一个显示器范围内
+    // Check that every corner is inside at least one display
     for (const corner of winCorners) {
       let cornerInDisplay = false
 
@@ -117,13 +117,13 @@ class ScreenManager {
         }
       }
 
-      // 如果任意一个角不在任何显示器内，则判定为不安全
+      // If any corner is outside every display, treat it as unsafe
       if (!cornerInDisplay) {
         return false
       }
     }
 
-    // 所有角都在显示器内，记录最后有效位置
+    // All corners are inside displays; record the last valid position
     this.lastValidBounds = {
       x: winX,
       y: winY,
@@ -134,7 +134,7 @@ class ScreenManager {
   }
 
   /**
-   * 获取窗口最适合的显示器
+   * Find the best display for the window
    */
   private getBestDisplayForWindow(win: BrowserWindow): Display | null {
     const displays = screen.getAllDisplays()
@@ -143,7 +143,7 @@ class ScreenManager {
     const [winX, winY] = win.getPosition()
     const [winWidth, winHeight] = win.getSize()
 
-    // 优先选择窗口中心点所在的显示器
+    // Prefer the display containing the window center
     const winCenterX = winX + winWidth / 2
     const winCenterY = winY + winHeight / 2
 
@@ -154,7 +154,7 @@ class ScreenManager {
       )
     })
 
-    // 如果窗口中心不在任何显示器内，则选择与窗口重叠最多的显示器
+    // If the window center is on no display, choose the display with the largest overlap
     if (!displayContainingCenter) {
       let maxOverlap = 0
       let bestDisplay = displays[0]
@@ -177,7 +177,7 @@ class ScreenManager {
   }
 
   /**
-   * 计算窗口在当前显示器中的最大允许尺寸
+   * Compute the maximum allowed size of the window on the current display
    */
   private getMaxWindowSize(display: Display): [number, number] {
     const { workArea } = display
@@ -188,7 +188,7 @@ class ScreenManager {
   }
 
   /**
-   * 计算安全的窗口位置
+   * Compute a safe window position
    */
   private getSafePosition(
     win: BrowserWindow,
@@ -198,13 +198,13 @@ class ScreenManager {
   ): [number, number] {
     const { workArea } = display
 
-    // 计算可用的位置范围
+    // Compute the available position range
     const minX = workArea.x + this.SCREEN_SAFE_MARGIN
     const minY = workArea.y + this.SCREEN_SAFE_MARGIN
     const maxX = workArea.x + workArea.width - winWidth - this.SCREEN_SAFE_MARGIN
     const maxY = workArea.y + workArea.height - winHeight - this.SCREEN_SAFE_MARGIN
 
-    // 尝试使用最后有效位置（如果存在且有效）
+    // Try the last valid position if it exists and is valid
     if (this.lastValidBounds) {
       const { x, y } = this.lastValidBounds
       if (x >= minX && x <= maxX && y >= minY && y <= maxY) {
@@ -212,7 +212,7 @@ class ScreenManager {
       }
     }
 
-    // 默认居中显示
+    // Center by default
     const centerX = workArea.x + (workArea.width - winWidth) / 2
     const centerY = workArea.y + (workArea.height - winHeight) / 2
 
@@ -223,5 +223,5 @@ class ScreenManager {
   }
 }
 
-// 单例导出
+// Singleton export
 export default new ScreenManager()
