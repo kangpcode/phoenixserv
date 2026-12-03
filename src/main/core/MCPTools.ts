@@ -13,8 +13,8 @@ import {
 } from './mcpToolMetadata'
 
 /**
- * 单实例服务（isOnlyRunOne）：同一时刻只跑一个版本，启动某版本即「切到该版本」。
- * 对应 PhoeniXServ 渲染层 onItemStart 行为。语言运行时（php/node/python...）是多实例，不在此列。
+ * Single-instance services (isOnlyRunOne): only one version runs at a time, so starting a version switches to it.
+ * Matches the renderer's onItemStart behavior. Language runtimes (php/node/python...) are multi-instance and not affected.
  */
 const SINGLE_INSTANCE_SERVICES = new Set<string>([
   'nginx',
@@ -30,18 +30,18 @@ const SINGLE_INSTANCE_SERVICES = new Set<string>([
 ])
 
 /**
- * MCPTools —— MCP 协议层与 PhoeniXServ 能力层之间的映射。
+ * MCPTools - maps the MCP protocol layer onto PhoeniXServ capabilities.
  *
- * 它做三件事：
- *   1. 把 MCP 的 tools/call、resources/read 翻译成 ForkManager.send(module, fn, ...args)
- *   2. 把 fork 返回结果翻译回 MCP 响应（文本/JSON）
- *   3. 出站字段白名单/脱敏：PhoeniXServ 是本地开发工具，bin/path/凭据默认返回给 AI 代理用于执行命令；
- *      仅在用户开启 maskSecrets 时才会对 rootPassword、SSL 私钥等做脱敏。
+ * It does three things:
+ *   1. Translates MCP tools/call and resources/read into ForkManager.send(module, fn, ...args)
+ *   2. Translates fork results back into MCP responses (text/JSON)
+ *   3. Outbound allow-list/masking: PhoeniXServ is a local dev tool, so bin/path/credentials go back to AI agents to run commands;
+ *      rootPassword, SSL private keys and similar are masked only when the user enables maskSecrets.
  *
- * 注意：这里不直接 import 渲染层类型（@/...），只用 main 进程可达的依赖。
+ * Note: never import renderer types (@/...) here; use only dependencies reachable from the main process.
  */
 
-/** 调用 fork 的统一封装：返回 { code, data } 里的 data，失败抛错 */
+/** Unified fork wrapper: returns data from { code, data } and throws on failure */
 function callFork(
   forkManager: ForkManager,
   module: string,
@@ -54,7 +54,7 @@ function callFork(
     forkManager
       .send(module, fn, ...args)
       .on(() => {
-        // 进度日志（code 200），MCP 场景下忽略
+        // Progress log (code 200); ignored in the MCP scenario
       })
       .then((res: any) => {
         if (settled) return
@@ -78,9 +78,9 @@ function callFork(
 }
 
 /**
- * 版本对象序列化。PhoeniXServ 是本地开发工具，bin/path/version 是 AI 代理执行任务
- * （如「用 PHP 7.3 跑某文件」「用 mysql.exe 连本地库」）的必需材料，默认全部返回。
- * 仅在用户显式开启 maskSecrets 时，才剔除 rootPassword 等凭据字段。
+ * Version serialization. PhoeniXServ is a local dev tool and bin/path/version are required
+ * for AI agents to run tasks (e.g. "run a file with PHP 7.3", "connect a local DB with mysql.exe"), so everything is returned by default.
+ * Credential fields such as rootPassword are removed only when the user enables maskSecrets.
  */
 function serializeVersion(v: any, run: boolean, mask: boolean) {
   if (!v || typeof v !== 'object') return v
@@ -95,7 +95,7 @@ function serializeVersion(v: any, run: boolean, mask: boolean) {
     note: v.note,
     error: v.error || undefined
   }
-  // PHP 等的附属可执行路径，代理执行命令时可能需要
+  // Auxiliary executables for PHP and similar may be needed by the agent to run commands
   if (v.phpBin) out.phpBin = v.phpBin
   if (v.phpConfig) out.phpConfig = v.phpConfig
   if (!mask && v.rootPassword !== undefined) {
@@ -105,8 +105,8 @@ function serializeVersion(v: any, run: boolean, mask: boolean) {
 }
 
 /**
- * 站点对象序列化。本地开发工具，默认暴露 AI 代理所需的完整信息（根目录、端口、
- * SSL 证书路径、env 文件路径等）。maskSecrets 开启时仅去掉 SSL 私钥路径。
+ * Site serialization. As a local dev tool it exposes what AI agents need by default (root directory, port,
+ * SSL certificate path, env file path, ...). With maskSecrets only the SSL private key path is removed.
  */
 function serializeSite(h: any, mask: boolean) {
   if (!h || typeof h !== 'object') return h
@@ -144,7 +144,7 @@ function textResult(data: any, isError = false): MCPToolResult {
   return { content: [{ type: 'text', text }], isError }
 }
 
-/** 新建站点时的默认 AppHost 骨架 */
+/** Default AppHost skeleton for a new site */
 function defaultHost(): Record<string, any> {
   return {
     id: new Date().getTime(),
@@ -194,7 +194,7 @@ function normalizeSiteName(name: string): string {
   }
 }
 
-/** 用输入构建一个可写入 host.json 的 AppHost */
+/** Build an AppHost that can be written to host.json from the input */
 function buildHostFromInput(input: Record<string, any>): Record<string, any> {
   const host = defaultHost()
   if (!input?.name || !input?.root) {
@@ -214,7 +214,7 @@ function buildHostFromInput(input: Record<string, any>): Record<string, any> {
   return host
 }
 
-/** 合并用户提供的 patch 到现有站点 */
+/** Merge a user-provided patch into an existing site */
 function mergeHostPatch(
   site: Record<string, any>,
   patch: Record<string, any>
@@ -260,7 +260,7 @@ export class MCPTools {
   forkManager: ForkManager
   mcpConfig: MCPConfigManager
   contextResolver: MCPContextResolver
-  /** 主配置（user.json），用于写 server[flag].current；可选注入 */
+  /** Main config (user.json), used to write server[flag].current; optional injection */
   appConfig?: { getConfig: (k?: any, d?: any) => any; setConfig: (k: string, ...a: any) => any }
 
   constructor(
@@ -275,7 +275,7 @@ export class MCPTools {
     ServiceVersionManager.setForkManager(forkManager)
   }
 
-  /** 是否对出站内容做掩码（默认 false，本地开发工具不屏蔽 bin/path/凭据） */
+  /** Whether to mask outbound content (default false: a local dev tool does not hide bin/path/credentials) */
   private get mask(): boolean {
     return !!this.mcpConfig.getConfig('maskSecrets')
   }
@@ -321,12 +321,12 @@ export class MCPTools {
     )
   }
 
-  /** 读取某个模块的全部已安装版本（原始，含 bin，仅供内部匹配用，不直接出站） */
+  /** Read every installed version of a module (raw, includes bin; internal matching only, never sent out) */
   private async rawServiceVersions(flag: string): Promise<any[]> {
     return ServiceVersionManager.getVersions(flag)
   }
 
-  /** 批量读取多个模块的已安装版本，优先读主进程缓存 */
+  /** Read installed versions of several modules in bulk, preferring the main-process cache */
   private async rawServiceVersionsBatch(
     flags: string[],
     options?: { refreshMissing?: boolean }
@@ -340,18 +340,18 @@ export class MCPTools {
     return ServiceVersionManager.getVersionsBatch(flags)
   }
 
-  /** 读取某个模块的全部已安装版本 */
+  /** Read every installed version of a module */
   async listServiceVersions(flag: string): Promise<any[]> {
     const arr = await this.rawServiceVersions(flag)
     return arr.map((v) => serializeVersion(v, !!v.run, this.mask))
   }
 
-  /** 当前缓存里已有的 flag 列表 */
+  /** Flags currently present in the cache */
   getCachedFlags(): string[] {
     return ServiceVersionManager.getCacheKeys()
   }
 
-  /** list_services：返回一组模块及其安装/运行状态摘要 */
+  /** list_services: return a group of modules with install/run summaries */
   async listServices(flags?: string[]): Promise<any> {
     const requested = Array.isArray(flags) && flags.length > 0
     const targetFlags = requested
@@ -383,7 +383,7 @@ export class MCPTools {
     return out
   }
 
-  /** service_status：单个模块状态。运行态以主进程 ServiceProcessManager 为准 */
+  /** service_status: state of one module. Runtime state comes from the main-process ServiceProcessManager */
   async serviceStatus(flag: string): Promise<any> {
     this.assertQueryableFlag(flag)
     const raw = await this.rawServiceVersions(flag)
@@ -399,7 +399,7 @@ export class MCPTools {
     }
   }
 
-  /** list_sites：本地站点列表 */
+  /** list_sites: local site list */
   async listSites(): Promise<any[]> {
     const data = await callFork(this.forkManager, 'host', 'hostList')
     const list = data?.host ?? data ?? []
@@ -407,7 +407,7 @@ export class MCPTools {
     return Array.isArray(list) ? list.map((h) => serializeSite(h, mask)) : []
   }
 
-  /** 根据站点名查找原始站点对象（内部用，不序列化） */
+  /** Find the raw site object by name (internal, not serialized) */
   private async findSiteByName(name: string): Promise<any | undefined> {
     const data = await callFork(this.forkManager, 'host', 'hostList')
     const list = data?.host ?? data ?? []
@@ -476,7 +476,7 @@ export class MCPTools {
     })
   }
 
-  /** create_site：新增本地站点 */
+  /** create_site: add a local site */
   async createSite(input: Record<string, any>): Promise<any> {
     const host = buildHostFromInput(input)
     const data = await callFork(this.forkManager, 'host', 'handleHost', host, 'add')
@@ -487,7 +487,7 @@ export class MCPTools {
     return data
   }
 
-  /** update_site：按站点名更新字段 */
+  /** update_site: update fields by site name */
   async updateSite(siteName: string, patch: Record<string, any>): Promise<any> {
     const site = await this.findSiteByName(siteName)
     if (!site) {
@@ -502,7 +502,7 @@ export class MCPTools {
     return data
   }
 
-  /** start_service / stop_service / restart_service 的底层：需要一个 version 对象 */
+  /** Underlying start_service / stop_service / restart_service: requires a version object */
   private async pickVersion(flag: string, version?: string): Promise<any> {
     const arr: any[] = await this.rawServiceVersions(flag)
     if (!Array.isArray(arr) || arr.length === 0) {
@@ -535,7 +535,7 @@ export class MCPTools {
       'start',
       (selected) => this.startServiceImpl(flag, version, selected),
       async () => {
-        // 选版本也进入受理许可和 drain；PHP 按与 UI 相同的安装对象确定实例队列。
+        // Version selection also enters the admission permit and drain; PHP resolves the instance queue from the same install objects as the UI.
         this.assertLifecycleFlag(flag, 'start')
         return this.pickVersion(flag, version)
       }
@@ -545,14 +545,14 @@ export class MCPTools {
   private async startServiceImpl(flag: string, version?: string, selected?: any): Promise<any> {
     this.assertLifecycleFlag(flag, 'start')
     const v = selected ?? (await this.pickVersion(flag, version))
-    // 单实例服务（nginx/mysql/redis... isOnlyRunOne）：启动某版本即「切到该版本」——
-    // 与 PhoeniXServ UI 的 onItemStart 行为对齐，先停掉其它正在运行的版本。
-    // 多实例运行时（php/node/python... 语言类）：多版本可并存，不停其它。
+    // Single-instance services (nginx/mysql/redis... isOnlyRunOne): starting a version switches to it -
+    // aligned with the renderer's onItemStart behavior, stopping the other running versions first.
+    // Multi-instance runtimes (php/node/python... languages): several versions coexist, others are left running.
     if (SINGLE_INSTANCE_SERVICES.has(flag)) {
       const running = ServiceProcessManager.statusOf(flag).instances.filter((instance) => {
         const registered = ServiceProcessManager.stopSnapshotFor(flag, instance)
-        // 独立实例用自己的展示键登记、保存实际程序的停止参数；它们不属于普通安装版本
-        // 的“切换当前版本”集合（例如同版本数据库分组）。stop_all/退出仍遍历全部登记。
+        // Independent instances register with their own display key and save the real program stop args; they are not part of the ordinary
+        // installed-version "switch current" set (e.g. same-version database groups). stop_all/exit still walks every registration.
         return !registered || registered.args[0]?.bin === instance.bin
       })
       if (running.some((ins) => ins.bin !== v.bin)) {
@@ -575,8 +575,8 @@ export class MCPTools {
                 (data?.['APP-Service-Stop-PID'] ?? []).map(String)
               )
           } catch (error) {
-            // 任一旧版本停止失败都意味着切换未完成：保留它的登记并中止，不能在旧进程
-            // 仍可能运行时继续启动新版本，也不能把失败误当成成功注销。
+            // Any failure stopping an old version means the switch did not complete: keep its registration and abort, never start the new
+            // version while the old process may still run, and never report the failure as a successful unregister.
             throw new Error(
               `Cannot switch ${flag} to ${v.version ?? v.bin}: failed to stop ${ins.version ?? ins.bin}: ${String(error)}`
             )
@@ -586,8 +586,8 @@ export class MCPTools {
     }
     const registrationSnapshot = ServiceProcessManager.registrationSnapshot(flag)
     const data = await callFork(this.forkManager, flag, 'startService', v)
-    // 把 PID 登记进主进程唯一状态源（与 IPCHandler.handleForkCallback 同口径），
-    // 否则 MCP 启动的服务既不被 UI 感知，也不会在退出时被统一清理。
+    // Register the PID into the single main-process state source (same as IPCHandler.handleForkCallback),
+    // otherwise a service started through MCP is invisible to the UI and is not cleaned up on exit.
     const stoppedPids: string[] = data?.['APP-Service-Stop-PID'] ?? []
     if (stoppedPids.length > 0) {
       ServiceProcessManager.finishStoppedRegistrations(
@@ -603,7 +603,7 @@ export class MCPTools {
     const pid = data?.['APP-Service-Start-PID']
     if (pid) {
       const item = data?.['APP-Service-Start-Item'] ?? v
-      // MCP 启动与 UI 使用相同运行登记，退出复用模块给出的同实例停止参数。
+      // MCP start uses the same runtime registration as the UI, and exit reuses the same-instance stop args from the module.
       ServiceProcessManager.addPid(
         flag,
         `${pid}`,
@@ -612,7 +612,7 @@ export class MCPTools {
         data?.['APP-Service-Stop-Companion'] === true
       )
     }
-    // 单实例服务：持久化 current（与渲染层 onItemStart→saveConfig 同口径，剔除 note）
+    // Single-instance service: persist current (same as renderer onItemStart to saveConfig, dropping note)
     if (SINGLE_INSTANCE_SERVICES.has(flag) && this.appConfig) {
       try {
         const current: any = { ...v }
@@ -642,7 +642,7 @@ export class MCPTools {
     const v = selected ?? (await this.pickVersion(flag, version))
     const snapshot = ServiceProcessManager.stopSnapshotFor(flag, v)
     const registrations = ServiceProcessManager.registrationSnapshot(flag)
-    // 已登记实例使用启动时保存的同实例 stop 参数；未登记旧调用才回退到调用方版本对象。
+    // Registered instances use the same-instance stop args saved at start; only unregistered legacy calls fall back to the caller's version object.
     const data = await callFork(this.forkManager, flag, 'stopService', ...(snapshot?.args ?? [v]))
     if (snapshot)
       ServiceProcessManager.finishStopSnapshot(
@@ -659,26 +659,26 @@ export class MCPTools {
     return data
   }
 
-  /** 停掉某模块当前登记的所有运行实例 */
+  /** Stop every running instance currently registered for a module */
   stopAllService(flag: string): Promise<any> {
     return ServiceProcessManager.runLifecycle(flag, 'stop', () => this.stopAllServiceImpl(flag))
   }
 
   private async stopAllServiceImpl(flag: string): Promise<any> {
     this.assertLifecycleFlag(flag, 'stop')
-    // 与退出编排使用同一份运行登记，包含单独打开的面板；展示状态会过滤 companion，
-    // 不能用 statusOf.instances 作为 stop_all 的完整清理清单。
+    // Uses the same runtime registration as the exit orchestration, including separately opened panels; the display state filters companions,
+    // so statusOf.instances must not be used as the complete stop_all cleanup list.
     const running = [...(ServiceProcessManager.servicePID[flag] ?? [])]
     if (running.length === 0) {
-      // 没有登记在案的实例，尝试用任一已装版本触发一次 stop（兜底）
+      // With no registered instance, trigger one stop through any installed version (fallback)
       const v = await this.pickVersion(flag).catch(() => null)
       if (v) {
         await callFork(this.forkManager, flag, 'stopService', v)
       }
       return { stopped: [] }
     }
-    // 模块屏障已等待旧请求；内部直接使用公共并行编排，不能再次调用 runLifecycle
-    // 排在自己的屏障之后。与退出共用参数/代次冻结、失败隔离和终态注销。
+    // The module barrier already waited for old requests; use the shared parallel orchestration internally and never call runLifecycle
+    // behind its own barrier again. It shares argument/generation freezing, failure isolation and terminal unregistration with exit.
     const results = await ServiceProcessManager.stopRegisteredInstances([flag])
     return {
       stopped: results.filter(({ status }) => status === 'stopped').map(({ label }) => label),
@@ -691,7 +691,7 @@ export class MCPTools {
       flag,
       'start',
       async (selected) => {
-        // 重启持有同一实例队列直到 stop/start 均完成，不在两步之间让后续请求插入。
+        // Restart holds the same instance queue until both stop and start finish, so no later request can slip between the two steps.
         this.assertLifecycleFlag(flag, 'restart')
         await this.stopServiceImpl(flag, version, selected)
         return this.startServiceImpl(flag, version, selected)
@@ -703,7 +703,7 @@ export class MCPTools {
     )
   }
 
-  /** 解析一个版本对象供按版本的路径计算（缺省取运行中/第一个已装版本） */
+  /** Resolve a version object for version-based path computation (default: running, else the first installed version) */
   private async resolveVersionObj(flag: string, version?: string): Promise<any | undefined> {
     if (version) {
       const raw = await this.rawServiceVersions(flag)
@@ -722,9 +722,9 @@ export class MCPTools {
   }
 
   /**
-   * list_log_files：返回某服务的日志文件清单（name + path + exists）。
-   * 不返回内容——PhoeniXServ 是本地工具，AI 代理拿到 path 自行读文件（日志可能很大）。
-   * 各模块在 fork 侧 getLogFiles 覆写自己的路径，新模块自带，单点维护。
+   * list_log_files: return a service's log file list (name + path + exists).
+   * No content is returned - PhoeniXServ is a local tool, so the AI agent reads the file from the path (logs can be large).
+   * Each module overrides getLogFiles on the fork side, so new modules bring their own and it is maintained in one place.
    */
   async listLogFiles(flag: string, version?: string): Promise<any[]> {
     this.assertQueryableFlag(flag)
@@ -734,8 +734,8 @@ export class MCPTools {
   }
 
   /**
-   * list_config_files：返回某服务的配置文件清单（name + path + exists）。
-   * 同上，只给路径，AI 代理自行读取。
+   * list_config_files: return a service's config file list (name + path + exists).
+   * Same as above: paths only, the AI agent reads them itself.
    */
   async listConfigFiles(flag: string, version?: string): Promise<any[]> {
     this.assertQueryableFlag(flag)
@@ -744,7 +744,7 @@ export class MCPTools {
     return Array.isArray(list) ? list : []
   }
 
-  /** delete_site：删除本地站点 */
+  /** delete_site: delete a local site */
   async deleteSite(siteName: string): Promise<any> {
     const site = await this.findSiteByName(siteName)
     if (!site) {
@@ -759,8 +759,8 @@ export class MCPTools {
   }
 
   /**
-   * list_online_versions：查询某个模块的线上可用版本列表。
-   * 供 AI 在安装前选择版本，也支持普通的信息查询。
+   * list_online_versions: query the online versions available for a module.
+   * Lets the AI choose a version before installing and also supports plain information queries.
    */
   async listOnlineVersions(flag: string): Promise<any[]> {
     this.assertInstallableFlag(flag)
@@ -776,7 +776,7 @@ export class MCPTools {
     }))
   }
 
-  /** install_service：下载并安装某个服务的指定版本 */
+  /** install_service: download and install a specific version of a service */
   async installService(flag: string, version: string): Promise<any> {
     this.assertInstallableFlag(flag)
     const data = await callFork(this.forkManager, flag, 'fetchAllOnlineVersion')
@@ -790,8 +790,8 @@ export class MCPTools {
     }
     const result = await callFork(this.forkManager, flag, 'installSoft', row)
     const refreshed = await ServiceVersionManager.refresh([flag])
-    // 安装成功后通知前端刷新该 flag 的已安装版本
-    // 直接携带刷新后的数据，避免前端再次触发 fetchInstalled。
+    // After a successful install, notify the renderer to refresh the installed versions of this flag
+    // Carry the refreshed data directly so the renderer does not trigger fetchInstalled again.
     const versions = refreshed[flag] ?? []
     ServiceVersionManager.notifyRenderer({ type: 'service-installed-need-update', flag, versions })
     return { installed: version, result, versions }
@@ -822,7 +822,7 @@ export class MCPTools {
     return this.contextResolver.getManagedFileMap(input)
   }
 
-  // ===== MCP 响应包装 =====
+  // ===== MCP response wrapper =====
 
   wrap = textResult
 }

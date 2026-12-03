@@ -7,7 +7,7 @@ import url from 'url'
 import { I18nT } from '@lang/runtime'
 import { buildInternalApiHeaders, buildInternalApiUrl } from '@shared/InternalApi'
 
-// 添加常量定义
+// Constant definitions
 const GITHUB_AUTH_URL = 'https://github.com/login/oauth/authorize'
 /**
  * GitHub OAuth
@@ -17,13 +17,13 @@ class OAuth {
   private server: http.Server | null = null
   private readonly PORT = 32481
   private readonly REDIRECT_URI = `http://127.0.0.1:${this.PORT}/callback`
-  private readonly GITHUB_CLIENT_ID = 'Ov23liF7xr41xEMUYAEW' // 需要替换为实际的 GitHub Client ID
-  private readonly SCOPES = [] // 请求的权限范围
+  private readonly GITHUB_CLIENT_ID = 'Ov23liF7xr41xEMUYAEW' // Replace with the real GitHub Client ID
+  private readonly SCOPES = [] // Requested permission scopes
   private isCancelled = false
   private uuid = ''
 
   /**
-   * 使用code请求服务端接口获取用户信息
+   * Request the server API with the code to get user info
    * @private
    */
   private async login() {
@@ -36,7 +36,7 @@ class OAuth {
         code: this.code
       }
 
-      console.log('发送登录请求到服务端:', data)
+      console.log('Sending login request to the server:', data)
 
       const res = await axios({
         url: buildInternalApiUrl('/api/app/user_github_auth_by_code'),
@@ -44,10 +44,10 @@ class OAuth {
         headers: buildInternalApiHeaders(),
         data,
         proxy: getAxiosProxy(),
-        timeout: 30000 // 30秒超时
+        timeout: 30000 // 30 second timeout
       })
 
-      console.log('服务端响应:', res.data)
+      console.log('Server response:', res.data)
 
       if (res.data && res.data?.data?.user) {
         return res.data.data
@@ -55,13 +55,13 @@ class OAuth {
         throw new Error(res.data?.message || I18nT('licenses.loginFail'))
       }
     } catch (error: any) {
-      console.error('登录过程出错:', error)
+      console.error('Login process failed:', error)
       throw error
     }
   }
 
   /**
-   * 创建 HTTP 服务器接收 GitHub 回调
+   * Create an HTTP server to receive the GitHub callback
    */
   private createServer(): Promise<string> {
     return new Promise((resolve, reject) => {
@@ -91,7 +91,7 @@ class OAuth {
           }
 
           if (error) {
-            // GitHub 返回错误
+            // GitHub returned an error
             res.writeHead(200, { 'Content-Type': 'text/html' })
             res.end(
               this.getHtmlResponse(
@@ -111,7 +111,7 @@ class OAuth {
           if (code) {
             this.code = code
 
-            // 发送成功响应页面
+            // Send the success response page
             res.writeHead(200, { 'Content-Type': 'text/html' })
             res.end(
               this.getHtmlResponse(
@@ -122,14 +122,14 @@ class OAuth {
               )
             )
 
-            // 关闭服务器
+            // Close the server
             setTimeout(() => {
               this.closeServer()
             }, 1000)
 
             resolve(code)
           } else {
-            // 没有 code 参数
+            // No code parameter
             res.writeHead(200, { 'Content-Type': 'text/html' })
             res.end(
               this.getHtmlResponse(
@@ -142,7 +142,7 @@ class OAuth {
             this.closeServer()
           }
         } else if (parsedUrl.pathname === '/health') {
-          // 健康检查端点
+          // Health check endpoint
           res.writeHead(200, { 'Content-Type': 'application/json' })
           res.end(JSON.stringify({ status: 'ok', port: this.PORT }))
         } else {
@@ -152,25 +152,25 @@ class OAuth {
       })
 
       this.server.on('error', (err) => {
-        console.error('HTTP服务器错误:', err)
+        console.error('HTTP server error:', err)
         if (!this.isCancelled) {
           reject(err)
         }
       })
 
       this.server.on('clientError', (err, socket) => {
-        console.error('客户端连接错误:', err)
+        console.error('Client connection error:', err)
         socket.end('HTTP/1.1 400 Bad Request\r\n\r\n')
       })
 
       this.server.listen(this.PORT, '127.0.0.1', () => {
-        console.log(`OAuth回调服务器已启动，监听端口 ${this.PORT}`)
+        console.log(`OAuth callback server started, listening on port ${this.PORT}`)
       })
 
-      // 设置超时
+      // Set the timeout
       setTimeout(() => {
         if (this.server && this.server.listening) {
-          console.log('服务器启动超时，正在关闭...')
+          console.log('Server startup timed out, shutting down...')
           this.closeServer()
           reject(new Error(I18nT('licenses.oauthTimeout')))
         }
@@ -179,7 +179,7 @@ class OAuth {
   }
 
   /**
-   * 生成 HTML 响应页面
+   * Generate the HTML response page
    */
   private getHtmlResponse(
     title: string,
@@ -272,15 +272,15 @@ class OAuth {
   }
 
   /**
-   * 关闭 HTTP 服务器
+   * Close the HTTP server
    */
   private closeServer() {
     if (this.server) {
       try {
         this.server.close()
-        console.log('OAuth回调服务器已关闭')
+        console.log('OAuth callback server closed')
       } catch (err) {
-        console.error('关闭服务器时出错:', err)
+        console.error('Error closing the server:', err)
       } finally {
         this.server = null
       }
@@ -288,14 +288,14 @@ class OAuth {
   }
 
   /**
-   * 构建 GitHub 授权 URL
+   * Build the GitHub authorization URL
    */
   private getAuthUrl(): string {
     const params = new URLSearchParams({
       client_id: this.GITHUB_CLIENT_ID,
       redirect_uri: this.REDIRECT_URI,
       scope: this.SCOPES.join(' '),
-      state: this.generateState(), // 防止 CSRF 攻击
+      state: this.generateState(), // prevents CSRF attacks
       allow_signup: 'true'
     })
 
@@ -303,7 +303,7 @@ class OAuth {
   }
 
   /**
-   * 生成随机 state 参数
+   * Generate a random state parameter
    */
   private generateState(): string {
     return (
@@ -314,43 +314,43 @@ class OAuth {
   }
 
   /**
-   * 启动 OAuth 流程
+   * Start the OAuth flow
    */
   private async startAuthFlow(): Promise<string> {
-    // 先创建服务器
+    // Create the server first
     const serverPromise = this.createServer()
 
-    // 构建 GitHub 授权 URL
+    // Build the GitHub authorization URL
     const authUrl = this.getAuthUrl()
-    console.log('GitHub授权URL:', authUrl)
+    console.log('GitHub authorization URL:', authUrl)
 
     await shell.openExternal(authUrl)
 
-    // 等待用户授权并返回 code
+    // Wait for the user to authorize and return the code
     return await serverPromise
   }
 
   /**
-   * 开始授权登录
-   * 开启一个端口号为32481的http服务 用于接收code
-   * 接收到code后 调用login方法获取用户信息
+   * Start the authorization login
+   * Starts an HTTP server on port 32481 to receive the code
+   * After receiving the code, call login to get user info
    */
   startOAuth(): Promise<any> {
     return new Promise(async (resolve, reject) => {
       try {
         this.isCancelled = false
 
-        // 启动授权流程获取 code
+        // Start the authorization flow to get the code
         const code = await this.startAuthFlow()
 
         if (code && !this.isCancelled) {
           this.code = code
-          // 使用 code 调用服务端登录接口
+          // Use the code to call the server login API
           const res = await this.login()
           resolve(res)
         }
       } catch (error: any) {
-        console.error('OAuth流程出错:', error)
+        console.error('OAuth flow failed:', error)
         reject(error)
       } finally {
         this.closeServer()
@@ -359,11 +359,11 @@ class OAuth {
   }
 
   /**
-   * 取消授权登录
-   * 关闭http服务
+   * Cancel the authorization login
+   * Close the HTTP service
    */
   cancel() {
-    console.log('用户取消授权流程')
+    console.log('User cancelled the authorization flow')
     this.isCancelled = true
     this.closeServer()
   }

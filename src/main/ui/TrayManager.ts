@@ -36,10 +36,10 @@ export default class TrayManager extends EventEmitter {
   private blurArmTimer: ReturnType<typeof setTimeout> | undefined
   private layoutNonce: number = 0
   private layoutAppliedResolver: (() => void) | undefined
-  // 弹窗的设计尺寸(WindowManager 创建窗口时也是 270x435),任何 DPI 下 DIP 尺寸都恒定。
-  // 定位/移动都必须用这个常量:Win11 分数缩放下裸 setPosition 每次调用都会让窗口
-  // 膨胀 1~2px,弹窗会越开越大;现读 getBounds() 则会把系统取整抖动反馈进定位。
-  // 每次打开都 setBounds 钉回设计尺寸,DPI 变化造成的漂移也会自动纠正
+  // Popup design size (WindowManager also creates the window at 270x435); the DIP size is constant at any DPI.
+  // Positioning and moving must use this constant: under Win11 fractional scaling a bare setPosition makes the window
+  // grow 1-2px on every call and the popup gets bigger; reading getBounds() feeds system rounding jitter back into positioning.
+  // setBounds pins the design size on every open, so DPI-change drift corrects itself.
   private popupSize = { width: 270, height: 435 }
 
   constructor() {
@@ -145,7 +145,7 @@ export default class TrayManager extends EventEmitter {
       })
     }
 
-    // 分隔线不计入 15 项限制；固定操作在分组后追加，始终留在顶层。
+    // Separators do not count against the 15-item limit; fixed actions are appended after the groups and always stay on top.
     let itemCount = 0
     const overflowIndex = menus.findIndex((item) => item.type !== 'separator' && ++itemCount > 15)
     if (overflowIndex >= 0) {
@@ -180,7 +180,7 @@ export default class TrayManager extends EventEmitter {
   }
 
   iconChange(status: boolean) {
-    // 退出时 renderer 仍可能发送状态 IPC；托盘销毁后不再更新原生对象。
+    // The renderer may still send state IPC while exiting; after the tray is destroyed never update the native object.
     if (this.tray.isDestroyed()) return
     this.active = status
     this.tray.setImage(this.active ? this.activeIcon : this.normalIcon)
@@ -195,8 +195,8 @@ export default class TrayManager extends EventEmitter {
   }
 
   /**
-   * 绑定新建的弹窗窗口。托盘样式切换(modern→classic→modern)会销毁并重建窗口,
-   * 状态标志必须一起重置。
+   * Bind the newly created popup window. Switching the tray style (modern to classic to modern) destroys and recreates the window,
+   * so the state flags must be reset together.
    */
   attachWindow(win: BrowserWindow) {
     this.closePopup()
@@ -206,8 +206,8 @@ export default class TrayManager extends EventEmitter {
     this.alwaysOnTopArmed = false
   }
 
-  /** 先同步布局再显示。失焦监听在 show 前绑定,避免漏掉打开时的失焦。
-   * Windows 给托盘菜单的前台切换留出短暂缓冲,结束时检查实际焦点。 */
+  /** Sync the layout before showing. Bind the blur listener before show so a blur during opening is not missed.
+   * Windows leaves a short buffer for foreground switching of the tray menu; check the real focus at the end.
   async openPopup(x: number, y: number, side: TrayPopupSide, arrowOffset: number) {
     const win = this.window
     if (this.tray.isDestroyed() || !win || win.isDestroyed()) {
@@ -215,12 +215,12 @@ export default class TrayManager extends EventEmitter {
     }
     this.closePopup()
     const generation = this.popupGeneration
-    // 先置意图标志:布局回执是异步的,期间再次点击会得到正确的"关闭"切换
+    // Set the intent flag first: the layout acknowledgement is async, and a second click meanwhile must toggle to "close" correctly
     this.show = true
     this.clicking = true
     win.removeListener('blur', this.onBlur)
-    // 等渲染层真正应用了方向/箭头再显示;直接发 IPC 不等回执的话,窗口可见后
-    // 布局才落地,箭头会以旧位置渲染一帧再跳变(肉眼可见的"闪一下")
+    // Wait until the renderer really applied the direction/arrow before showing; sending IPC without waiting for the ack makes the window
+    // visible while the layout lands later, so the arrow renders one frame at the old position and visibly jumps ("flicker").
     await this.syncPopupLayout(side, arrowOffset)
     if (
       !this.show ||
@@ -229,14 +229,14 @@ export default class TrayManager extends EventEmitter {
       this.tray.isDestroyed() ||
       win.isDestroyed()
     ) {
-      // 等待期间已被关闭(快速切换),放弃本次打开
+      // Closed during the wait (fast toggle), so skip this open
       return
     }
-    // setBounds 把尺寸钉回设计值:裸 setPosition 在 Win11 分数缩放下每次调用
-    // 都让窗口膨胀 1~2px,弹窗会越开越大
+    // setBounds pins the size back to the design value: bare setPosition under Win11 fractional scaling
+    // makes the window grow 1-2px on every call and the popup gets bigger
     win.setBounds({ x: Math.round(x), y: Math.round(y), ...this.popupSize })
     if (!this.alwaysOnTopArmed) {
-      // 置顶只需设置一次,每次重设都在挑动 z-order,可能引入额外闪烁
+      // Topmost only needs to be set once; resetting it every time disturbs z-order and may add flicker
       win.setAlwaysOnTop(true, 'screen-saver')
       this.alwaysOnTopArmed = true
     }
@@ -251,7 +251,7 @@ export default class TrayManager extends EventEmitter {
           return
         }
         this.clicking = false
-        // 缓冲期间的 blur 已发生,不能等待窗口再次失焦才关闭。
+        // A blur already happened during the buffer, so do not wait for another blur before closing.
         if (!win.isFocused()) {
           this.lastBlurCloseAt = Date.now()
           this.closePopup()
@@ -260,8 +260,8 @@ export default class TrayManager extends EventEmitter {
     }
   }
 
-  /** 关闭弹窗:真正 hide。隐藏窗口不存在也就谈不上拦截点击(issue #869),
-   * 不做 setOpacity(0) 之类的伪隐藏,避免再次 show 时不合成画面 */
+  /** Close the popup: really hide it. A hidden window cannot intercept clicks (issue #869),
+   * so no fake hiding such as setOpacity(0), which avoids a missing frame when showing again
   closePopup() {
     const win = this.window
     this.show = false
@@ -278,7 +278,7 @@ export default class TrayManager extends EventEmitter {
     }
     win.removeListener('blur', this.onBlur)
     if (win.isFocused()) {
-      // 主动交还焦点,避免隐藏前窗口一直攥着键盘输入
+      // Give focus back proactively so the window does not keep keyboard input while hiding
       win.blur()
     }
     win.hide()
@@ -288,8 +288,8 @@ export default class TrayManager extends EventEmitter {
     if (this.tray.isDestroyed()) return
     event?.preventDefault?.()
     if (!this.show && Date.now() - this.lastBlurCloseAt < 350) {
-      // Windows 下弹窗打开时点击图标会先触发 blur(已自动关窗)再触发 click,
-      // 此时 this.show 已为 false,若照常处理会把刚关掉的弹窗立刻重新打开
+      // On Windows, clicking the icon while the popup is open fires blur (which already closes it) and then click;
+      // at that point this.show is false, and handling it normally would reopen the popup that was just closed
       return
     }
     this.clicking = true
@@ -298,14 +298,14 @@ export default class TrayManager extends EventEmitter {
     this.emit('click', x, y, arrowOffset, !this.show, side)
   }
 
-  /** 弹窗相对图标的方向与箭头偏移,供显示前先把布局同步给渲染层 */
+  /** Popup direction relative to the icon and arrow offset, synced to the renderer before showing */
   getPopupLayout() {
     if (this.tray.isDestroyed()) return
     const { side, arrowOffset } = this.resolvePlacement()
     return { side, arrowOffset }
   }
 
-  /** 把方向/箭头一次性推给渲染层(dom-ready 预热用,不等回执) */
+  /** Push the direction/arrow to the renderer once (dom-ready warm-up, no ack wait) */
   pushPopupLayout() {
     const layout = this.getPopupLayout()
     if (!layout) return
@@ -313,7 +313,7 @@ export default class TrayManager extends EventEmitter {
     this.sendPopupLayout(side, arrowOffset)
   }
 
-  /** 渲染层已应用最新布局的回执,由 IPCHandler 转发 */
+  /** Acknowledgement that the renderer applied the latest layout, forwarded by IPCHandler */
   notifyLayoutApplied(nonce: number) {
     if (nonce === this.layoutNonce) {
       this.layoutAppliedResolver?.()
@@ -321,7 +321,7 @@ export default class TrayManager extends EventEmitter {
     }
   }
 
-  /** 发送布局并等待渲染层回执;回执丢失时按超时兜底,绝不卡住打开流程 */
+  /** Send the layout and wait for the renderer ack; a lost ack falls back to a timeout and never blocks opening */
   private syncPopupLayout(side: TrayPopupSide, arrowOffset: number): Promise<void> {
     if (!this.sendPopupLayout(side, arrowOffset)) {
       return Promise.resolve()
@@ -354,20 +354,20 @@ export default class TrayManager extends EventEmitter {
 
   private resolvePlacement(): TrayPopupPlacement {
     let trayBounds = this.tray.getBounds()
-    // Linux 托盘(AppIndicator/StatusNotifier)的 getBounds() 恒为 0,点击时光标就在图标上,用光标位置代替
+    // Linux tray (AppIndicator/StatusNotifier) getBounds() is always 0; on click the cursor is on the icon, so use the cursor position instead
     if (trayBounds.width <= 0 || trayBounds.height <= 0) {
       const cursor = screen.getCursorScreenPoint()
       const { workArea } = screen.getDisplayNearestPoint(cursor)
-      // 底部面板以面板上沿为锚点,否则向上展开的弹窗会压住面板
+      // The bottom panel anchors at its top edge, otherwise an upward popup covers the panel
       const y = Math.min(cursor.y, workArea.y + workArea.height)
       trayBounds = { x: cursor.x, y, width: 1, height: 1 }
     }
-    // 尺寸不能用 getBounds() 现读:系统取整后的实际值会随位置/DPI 抖动,
-    // 用它定位会自我放大误差;统一用设计尺寸,与实际渲染最多差 1px,不可感知
+    // Size must not be read live from getBounds(): the rounded system value jitters with position/DPI,
+    // and using it to position would amplify the error; use the design size, which differs from the render by at most 1px.
     const size = this.popupSize
     const centerX = trayBounds.x + trayBounds.width * 0.5
     const centerY = trayBounds.y + trayBounds.height * 0.5
-    // 图标可能在副屏上,定位与边界判断都要基于图标所在的显示器
+    // The icon may be on a secondary display; positioning and bounds checks must use that display
     const display = screen.getDisplayNearestPoint({
       x: Math.round(centerX),
       y: Math.round(centerY)
@@ -382,10 +382,10 @@ export default class TrayManager extends EventEmitter {
   }
 
   /**
-   * 托盘图标落在 workArea 之外的那一侧,就是任务栏所在边,弹窗要朝相反方向展开。
-   * 任务栏自动隐藏时 workArea 与屏幕一致,四条边都探测不到,只能按图标所在半屏兜底:
-   * 这种情况下垂直任务栏(图标挤在屏幕角落,与上下边的距离往往更近)会被当作水平处理,
-   * 弹窗开在图标上/下方而不是侧面——已知不处理,角落位置本身也无法可靠区分方向。
+   * The side of the workArea where the tray icon falls outside is the taskbar side, so the popup expands the other way.
+   * When the taskbar auto-hides, the workArea equals the screen and no edge can be detected, so fall back to the icon's half-screen:
+   * a vertical taskbar (icon squeezed into a screen corner, usually closer to the top/bottom edge) is then treated as horizontal,
+   * opening the popup above/below the icon instead of beside it - a known limitation, since a corner position cannot be classified reliably.
    */
   private getPopupSide(display: Display, trayBounds: Rectangle): TrayPopupSide {
     const { workArea } = display
@@ -414,7 +414,7 @@ export default class TrayManager extends EventEmitter {
     size: { width: number; height: number }
   ): TrayPopupPlacement {
     const horizontal = side === 'up' || side === 'down'
-    // 首选方向放不下时借另一个方向:上下互为备选,左右任务栏则退回图标上方/下方
+    // When the preferred direction does not fit, use the other one: up/down are alternatives, and a left/right taskbar falls back to above/below
     const candidates: TrayPopupSide[] = horizontal
       ? [side, side === 'up' ? 'down' : 'up']
       : [side, 'up', 'down']
@@ -424,8 +424,8 @@ export default class TrayManager extends EventEmitter {
         return placement
       }
     }
-    // 可用区比弹窗还小时哪个方向都放不下,退到首选方向并贴住可用区上/左边缘,
-    // 保证不会被整体挤到屏幕之外(另一侧放不下只能超出屏幕,窗口尺寸固定无法再缩)
+    // When the workArea is smaller than the popup nothing fits; fall back to the preferred direction and pin to the top/left edge of the workArea,
+    // so it is never pushed entirely off screen (the other side cannot fit and the window size is fixed)
     const { workArea } = display
     const areaBottom = workArea.y + workArea.height
     const fallback = this.buildPlacement(display, side, trayBounds, size)
@@ -452,7 +452,7 @@ export default class TrayManager extends EventEmitter {
       Math.round(Math.min(Math.max(value, min), Math.max(min, max)))
 
     if (side === 'up' || side === 'down') {
-      // 与图标同列:水平居中对齐图标,箭头横向对准图标中心
+      // Same column as the icon: center horizontally on the icon, with the arrow aligned to the icon center
       const x = clamp(centerX - size.width * 0.5, workArea.x, areaRight - size.width)
       const y =
         side === 'up'
@@ -462,7 +462,7 @@ export default class TrayManager extends EventEmitter {
       const fits = side === 'up' ? y >= workArea.y : y + size.height <= areaBottom
       return { x, y: Math.round(y), side, arrowOffset, fits }
     }
-    // 与图标同一行:垂直居中对齐图标,箭头纵向对准图标中心
+    // Same row as the icon: center vertically on the icon, with the arrow aligned to the icon center
     const x = side === 'right' ? workArea.x : areaRight - size.width
     const y = clamp(centerY - size.height * 0.5, workArea.y, areaBottom - size.height)
     const arrowOffset = clamp(centerY - y - 6, 15, size.height - 21)
