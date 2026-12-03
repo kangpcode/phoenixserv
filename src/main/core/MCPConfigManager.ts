@@ -112,6 +112,7 @@ export default class MCPConfigManager {
       key = { ...key, allowedOrigins: [...new Set(origins)] }
     }
     // electron-store supports both set(key, value) and set(object)
+    // @ts-ignore - the overloads cannot express the forwarded argument tuple
     this.config?.set(key, ...args)
     return this.config?.store
   }
