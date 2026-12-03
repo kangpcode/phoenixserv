@@ -33,12 +33,11 @@ export const AsideSetup = (flag: AllAppModule) => {
     if (appStore.currentPage === path) {
       return Promise.reject(new Error('Path Not Change'))
     }
+    const previousPage = appStore.currentPage
     appStore.currentPage = path
     return Router.push({ path }).catch((error) => {
-      // Keep the sidebar and route state consistent if navigation fails.
-      if (appStore.currentPage === path) {
-        appStore.currentPage = appStore.currentPage
-      }
+      // Restore the previous route state if navigation fails.
+      appStore.currentPage = previousPage
       throw error
     })
   }

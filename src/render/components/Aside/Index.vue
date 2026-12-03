@@ -836,18 +836,20 @@
     AppServiceModule?.[flag]?.switchChange()
   }
 
-  const nav = (page: string) => {
-    return new Promise((resolve) => {
-      if (currentPage.value === page) {
-        resolve(true)
-      }
-      Router.push({
-        path: page
-      })
-        .then()
-        .catch()
-      appStore.currentPage = page
-    })
+  const nav = async (page: string) => {
+    if (currentPage.value === page) {
+      return true
+    }
+    const previousPage = currentPage.value
+    appStore.currentPage = page
+    try {
+      await Router.push({ path: page })
+      return true
+    } catch (error) {
+      // Keep sidebar and route state consistent if navigation fails.
+      appStore.currentPage = previousPage
+      throw error
+    }
   }
 
   IPC.on('APP:Tray-Command').then((key: string, fn: string, arg: any) => {
