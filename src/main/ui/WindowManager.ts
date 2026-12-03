@@ -242,11 +242,11 @@ export default class WindowManager extends EventEmitter {
     }
 
     window.webContents.on('render-process-gone', (_event, details) => {
-      logWindowEvent('render-process-gone', details).catch()
+      logWindowEvent('render-process-gone', details)
     })
 
     window.on('unresponsive', () => {
-      logWindowEvent('unresponsive').catch()
+      logWindowEvent('unresponsive')
     })
   }
 
