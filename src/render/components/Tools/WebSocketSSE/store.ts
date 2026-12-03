@@ -135,6 +135,9 @@ const store = reactive({
   get canSend() {
     return this.protocol === 'websocket' && this.status === 'Connected'
   },
+  get urlPlaceholder() {
+    return this.protocol === 'websocket' ? defaultWebSocketUrl : defaultSseUrl
+  },
   get connectedDuration() {
     if (!connectedAt || this.status !== 'Connected') {
       return '0s'

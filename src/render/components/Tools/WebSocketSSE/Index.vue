@@ -27,11 +27,7 @@
               <el-form-item class="xl:col-span-2" label-position="top" label="URL:">
                 <el-input
                   v-model.trim="Store.url"
-                  :placeholder="
-                    Store.protocol === 'websocket'
-                      ? 'ws://localhost:3000/ws'
-                      : 'http://localhost:3000/events'
-                  "
+                  :placeholder="Store.urlPlaceholder"
                   @keyup.enter="Store.connect()"
                 />
               </el-form-item>
