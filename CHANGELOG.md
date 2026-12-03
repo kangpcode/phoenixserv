@@ -6,6 +6,8 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 
 | Sequence | Version | Date | Milestone | Source State |
 | :--- | :--- | :--- | :--- | :--- |
+| 14 | **2.3.6** | 2026-12-03 | Linux Blank-Window Fix, OAuth Defaults & Public Roadmap | Current `phoenixserv` tree |
+| — | **cloud 1.1.3** | 2026-12-03 | Cloud Panel: Release Sync, Roadmap & Changelog | Current `phxserv-cloud` tree (independent version line) |
 | 13 | **2.3.5** | 2026-12-02 | Dual-Endpoint API, Native Licensing & Cloud 1.1.2 | Current `phoenixserv` tree |
 | — | **cloud 1.1.2** | 2026-12-02 | Cloud Panel: One-Shot Install, Native Licensing & Manual Payment | Current `phxserv-cloud` tree (independent version line) |
 | 12 | **2.1.0** | 2026-12-02 | Auto-Update Popup, Cloud Node Sync & Production Release | Current `phoenixserv` tree |
@@ -20,6 +22,39 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 | 3 | **1.2.1** | 2026-11-30 | Native Profile & Storage Layout | Changelog / retro reconstruction |
 | 2 | **1.2.0** | 2026-11-30 | Liquid Glass Theme Layer | Changelog / retro reconstruction |
 | 1 | **1.1.0** | 2026-11-30 | Initial PhoeniXServ Release | Commit `112bbf13f` |
+
+---
+
+## [2.3.6] — 2026-12-03
+
+### PhoeniXServ 2.3.6 — Linux Blank-Window Fix, OAuth Defaults & Public Roadmap
+
+- **Linux Blank Window Fix (`src/main/Application.ts`, `src/main/ui/WindowManager.ts`)**:
+  - Disabled GPU compositing and hardware acceleration on Linux; the app no longer opens a blank/white window on high-DPI and hybrid-GPU desktops.
+  - Recreating the main window now resets `rendererReady` and clears stale references, so reopening the app always renders normally.
+- **Storage Resilience (`src/render/util/Storage.ts`)**:
+  - Empty or expired cache entries resolve to `undefined` instead of throwing `expire` / `no found`; consumers in Podman and Startup Groups read them safely.
+- **GitHub OAuth Defaults (`src/main`, `github-app-manifest.json`, `scripts/create-github-app.mjs`)**:
+  - Updated the default GitHub OAuth client ID placeholder and added a GitHub App manifest with a creation script so sign-in works from a clean checkout.
+- **Roadmap & Docs**:
+  - Added `ROADMAP.md` and a `/roadmap/` page on the website; roadmap is linked from the nav next to the changelog.
+  - Version bumped to `2.3.6` across `package.json`, `configs/electron-builder*.ts`, `portal/`, `website/`, and the panel defaults.
+
+---
+
+## [cloud 1.1.3] — 2026-12-03
+
+### PhoeniXServ Cloud Panel 1.1.3 — Release Sync, Roadmap & Changelog
+
+The Cloud Panel is versioned independently from the desktop app (current panel line `1.1.3`, app line `2.3.6`).
+
+- **Version Sync (`phxserv-cloud/package.json`, `src/core/portalClient.ts`, `data/phxserv-cloud-state.json`)**:
+  - Panel version bumped to `1.1.3`; the update checker now compares against `phxserv-cloud-v1.1.3` on the portal and GitHub Releases.
+- **Roadmap & Changelog**:
+  - Published a shared public roadmap (`ROADMAP.md`, `/roadmap/`) covering the app and the cloud panel.
+  - Changelog entries for both version lines live at `/changelog/` and `CHANGELOG.md`.
+- **Portal (`portal/`)**:
+  - Seed releases, defaults and admin placeholders now advertise app `2.3.6` / cloud `1.1.3`; no license or payment schema changes.
 
 ---
 
@@ -47,7 +82,7 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 
 ### PhoeniXServ Cloud Panel 1.1.2 — One-Shot Install, Native Licensing & Manual Payment
 
-The Cloud Panel is versioned independently from the desktop app (current panel line `1.1.2`, app line `2.3.5`).
+The Cloud Panel is versioned independently from the desktop app (at the time of 1.1.2 the panel line was `1.1.2`, app line `2.3.5`).
 
 - **One-Shot Install & Update (`phxserv-cloud/scripts/`)**:
   - Install: `curl -fsSL https://kangpcode.github.io/phoenixserv/cloud/install.sh | bash`.
