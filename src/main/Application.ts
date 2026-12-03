@@ -1018,10 +1018,13 @@ export default class Application extends EventEmitter {
   }
 
   showPage(page: string) {
-    if (this.mainWindow) {
+    // A closed window stays referenced here; recreate instead of forwarding to a dead window.
+    if (this.mainWindow && !this.mainWindow.isDestroyed()) {
       void this.windowManager.showWindow(page)
       return
     }
+    this.mainWindow = undefined
+    AppNodeFnManager.mainWindow = undefined
 
     const win = this.windowManager.openWindow(page)
     this.mainWindow = win

@@ -19,8 +19,8 @@ const VersionManager: VersionManagerType = reactiveBindObject({
   async init(image: string) {
     this.fetching[image] = true
     try {
-      const arr: string[] = await StorageGetAsync(`flyenv-podman-image-${image}-versions`)
-      this.versions[image] = reactive(arr)
+      const arr = await StorageGetAsync<string[]>(`flyenv-podman-image-${image}-versions`)
+      this.versions[image] = reactive(Array.isArray(arr) ? arr : [])
       delete this.fetching[image]
       return
     } catch {}

@@ -3,7 +3,11 @@ import localForage from 'localforage'
 export const StorageGet = (key: string) => {
   let saved: any = localStorage.getItem(key)
   if (saved) {
-    saved = JSON.parse(saved)
+    try {
+      saved = JSON.parse(saved)
+    } catch {
+      return undefined
+    }
     const time = Math.round(new Date().getTime() / 1000)
     if (time < saved.expire) {
       return saved.data
@@ -37,12 +41,13 @@ export const StorageGetAsync = async <T>(key: string): Promise<T> => {
     if (time < saved.expire) {
       return saved.data
     }
-    throw new Error('expire')
+    // Expired cache is a normal miss: resolve empty instead of rejecting.
+    return undefined as unknown as T
   }
   if (saved?.data) {
     return saved.data
   }
-  throw new Error('no found')
+  return undefined as unknown as T
 }
 
 export const StorageSetAsync = async (key: string, obj: any, second?: number) => {

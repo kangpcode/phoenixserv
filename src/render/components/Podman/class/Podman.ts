@@ -49,7 +49,7 @@ class Podman {
     }
     StorageGetAsync(storeKey)
       .then((res: any) => {
-        this.imageVersion = reactive(res)
+        this.imageVersion = reactive(res ?? {})
       })
       .catch(doFetch)
   }
