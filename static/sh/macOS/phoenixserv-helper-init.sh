@@ -10,12 +10,12 @@ DATA_ROOT="$4"
 LABEL='com.phoenixserv.helper'
 HELPER_DIR='/Library/Application Support/PhoeniXServ/Helper'
 PLIST_PATH='/Library/LaunchDaemons/com.phoenixserv.helper.plist'
-BIN_DEST="$HELPER_DIR/flyenv-helper"
+BIN_DEST="$HELPER_DIR/phoenixserv-helper"
 
 fail() { echo "PhoeniXServ helper installation failed: $*" >&2; exit 1; }
 [ "$(/usr/bin/id -u)" = 0 ] || fail 'administrator authorization is required'
 # Do not permit a direct execution of the desktop-writable installer.
-case "$0" in /private/var/root/flyenv-helper-install.*/*) ;; *) fail 'installer must run from protected staging' ;; esac
+case "$0" in /private/var/root/phoenixserv-helper-install.*/*) ;; *) fail 'installer must run from protected staging' ;; esac
 for file in "$0" "$BIN" "$PLIST_SRC"; do
   [ -f "$file" ] && [ ! -L "$file" ] || fail "invalid staged file: $file"
 done

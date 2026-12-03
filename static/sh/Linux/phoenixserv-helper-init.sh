@@ -6,9 +6,9 @@ export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 BIN="$1"
 ROLE="$2"
 DATA_PATH="$3"
-SERVICE_NAME=flyenv-helper
-BIN_DEST=/usr/local/bin/flyenv-helper
-SERVICE_PATH=/etc/systemd/system/flyenv-helper.service
+SERVICE_NAME=phoenixserv-helper
+BIN_DEST=/usr/local/bin/phoenixserv-helper
+SERVICE_PATH=/etc/systemd/system/phoenixserv-helper.service
 
 check_directory() {
   local path="$1"
@@ -38,27 +38,27 @@ stop_existing_helper() {
 }
 # Preserve administrator-configured system directories; only manage our own assets.
 mkdir -p /usr/local/bin
-ensure_helper_directory /etc/flyenv-helper
-TEMP_BIN=$(mktemp /usr/local/bin/.flyenv-helper.XXXXXX)
+ensure_helper_directory /etc/phoenixserv-helper
+TEMP_BIN=$(mktemp /usr/local/bin/.phoenixserv-helper.XXXXXX)
 trap 'rm -f "$TEMP_BIN"' EXIT
 install -o root -g root -m 0755 "$BIN" "$TEMP_BIN"
 stop_existing_helper
 "$TEMP_BIN" --install-linux-policy "$ROLE" "$DATA_PATH"
 mv -T "$TEMP_BIN" "$BIN_DEST"
 
-TEMP_UNIT=$(mktemp /etc/systemd/system/.flyenv-helper.XXXXXX)
+TEMP_UNIT=$(mktemp /etc/systemd/system/.phoenixserv-helper.XXXXXX)
 cat > "$TEMP_UNIT" <<'UNIT'
 [Unit]
 Description=PhoeniXServ limited privileged helper
 After=local-fs.target
 
 [Service]
-ExecStart=/usr/local/bin/flyenv-helper
+ExecStart=/usr/local/bin/phoenixserv-helper
 Restart=on-failure
 User=root
 Group=root
 UMask=0077
-RuntimeDirectory=flyenv-helper
+RuntimeDirectory=phoenixserv-helper
 RuntimeDirectoryMode=0755
 NoNewPrivileges=yes
 

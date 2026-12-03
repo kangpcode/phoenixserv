@@ -32,8 +32,8 @@ const conf: Configuration = {
     asarUnpack: ['**/*.node', '**/node_modules/sharp/**/*', '**/node_modules/@img/**/*'],
     extraResources: [
       {
-        from: 'src/helper-go/dist/flyenv-helper-windows-amd64-v1.exe',
-        to: 'app.asar.unpacked/node_modules/helper/flyenv-helper.exe'
+        from: 'src/helper-go/dist/phoenixserv-helper-windows-amd64-v1.exe',
+        to: 'app.asar.unpacked/node_modules/helper/phoenixserv-helper.exe'
       }
     ],
     // Windows release signing is performed from GitHub workflow artifacts via the

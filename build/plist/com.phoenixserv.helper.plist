@@ -12,7 +12,7 @@
 
     <key>ProgramArguments</key>
     <array>
-        <string>/Library/Application Support/FlyEnv/Helper/flyenv-helper</string>
+        <string>/Library/Application Support/PhoeniXServ/Helper/phoenixserv-helper</string>
     </array>
 
     <key>RunAtLoad</key>
