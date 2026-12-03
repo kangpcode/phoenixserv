@@ -217,8 +217,7 @@ export default class WindowManager extends EventEmitter {
   }
 
   private bindDiagnostics(page: string, window: BrowserWindow) {
-    const logWindowEvent = async (eventName: string, details: Record<string, any> = {}) => {
-      const gpuInfo = await app.getGPUInfo('basic').catch((error) => ({ error: `${error}` }))
+    const logWindowEvent = (eventName: string, details: Record<string, any> = {}) => {
       const payload = {
         page,
         eventName,
@@ -229,9 +228,7 @@ export default class WindowManager extends EventEmitter {
         platform: process.platform,
         platformVersion: process.getSystemVersion?.(),
         appVersion: app.getVersion(),
-        activeForkActions: global.Server.DebugForkActions ?? [],
-        gpuFeatureStatus: app.getGPUFeatureStatus(),
-        gpuInfo
+        activeForkActions: global.Server.DebugForkActions ?? []
       }
       const message = JSON.stringify(payload)
       logger.error(`[PhoeniXServ][WindowDiagnostics] ${message}`)

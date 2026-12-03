@@ -64,10 +64,7 @@ export default class Launcher extends EventEmitter {
   }
 
   handleDiagnosticEvents() {
-    app.on('child-process-gone', async (_event, details) => {
-      const gpuInfo = app.isReady()
-        ? await app.getGPUInfo('basic').catch((error) => ({ error: `${error}` }))
-        : undefined
+    app.on('child-process-gone', (_event, details) => {
       const payload = {
         details,
         electron: process.versions.electron,
@@ -76,9 +73,7 @@ export default class Launcher extends EventEmitter {
         platform: process.platform,
         platformVersion: process.getSystemVersion?.(),
         appVersion: app.isReady() ? app.getVersion() : global.Server?.APPVersion,
-        activeForkActions: global.Server?.DebugForkActions ?? [],
-        gpuFeatureStatus: app.isReady() ? app.getGPUFeatureStatus() : undefined,
-        gpuInfo
+        activeForkActions: global.Server?.DebugForkActions ?? []
       }
       const message = JSON.stringify(payload)
       logger.error(`[PhoeniXServ][ChildProcessGone] ${message}`)
