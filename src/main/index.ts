@@ -6,6 +6,14 @@ import is from 'electron-is'
 import { isLinux } from '@shared/utils'
 import { getElectronResourcePath } from './utils/AppRuntimePath'
 
+// Linux/Wayland blank-window + GPU "Persistent cache error" fix.
+// Must run before app ready / before electron-debug spawns the GPU process.
+if (isLinux()) {
+  app.commandLine.appendSwitch('disable-gpu-compositing')
+  app.commandLine.appendSwitch('disable-gpu')
+  app.disableHardwareAcceleration()
+}
+
 if (is.production() && !isLinux()) {
   if (process.env?.PORTABLE_EXECUTABLE_DIR) {
     const portableDataPath = path.join(process.env.PORTABLE_EXECUTABLE_DIR, 'FlyEnv-Data')
