@@ -20,8 +20,7 @@ class OAuth {
   // PhoeniXServ's own GitHub App OAuth client ID.
   // Override at build/runtime with PHOENIXSERV_GITHUB_CLIENT_ID; never reuse FlyEnv's app.
   private readonly GITHUB_CLIENT_ID =
-    process.env.PHOENIXSERV_GITHUB_CLIENT_ID?.trim() ||
-    'REPLACE_WITH_PHOENIXSERV_GITHUB_APP_CLIENT_ID'
+    process.env.PHOENIXSERV_GITHUB_CLIENT_ID?.trim() || 'Iv23lis9m87SjZbXLqNH'
   private readonly SCOPES = [] // Requested permission scopes
   private isCancelled = false
   private uuid = ''
