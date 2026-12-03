@@ -1025,6 +1025,8 @@ export default class Application extends EventEmitter {
     }
     this.mainWindow = undefined
     AppNodeFnManager.mainWindow = undefined
+    // Wait for the new renderer before sending privileged commands to it.
+    this.rendererReady = false
 
     const win = this.windowManager.openWindow(page)
     this.mainWindow = win
