@@ -150,6 +150,11 @@
 <style lang="scss" scoped>
   .about-card {
     border-radius: 14px;
+    user-select: text;
+
+    :deep(.el-card__body) {
+      padding: 18px 20px;
+    }
   }
 
   .about-hero {

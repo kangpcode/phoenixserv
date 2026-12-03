@@ -170,7 +170,10 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+    min-height: 100%;
+    padding-right: 4px;
     padding-bottom: 20px;
+    user-select: text;
   }
 
   .creator-card {

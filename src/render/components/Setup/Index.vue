@@ -22,7 +22,7 @@
         >
       </div>
     </div>
-    <div class="main-block">
+    <div class="main-block" :class="{ 'main-block-scroll': scrollableTab }">
       <Common v-if="store.tab === 'base'"></Common>
       <ModuleVM v-else-if="store.tab === 'module'" />
       <Plugins v-else-if="store.tab === 'plugins'" />
@@ -47,6 +47,10 @@
   import Plugins from './Plugins/index.vue'
 
   const store = SetupStore()
+
+  // These pages are plain document layouts rather than fixed-height service
+  // panels, so the block itself has to scroll instead of clipping them.
+  const scrollableTab = computed(() => store.tab === 'about' || store.tab === 'creator')
 
   const tabs = computed(() => {
     return [
@@ -81,3 +85,11 @@
     ]
   })
 </script>
+
+<style lang="scss" scoped>
+  .main-block.main-block-scroll {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-gutter: stable;
+  }
+</style>
