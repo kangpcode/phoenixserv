@@ -3,6 +3,8 @@
 Referensi akun, kredensial, dan environment variable untuk seluruh ekosistem PhoeniXServ.
 **Jangan commit nilai rahasia yang sebenarnya.** Ganti semua default sebelum produksi.
 
+> Status versi: app desktop **2.3.6**, portal **2.3.5**, phxserv-cloud **1.1.2**, website **2.3.5**.
+
 ---
 
 ## 1. Komponen
@@ -12,7 +14,7 @@ Referensi akun, kredensial, dan environment variable untuk seluruh ekosistem Pho
 | **PhoeniXServ (desktop app)** | Launcher lokal (Windows/macOS/Linux) | `src/` (repo ini) |
 | **Portal** | API terpusat + dashboard lisensi (Vercel Edge) | `portal/` (privat, deploy `vercel --prod`) |
 | **phxserv-cloud** | Panel hosting multi-tenant (file/DB manager, billing) | `phxserv-cloud/` (privat) |
-| **Website** | Situs publik + changelog | `website/` (GitHub Pages) |
+| **Website** | Situs publik + changelog + news | `website/` (GitHub Pages) |
 
 ---
 
@@ -31,8 +33,8 @@ Environment (`portal/.env` atau Vercel Project Settings):
 | `REQUIRE_API_KEY` | `true`/`false` |
 | `PUBLIC_BASE_URL` | URL publik portal |
 | `KV_REST_API_URL` / `KV_REST_API_TOKEN` | Vercel KV / Upstash (storage persisten) |
-| `CRON_SECRET` | Header `Authorization: Bearer` untuk cron harian |
-| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | **GitHub App milik PhoeniXServ** (bukan PhoeniXServ) |
+| `CRON_SECRET` | Header `Authorization: Bearer` untuk cron harian (`0 0 * * *`) |
+| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | **GitHub App milik PhoeniXServ** (bukan FlyEnv) |
 
 API key diterbitkan/rotasi di **Dashboard → API Keys**.
 
@@ -63,45 +65,52 @@ Installer: `curl -fsSL .../scripts/install.sh | bash` (idempotent; `.env` lama d
 
 ## 4. GitHub App PhoeniXServ (login GitHub di aplikasi)
 
-App memakai **GitHub App milik PhoeniXServ sendiri** (bukan PhoeniXServ).
+App memakai **GitHub App milik PhoeniXServ sendiri** (bukan FlyEnv).
 
-### Cara membuat (satu perintah)
+**Akun GitHub App yang terpasang saat ini:**
+- **Client ID**: `Iv23lis9m87SjZbXLqNH`
+- **Client Secret**: tersimpan di `portal/.env` (git-ignored) dan Vercel Project Settings — **tidak ditulis di dokumen ini**.
+- **Callback URL (OAuth)**: `http://127.0.0.1:32481/callback`
+- **Setup URL (opsional)**: `http://127.0.0.1:32482/setup`
+- **Permissions**: Metadata → Read
+- **Public**: yes
+
+### Cara membuat ulang (satu perintah)
 ```bash
 node scripts/create-github-app.mjs
 ```
-- Script membuka `http://127.0.0.1:32482/`, men-submit manifest `github-app-manifest.json` ke GitHub, menunggu redirect setup, lalu menukar code dan mencetak `client_id` / `client_secret` (juga menulis `github-app-credentials.json` yang **git-ignored**).
-- Approve app di tab GitHub yang terbuka.
-
-### Atau manual
-GitHub → Settings → Developer settings → GitHub Apps → **New GitHub App**:
-- Name: `PhoeniXServ`
-- Homepage URL: `https://kangpcode.github.io/phoenixserv/`
-- **Callback URL (OAuth)**: `http://127.0.0.1:32481/callback`
-- Setup URL (opsional): `http://127.0.0.1:32482/setup`
-- Permissions: **Metadata → Read** (cukup; hanya baca profil publik via OAuth)
-- Public: yes (agar user lain bisa login)
+- Membuka `http://127.0.0.1:32482/`, submit manifest `github-app-manifest.json`, tunggu redirect setup, tukar code → cetak `client_id` / `client_secret` (juga menulis `github-app-credentials.json` yang **git-ignored**).
 
 ### Set kredensial
-- App (build/runtime): `PHOENIXSERV_GITHUB_CLIENT_ID=<client id>`
-- Portal: `GITHUB_CLIENT_ID=<client id>`, `GITHUB_CLIENT_SECRET=<client secret>`
-- Callback app: `http://127.0.0.1:32481/callback`.
+- App (build/runtime): `PHOENIXSERV_GITHUB_CLIENT_ID=Iv23lis9m87SjZbXLqNH`
+- Portal: `GITHUB_CLIENT_ID=Iv23lis9m87SjZbXLqNH`, `GITHUB_CLIENT_SECRET=<secret>`
 
-Alur: app membuka authorize → callback lokal → kirim `{uuid, code, redirect_uri}` ke Portal `/api/app/user_github_auth_by_code` → Portal menukar code dengan secret (server-side) → user GitHub dikembalikan & diikat ke lisensi device.
+### Alur & auto-save akun
+app membuka authorize → callback lokal 32481 → kirim `{uuid, code, redirect_uri}` ke Portal `/api/app/user_github_auth_by_code` → Portal menukar code dengan secret (server-side) → mengembalikan `user` (dengan `uuid`) + `license`, dan **menyimpan akun** ke `githubAccounts`. App menyimpan `user_uuid` + `githubUser` secara lokal, sehingga **tidak minta login lagi** di sesi berikutnya (dipulihkan via `/api/app/user_github_auth`).
 
 Tanpa env di atas, login GitHub membalas `400 GitHub App not configured`.
 
 ---
 
-## 5. Website
+## 5. Fitur akun & lisensi (portal)
 
-Tidak ada akun. Deploy via GitHub Actions (*Deploy website*) pada branch `phoenixserv`.
+- **Kelola lisensi**: terbitkan, **edit plan** (community/pro/enterprise) via dropdown, disable/enable, **revoke/hapus** — di **Dashboard → Licenses**.
+- **GitHub account**: tersimpan otomatis per device (uuid) → login GitHub persisten.
+- **Pengumuman/Berita**: admin buat di **Dashboard → Announcements** → tersinkron ke aplikasi (check_update), panel cloud (sync), dan website (`/news/`).
 
 ---
 
-## 6. Checklist keamanan
+## 6. Website
+
+Tidak ada akun. Deploy via GitHub Actions (*Deploy website*) pada branch `phoenixserv`. Endpoint portal/API **tidak ditampilkan** di keterangan demi keamanan.
+
+---
+
+## 7. Checklist keamanan
 
 - [ ] Ganti semua password/secret default (portal, cloud, DB).
 - [ ] `CLOUD_EXEC_MODE=systemd` hanya di server tepercaya.
 - [ ] `GITHUB_CLIENT_SECRET` hanya di server (jangan di app/renderer).
+- [ ] Rotasi `GITHUB_CLIENT_SECRET` bila pernah terekspos, lalu perbarui di Vercel.
 - [ ] Rotasi API key & session secret secara berkala.
 - [ ] Jangan commit `.env`, token, atau secret ke repo.
