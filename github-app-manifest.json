@@ -1,9 +1,6 @@
 {
   "name": "PhoeniXServ",
   "url": "https://kangpcode.github.io/phoenixserv/",
-  "hook": {
-    "active": false
-  },
   "redirect_url": "http://127.0.0.1:32481/callback",
   "setup_url": "http://127.0.0.1:32482/setup",
   "setup_on_update": true,

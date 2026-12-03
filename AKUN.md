@@ -65,12 +65,28 @@ Installer: `curl -fsSL .../scripts/install.sh | bash` (idempotent; `.env` lama d
 
 App memakai **GitHub App milik PhoeniXServ sendiri** (bukan FlyEnv).
 
-1. Buat GitHub App/OAuth App milik `kangpcode`.
-2. **Callback URL**: `http://127.0.0.1:32481/callback`.
-3. Set:
-   - App (build/runtime): `PHOENIXSERV_GITHUB_CLIENT_ID=<client id>`
-   - Portal: `GITHUB_CLIENT_ID=<client id>`, `GITHUB_CLIENT_SECRET=<client secret>`
-4. Alur: app membuka authorize → callback lokal → kirim `{uuid, code, redirect_uri}` ke Portal `/api/app/user_github_auth_by_code` → Portal menukar code dengan secret (server-side) → user GitHub dikembalikan & diikat ke lisensi device.
+### Cara membuat (satu perintah)
+```bash
+node scripts/create-github-app.mjs
+```
+- Script membuka `http://127.0.0.1:32482/`, men-submit manifest `github-app-manifest.json` ke GitHub, menunggu redirect setup, lalu menukar code dan mencetak `client_id` / `client_secret` (juga menulis `github-app-credentials.json` yang **git-ignored**).
+- Approve app di tab GitHub yang terbuka.
+
+### Atau manual
+GitHub → Settings → Developer settings → GitHub Apps → **New GitHub App**:
+- Name: `PhoeniXServ`
+- Homepage URL: `https://kangpcode.github.io/phoenixserv/`
+- **Callback URL (OAuth)**: `http://127.0.0.1:32481/callback`
+- Setup URL (opsional): `http://127.0.0.1:32482/setup`
+- Permissions: **Metadata → Read** (cukup; hanya baca profil publik via OAuth)
+- Public: yes (agar user lain bisa login)
+
+### Set kredensial
+- App (build/runtime): `PHOENIXSERV_GITHUB_CLIENT_ID=<client id>`
+- Portal: `GITHUB_CLIENT_ID=<client id>`, `GITHUB_CLIENT_SECRET=<client secret>`
+- Callback app: `http://127.0.0.1:32481/callback`.
+
+Alur: app membuka authorize → callback lokal → kirim `{uuid, code, redirect_uri}` ke Portal `/api/app/user_github_auth_by_code` → Portal menukar code dengan secret (server-side) → user GitHub dikembalikan & diikat ke lisensi device.
 
 Tanpa env di atas, login GitHub membalas `400 GitHub App not configured`.
 
