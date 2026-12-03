@@ -1,5 +1,5 @@
 import { EventEmitter } from 'events'
-import { app, BrowserWindow, nativeImage, screen } from 'electron'
+import { app, BrowserWindow, screen } from 'electron'
 import pageConfig from '../configs/page'
 import { debounce } from '@shared/debounce'
 import Event = Electron.Main.Event
