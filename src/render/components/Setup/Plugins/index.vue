@@ -9,7 +9,13 @@
             <Box class="w-7 h-7" />
           </div>
           <div>
-            <h2 class="text-xl font-bold leading-tight">{{ I18nT('setup.pluginsTitle') }}</h2>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-xl font-bold leading-tight">{{ I18nT('setup.pluginsTitle') }}</h2>
+              <span
+                class="px-2 py-px rounded-full text-[11px] font-semibold tracking-wide text-[var(--el-color-primary)] bg-[var(--el-color-primary-light-9)] border border-[var(--el-color-primary-light-7)]"
+                >PhoeniXServ</span
+              >
+            </div>
             <p class="text-xs opacity-55 mt-1">{{ I18nT('setup.pluginsDescription') }}</p>
           </div>
         </div>
@@ -110,7 +116,7 @@
                       >
                       <el-tag size="small" type="success" effect="light" round>Official</el-tag>
                     </div>
-                    <div class="text-xs opacity-50 mt-1">{{ item.author || 'PhoeniXServ' }}</div>
+                    <div class="text-xs opacity-50 mt-1">{{ pluginAuthor(item) }}</div>
                     <p class="mt-2 text-[13px] leading-relaxed opacity-60 line-clamp-2">
                       {{ pluginDescription(item) || item.id }}
                     </p>
@@ -209,7 +215,7 @@
                           : I18nT('common.state.disabled')
                       }}</span>
                     </div>
-                    <div class="text-xs opacity-40 mt-1">{{ item.id }}</div>
+                    <div class="text-xs opacity-40 mt-1">{{ item.id }} · {{ pluginAuthor(item) }}</div>
                     <p
                       v-if="pluginDescription(item)"
                       class="mt-2 text-[13px] leading-relaxed opacity-60 line-clamp-2"
@@ -336,7 +342,7 @@
                       <el-tag size="small" type="warning" effect="light" round>Third-party</el-tag>
                     </div>
                     <div class="text-xs opacity-50 mt-1">
-                      {{ item.author || 'PhoeniXServ' }} · v{{ item.version }}
+                      {{ pluginAuthor(item) }} · v{{ item.version }}
                     </div>
                     <p class="mt-2 text-[13px] leading-relaxed opacity-60 line-clamp-2">
                       {{ pluginDescription(item) || item.id }}
@@ -388,7 +394,12 @@
   import { ElMessage, ElMessageBox } from 'element-plus'
   import { Box, Delete, Link, Lock, RefreshRight } from '@element-plus/icons-vue'
   import { I18nT } from '@lang/index'
-  import { PluginMarket, pluginDescription, type PluginCatalogItem } from './controller'
+  import {
+    PluginMarket,
+    pluginAuthor,
+    pluginDescription,
+    type PluginCatalogItem
+  } from './controller'
   import { SetupStore } from '../store'
 
   const setupStore = SetupStore()

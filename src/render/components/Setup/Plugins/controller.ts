@@ -31,6 +31,21 @@ export function pluginDescription(item: { description?: PhoeniXServPluginI18nTex
   return resolvePluginI18nText(item.description, AppI18n().global.locale) ?? ''
 }
 
+/**
+ * Author shown in the market. Registry entries published before the rebrand
+ * still carry the upstream "FlyEnv" author, so official catalog entries are
+ * always presented as PhoeniXServ.
+ */
+export function pluginAuthor(item: {
+  author?: string
+  official?: boolean
+  source?: string
+}): string {
+  if (item.official === true || item.source === 'official') return 'PhoeniXServ'
+  const author = item.author?.trim()
+  return author && author.toLowerCase() !== 'flyenv' ? author : 'PhoeniXServ'
+}
+
 export type PluginSource = { url: string; official: boolean }
 
 export function comparePluginVersions(left: string, right: string) {
