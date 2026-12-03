@@ -38,6 +38,11 @@ Environment (`portal/.env` atau Vercel Project Settings):
 
 API key diterbitkan/rotasi di **Dashboard → API Keys**.
 
+**Akun Superadmin (portal):**
+- **Username**: `superadmin`
+- **Password**: tersimpan di `portal/.env` (git-ignored) — **set juga di Vercel Project Settings** (`ADMIN_USERNAME` / `ADMIN_PASSWORD`).
+- Login: `https://portal-phxserv.vercel.app/login` (akses penuh: lisensi, rilis, pengumuman, payment, cloud, dll).
+
 ---
 
 ## 3. phxserv-cloud (Panel Hosting)
