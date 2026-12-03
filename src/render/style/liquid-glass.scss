@@ -376,3 +376,221 @@ html.dark .app-chat .nav {
     transform: none !important;
   }
 }
+
+/* ----------------------------------------------- sidebar refinement pass */
+/* Softer, more scannable sidebar: pill rows, calm hover, an accent marker on
+   the active item, and a compact search field. Layout only — no behaviour. */
+#app #container > .aside {
+  .aside-inner > .top-tool {
+    padding: 26px 10px 10px;
+    gap: 6px;
+
+    > li {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      color: var(--el-text-color-secondary);
+      transition:
+        background-color 0.18s var(--pxs-ease-fast),
+        color 0.18s var(--pxs-ease-fast),
+        transform 0.18s var(--pxs-ease);
+
+      &:hover {
+        background: color-mix(in srgb, var(--el-color-primary) 12%, transparent);
+        color: var(--el-color-primary);
+        transform: translateY(-1px);
+      }
+    }
+  }
+
+  .aside-inner > .aside-search {
+    flex-shrink: 0;
+    padding: 0 10px 6px;
+
+    .el-input__wrapper {
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 10px;
+      background: var(--pxs-glass-inner);
+      box-shadow: inset 0 0 0 1px var(--pxs-glass-border);
+      transition: box-shadow 0.18s var(--pxs-ease-fast);
+    }
+
+    .el-input__wrapper:hover {
+      box-shadow: inset 0 0 0 1px var(--pxs-glass-border-outline);
+    }
+
+    .el-input__wrapper.is-focus {
+      box-shadow: inset 0 0 0 1px var(--el-color-primary);
+    }
+
+    .el-input__inner {
+      font-size: 12px;
+      height: 30px;
+      line-height: 30px;
+    }
+
+    .el-input__prefix {
+      color: var(--el-text-color-placeholder);
+    }
+  }
+
+  .aside-inner .menu {
+    padding: 0 8px;
+
+    > li {
+      position: relative;
+    }
+
+    > li.module-type {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: auto;
+      margin: 16px 0 6px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 0;
+      background: none !important;
+      color: var(--el-text-color-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      line-height: 1.4;
+      text-transform: uppercase;
+      opacity: 0.72;
+      cursor: default;
+      pointer-events: none;
+
+      &.module-type-first {
+        margin-top: 12px;
+      }
+    }
+
+    > li.module-empty-note {
+      height: auto;
+      margin: 18px 0;
+      padding: 0 8px;
+      border: 0;
+      background: none !important;
+      color: var(--el-text-color-secondary);
+      font-size: 12px;
+      opacity: 0.7;
+      cursor: default;
+    }
+
+    > li:not(.module-type):not(.module-empty-note) {
+      height: 42px;
+      margin: 2px 0;
+      padding: 0 10px;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      transition:
+        background-color 0.18s var(--pxs-ease-fast),
+        border-color 0.18s var(--pxs-ease-fast),
+        transform 0.18s var(--pxs-ease);
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 2px;
+        top: 50%;
+        width: 3px;
+        height: 18px;
+        border-radius: 999px;
+        background: var(--el-color-primary);
+        opacity: 0;
+        transform: translateY(-50%) scaleY(0.5);
+        transition:
+          opacity 0.18s var(--pxs-ease-fast),
+          transform 0.18s var(--pxs-ease);
+      }
+
+      &:hover {
+        background: color-mix(in srgb, var(--el-color-primary) 8%, transparent) !important;
+        border-color: color-mix(in srgb, var(--el-color-primary) 14%, transparent);
+        transform: translateX(1px);
+      }
+
+      &.active {
+        background: color-mix(in srgb, var(--el-color-primary) 13%, transparent) !important;
+        border-color: color-mix(in srgb, var(--el-color-primary) 22%, transparent);
+        box-shadow: none;
+        color: var(--el-color-primary);
+
+        &::before {
+          opacity: 1;
+          transform: translateY(-50%) scaleY(1);
+        }
+
+        .title {
+          color: var(--el-color-primary);
+          font-weight: 600;
+        }
+      }
+
+      .left {
+        min-width: 0;
+
+        .icon-block {
+          width: 30px;
+          height: 30px;
+          justify-content: center;
+          border-radius: 9px;
+          transition: background-color 0.18s var(--pxs-ease-fast);
+        }
+
+        .title {
+          font-size: 13px;
+          font-weight: 500;
+          line-height: 1.2;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+    }
+  }
+
+  .aside-inner .setup-menu {
+    margin: 0;
+    padding: 6px 8px 10px;
+    border-top: 1px solid var(--flyenv-sidebar-divider-color);
+  }
+}
+
+/* Collapsed rail: centre the icon tiles and keep the pills tappable. */
+#app #container > .aside.fold {
+  .aside-inner > .top-tool {
+    padding: 22px 0 10px;
+    gap: 6px;
+  }
+
+  .aside-inner .menu {
+    padding: 0 4px;
+  }
+
+  .aside-inner .menu > li:not(.module-type):not(.module-empty-note) {
+    height: 40px;
+    padding: 0;
+    margin: 2px 0;
+    border-radius: 10px;
+
+    .left {
+      width: 100%;
+      justify-content: center;
+
+      .icon-block {
+        width: 100%;
+        height: 40px;
+        justify-content: center;
+        border-radius: 10px;
+      }
+    }
+
+    &::before {
+      display: none;
+    }
+  }
+}

@@ -12,6 +12,7 @@
   "ai": "Kecerdasan Buatan (AI)",
   "objectStorage": "Penyimpanan Objek",
   "appExit": "Hentikan semua layanan yang telah dimulai dan keluar dari PhoeniXServ",
+  "searchNoResult": "Tidak ada modul yang cocok dengan pencarian",
   "groupStart": "Mulai sekaligus semua layanan yang tersedia yang ditampilkan di panel",
   "networkTunnel": "Tunnel Jaringan",
   "cacheAndQueue": "Cache & Antrian Pesan",

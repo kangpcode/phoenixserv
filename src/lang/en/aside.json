@@ -13,6 +13,7 @@
   "ai": "AI",
   "objectStorage": "Object Storage",
   "appExit": "Stop all running services and exit PhoeniXServ",
+  "searchNoResult": "No module matches your search",
   "groupStart": "One-click start all available services displayed on the panel",
   "networkTunnel": "Network Tunnel",
   "cacheAndQueue": "Cache & Message Queue",
