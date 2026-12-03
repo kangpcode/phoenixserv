@@ -56,9 +56,9 @@ async function readdirRecursive(dir: string): Promise<string[]> {
   for (const item of items) {
     const fullPath = pathFixedToUnix(join(dir, item.name))
     if (item.isDirectory()) {
-      results.push(...(await readdirRecursive(fullPath))) // 递归子文件夹
+      results.push(...(await readdirRecursive(fullPath))) // recurse into subfolders
     } else {
-      results.push(fullPath) // 记录文件路径
+      results.push(fullPath) // record the file path
     }
   }
   return results

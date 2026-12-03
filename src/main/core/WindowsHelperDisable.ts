@@ -26,7 +26,7 @@ $task = $null
 try { $task = $scheduler.GetFolder(${quote(identity.taskFolder)}).GetTask(${quote(identity.taskName)}) }
 catch { if (($_.Exception.HResult -band 65535) -ne 2 -and ($_.Exception.HResult -band 65535) -ne 3) { throw } }
 if ($null -ne $task) {
-  # 跨账户批准 UAC 不改变目标 SID；不能按程序名或旧固定任务名批量停其他用户。
+  # Approving UAC across accounts does not change the target SID; never stop other users by program name or an old fixed task name.
   $definition = $task.Definition
   $principal = [string]$definition.Principal.UserId
   if ($principal -notmatch '^S-1-') { $principal = (New-Object Security.Principal.NTAccount($principal)).Translate([Security.Principal.SecurityIdentifier]).Value }
@@ -39,7 +39,7 @@ if ($null -ne $task) {
   if ($triggerSid -notmatch '^S-1-') { $triggerSid = (New-Object Security.Principal.NTAccount($triggerSid)).Translate([Security.Principal.SecurityIdentifier]).Value }
   if ($triggerSid -cne ${quote(identity.sid)}) { throw 'Refusing to stop another user Helper task' }
   $task.Enabled = $false
-  # 先禁止自动重启，再停止。任务修改成功但进程退出失败仍必须报失败，不能伪报停用。
+  # Disable auto-restart first, then stop. If the task change succeeds but the process fails to exit, report failure rather than a fake disable.
   $task.Stop(0)
 }
 ${buildWindowsHelperProcessStopScript({
