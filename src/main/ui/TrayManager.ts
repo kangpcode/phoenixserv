@@ -1,6 +1,5 @@
 import { EventEmitter } from 'events'
-import { join } from 'path'
-import { Tray, nativeImage, screen, Menu, BrowserWindow, Display } from 'electron'
+import { Tray, screen, Menu, BrowserWindow, Display } from 'electron'
 import NativeImage = Electron.NativeImage
 import Rectangle = Electron.Rectangle
 import { isWindows } from '@shared/utils'
@@ -208,6 +207,7 @@ export default class TrayManager extends EventEmitter {
 
   /** Sync the layout before showing. Bind the blur listener before show so a blur during opening is not missed.
    * Windows leaves a short buffer for foreground switching of the tray menu; check the real focus at the end.
+   */
   async openPopup(x: number, y: number, side: TrayPopupSide, arrowOffset: number) {
     const win = this.window
     if (this.tray.isDestroyed() || !win || win.isDestroyed()) {
@@ -262,6 +262,7 @@ export default class TrayManager extends EventEmitter {
 
   /** Close the popup: really hide it. A hidden window cannot intercept clicks (issue #869),
    * so no fake hiding such as setOpacity(0), which avoids a missing frame when showing again
+   */
   closePopup() {
     const win = this.window
     this.show = false
