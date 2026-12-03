@@ -21,6 +21,7 @@ export const SITE = {
 export const NAV = [
   { label: 'Features', href: '/#features' },
   { label: 'Interface', href: '/#interface' },
+  { label: 'Cloud Panel', href: '/#cloud' },
   { label: 'Docs', href: '/docs/' },
   { label: 'Dashboard', href: '/dashboard/' },
   { label: 'Changelog', href: '/changelog/' },

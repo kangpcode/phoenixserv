@@ -17,7 +17,11 @@ class OAuth {
   private server: http.Server | null = null
   private readonly PORT = 32481
   private readonly REDIRECT_URI = `http://127.0.0.1:${this.PORT}/callback`
-  private readonly GITHUB_CLIENT_ID = 'Ov23liF7xr41xEMUYAEW' // Replace with the real GitHub Client ID
+  // PhoeniXServ's own GitHub App OAuth client ID.
+  // Override at build/runtime with PHOENIXSERV_GITHUB_CLIENT_ID; never reuse FlyEnv's app.
+  private readonly GITHUB_CLIENT_ID =
+    process.env.PHOENIXSERV_GITHUB_CLIENT_ID?.trim() ||
+    'REPLACE_WITH_PHOENIXSERV_GITHUB_APP_CLIENT_ID'
   private readonly SCOPES = [] // Requested permission scopes
   private isCancelled = false
   private uuid = ''
@@ -33,7 +37,8 @@ class OAuth {
       }
       const data = {
         uuid: this.uuid,
-        code: this.code
+        code: this.code,
+        redirect_uri: this.REDIRECT_URI
       }
 
       console.log('Sending login request to the server:', data)
