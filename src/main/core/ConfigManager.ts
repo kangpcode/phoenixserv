@@ -89,7 +89,7 @@ interface ConfigOptions {
     apiUrl?: string
     apiKey?: string
     windowsElevationMethod: WindowsElevationMethod
-    // 可缺省的显式选择标记；旧默认 helper 不等于用户已经同意使用常驻程序。
+    // Optional explicit choice flag; an old default helper does not mean the user agreed to the resident program.
     windowsElevationChoiceVersion?: number
     editorConfig: {
       theme: 'vs-dark' | 'vs-light' | 'hc-dark' | 'hc-light'
@@ -262,7 +262,7 @@ export default class ConfigManager {
       else if (typeof key !== 'string' && 'password' in key) key = { ...key, password: '' }
     }
     if (typeof key === 'string') {
-      // 字符串键与对象补丁遵循同一授权边界，只有专用原子提交入口能改权限偏好。
+      // String keys and object patches follow the same authorization boundary; only the dedicated atomic commit entry may change privilege preferences.
       if (key === 'setup') {
         this.setConfig({ setup: args[0] })
         return
@@ -276,7 +276,7 @@ export default class ConfigManager {
       this.config?.set(key as any, ...args)
     } else if (this.config) {
       const patch = protectModuleOnboardingConfigPatch(this.config.store, key)
-      // 普通设置页可能持有旧快照；不能通过保存其他设置覆盖权限协调器刚提交的选择。
+      // A settings page may hold an old snapshot; saving other settings must not overwrite the choice the privilege coordinator just committed.
       if (patch.setup) {
         patch.setup.windowsElevationMethod = this.config.get('setup.windowsElevationMethod')
         patch.setup.windowsElevationChoiceVersion = this.config.get(
@@ -287,7 +287,7 @@ export default class ConfigManager {
     }
   }
 
-  /** 专用提交入口一次保存方式与确认版本；写盘失败时等待的权限请求保持未授权。 */
+  /** The dedicated commit entry saves the method and confirmation version together; a failed write leaves waiting privilege requests unauthorized. */
   setWindowsElevationChoice(method: WindowsElevationMethod, version: number) {
     if (!this.config) throw new Error('Configuration is unavailable')
     this.config.set({

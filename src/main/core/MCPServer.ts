@@ -34,21 +34,21 @@ import {
 } from './mcpToolMetadata'
 
 /**
- * MCPServer —— PhoeniXServ 作为 MCP Server 的宿主（main 进程内）。
+ * MCPServer - PhoeniXServ hosts the MCP server inside the main process.
  *
- * 设计要点（见方案 §4）：
- *   - 跑在 main 进程，长期持有 ForkManager 句柄
- *   - 一期只实现 Streamable HTTP transport，绑定 127.0.0.1
- *   - Bearer token 鉴权；非回环访问默认拒绝
- *   - 工具白名单 + 审批策略由 MCPConfigManager 提供
+ * Design notes (see plan section 4):
+ *   - Runs in the main process and holds the ForkManager handle for the whole lifetime
+ *   - Phase one implements only the Streamable HTTP transport, bound to 127.0.0.1
+ *   - Bearer token authentication; non-loopback access is denied by default
+ *   - Tool allow-list and approval policy come from MCPConfigManager
  */
 
-/** 工具定义：name + 描述 + JSON Schema（不依赖 zod，手写 inputSchema） */
+/** Tool definition: name + description + JSON Schema (hand-written inputSchema, no zod dependency) */
 interface ToolDef {
   name: string
   description: string
   inputSchema: Record<string, any>
-  /** 是否高风险（用于审批策略默认值与提示） */
+  /** Whether it is high risk (used for the approval policy default and prompt) */
   risky?: boolean
   handler: (args: Record<string, any>) => Promise<MCPToolResult>
 }
@@ -114,7 +114,7 @@ export default class MCPServer {
     }
   }
 
-  /** 当前白名单允许的工具定义 */
+  /** Tool definitions currently allowed by the allow-list */
   private enabledToolDefs(): ToolDef[] {
     const enabled: string[] = (this.mcpConfig.getConfig('enabledTools', []) as string[]) ?? []
     return this.toolDefs.filter((t) => enabled.includes(t.name))
@@ -608,7 +608,7 @@ export default class MCPServer {
     ]
   }
 
-  /** 创建一个 MCP Server 实例并注册 handlers（每个连接一个 transport，但 Server 逻辑共享定义） */
+  /** Create an MCP server instance and register handlers (one transport per connection, shared server logic) */
   private createMcpServer(): Server {
     const server = new Server(
       { name: 'flyenv', version: '1.0.0' },
@@ -737,7 +737,7 @@ export default class MCPServer {
     return server
   }
 
-  /** 高风险 tool 的原生确认框 */
+  /** Native confirmation dialog for a high-risk tool */
   private async confirmTool(
     name: string,
     args: Record<string, any>,
@@ -763,7 +763,7 @@ export default class MCPServer {
     }
   }
 
-  /** 校验请求鉴权 + 来源 + Origin */
+  /** Validate request authentication + source + Origin */
   private checkAuth(req: IncomingMessage): RequestAuthorization {
     const cfg = this.mcpConfig.getConfig() as any
     const remoteAddr = req.socket.remoteAddress ?? ''
@@ -773,7 +773,7 @@ export default class MCPServer {
       return { ok: false, status: 403, reason: 'remote access disabled' }
     }
 
-    // 保留现有同源地址，并只接受用户明确添加的浏览器来源。
+    // Keep the existing same-origin address and accept only browser origins the user added explicitly.
     const origin = this.headerValue(req, 'origin')
     if (origin !== undefined) {
       const port: number = cfg?.port ?? 7682
@@ -866,7 +866,7 @@ export default class MCPServer {
         return
       }
       try {
-        // 每个请求新建一个无状态 transport + server（stateless 模式：sessionIdGenerator: undefined）
+        // Create a stateless transport + server per request (stateless mode: sessionIdGenerator undefined)
         const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined })
         const server = this.createMcpServer()
         this.activeTransports.add(transport)

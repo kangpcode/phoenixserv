@@ -106,10 +106,10 @@ export class AppNodeFn {
   }
 
   /**
-   * 避免 Renderer 直接请求 SSE 时被 CORS 拦截。
-   * 支持 SSE 长连接持续把数据发回页面。
-   * 支持断开连接时真正停止主进程里的请求。
-   * 更接近 Apifox / Postman 这类调试工具的行为。
+   * Avoid CORS blocking when the renderer requests SSE directly.
+   * Keep an SSE long connection pushing data back to the page.
+   * Really stop the main-process request when the connection is closed.
+   * Closer to what debug tools such as Apifox / Postman do.
    */
   async realtime_sseConnect(
     command: string,
@@ -198,8 +198,8 @@ export class AppNodeFn {
   }
 
   /**
-   * 获取单个IP地址（向后兼容）
-   * 优先返回物理网卡的真实局域网IP
+   * Get a single IP address (backward compatible)
+   * Prefer the real LAN IP of a physical adapter
    */
   ip_address(command: string, key: string) {
     const ip = getPrimaryLocalIPAddress()
@@ -207,8 +207,8 @@ export class AppNodeFn {
   }
 
   /**
-   * 获取所有可用的IP地址列表
-   * 供用户选择使用哪个IP（用于DNS、FTP等服务）
+   * Get the list of available IP addresses
+   * Let the user pick which IP to use (for DNS, FTP and similar)
    */
   ip_address_list(command: string, key: string) {
     const list: NetworkInterfaceInfo[] = getAllLocalIPAddresses()
@@ -349,8 +349,8 @@ export class AppNodeFn {
         icon = join(global.Server.Static!, '512x512.png')
       }
 
-      // 按 freedesktop desktop entry 规范，Exec 字段中含空格的路径需用双引号包裹，
-      // 否则被当作多个参数，导致开机自启失败。
+      // Per the freedesktop desktop entry spec, an Exec path containing spaces must be double-quoted,
+      // otherwise it is treated as several arguments and autostart fails.
       const execPath = app.getPath('exe')
       const desktopFileContent = `[Desktop Entry]
 Type=Application
@@ -379,7 +379,7 @@ X-GNOME-Autostart-enabled=true`
     const exePath = app.getPath('exe')
     console.log('exePath: ', exePath)
     const taskName = 'FlyEnvStartup'
-    // 关闭自启动也可能被策略拒绝；保留错误，不能仅因目标值是 false 就报告成功。
+    // Disabling autostart may also be refused by policy; keep the error and never report success just because the target value is false.
     await Helper.send('tools', 'setAutoStartWin', autoLaunch, taskName, exePath)
     return true
   }
@@ -396,7 +396,7 @@ X-GNOME-Autostart-enabled=true`
           this?.mainWindow?.webContents.send('command', command, key, true)
         })
         .catch((error) => {
-          // 保留权限错误类型，同时 renderer 展示 message；不再只传字符串丢失取消原因。
+          // Keep the permission error type while the renderer shows message; never pass only a string and lose the cancellation reason.
           this?.mainWindow?.webContents.send('command', command, key, {
             message: String(error),
             errorCode: error instanceof AppHelperError ? error.code : undefined
@@ -698,8 +698,8 @@ X-GNOME-Autostart-enabled=true`
   }
 
   fs_readFile(command: string, key: string, path: string, strict = false) {
-    // strict 供 hosts/项目版本等会依据读取结果重写文件的调用方使用；旧只读调用
-    // 保持缺失返回空字符串的合同。只把访问拒绝交给权限分流，不以 UAC 掩盖 I/O 错误。
+    // strict is used by callers that rewrite a file from the read result, such as hosts/project versions; legacy read-only calls
+    // keep the contract of returning an empty string when missing. Only access denial goes to the privilege path; never hide I/O errors behind UAC.
     const fail = (error: NodeJS.ErrnoException) => {
       this?.mainWindow?.webContents.send(
         'command',
@@ -741,8 +741,8 @@ X-GNOME-Autostart-enabled=true`
       })
       .catch((e) => {
         console.error('fs_writeFile error: ', e)
-        // 写入取消/失败必须回传结构化终态；false 被旧 renderer 当作 void 成功，
-        // 会导致 hosts 编辑器提示成功或项目版本继续注册。非权限错误不尝试提权。
+        // A cancelled/failed write must report a structured terminal state; false is treated as void success by the legacy renderer,
+        // which would tell the hosts editor it succeeded or keep registering a project version. Non-privilege errors never request elevation.
         const fail = (error: NodeJS.ErrnoException) => {
           this?.mainWindow?.webContents.send('command', command, key, {
             code: 1,

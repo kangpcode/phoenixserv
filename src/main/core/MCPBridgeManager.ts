@@ -2,11 +2,11 @@ import { dirname, join } from 'node:path'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 
 /**
- * MCP stdio bridge 脚本在运行时的外部落地管理。
+ * Runtime external materialization of the MCP stdio bridge script.
  *
- * 生产环境中 static 资源位于 asar 内部，外部 Node 进程无法直接执行。
- * 因此在首次需要时将已打包好的 bridge 脚本复制到 userData/mcp/ 下，
- * 并返回该外部可执行路径给渲染层生成客户端配置片段。
+ * In production the static resource lives inside the asar and an external Node process cannot execute it directly.
+ * So the packaged bridge script is copied to userData/mcp/ on first use,
+ * and that external executable path is returned to the renderer to build the client config snippet.
  */
 export default class MCPBridgeManager {
   private get sourcePath(): string {
@@ -21,7 +21,7 @@ export default class MCPBridgeManager {
     return join(this.externalDir, 'phoenixserv-mcp-stdio.mjs')
   }
 
-  /** 确保外部存在最新 bridge 脚本，返回外部路径 */
+  /** Ensure the external bridge script is up to date and return its external path */
   ensureBridge(): string {
     try {
       if (!existsSync(this.sourcePath)) {

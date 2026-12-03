@@ -33,10 +33,10 @@ export interface MCPAuditEntry {
 }
 
 /**
- * MCP 工具调用审计日志。
+ * MCP tool call audit log.
  *
- * 所有 tool 调用与 resource 读取（无论成败）都会追加到 `global.Server.BaseDir/mcp/audit.log`，
- * 方便用户在 Audit.vue 中查看 AI 客户端对 PhoeniXServ 做了什么操作。
+ * Every tool call and resource read (success or failure) is appended to `global.Server.BaseDir/mcp/audit.log`,
+ * so the user can see in Audit.vue what the AI client did to PhoeniXServ.
  */
 class MCPAudit {
   private get logFile(): string {
@@ -133,7 +133,7 @@ class MCPAudit {
     this.append(entry)
   }
 
-  /** 避免日志里出现过长内容（如整段配置文件） */
+  /** Avoid overly long content in the log (e.g. a whole config file) */
   private sanitizeArgs(args: Record<string, any>): Record<string, any> {
     const out: Record<string, any> = {}
     for (const [k, v] of Object.entries(args)) {

@@ -3,7 +3,7 @@ import { mkdirp, readFile, writeFile } from '@shared/fs-extra'
 import { existsSync } from 'node:fs'
 
 /**
- * 解压并配置 Nginx
+ * Extract and configure Nginx
  */
 const extractNginxConfig = async () => {
   const { default: compressing } = await import('compressing')
@@ -12,7 +12,7 @@ const extractNginxConfig = async () => {
 }
 
 /**
- * 配置 Nginx 文件
+ * Write the Nginx config file
  */
 const configureNginxFile = async () => {
   const ngconf = join(global.Server.NginxDir!, 'common/conf/nginx.conf')
@@ -26,7 +26,7 @@ const configureNginxFile = async () => {
 }
 
 /**
- * 设置 Nginx 配置
+ * Set the Nginx configuration
  */
 export const SetupNginxConfig = () => {
   const httpdconf = join(global.Server.ApacheDir!, 'common/conf/')

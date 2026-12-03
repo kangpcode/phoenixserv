@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs'
 import { spawnPromiseWithEnv } from '@shared/child-process'
 
 /**
- * 检查 macOS Brew
+ * Check macOS Brew
  */
 const checkMacOSBrew = (sendGlobalUpdate: () => void) => {
   const brewBin = isArmArch() ? '/opt/homebrew/bin/brew' : '/usr/local/Homebrew/bin/brew'
@@ -13,7 +13,7 @@ const checkMacOSBrew = (sendGlobalUpdate: () => void) => {
 }
 
 /**
- * 检查 Linux Brew
+ * Check Linux Brew
  */
 const checkLinuxBrew = (sendGlobalUpdate: () => void) => {
   const uinfo = userInfo()
@@ -25,7 +25,7 @@ const checkLinuxBrew = (sendGlobalUpdate: () => void) => {
 }
 
 /**
- * 运行 Brew 检查
+ * Run the Brew check
  */
 const runBrewChecks = async (brewBins: string[], sendGlobalUpdate: () => void) => {
   let brewBin: string
@@ -66,7 +66,7 @@ const runBrewChecks = async (brewBins: string[], sendGlobalUpdate: () => void) =
 }
 
 /**
- * 设置 Git 安全目录
+ * Set Git safe directories
  */
 const makeRepoSafe = (dir: string) => {
   return spawnPromiseWithEnv('git', [
@@ -87,7 +87,7 @@ const makeRepoSafe = (dir: string) => {
 }
 
 /**
- * 检查 MacPorts
+ * Check MacPorts
  */
 const checkMacPorts = (sendGlobalUpdate: () => void) => {
   spawnPromiseWithEnv('which', ['port'])
@@ -101,7 +101,7 @@ const checkMacPorts = (sendGlobalUpdate: () => void) => {
 }
 
 /**
- * 检查 SDKMAN
+ * Check SDKMAN
  */
 const checkSdkman = (sendGlobalUpdate: () => void) => {
   const uinfo = userInfo()
@@ -113,7 +113,7 @@ const checkSdkman = (sendGlobalUpdate: () => void) => {
 }
 
 /**
- * 检查 Brew 或 Port
+ * Check Brew or Port
  */
 export const CheckBrewOrPort = (sendGlobalUpdate: () => void) => {
   if (isMacOS()) {

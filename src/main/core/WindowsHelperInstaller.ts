@@ -1,4 +1,4 @@
-/** main 持有 Helper 管理操作的生命周期；共享层仅提供身份契约与认证运输。 */
+/** main owns the lifecycle of Helper management operations; the shared layer only provides identity contracts and authenticated transport. */
 import { randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import { windowsPowerShellPath, resolveWindowsPowerShellPath } from '@shared/WindowsSystemPaths'
@@ -97,17 +97,17 @@ export const runWindowsHelperInstaller = async (
   const nonce = randomUUID()
   const pipeName = `FlyEnv.Install.${randomUUID()}`
   const plan = buildWindowsHelperElevationPlan(script, pipeName, nonce)
-  // 计划构造保持纯函数；安装开始前验证系统文件，缺失时不启动 broker 或弹 UAC。
+  // The plan builder stays pure; validate the system files before installation starts and never launch a broker or UAC when they are missing.
   resolveWindowsPowerShellPath()
   let result: InstallResult | undefined
   let awaitingLateResult = false
-  // 安装和业务执行共用 native 身份边界；不能仅凭命令行可见的 nonce 接受安装成功。
+  // Installation and business execution share the native identity boundary; a nonce visible only on the command line is not enough to accept a successful install.
   const pipe = await createWindowsActionPipe({
     pipeName,
     nonce,
     elevated: true,
     maxBytes: MAX_RESULT_BYTES,
-    // 复用已就绪的 broker 发起 RunAs，省去第二个普通 PowerShell launcher。
+    // Reuse the ready broker to start RunAs, saving a second plain PowerShell launcher.
     launch: options.launch ? undefined : { argumentsText: plan.argumentsText },
     onResult: (value) => {
       const message = value as InstallResult
@@ -121,7 +121,7 @@ export const runWindowsHelperInstaller = async (
         typeof message.stderr !== 'string'
       )
         throw new Error('Invalid Helper installation result')
-      // 首份可信终态固定，重复消息或连接不可覆盖。
+      // The first trusted terminal state is fixed; a duplicate message or connection cannot overwrite it.
       result ??= message
     }
   })
@@ -187,8 +187,8 @@ export const runWindowsHelperInstaller = async (
         'The elevated installer could not connect to the PhoeniXServ result pipe. An antivirus or pipe policy may have blocked it.',
         launchError?.stderr
       )
-    // 能确认 RunAs 启动失败的原生错误，与“子进程可能已安装但结果丢失”分开。
-    // 不能将普通退出码/空结果视为未执行，否则 UI 会引导用户盲目重装。
+    // Report the native error when RunAs could not start, separately from "the child may have installed but the result was lost".
+    // A plain exit code or empty result must not be treated as not executed, otherwise the UI guides the user into reinstalling blindly.
     if (isWindowsLaunchFailure(details))
       throw new AppHelperError(
         'elevation_launch_failed',

@@ -40,7 +40,7 @@ const DATABASE_FLAGS = new Set([
 const WEB_SERVER_FLAGS = ['caddy', 'nginx', 'apache', 'frankenphp', 'tomcat'] as const
 
 const DEFAULT_MYSQL_PORT = 3306
-// Windows 的 socket 表示命名管道；Unix 新旧配置统一回退到 /tmp/mysql.sock。
+// A Windows socket means a named pipe; on Unix both the old and new config fall back to /tmp/mysql.sock.
 const DEFAULT_MYSQL_SOCKET = process.platform === 'win32' ? 'MySQL' : '/tmp/mysql.sock'
 
 type MySqlStyleConfig = {

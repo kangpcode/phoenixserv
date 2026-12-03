@@ -17,7 +17,7 @@ type StopProcessListCacheOptions = {
 export class StopProcessListCache {
   private cache?: { list: PItem[]; expiresAt: number }
   private inFlight?: Promise<PItem[]>
-  /** 启动/批量边界递增代次，旧查询完成不能把失效前列表重新写回。 */
+  /** A start/batch boundary bumps the generation; an old query finishing later cannot write the pre-invalidation list back. */
   private revision = 0
   private readonly ttlMs: number
   private readonly now: () => number
@@ -33,8 +33,8 @@ export class StopProcessListCache {
   }
 
   /**
-   * 不在每个 stop 调用中失效，否则并行服务会再次各查一遍。
-   * 失效只影响后续读取；已经等待旧查询的请求保留其终态，不强行取消系统查询。
+   * Do not invalidate on every stop call, otherwise parallel services each query again.
+   * Invalidation only affects later reads; a request already waiting for an old query keeps its terminal state and never cancels the system query.
    */
   invalidate(reason: string) {
     this.revision += 1
@@ -43,7 +43,7 @@ export class StopProcessListCache {
     this.onEvent({ type: 'invalidate', reason })
   }
 
-  /** 普通短缓存只合并查询；批量调用取到表后直接作为参数传递，不再登记/释放批次。 */
+  /** A plain short cache only merges queries; a batch call takes the table once and passes it as an argument, registering/releasing no batch. */
   get(): Promise<PItem[]> {
     const cached = this.cache
     if (cached && this.now() < cached.expiresAt) {
@@ -61,7 +61,7 @@ export class StopProcessListCache {
     const pending: Promise<PItem[]> = Promise.resolve()
       .then(() => this.fetchList())
       .then((list) => {
-        // 启动/批量边界可能发生在 CIM 查询期间；只允许当前代次发布结果。
+        // A start/batch boundary may happen during the CIM query; only the current generation may publish its result.
         if (revision === this.revision) {
           this.cache = {
             list,
@@ -84,7 +84,7 @@ export class StopProcessListCache {
         throw error
       })
       .finally(() => {
-        // 旧查询可能晚于新查询完成，不能清空新请求正在共享的 Promise。
+        // An old query may finish after a new one; it must not clear the Promise a new request is sharing.
         if (this.inFlight === pending) this.inFlight = undefined
       })
     this.inFlight = pending

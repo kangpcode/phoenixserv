@@ -162,7 +162,7 @@ export class LanguageRepository {
     }
     await writeFile(
       join(directory, 'index.json'),
-      JSON.stringify({ lang: locale, label: locale === 'zh' ? '中文' : 'English' }, null, 2),
+      JSON.stringify({ lang: locale, label: locale === 'zh' ? 'Chinese' : 'English' }, null, 2),
       { flag: 'wx' }
     ).catch((error: any) => {
       if (error?.code !== 'EEXIST') throw error

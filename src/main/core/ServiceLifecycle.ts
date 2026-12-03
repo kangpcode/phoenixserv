@@ -8,7 +8,7 @@ type ServiceLifecycleContext = {
   onCancel: Set<(error: Error) => void>
 }
 
-/** 用户请求含排队最多六分钟；正常退出只给已受理请求三十秒结算窗口。 */
+/** A user request may queue for up to six minutes; a normal exit gives accepted requests thirty seconds to settle. */
 export const SERVICE_REQUEST_TIMEOUT_MS = 360_000
 export const SERVICE_DRAIN_TIMEOUT_MS = 30_000
 const acceptedContexts = new Set<ServiceLifecycleContext>()
@@ -16,8 +16,8 @@ const acceptedContexts = new Set<ServiceLifecycleContext>()
 const lifecyclePermit = new AsyncLocalStorage<ServiceLifecycleContext>()
 
 /**
- * main 对同一分类器同时用于 UI/MCP 入队与 ForkManager 最后一层门禁，防止某条 raw
- * start/open 旁路绕过退出时的 drain。open* 包含打开数据库、管理面板等会启动伴随进程的命令。
+ * main applies the same classifier to UI/MCP admission and the final ForkManager gate, so a raw
+ * start/open cannot bypass the exit drain. open* covers commands that start companions such as a database or admin panel.
  */
 export function serviceLifecycleAction(
   module: string,
@@ -37,8 +37,8 @@ export function serviceLifecycleAction(
 }
 
 /**
- * 只给关门前已接纳的整条异步调用链发临时通行证。AsyncLocalStorage 让排队任务恢复后仍
- * 能通过 fork 门禁；任务终态立即撤销 active，脱离请求的后台回调不能继承退出许可。
+ * Only requests already admitted before closing get a temporary permit for their whole async chain. AsyncLocalStorage lets a queued task
+ * still pass the fork gate after resuming; the terminal state revokes active immediately, so detached background callbacks cannot inherit the exit permit.
  */
 export async function withServiceLifecyclePermit<T>(
   permit: ServiceLifecyclePermit,
@@ -48,18 +48,18 @@ export async function withServiceLifecyclePermit<T>(
   const context: ServiceLifecycleContext = { permit, active: true, onCancel: new Set() }
   let timer: ReturnType<typeof setTimeout> | undefined
   try {
-    // timeout 不会取消 OS 进程，所以同时撤销此上下文的发送/登记许可；迟到消费者
-    // 不能在退出快照之后登记新服务，也不能把未知停止改写成成功。底层请求由 ForkItem 收口。
+    // A timeout does not cancel the OS process, so the send/register permit of this context is revoked at the same time; a late consumer
+    // cannot register a new service after the exit snapshot or turn an unknown stop into success. The underlying request is closed by ForkItem.
     const canceled = new Promise<never>((_resolve, reject) => {
       context.cancel = (error) => {
         if (!context.active) return
         context.active = false
-        // 先退休此上下文正在等待的真实 worker，不能只释放队列却让旧启动继续并行。
+        // Retire the real worker this context is waiting for first; releasing the queue alone must not let the old start continue in parallel.
         for (const cancel of [...context.onCancel]) {
           try {
             cancel(error)
           } catch {
-            // 某个收口 hook 失败不能阻止其他请求退休；外层仍返回未知结果。
+            // A failing settle hook must not block the retirement of other requests; the outer layer still returns an unknown result.
           }
         }
         reject(error)
@@ -83,12 +83,12 @@ export async function withServiceLifecyclePermit<T>(
   }
 }
 
-/** 只取消关门前接纳的用户操作，退出自身的并行停止许可不在此集合内。 */
+/** Cancel only user operations admitted before closing; the exit's own parallel stop permits are not in this set. */
 export function cancelAcceptedServiceLifecycleOperations(error: Error) {
   for (const context of acceptedContexts) context.cancel?.(error)
 }
 
-/** 退出等待有界；超时是未知结果，调用方必须撤销许可/收口 transport 后才能继续。 */
+/** Exit waiting is bounded; a timeout is an unknown result and the caller must revoke the permit or close the transport before continuing. */
 export async function waitForServiceDrain(
   task: Promise<unknown>,
   timeoutMs = SERVICE_DRAIN_TIMEOUT_MS
@@ -113,18 +113,18 @@ export function hasServiceLifecyclePermit() {
   return lifecyclePermit.getStore()?.active === true
 }
 
-/** 区分普通无上下文调用和已经超时的旧调用，后者在正常运行期也不得再提交副作用。 */
+/** Distinguish a plain context-less call from an expired one; the latter must not submit side effects even in normal operation. */
 export function isServiceLifecycleContextExpired() {
   return lifecyclePermit.getStore()?.active === false
 }
 
-/** EventEmitter 回调不恢复注册时 ALS；捕获对象引用供回调检查，不能只捕获当时的布尔值。 */
+/** EventEmitter callbacks do not restore the ALS registration; capture the object reference so callbacks can check it, not just the boolean at the time. */
 export function captureServiceLifecycleValidity() {
   const context = lifecyclePermit.getStore()
   return () => context?.active !== false
 }
 
-/** fork 请求把传输收口绑定到所属操作；正常终态解除绑定，避免取消后来复用的 worker。 */
+/** Fork requests bind the transport closure to their operation; a normal terminal state unbinds it, avoiding cancelling a worker reused later. */
 export function onServiceLifecycleCancellation(cancel: (error: Error) => void) {
   const context = lifecyclePermit.getStore()
   context?.onCancel.add(cancel)

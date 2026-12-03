@@ -32,7 +32,7 @@ type AppHelperMessage = {
     'needInstall' | 'installing' | 'installed' | 'installFaild' | 'checkSuccess' | 'fallbackToUac'
   reason?: string
   stderr?: string
-  // checkSuccess 同时用于健康检查和实际安装完成；只有后者才能显示安装成功通知。
+  // checkSuccess is used both for health checks and for a real completed install; only the latter shows the success notice.
   installationPerformed?: boolean
 }
 
@@ -279,14 +279,14 @@ export class AppHelper {
     installationPerformed?: boolean,
     stderr?: string
   ) {
-    // 状态通知属于 UI 副作用。窗口销毁/IPC 发送失败不能把已健康的 Helper
-    // 判成安装失败，也不能覆盖安装的真实错误或破坏 installation 的 finally。
+    // Status notifications are a UI side effect. A destroyed window or failed IPC must not turn an already healthy Helper
+    // into an install failure, nor overwrite the real install error or break the installation finally.
     try {
       this._onMessage?.({
         state,
         reason,
         ...(stderr ? { stderr } : {}),
-        // 其他状态保留原字段；此标志是执行结果信息，不是持久的安装状态缓存。
+        // Other states keep their fields; this flag is execution-result information, not a persistent install state cache.
         ...(installationPerformed === undefined ? {} : { installationPerformed })
       })
     } catch (error) {
@@ -390,7 +390,7 @@ export class AppHelper {
     return this.startInstallation(() => this.install())
   }
 
-  /** 业务请求只能检查/恢复已有实例；安装必须由 renderer 确认后的安装 IPC 发起。 */
+  /** A business request may only check/recover an existing instance; installation must come from the install IPC confirmed by the renderer. */
   ensureReady(): Promise<boolean> {
     if (this.installation) return this.installation
     if (this.preparation) return this.preparation
@@ -399,7 +399,7 @@ export class AppHelper {
       .catch((error) => {
         const reason = toAppHelperInstallError(error)
         if (isAppHelperUnavailableError(reason)) this.needInstall(reason.code)
-        // 当前业务未完成，保留失败；通知不能隐式批准安装或重放业务动作。
+        // The current business request did not complete, so keep the failure; a notice must never implicitly approve an install or replay the action.
         throw reason
       })
       .finally(() => {
@@ -481,15 +481,15 @@ export class AppHelper {
 
   private async install(): Promise<boolean> {
     let windowsInstallation = false
-    // 仅本次安装共享身份查询；原用户令牌在 UAC 前捕获，不建立跨请求/SID 缓存。
+    // Only this install shares the identity query; the original user token is captured before UAC, with no cross-request/SID cache.
     let identity: ReturnType<typeof getWindowsHelperIdentity> | undefined
     const getIdentity = () =>
       (identity ??= getWindowsHelperIdentity().catch((error) => {
         identity = undefined
         throw error
       }))
-    // 每次 initHelper 都会健康检查。仅在本次真正执行安装后记录，恢复已有任务或
-    // 已健康直接返回都为 false；后续健康验证失败仍走 catch，不发成功终态。
+    // Every initHelper runs a health check. Record it only when a real install ran this time; a recovered task or
+    // an already healthy return are both false; later health verification failures still go through catch, never a success terminal.
     let installationPerformed = false
     try {
       let healthy = false
@@ -497,7 +497,7 @@ export class AppHelper {
         await this.checkOrRecover(getIdentity)
         healthy = true
       } catch {
-        // 只有明确的安装入口才可在检查/恢复失败后继续执行提权安装。
+        // Only an explicit install entry may continue to an elevated install after a failed check/recovery.
       }
       if (!healthy) {
         this.emitStatus('needInstall')

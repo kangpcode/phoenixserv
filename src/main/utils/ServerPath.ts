@@ -24,7 +24,7 @@ export const setServerDirectoryPermissionDeniedHandler = (
 }
 
 /**
- * 创建基础目录
+ * Create the base directory
  */
 const recoverFlyEnvDataDirectory = (
   dataDirectory: string
@@ -45,7 +45,7 @@ const recoverFlyEnvDataDirectory = (
       if (isAppHelperError(error, 'helper_binary_missing')) {
         return 'helper-binary-missing'
       }
-      // 启动阶段缺少交互授权时延后目录恢复，窗口就绪后再走统一权限选择。
+      // Defer directory recovery when the startup phase lacks interactive authorization, and use the shared privilege choice once the window is ready.
       if (isAppHelperError(error, 'windows_authorization_required')) return 'helper-unavailable'
       if (isAppHelperError(error, 'helper_signature_invalid')) {
         return 'failed'
@@ -89,7 +89,7 @@ const ensureBaseDirectories = (dataDirectory: string) => {
 }
 
 /**
- * 创建服务器目录
+ * Create the server directory
  */
 export const MakeServerDir = async (dataDirectory: string): Promise<boolean> => {
   const created = await ensureBaseDirectories(dataDirectory)
@@ -100,7 +100,7 @@ export const MakeServerDir = async (dataDirectory: string): Promise<boolean> => 
 }
 
 /**
- * 设置全局路径
+ * Set the global paths
  */
 export const SetupGlobalPaths = (runpath: string): Promise<boolean> => {
   global.Server.UserHome = app.getPath('home')
@@ -118,8 +118,8 @@ export const SetupGlobalPaths = (runpath: string): Promise<boolean> => {
       error
     )
   }
-  // hosts 路径与 UAC 白名单使用同一个系统目录规则；环境变量无效时明确失败，
-  // 不在非 C 盘设备上误读/误写另一份 C:\Windows\System32\drivers\etc\hosts。
+  // Hosts path and the UAC allow-list share the same system directory rule; fail explicitly when the environment variable is invalid,
+  // never read/write another C:\Windows\System32\drivers\etc\hosts on a non-C: device.
   if (isWindows()) {
     global.Server.WindowsHostsFile = join(windowsSystemDirectory(), 'drivers', 'etc', 'hosts')
   }

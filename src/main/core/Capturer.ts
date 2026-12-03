@@ -148,7 +148,7 @@ class Capturer {
     const title = 'PhoeniXServ-Capturer-Window-I3MCDmGbp2IJy9T69RHFs7p0mwGg1WHB'
     const display = screen.getPrimaryDisplay()
     console.log('scaleFactor: ', display.scaleFactor)
-    console.log('原始bounds:', display.bounds)
+    console.log('original bounds:', display.bounds)
     let screenRect = undefined
 
     const captureActiveWindow = () => {
@@ -346,7 +346,7 @@ class Capturer {
 
     const window = new BrowserWindow({
       x: 0,
-      // 向上移动窗口，使其顶部覆盖菜单栏
+      // Move the window up so its top covers the menu bar
       y: 0,
       type: 'toolbar',
       width: display.bounds.width,
@@ -365,7 +365,7 @@ class Capturer {
         nodeIntegration: false,
         contextIsolation: true,
         webSecurity: true,
-        backgroundThrottling: false, // 禁止后台节流
+        backgroundThrottling: false, // disable background throttling
         preload: join(global.Server.Static!, 'preload/preload.js')
       }
     })
@@ -408,7 +408,7 @@ class Capturer {
 
       const all = sources.map((source) => {
         console.log('getAllWindows source', source)
-        // 根据display_id找到对应的显示器
+        // Find the matching display by display_id
         const display = displays.find((d) => d.id.toString() === source.display_id)
         return {
           id: source.id,
@@ -426,7 +426,7 @@ class Capturer {
       console.log('getAllWindows all: ', all)
       return all
     } catch (error) {
-      console.error('获取窗口位置失败:', error)
+      console.error('Failed to read window bounds:', error)
       return []
     }
   }

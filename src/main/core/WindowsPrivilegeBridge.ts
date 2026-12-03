@@ -2,10 +2,10 @@ import { AppHelperError } from '@shared/WindowsHelperState'
 import type { WindowsPrivilegeCoordinator } from './WindowsPrivilegeCoordinator'
 import { sanitizeWindowsPrivilegeReason } from '@shared/WindowsPrivilegeReason'
 
-/** 主进程与可信 UtilityProcess 的请求桥；去重和租约清理都按进程实例隔离。 */
+/** Request bridge between the main process and trusted UtilityProcesses; dedupe and lease cleanup are isolated per process instance. */
 export class WindowsPrivilegeBridge {
   private pending = new WeakMap<object, Set<string>>()
-  // 每个 owner 最多缓存 128 份终态，重复 IPC 重放结果而非重新安装/重新排租约。
+  // Cache at most 128 terminal states per owner; repeated IPC replays the result instead of reinstalling or re-queuing a lease.
   private completed = new WeakMap<object, Map<string, unknown>>()
   constructor(
     private readonly coordinator: WindowsPrivilegeCoordinator,
@@ -13,8 +13,8 @@ export class WindowsPrivilegeBridge {
   ) {}
 
   handle(message: any, owner: object, reply: (message: unknown) => void): boolean {
-    // UtilityProcess 已退出或 postMessage 失败时，释放该进程的全部队列资源。
-    // 通知失败不能留下一个无人能够归还的 activeLease，阻塞其他窗口/服务。
+    // When a UtilityProcess exited or postMessage failed, release every queued resource of that process.
+    // A failed notification must not leave an activeLease that nobody can return, blocking other windows/services.
     const safeReply = (response: unknown) => {
       try {
         reply(response)
@@ -27,7 +27,7 @@ export class WindowsPrivilegeBridge {
       return true
     }
     if (message?.type === 'windows-privilege-cancel') {
-      // 不取消其他请求共享的首次选择；这份请求后续获得租约时走归还分支。
+      // Do not cancel the first choice shared by other requests; this request takes the return path when it later gets a lease.
       this.pending.get(owner)?.delete(message.requestId)
       return true
     }
@@ -56,13 +56,13 @@ export class WindowsPrivilegeBridge {
               .resolve({
                 operation: message.data.operation.slice(0, 128),
                 interactive: message.data.interactive === true,
-                // 原因只供 UI 展示；限制 IPC 条目/长度，不能据此增加执行权限。
+                // The reason is display-only; limit IPC entries/length and never use it to grant execution permission.
                 reason: sanitizeWindowsPrivilegeReason(message.data.reason)
               })
               .then(async (method) => {
                 if (!pending.has(message.requestId))
                   throw new Error('Authorization request expired')
-                // helper/ready 只检查/恢复已有实例；安装仍须经过 UI 确认后的专用 IPC。
+                // helper/ready only checks/recovers an existing instance; installation still requires the dedicated IPC confirmed by the UI.
                 if (method === 'helper' && message.data.operation === 'helper/ready')
                   await this.ensureHelper?.(message.data.interactive === true)
                 return method
@@ -71,7 +71,7 @@ export class WindowsPrivilegeBridge {
     void action
       .then((data) => {
         if (!pending.delete(message.requestId)) {
-          // fork 超时或退出后，不能把无人接收的 lease 留在队列头。
+          // After a fork timeout or exit, a lease nobody can receive must not stay at the head of the queue.
           if (message.action === 'acquire') this.coordinator.release(data, owner)
           return
         }
@@ -90,7 +90,7 @@ export class WindowsPrivilegeBridge {
       })
     return true
   }
-  /** UtilityProcess 退出/发送失败的终态清理，不影响其他 fork 的等待请求。 */
+  /** Terminal cleanup when a UtilityProcess exits or a send fails; other forks' pending requests are unaffected. */
   detach(owner: object) {
     this.pending.get(owner)?.clear()
     this.pending.delete(owner)

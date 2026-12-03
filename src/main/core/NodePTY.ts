@@ -305,13 +305,13 @@ class NodePTY {
         remove(tmplFile).catch()
       })
       const pty = this.pty?.[ptyKey]?.pty
-      // ===== 修改的核心逻辑 =====
+      // ===== Core logic changes =====
       if (isWindows()) {
-        // Windows PowerShell 使用 ';' 按顺序执行
+        // Windows PowerShell runs commands in order with ';'
         const cmdStr = param.join(' ; ')
         pty?.write(`${cmdStr} ; "END" | Out-File -FilePath "${tmplFile}"\r`)
       } else {
-        // macOS / Linux 使用 '&&' 确保前置命令成功后再执行下一步
+        // macOS / Linux use '&&' so the next step runs only after the previous one succeeds
         const cmdStr = param.join(' && ')
         pty?.write(`${cmdStr} && echo "END" > "${tmplFile}"\r`)
       }

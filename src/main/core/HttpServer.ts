@@ -27,16 +27,16 @@ class HttpServer {
         const addressInfo: AddressInfo = server.address() as any
         const port = addressInfo.port
         const host = [`http://localhost:${port}/`]
-        // 获取所有可用IP，优先显示物理网卡IP
+        // Get every available IP, preferring physical adapter IPs
         const ipList = getAllLocalIPAddresses()
-        // 优先添加非虚拟网卡的IP
+        // Prefer IPs of non-virtual adapters
         const physicalIps = ipList.filter((item) => !item.isVirtual)
         if (physicalIps.length > 0) {
           physicalIps.forEach((item) => {
             host.push(`http://${item.ip}:${port}/`)
           })
         } else if (ipList.length > 0) {
-          // 如果没有物理网卡IP，添加第一个可用IP
+          // If no physical adapter IP exists, add the first available IP
           host.push(`http://${ipList[0].ip}:${port}/`)
         }
         this.httpServes[path] = {

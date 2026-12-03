@@ -1,4 +1,4 @@
-/** main 持有 Helper 管理操作的生命周期；共享层仅提供身份契约与认证运输。 */
+/** main owns the lifecycle of Helper management operations; the shared layer only provides identity contracts and authenticated transport. */
 import {
   getWindowsHelperIdentity,
   windowsHelperArguments,
@@ -10,13 +10,13 @@ import { runWindowsAction } from '@shared/WindowsElevation'
 import { access } from 'node:fs/promises'
 
 const quote = (value: string) => `'${value.replace(/'/g, "''")}'`
-// 停用可跨页面且涉及 SYSTEM 进程，重复命令共享一次维护操作及最终结果。
+// Disabling spans pages and involves SYSTEM processes; repeated commands share one maintenance operation and its final result.
 let pending: Promise<boolean> | undefined
 
 /**
- * 只停原用户 SID 派生的精确任务和实例程序。SYSTEM 主体、动作、参数及
- * 登录触发 SID 全部匹配后才修改任务；任何可疑定义都明确拒绝。
- * 禁用任务防止下次登录再启动，随后等待进程退出；安装文件保留供以后修复。
+ * Only stop the exact task and instance program derived from the original user SID. SYSTEM principal, action, arguments and
+ * logon-triggered SID must all match before the task is changed; any suspicious definition is rejected explicitly.
+ * Disabling the task prevents it from starting at the next logon, then waits for the process to exit; installed files stay for a later repair.
  */
 export const buildWindowsHelperDisableScript = (identity: WindowsHelperIdentity): string => `
 $ErrorActionPreference = 'Stop'
@@ -55,17 +55,17 @@ if ($null -ne $task) {
 $global:FlyEnvActionResult = $true
 `
 
-/** 已提升进程直接维护任务；普通进程只为此维护命令申请一次受协调的 UAC。 */
+/** An elevated process maintains the task directly; a normal process requests one coordinated UAC only for this maintenance command. */
 export const disableWindowsHelper = (): Promise<boolean> => {
   pending ??= (async () => {
     const identity = await getWindowsHelperIdentity()
     try {
-      // 安装中断或配置丢失时，任务/进程仍可能存在。仅整个实例目录不存在
-      // 才可跳过停用；不能把缺失 instance.json 当成 Helper 从未安装的证据。
+      // If installation was interrupted or config lost, the task/process may still exist. Skip disabling only when the whole instance directory
+      // is absent; a missing instance.json does not prove Helper was never installed.
       await access(identity.instanceRoot)
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === 'ENOENT') return true
-      // 原令牌无法遍历实例目录不证明不存在；由后续已授权维护脚本核对并处理。
+      // Failing to enumerate the instance directory with the original token does not prove absence; the later authorized maintenance script verifies and handles it.
       if (!['EACCES', 'EPERM'].includes((error as NodeJS.ErrnoException).code ?? '')) throw error
     }
     const script = buildWindowsHelperDisableScript(identity)

@@ -8,38 +8,38 @@ import {
 } from '@shared/mcpToolCatalog'
 
 /**
- * MCP Server 配置 —— 独立于 user.json 的 electron-store（落盘为 mcp.json）。
- * 之所以单拆一个 store，是因为现有 ConfigManager 的 ConfigOptions 已相当臃肿，
- * MCP 的开关 / 端口 / token / 工具白名单 / 审批策略不应再往里塞。
+ * MCP server config - an electron-store independent of user.json (stored as mcp.json).
+ * It is a separate store because ConfigManager's ConfigOptions is already large enough,
+ * and the MCP switch / port / token / tool allow-list / approval policy should not be added to it.
  */
 export interface MCPConfigOptions {
-  /** PhoeniXServ 启动时是否自动拉起 MCP Server */
+  /** Whether PhoeniXServ starts the MCP server automatically at launch */
   autoStart: boolean
-  /** 群组启动/关闭是否跳过 MCP 服务 */
+  /** Whether group start/stop skips MCP services */
   independentService: boolean
-  /** 传输方式开关。一期只实现 http；stdio 预留 */
+  /** Transport switch. Phase one implements only http; stdio is reserved */
   transport: {
     http: boolean
     stdio: boolean
   }
-  /** 监听地址，默认仅回环 */
+  /** Listen address, loopback only by default */
   host: string
-  /** 监听端口 */
+  /** Listen port */
   port: number
-  /** Bearer token，启动时若为空则自动生成 */
+  /** Bearer token; generated automatically at startup when empty */
   token: string
-  /** 工具白名单：只有列在这里的 tool 才会注册给 MCP Client */
+  /** Tool allow-list: only tools listed here are registered to MCP clients */
   enabledTools: string[]
-  /** 各 tool 的审批策略：auto 直接执行，confirm 需要原生确认框 */
+  /** Approval policy per tool: auto executes directly, confirm needs a native dialog */
   approval: Record<string, MCPApprovalPolicy>
-  /** 是否允许非回环地址访问。默认 false（强制 127.0.0.1） */
+  /** Whether non-loopback access is allowed. Default false (forces 127.0.0.1) */
   allowRemote: boolean
-  /** 允许直连的浏览器页面来源。 */
+  /** Browser page origins allowed to connect directly. */
   allowedOrigins: string[]
   /**
-   * 是否对出站内容做密钥掩码（日志/配置里的 password= 等）。默认 false。
-   * PhoeniXServ 是本地开发工具，bin/path/凭据本就是 AI 代理执行任务所需，默认不屏蔽；
-   * 仅给「会共享屏幕 / 担心云端日志」的谨慎用户保留可选开关。
+   * Whether outbound content is key-masked (password= in logs/config). Default false.
+   * PhoeniXServ is a local dev tool; bin/path/credentials are needed by AI agents to run tasks, so they are not masked by default;
+   * the switch remains for cautious users who share the screen or worry about cloud logs.
    */
   maskSecrets: boolean
 }
@@ -76,7 +76,7 @@ export default class MCPConfigManager {
     }
     this.config = new Store<MCPConfigOptions>(options)
 
-    // 首次启动或 token 丢失时生成一个随机 token
+    // Generate a random token on first start or when the token is lost
     if (!this.config.get('token')) {
       this.config.set('token', randomUUID().replace(/-/g, ''))
     }
@@ -111,12 +111,12 @@ export default class MCPConfigManager {
       })
       key = { ...key, allowedOrigins: [...new Set(origins)] }
     }
-    // @ts-ignore electron-store 同时支持 set(key, value) 与 set(object)
+    // electron-store supports both set(key, value) and set(object)
     this.config?.set(key, ...args)
     return this.config?.store
   }
 
-  /** 重置为默认值，并重新生成 token */
+  /** Reset to defaults and regenerate the token */
   reset() {
     this.config?.clear()
     this.initConfig()

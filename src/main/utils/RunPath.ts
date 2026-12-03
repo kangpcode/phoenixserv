@@ -5,7 +5,7 @@ import { isMacOS, isWindows } from '@shared/utils'
 import is from 'electron-is'
 
 /**
- * 获取 macOS 运行路径
+ * Get the macOS run path
  */
 const getMacOSRunPath = (): string => {
   const userData = app.getPath('userData')
@@ -19,7 +19,7 @@ const getMacOSRunPath = (): string => {
 }
 
 /**
- * 获取 Windows 便携版路径
+ * Get the Windows portable path
  */
 const getWindowsPortablePath = (): string => {
   const baseDir = process.env.PORTABLE_EXECUTABLE_DIR!
@@ -30,7 +30,7 @@ const getWindowsPortablePath = (): string => {
 }
 
 /**
- * 获取 Windows 安装版路径
+ * Get the Windows installed path
  */
 const getWindowsInstalledPath = (): string => {
   const exePath = app.getPath('exe')
@@ -48,7 +48,7 @@ const getWindowsInstalledPath = (): string => {
 }
 
 /**
- * 获取 Windows 运行路径
+ * Get the Windows run path
  */
 const getWindowsRunPath = (): string => {
   if (is.dev()) {
@@ -63,7 +63,7 @@ const getWindowsRunPath = (): string => {
 }
 
 /**
- * 确定运行路径
+ * Determine the run path
  */
 export const DetermineRunPath = (): string => {
   if (process.env.FLYENV_DATA_ROOT) {

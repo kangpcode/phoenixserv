@@ -7,13 +7,13 @@ import type { CallbackFn } from '@shared/app.d'
 import { appDebugLog, isLinux, isWindows } from '@shared/utils'
 import { AppStartFlagChech } from './app'
 
-/** 退出清理的最长等待时间；超时记录未知状态后继续退出。 */
+/** Longest wait for exit cleanup; after a timeout the unknown state is logged and exit continues. */
 const QUIT_STOP_TIMEOUT_MS = 45_000
 
 export default class Launcher extends EventEmitter {
   exceptionHandler?: ExceptionHandler
   private isQuitting = false
-  // isQuitting 表示已经开始异步清理；只有 quitReady 才允许 Electron 真正退出。
+  // isQuitting means async cleanup already started; Electron may really exit only once quitReady is set.
   private quitReady = false
 
   constructor() {
@@ -30,7 +30,7 @@ export default class Launcher extends EventEmitter {
     } else {
       app.on('second-instance', (event, argv, workingDirectory) => {
         logger.warn('second-instance====>', argv, workingDirectory)
-        // 初始化完成后，首次启动会打开主窗口。
+        // After initialization, the first launch opens the main window.
         global.application?.showPage('index')
       })
       callback()
@@ -44,7 +44,7 @@ export default class Launcher extends EventEmitter {
       app.commandLine.appendSwitch('--no-sandbox')
     }
     if (isWindows()) {
-      // 启用高 DPI 支持
+      // Enable high DPI support
       app.commandLine.appendSwitch('high-dpi-support', '1')
     }
     this.handleAppEvents()
@@ -124,7 +124,7 @@ export default class Launcher extends EventEmitter {
   handleAppWillQuit() {
     app.on('before-quit', async (event) => {
       if (this.quitReady) return
-      // 多次点击退出或第二次 app.quit 不能越过正在等待的 UAC/hosts 清理。
+      // Repeated exit clicks or a second app.quit must not bypass a pending UAC/hosts cleanup.
       event.preventDefault()
       if (this.isQuitting) return
       this.isQuitting = true
@@ -144,8 +144,8 @@ export default class Launcher extends EventEmitter {
   }
 
   /**
-   * 退出必须最终完成：清理步骤卡住时只记录未知状态，不能把进程永久留在
-   * 已隐藏窗口的后台。正常清理通常远低于该上限。
+   * Exit must finally complete: a stuck cleanup step only records the unknown state and never leaves the process
+   * in the background with a hidden window. Normal cleanup stays well below this bound.
    */
   private async waitForStop(application: Application) {
     const timeoutMs = QUIT_STOP_TIMEOUT_MS
