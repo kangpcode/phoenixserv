@@ -1,10 +1,10 @@
 import {
   BrowserWindow,
+  ClipboardItem,
   clipboard,
   desktopCapturer,
   dialog,
   globalShortcut,
-  nativeImage,
   Rectangle,
   screen,
   shell
@@ -433,7 +433,17 @@ class Capturer {
 
   async saveImage(base64: string, userConfig?: boolean) {
     const buffer = Buffer.from(base64, 'base64')
-    clipboard.writeImage(nativeImage.createFromBuffer(buffer))
+    // Electron 45 removed clipboard.writeImage; use the ClipboardItem API and keep
+    // a clipboard failure from aborting the screenshot save flow.
+    try {
+      await clipboard.write([
+        new ClipboardItem({
+          'image/png': new Blob([new Uint8Array(buffer)], { type: 'image/png' })
+        })
+      ])
+    } catch (error) {
+      console.warn('copy screenshot to clipboard failed: ', error)
+    }
     const chooseDirSave = () => {
       const timestamp = Math.floor(new Date().getTime() / 1000)
       const name = `phoenixserv-capturer-${timestamp}.png`

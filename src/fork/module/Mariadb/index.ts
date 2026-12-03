@@ -888,9 +888,9 @@ datadir=${dataDir}`
           }
           on(I18nT('fork.postgresqlInit', { dir: dataDir }))
           resolve(res)
-        } catch {
+        } catch (error) {
           await unlinkDirOnFail()
-          reject(e)
+          reject(error)
         }
       } else {
         doStart().then(resolve).catch(reject)
