@@ -31,7 +31,8 @@ const defaultBrowserOptions: BrowserWindowConstructorOptions = {
     webviewTag: true,
     spellcheck: false,
     enableWebSQL: false,
-    v8CacheOptions: 'code'
+    v8CacheOptions: 'code',
+    paintWhenInitiallyHidden: false
   }
 }
 const trayBrowserOptions: BrowserWindowConstructorOptions = {
@@ -53,7 +54,8 @@ const trayBrowserOptions: BrowserWindowConstructorOptions = {
     allowRunningInsecureContent: true,
     spellcheck: false,
     enableWebSQL: false,
-    v8CacheOptions: 'code'
+    v8CacheOptions: 'code',
+    paintWhenInitiallyHidden: false
   }
 }
 export default class WindowManager extends EventEmitter {
