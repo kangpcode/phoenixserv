@@ -105,7 +105,7 @@
               </template>
             </template>
           </template>
-          <li v-if="searching && visibleModule.length === 0" class="module-like-empty">
+          <li v-if="searching && visibleModule.length === 0" class="module-empty-note">
             {{ I18nT('aside.searchNoResult') }}
           </li>
         </ul>
