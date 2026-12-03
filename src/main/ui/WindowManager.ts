@@ -22,7 +22,7 @@ const defaultBrowserOptions: BrowserWindowConstructorOptions = {
   height: 800,
   movable: true,
   resizable: true,
-  backgroundColor: 'rgba(255,255,255,0)',
+  backgroundColor: '#1e1e1e',
   transparent: false,
   webPreferences: {
     nodeIntegration: false,
