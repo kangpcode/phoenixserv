@@ -54,6 +54,9 @@ export default class Launcher extends EventEmitter {
       // Enable high DPI support
       app.commandLine.appendSwitch('high-dpi-support', '1')
     }
+    // Reduce background work and memory on low-end machines.
+    app.commandLine.appendSwitch('disable-features', 'TranslateUI,MediaRouter')
+    app.commandLine.appendSwitch('disable-extensions')
     this.handleAppEvents()
   }
 
