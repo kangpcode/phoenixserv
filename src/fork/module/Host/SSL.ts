@@ -8,9 +8,11 @@ import {
   writeFile,
   zipUnpack
 } from '../../Fn'
-import { dirname, join } from 'path'
-import { existsSync } from 'fs'
-import { EOL } from 'os'
+import { delimiter, dirname, join } from 'path'
+import { existsSync, readdirSync } from 'fs'
+import { EOL, homedir } from 'os'
+import { execFile } from 'child_process'
+import { promisify } from 'util'
 import type { AppHost } from '@shared/app'
 import Helper from '../../Helper'
 import { appDebugLog, isWindows } from '@shared/utils'
@@ -18,6 +20,117 @@ import { isAppHelperError } from '@shared/WindowsHelperState'
 
 // Mutex tail for certificate issuance — see makeAutoSSL. (#700)
 let sslQueue: Promise<unknown> = Promise.resolve()
+
+const execFileAsync = promisify(execFile)
+const ROOT_CA_NAME = 'PhoeniXServ-Root-CA'
+
+// Chrome/Chromium/Edge on Linux and Firefox on Linux/macOS ignore the OS trust
+// store and read their own NSS database, so a CA trusted via
+// update-ca-certificates or the macOS keychain still yields
+// net::ERR_CERT_AUTHORITY_INVALID there. Import the root CA into every browser
+// database we can find. Windows is exempt: certutil fills the Windows store,
+// which Chrome/Edge read directly and Firefox imports as an enterprise root.
+const findCertutil = (): string | null => {
+  const candidates = [
+    '/usr/bin/certutil',
+    '/usr/local/bin/certutil',
+    '/opt/homebrew/bin/certutil',
+    '/bin/certutil'
+  ]
+  const fromPath = (process.env.PATH ?? '')
+    .split(delimiter)
+    .filter(Boolean)
+    .map((dir) => join(dir, 'certutil'))
+  return [...candidates, ...fromPath].find((file) => existsSync(file)) ?? null
+}
+
+const nssDatabases = (home: string): { dir: string; init: boolean }[] => {
+  const databases: { dir: string; init: boolean }[] = []
+  // Chromium keeps a single shared database: the legacy path still wins when it
+  // exists, while M146+ creates the XDG data directory on a fresh install.
+  // macOS Chrome reads the keychain instead, so only Linux has a shared NSS DB.
+  if (process.platform === 'linux') {
+    const chromiumDbs = [join(home, '.pki', 'nssdb'), join(home, '.local', 'share', 'pki', 'nssdb')]
+    const chromiumDb = chromiumDbs.find((dir) => existsSync(join(dir, 'cert9.db')))
+    databases.push(
+      chromiumDb ? { dir: chromiumDb, init: false } : { dir: chromiumDbs[0], init: true }
+    )
+    // Flatpak Chromium-family browsers keep a private database per app id.
+    const flatpakRoot = join(home, '.var', 'app')
+    if (existsSync(flatpakRoot)) {
+      readdirSync(flatpakRoot, { withFileTypes: true }).forEach((entry) => {
+        if (!entry.isDirectory()) return
+        const dir = join(flatpakRoot, entry.name, '.pki', 'nssdb')
+        if (existsSync(join(dir, 'cert9.db'))) databases.push({ dir, init: false })
+      })
+    }
+  }
+
+  const firefoxRoots = [
+    join(home, '.mozilla', 'firefox'),
+    join(home, '.config', 'mozilla', 'firefox'),
+    join(home, 'snap', 'firefox', 'common', '.mozilla', 'firefox'),
+    join(home, '.var', 'app', 'org.mozilla.firefox', '.mozilla', 'firefox'),
+    join(home, 'Library', 'Application Support', 'Firefox', 'Profiles')
+  ]
+  firefoxRoots.forEach((root) => {
+    if (!existsSync(root)) return
+    readdirSync(root, { withFileTypes: true }).forEach((entry) => {
+      if (!entry.isDirectory()) return
+      const dir = join(root, entry.name)
+      if (existsSync(join(dir, 'cert9.db'))) databases.push({ dir, init: false })
+    })
+  })
+  return databases
+}
+
+let browserTrustedCA: string | null = null
+
+const trustBrowserCertificates = async (caFile: string): Promise<void> => {
+  if (isWindows() || browserTrustedCA === caFile) return
+  const certutil = findCertutil()
+  if (!certutil) {
+    // Nothing to import with; keep the system trust result and record why the
+    // browsers still complain so the failure is diagnosable.
+    await appDebugLog(
+      '[makeAutoSSL][browser-trust]',
+      'certutil (libnss3-tools / nss) not found; Chrome on Linux and Firefox keep rejecting the CA'
+    ).catch(() => {})
+    return
+  }
+  for (const db of nssDatabases(homedir())) {
+    const database = `sql:${db.dir}`
+    try {
+      if (db.init) {
+        await mkdirp(db.dir)
+        await execFileAsync(certutil, ['-d', database, '-N', '--empty-password'])
+      }
+      // Replace an older root CA with the same nickname instead of failing on
+      // the duplicate entry left behind after the CA is regenerated.
+      await execFileAsync(certutil, ['-d', database, '-D', '-n', ROOT_CA_NAME]).catch(() => {})
+      await execFileAsync(certutil, [
+        '-d',
+        database,
+        '-A',
+        '-t',
+        'C,,',
+        '-n',
+        ROOT_CA_NAME,
+        '-i',
+        caFile
+      ])
+      await appDebugLog(
+        '[makeAutoSSL][browser-trust]',
+        `trusted ${ROOT_CA_NAME} in ${db.dir}`
+      ).catch(() => {})
+    } catch (e) {
+      await appDebugLog('[makeAutoSSL][browser-trust]', `failed for ${db.dir}: ${e}`).catch(
+        () => {}
+      )
+    }
+  }
+  browserTrustedCA = caFile
+}
 
 // 生成证书文件和加入系统信任是两个步骤；Windows 信任取消必须向外传递。
 const initCARoot = async (): Promise<boolean> => {
@@ -92,6 +205,7 @@ authorityKeyIdentifier = keyid:always,issuer`
         // trust again on retry instead of treating the existing file as proof.
         const trust: any = await Helper.send('host', 'sslFindCertificate', CADir)
         if (!trust.stdout.includes('PhoeniXServ-Root-CA')) await initCARoot()
+        await trustBrowserCertificates(CARoot)
 
         const hostCAName = `CA-${host.id}`
 
@@ -99,16 +213,16 @@ authorityKeyIdentifier = keyid:always,issuer`
           await remove(hostCADir)
         }
         await mkdirp(hostCADir)
-        let ext = `authorityKeyIdentifier=keyid,issuer
+        const ext = `authorityKeyIdentifier=keyid,issuer
 basicConstraints=CA:FALSE
 keyUsage=digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
+extendedKeyUsage=serverAuth
+subjectKeyIdentifier=hash
 subjectAltName=@alt_names
 
-[alt_names]${EOL}`
-        alias.forEach((item, index) => {
-          ext += `DNS.${index + 1} = ${item}${EOL}`
-        })
-        ext += `IP.1 = 127.0.0.1${EOL}`
+[alt_names]${EOL}${alias
+          .map((item, index) => `DNS.${index + 1} = ${item}${EOL}`)
+          .join('')}IP.1 = 127.0.0.1${EOL}`
         await writeFile(join(hostCADir, `${hostCAName}.ext`), ext)
 
         // Call openssl by full path with an explicit cwd instead of mutating
@@ -152,22 +266,23 @@ subjectAltName=@alt_names
         }
         const trust: any = await Helper.send('host', 'sslFindCertificate', CADir)
         if (!trust.stdout.includes(caFileName)) await initCARoot()
+        await trustBrowserCertificates(CARoot)
         const hostCAName = `CA-${host.id}`
         const hostCADir = join(CADir, `${host.id}`)
         if (existsSync(hostCADir)) {
           await remove(hostCADir)
         }
         await mkdirp(hostCADir)
-        let ext = `authorityKeyIdentifier=keyid,issuer
+        const ext = `authorityKeyIdentifier=keyid,issuer
 basicConstraints=CA:FALSE
 keyUsage=digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
+extendedKeyUsage=serverAuth
+subjectKeyIdentifier=hash
 subjectAltName=@alt_names
 
-[alt_names]${EOL}`
-        alias.forEach((item, index) => {
-          ext += `DNS.${index + 1} = ${item}${EOL}`
-        })
-        ext += `IP.1 = 127.0.0.1${EOL}`
+[alt_names]${EOL}${alias
+          .map((item, index) => `DNS.${index + 1} = ${item}${EOL}`)
+          .join('')}IP.1 = 127.0.0.1${EOL}`
         await writeFile(join(hostCADir, `${hostCAName}.ext`), ext)
 
         let command = `openssl req -new -newkey rsa:2048 -nodes -keyout ${hostCAName}.key -out ${hostCAName}.csr -sha256 -subj "/CN=${hostCAName}";`
