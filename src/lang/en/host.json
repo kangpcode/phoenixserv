@@ -69,6 +69,7 @@
   "composerVersion": "Composer Version",
   "useSysVersion": "Versions set using environment variables",
   "sslTips": "<p>The automatic SSL certificate function requires adding a certificate named PhoeniXServ-Root-CA to the keychain and setting it to always trust</p>\n<p>Normally, this function will be automatically completed. </p>\n<p>If this function is abnormal. You can also copy and execute commands on the terminal. </p>\n<p>You can also double-click to add the certificate in the opened folder and manually set the trust to always trust in the keychain app</p>",
+  "sslTipsBrowser": "<p>Chrome, Chromium and Edge on Linux, and Firefox on Linux and macOS, read their own NSS certificate database instead of the system store. PhoeniXServ imports the certificate there automatically, and the copied command includes those steps.</p>\n<p>Firefox on macOS needs certutil from NSS: install it with <code>brew install nss</code>.</p>",
   "copyCommand": "Copy Command",
   "showFile": "Show File",
   "sticky": "Sticky",
@@ -86,10 +87,10 @@
   "runSetting": "Run Settings",
   "exec": "Execute",
   "runInTerminal": "Run in Terminal",
-  "portSetting": "Port Settings"
-  ,"tomcatAppBase": "Tomcat appBase"
-  ,"tomcatContexts": "Application mappings"
-  ,"tomcatContextPath": "Context path"
-  ,"tomcatDocBase": "Application path (docBase)"
-  ,"tomcatRewrite": "Tomcat rewrite"
+  "portSetting": "Port Settings",
+  "tomcatAppBase": "Tomcat appBase",
+  "tomcatContexts": "Application mappings",
+  "tomcatContextPath": "Context path",
+  "tomcatDocBase": "Application path (docBase)",
+  "tomcatRewrite": "Tomcat rewrite"
 }
