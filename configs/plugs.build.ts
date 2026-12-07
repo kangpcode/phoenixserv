@@ -25,6 +25,13 @@ export const BuildPlugin: () => Plugin = () => {
           console.log('build end !!!!!!')
           const base = pathResolve(__dirname, '../dist/electron/static/')
           await copy(pathResolve(__dirname, '../static/'), base)
+          // Ship only the certutil build that matches the packaged platform/arch;
+          // macOS and Windows read the system trust store instead of NSS.
+          if (isLinux()) {
+            await remove(join(base, 'bin', process.arch === 'arm64' ? 'linux-x64' : 'linux-arm64'))
+          } else {
+            await remove(join(base, 'bin'))
+          }
           if (isMacOS()) {
             await remove(join(base, 'sh/Windows'))
             await remove(join(base, 'sh/Linux'))
