@@ -142,8 +142,7 @@ export const changelog: ChangelogEntry[] = [
     version: '1.3.5',
     date: '2026-12-02',
     title: 'PhoeniXServ 1.3.5 — dashboard and release feeds',
-    summary:
-      'Adds a status dashboard to the website and publishes the changelog as an RSS feed.',
+    summary: 'Adds a status dashboard to the website and publishes the changelog as an RSS feed.',
     changes: [
       'New /dashboard/ page with current version, download targets, feed status and quick links.',
       'Changelog page rendered from one data source and exposed at /rss.xml.',
@@ -210,7 +209,8 @@ export const changelog: ChangelogEntry[] = [
     version: '1.2.1',
     date: '2026-11-30',
     title: 'PhoeniXServ 1.2.1 — native profile storage',
-    summary: 'PhoeniXServ stores profiles, configs, and runtime paths natively under ~/.config/PhoenixServ.',
+    summary:
+      'PhoeniXServ stores profiles, configs, and runtime paths natively under ~/.config/PhoenixServ.',
     changes: [
       'Documented the native ~/.config/PhoenixServ directory layout and config path resolution.',
       'Verified host, vhost, runtime and project data persistence across upgrades.',

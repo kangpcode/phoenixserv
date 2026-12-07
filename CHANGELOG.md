@@ -5,7 +5,7 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 ## Release Sequence Summary
 
 | Sequence | Version | Date | Milestone | Source State |
-| :--- | :--- | :--- | :--- | :--- |
+| :-- | :-- | :-- | :-- | :-- |
 | 16 | **2.3.10** | 2026-12-07 | Browser Certificate Trust (NSS) & Bundled `certutil` | Tag `v2.3.10` |
 | 15 | **2.3.9** | 2026-12-07 | License Decryption Fix & First Complete Multi-Platform Release | Tag `v2.3.9` (`db6e6a671`) |
 | 14 | **2.3.6** | 2026-12-03 | Linux Blank-Window Fix, OAuth Defaults & Public Roadmap | Current `phoenixserv` tree |
@@ -252,4 +252,3 @@ The Cloud Panel is versioned independently from the desktop app (at the time of 
 
 - Launched PhoeniXServ (`com.phoenixserv.app`, package `phoenixserv`, starting at `1.1.0`) as a native local development environment.
 - Preserved stable internal plugin and configuration interfaces.
-
