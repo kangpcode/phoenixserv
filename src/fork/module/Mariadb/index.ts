@@ -87,8 +87,8 @@ type MariaDBPemFiles = {
   cachingPublicKey: string
 }
 
-const DEFAULT_MARIADB_PORT = 3306
-const DEFAULT_MARIADB_SOCKET = '/tmp/mysql.sock'
+const DEFAULT_MARIADB_PORT = 3307
+const DEFAULT_MARIADB_SOCKET = '/tmp/mariadb.sock'
 
 const stripMariaDBValueQuotes = (value: any) => {
   return `${value ?? ''}`.trim().replace(/^['"]|['"]$/g, '')
@@ -708,7 +708,7 @@ class Manager extends Base {
 bind-address = 127.0.0.1
 sql-mode=NO_ENGINE_SUBSTITUTION
 port = ${DEFAULT_MARIADB_PORT}
-socket = ${isWindows() ? 'MySQL' : DEFAULT_MARIADB_SOCKET}
+socket = ${isWindows() ? 'MariaDB' : DEFAULT_MARIADB_SOCKET}
 datadir=${dataDir}`
         await writeFile(m, conf)
         on({
@@ -793,7 +793,7 @@ datadir=${dataDir}`
               '--slow-query-log=ON',
               `--slow-query-log-file=${s}`,
               `--log-error=${e}`,
-              // 旧配置没有 socket 时也明确使用 /tmp/mysql.sock，避免发行版默认值漂移。
+              // 旧配置没有 socket 时也明确使用 /tmp/mariadb.sock，避免发行版默认值漂移。
               `--socket=${skipGrantTables ? maintenanceSocket : socket}`
             ]
             if (version?.flag === 'macports') {

@@ -14,11 +14,11 @@ import {
   readdir,
   remove,
   writeFile,
-  moveDirToDir,
-  readFile
+  moveDirToDir
 } from '../../Fn'
 import { fetchHostList } from './HostFile'
 import { isWindows } from '@shared/utils'
+import { randomBytes } from 'crypto'
 
 export function TaskAddRandomSite(this: any, version?: SoftInstalled, write = true, ipv6 = true) {
   return new ForkPromise(async (resolve, reject) => {
@@ -42,12 +42,15 @@ export function TaskAddRandomSite(this: any, version?: SoftInstalled, write = tr
         key: ''
       },
       port: {
+        // Distinct defaults let all web servers run simultaneously.
         nginx: 80,
-        apache: 80,
-        caddy: 80,
+        apache: 8080,
+        caddy: 8081,
+        frankenphp: 8082,
         nginx_ssl: 443,
-        apache_ssl: 443,
-        caddy_ssl: 443
+        apache_ssl: 8443,
+        caddy_ssl: 8444,
+        frankenphp_ssl: 8445
       },
       nginx: {
         rewrite: ''
@@ -150,17 +153,47 @@ export function TaskAddPhpMyAdminSite(this: any, phpVersion?: number, write = tr
           return
         }
 
-        if (isWindows()) {
-          const ini = join(siteDir, 'config.sample.inc.php')
-          if (existsSync(ini)) {
-            let content = await readFile(ini, 'utf-8')
-            content = content.replace(
-              `$cfg['Servers'][$i]['host'] = 'localhost';`,
-              `$cfg['Servers'][$i]['host'] = '127.0.0.1';\n$cfg['VersionCheck'] = false;`
-            )
-            const cpFile = join(siteDir, 'config.inc.php')
-            await writeFile(cpFile, content)
-          }
+        const cpFile = join(siteDir, 'config.inc.php')
+        if (!existsSync(cpFile)) {
+          const secret = randomBytes(16).toString('hex')
+          const content = `<?php
+/**
+ * PhoeniXServ phpMyAdmin configuration.
+ * Both database servers are registered so they can be switched from the
+ * phpMyAdmin login/server selector.
+ */
+
+declare(strict_types=1);
+
+$cfg['blowfish_secret'] = '${secret}';
+
+$i = 0;
+
+/* MySQL */
+$i++;
+$cfg['Servers'][$i]['auth_type'] = 'cookie';
+$cfg['Servers'][$i]['host'] = '127.0.0.1';
+$cfg['Servers'][$i]['port'] = '3306';
+$cfg['Servers'][$i]['verbose'] = 'MySQL (3306)';
+$cfg['Servers'][$i]['user'] = 'root';
+$cfg['Servers'][$i]['compress'] = false;
+$cfg['Servers'][$i]['AllowNoPassword'] = false;
+
+/* MariaDB */
+$i++;
+$cfg['Servers'][$i]['auth_type'] = 'cookie';
+$cfg['Servers'][$i]['host'] = '127.0.0.1';
+$cfg['Servers'][$i]['port'] = '3307';
+$cfg['Servers'][$i]['verbose'] = 'MariaDB (3307)';
+$cfg['Servers'][$i]['user'] = 'root';
+$cfg['Servers'][$i]['compress'] = false;
+$cfg['Servers'][$i]['AllowNoPassword'] = false;
+
+$cfg['UploadDir'] = '';
+$cfg['SaveDir'] = '';
+$cfg['VersionCheck'] = false;
+`
+          await writeFile(cpFile, content)
         }
       }
 
@@ -185,11 +218,13 @@ export function TaskAddPhpMyAdminSite(this: any, phpVersion?: number, write = tr
         },
         port: {
           nginx: 80,
-          apache: 80,
-          caddy: 80,
+          apache: 8080,
+          caddy: 8081,
+          frankenphp: 8082,
           nginx_ssl: 443,
-          apache_ssl: 443,
-          caddy_ssl: 443
+          apache_ssl: 8443,
+          caddy_ssl: 8444,
+          frankenphp_ssl: 8445
         },
         nginx: {
           rewrite: ''

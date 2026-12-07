@@ -19,7 +19,9 @@ import {
   waitTime,
   zipUnpack,
   moveChildDirToParent,
-  spawnPromiseWithEnv
+  spawnPromiseWithEnv,
+  chmod,
+  copyFile
 } from '../../Fn'
 import {
   prepareUnixLogDirectory,
@@ -30,9 +32,19 @@ import { ProcessListFetch, ProcessOwnedPidsByPid } from '@shared/Process'
 import TaskQueue from '../../TaskQueue'
 import { fetchHostList } from '../Host/HostFile'
 import { I18nT } from '@lang/runtime'
-import { isLinux, isWindows } from '@shared/utils'
+import { isLinux, isMacOS, isWindows } from '@shared/utils'
 import { userInfo } from 'node:os'
 import { portsFromListenConfig } from '../../util/ListenPorts'
+import { compareVersions } from '@shared/compare-versions'
+import axios from 'axios'
+
+/**
+ * Prebuilt standalone nginx binaries (Linux static, macOS, Windows).
+ * nginx.org only ships source tarballs for Linux/macOS, so the official
+ * download page cannot be used for a one-click install there.
+ */
+const NGINX_BINARY_INDEX_URL = 'https://jirutka.github.io/nginx-binaries/index.json'
+const NGINX_BINARY_BASE_URL = 'https://jirutka.github.io/nginx-binaries'
 
 class Nginx extends Base {
   constructor() {
@@ -318,25 +330,102 @@ class Nginx extends Base {
     })
   }
 
+  #nginxBinaryPlatform() {
+    if (isWindows()) {
+      return { os: 'win32', arch: 'x86_64' }
+    }
+    if (isMacOS()) {
+      return {
+        os: 'darwin',
+        arch: global.Server.Arch === 'x86_64' ? 'x86_64' : 'arm64'
+      }
+    }
+    return {
+      os: 'linux',
+      arch: global.Server.Arch === 'x86_64' ? 'x86_64' : 'aarch64'
+    }
+  }
+
+  async #fetchPrebuiltVersions(): Promise<OnlineVersionItem[]> {
+    const platform = this.#nginxBinaryPlatform()
+    const res = await axios({
+      url: NGINX_BINARY_INDEX_URL,
+      method: 'get',
+      timeout: 30000,
+      proxy: this.getAxiosProxy()
+    })
+    const contents: any[] = Array.isArray(res?.data?.contents) ? res.data.contents : []
+    const seen = new Set<string>()
+    return contents
+      .filter(
+        (x) =>
+          x?.name === 'nginx' &&
+          x?.os === platform.os &&
+          x?.arch === platform.arch &&
+          !x?.variant
+      )
+      .filter((x) => {
+        if (seen.has(x.version)) return false
+        seen.add(x.version)
+        return true
+      })
+      .sort((a, b) => compareVersions(b.version, a.version))
+      .slice(0, 12)
+      .map((x) => ({
+        app: 'nginx',
+        os: platform.os,
+        arch: platform.arch,
+        url: `${NGINX_BINARY_BASE_URL}/${x.filename}`,
+        version: x.version,
+        mVersion: `${x.version}`.split('.').slice(0, 2).join('.'),
+        binary: true
+      })) as any
+  }
+
   fetchAllOnlineVersion() {
     return new ForkPromise(async (resolve) => {
       try {
-        const all: OnlineVersionItem[] = await this._fetchOnlineVersion('nginx')
+        let all: any[] = []
+        try {
+          all = await this.#fetchPrebuiltVersions()
+        } catch {}
+        if (all.length === 0) {
+          const fromApi = await this._fetchOnlineVersion('nginx')
+          // Only keep entries the installer can actually unpack: Windows zips
+          // are prebuilt, Linux/macOS tarballs from nginx.org are source code.
+          all = (fromApi as any[]).filter((a) => {
+            if (a?.binary) return true
+            return isWindows() && /\.zip$/i.test(`${a?.url}`)
+          })
+        }
+        const platform = this.#nginxBinaryPlatform()
         all.forEach((a: any) => {
           let dir = ''
           let zip = ''
           if (isWindows()) {
-            dir = join(
-              global.Server.AppDir!,
-              `nginx-${a.version}`,
-              `nginx-${a.version}`,
-              'nginx.exe'
-            )
-            zip = join(global.Server.Cache!, `nginx-${a.version}.zip`)
+            dir = a.binary
+              ? join(global.Server.AppDir!, `nginx-${a.version}`, 'nginx.exe')
+              : join(
+                  global.Server.AppDir!,
+                  `nginx-${a.version}`,
+                  `nginx-${a.version}`,
+                  'nginx.exe'
+                )
+            zip = a.binary
+              ? join(
+                  global.Server.Cache!,
+                  `nginx-${a.version}-${platform.os}-${platform.arch}.exe`.split(' ').join('')
+                )
+              : join(global.Server.Cache!, `nginx-${a.version}.zip`)
             a.appDir = join(global.Server.AppDir!, `nginx-${a.version}`)
           } else {
             dir = join(global.Server.AppDir!, `nginx-${a.version}`, 'sbin/nginx')
-            zip = join(global.Server.Cache!, `static-nginx-${a.version}.tar.xz`)
+            zip = a.binary
+              ? join(
+                  global.Server.Cache!,
+                  `nginx-${a.version}-${platform.os}-${platform.arch}.bin`.split(' ').join('')
+                )
+              : join(global.Server.Cache!, `static-nginx-${a.version}.tar.xz`)
             a.appDir = join(global.Server.AppDir!, `nginx-${a.version}`)
           }
           a.zip = zip
@@ -394,6 +483,15 @@ class Nginx extends Base {
   }
 
   async _installSoftHandle(row: any): Promise<void> {
+    if (row.binary) {
+      const target = row.bin
+      await mkdirp(dirname(target))
+      await copyFile(row.zip, target)
+      if (!isWindows()) {
+        await chmod(target, 0o755)
+      }
+      return
+    }
     await super._installSoftHandle(row)
     if (!isWindows()) {
       const dir = row.appDir

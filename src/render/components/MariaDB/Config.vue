@@ -54,8 +54,8 @@
 # Only allow connections from localhost
 bind-address = 127.0.0.1
 sql-mode=NO_ENGINE_SUBSTITUTION
-port = 3306
-socket = ${window.Server.isWindows ? 'MySQL' : '/tmp/mysql.sock'}
+port = 3307
+socket = ${window.Server.isWindows ? 'MariaDB' : '/tmp/mariadb.sock'}
 datadir=${dataDir}`
   })
 
@@ -63,7 +63,7 @@ datadir=${dataDir}`
     {
       section: 'mariadbd',
       name: 'port',
-      value: '3306',
+      value: '3307',
       enable: true,
       tips() {
         return I18nT('mysql.port')
@@ -72,7 +72,7 @@ datadir=${dataDir}`
     {
       section: 'mariadbd',
       name: 'socket',
-      value: window.Server.isWindows ? 'MySQL' : '/tmp/mysql.sock',
+      value: window.Server.isWindows ? 'MariaDB' : '/tmp/mariadb.sock',
       enable: true,
       isString: true,
       show: !window.Server.isWindows,

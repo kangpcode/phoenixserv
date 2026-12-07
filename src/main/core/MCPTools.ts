@@ -158,14 +158,15 @@ function defaultHost(): Record<string, any> {
       key: ''
     },
     port: {
+      // Distinct defaults keep every web server able to run at the same time.
       nginx: 80,
       nginx_ssl: 443,
-      apache: 80,
-      apache_ssl: 443,
-      caddy: 80,
-      caddy_ssl: 443,
-      frankenphp: 80,
-      frankenphp_ssl: 443,
+      apache: 8080,
+      apache_ssl: 8443,
+      caddy: 8081,
+      caddy_ssl: 8444,
+      frankenphp: 8082,
+      frankenphp_ssl: 8445,
       tomcat: 80,
       tomcat_ssl: 443
     },

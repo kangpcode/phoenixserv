@@ -374,14 +374,16 @@
       key: ''
     },
     port: {
+      // Every web server gets its own default ports so they can run together:
+      // nginx 80/443, Apache 8080/8443, Caddy 8081/8444, FrankenPHP 8082/8445
       nginx: 80,
       nginx_ssl: 443,
-      apache: 80,
-      apache_ssl: 443,
-      caddy: 80,
-      caddy_ssl: 443,
-      frankenphp: 80,
-      frankenphp_ssl: 443,
+      apache: 8080,
+      apache_ssl: 8443,
+      caddy: 8081,
+      caddy_ssl: 8444,
+      frankenphp: 8082,
+      frankenphp_ssl: 8445,
       tomcat: 80,
       tomcat_ssl: 443
     },

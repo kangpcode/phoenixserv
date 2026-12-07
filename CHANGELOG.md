@@ -6,6 +6,7 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 
 | Sequence | Version | Date | Milestone | Source State |
 | :-- | :-- | :-- | :-- | :-- |
+| 17 | **2.4.0** | 2026-12-07 | Multi-Webserver Runtime & One-Click Nginx Binaries | Tag `v2.4.0` |
 | 16 | **2.3.10** | 2026-12-07 | Browser Certificate Trust (NSS) & Bundled `certutil` | Tag `v2.3.10` |
 | 15 | **2.3.9** | 2026-12-07 | License Decryption Fix & First Complete Multi-Platform Release | Tag `v2.3.9` (`db6e6a671`) |
 | 14 | **2.3.6** | 2026-12-03 | Linux Blank-Window Fix, OAuth Defaults & Public Roadmap | Current `phoenixserv` tree |
@@ -26,6 +27,20 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 | 1 | **1.1.0** | 2026-11-30 | Initial PhoeniXServ Release | Commit `112bbf13f` |
 
 ---
+
+## [2.4.0] — 2026-12-07
+
+### PhoeniXServ 2.4.0 — Multi-Webserver Runtime & One-Click Nginx Binaries
+
+- **Nginx install fixed on Linux/macOS (`src/fork/module/Nginx/index.ts`)**:
+  - The version catalog only exposed `nginx.org` source tarballs for Unix, so the installer downloaded source code and produced no `sbin/nginx`.
+  - Nginx now resolves prebuilt standalone binaries (Linux static x86_64/aarch64, macOS x86_64/arm64, Windows x86_64) from the `nginx-binaries` index, stores them per version and marks them executable before the platform check runs.
+  - Catalog source downloads are filtered out so a failed upstream catalog can no longer install a non-working version.
+- **Multi-webserver defaults (`Host/Edit.vue`, `Host/Task.ts`, `MCPTools.ts`)**:
+  - Each web server now owns a distinct default port so Nginx, Apache, Caddy and FrankenPHP can run at the same time: Nginx `80/443`, Apache `8080/8443`, Caddy `8081/8444`, FrankenPHP `8082/8445`.
+  - Existing sites keep their stored ports; new sites created from the UI, MCP tools or AI tasks use the coexistence defaults.
+- **MariaDB root account**: MariaDB keeps listening on `3307` with `root` / `root`, and the generated phpMyAdmin config now documents `root` as the default username for both the MySQL `3306` and MariaDB `3307` entries.
+- **PHP 8.4 deprecations removed** from the bundled `php.ini` templates (`session.sid_length`, `session.sid_bits_per_character`), so FastCGI output is clean on PHP 8.4.
 
 ## [2.3.10] — 2026-12-07
 
