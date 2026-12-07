@@ -72,7 +72,8 @@ const bundledCertutil = async (): Promise<string | null> => {
   }
 }
 
-const resolveCertutil = async (): Promise<string | null> => findCertutil() ?? (await bundledCertutil())
+const resolveCertutil = async (): Promise<string | null> =>
+  findCertutil() ?? (await bundledCertutil())
 
 // Compare the certificate already stored under the nickname with the current
 // root CA so a regenerated CA replaces a stale entry instead of being skipped.
