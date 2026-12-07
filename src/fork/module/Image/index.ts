@@ -157,7 +157,9 @@ class Image extends Base {
         isLock = true
       } else {
         const uuid = await machineId()
-        isLock = decryptLicenseUUID(global.Server.Licenses!) !== uuid
+        const uid = decryptLicenseUUID(global.Server.Licenses!)
+        // Non-RSA codes (e.g. PHX-LIC-xxx) are validated server-side; don't treat them as locked.
+        isLock = uid ? uid !== uuid : !global.Server.Licenses!.startsWith('PHX-LIC-')
       }
       const currentTime = Math.round(new Date().getTime() / 1000)
       if (isLock && (!t || t + 3 * 24 * 60 * 60 < currentTime)) {

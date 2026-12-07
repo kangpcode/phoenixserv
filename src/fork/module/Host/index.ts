@@ -158,7 +158,9 @@ export class Host extends Base {
         isLock = hostList.length > 2
       } else {
         const uuid = await machineId()
-        isLock = decryptLicenseUUID(global.Server.Licenses!) !== uuid
+        const uid = decryptLicenseUUID(global.Server.Licenses!)
+        // Non-RSA codes (e.g. PHX-LIC-xxx) are validated server-side; don't treat them as locked.
+        isLock = uid ? uid !== uuid : !global.Server.Licenses!.startsWith('PHX-LIC-')
       }
       if (flag === 'add' && isLock) {
         reject(new Error(I18nT('host.licenseTips')))
