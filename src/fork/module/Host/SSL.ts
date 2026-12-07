@@ -1,9 +1,11 @@
 import { ForkPromise } from '@shared/ForkPromise'
 import {
+  chmod,
   copyFile,
   execPromiseWithEnv,
   hostAlias,
   mkdirp,
+  readFile,
   remove,
   writeFile,
   zipUnpack
@@ -42,6 +44,60 @@ const findCertutil = (): string | null => {
     .filter(Boolean)
     .map((dir) => join(dir, 'certutil'))
   return [...candidates, ...fromPath].find((file) => existsSync(file)) ?? null
+}
+
+// The bundled helper lives inside app.asar, which cannot be executed in place,
+// so copy it into the writable data directory once and run it from there.
+const bundledCertutil = async (): Promise<string | null> => {
+  if (process.platform !== 'linux') return null
+  const arch = process.arch === 'x64' ? 'x64' : process.arch === 'arm64' ? 'arm64' : null
+  const staticDir = global.Server?.Static
+  const baseDir = global.Server?.BaseDir
+  if (!arch || !staticDir || !baseDir) return null
+  const source = join(staticDir, 'bin', `linux-${arch}`, 'certutil')
+  const target = join(baseDir, 'bin', `certutil-${arch}`)
+  try {
+    if (!existsSync(source)) return null
+    if (!existsSync(target)) {
+      await mkdirp(dirname(target))
+      await copyFile(source, target)
+    }
+    await chmod(target, 0o755)
+    return target
+  } catch (e) {
+    await appDebugLog('[makeAutoSSL][browser-trust]', `bundled certutil unavailable: ${e}`).catch(
+      () => {}
+    )
+    return null
+  }
+}
+
+const resolveCertutil = async (): Promise<string | null> => findCertutil() ?? (await bundledCertutil())
+
+// Compare the certificate already stored under the nickname with the current
+// root CA so a regenerated CA replaces a stale entry instead of being skipped.
+const pemBody = (pem: string): string =>
+  pem.replace(/-----(BEGIN|END) CERTIFICATE-----/g, '').replace(/\s+/g, '')
+
+const isRootCAInstalled = async (
+  certutil: string,
+  database: string,
+  expected: string
+): Promise<boolean> => {
+  try {
+    const { stdout } = await execFileAsync(certutil, [
+      '-d',
+      database,
+      '-L',
+      '-n',
+      ROOT_CA_NAME,
+      '-a'
+    ])
+    const body = pemBody(String(stdout))
+    return body.length > 0 && body.includes(expected)
+  } catch {
+    return false
+  }
 }
 
 const nssDatabases = (home: string): { dir: string; init: boolean }[] => {
@@ -88,7 +144,7 @@ let browserTrustedCA: string | null = null
 
 const trustBrowserCertificates = async (caFile: string): Promise<void> => {
   if (isWindows() || browserTrustedCA === caFile) return
-  const certutil = findCertutil()
+  const certutil = await resolveCertutil()
   if (!certutil) {
     // Nothing to import with; keep the system trust result and record why the
     // browsers still complain so the failure is diagnosable.
@@ -98,6 +154,11 @@ const trustBrowserCertificates = async (caFile: string): Promise<void> => {
     ).catch(() => {})
     return
   }
+  let expected = ''
+  try {
+    expected = pemBody(await readFile(caFile, 'utf8'))
+  } catch {}
+
   for (const db of nssDatabases(homedir())) {
     const database = `sql:${db.dir}`
     try {
@@ -105,8 +166,9 @@ const trustBrowserCertificates = async (caFile: string): Promise<void> => {
         await mkdirp(db.dir)
         await execFileAsync(certutil, ['-d', database, '-N', '--empty-password'])
       }
-      // Replace an older root CA with the same nickname instead of failing on
-      // the duplicate entry left behind after the CA is regenerated.
+      // Skip databases that already hold this exact root CA (startup runs on
+      // every launch); otherwise drop a stale entry with the same nickname.
+      if (expected && (await isRootCAInstalled(certutil, database, expected))) continue
       await execFileAsync(certutil, ['-d', database, '-D', '-n', ROOT_CA_NAME]).catch(() => {})
       await execFileAsync(certutil, [
         '-d',
@@ -130,6 +192,18 @@ const trustBrowserCertificates = async (caFile: string): Promise<void> => {
     }
   }
   browserTrustedCA = caFile
+}
+
+// Re-import the root CA that already exists on disk into the browser NSS
+// databases. Called once on application start so existing installations start
+// working without editing a site first.
+export const trustRootCAAtStartup = async (): Promise<void> => {
+  if (isWindows()) return
+  const baseDir = global.Server?.BaseDir
+  if (!baseDir) return
+  const CARoot = join(baseDir, 'CA/PhoeniXServ-Root-CA.crt')
+  if (!existsSync(CARoot)) return
+  await trustBrowserCertificates(CARoot)
 }
 
 // 生成证书文件和加入系统信任是两个步骤；Windows 信任取消必须向外传递。

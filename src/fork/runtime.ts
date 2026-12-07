@@ -125,6 +125,9 @@ if (parentPort) {
 
 const manager = new BaseManager()
 let pluginWorker: PluginWorkerRuntime | undefined
+// Trusting the root CA in the browser NSS databases is a one-shot startup job;
+// every further initialization message in this process can skip it.
+let browserTrustStarted = false
 
 // 业务 dispatcher 继续使用 Node message 事件；上面的 parentPort 兼容层只负责转发。
 process.on('message', function (args: any) {
@@ -219,6 +222,16 @@ process.on('message', function (args: any) {
       })
     }
     manager.init()
+    if (!browserTrustStarted) {
+      browserTrustStarted = true
+      // Existing installations already have the root CA on disk; import it into
+      // the browsers' NSS databases so phpmyadmin.local and friends stop showing
+      // net::ERR_CERT_AUTHORITY_INVALID without editing a site first. Loaded
+      // lazily: startup must not pull the whole Host module tree.
+      void import('./module/Host/SSL')
+        .then((mod) => mod.trustRootCAAtStartup())
+        .catch(() => {})
+    }
     // 通用初始化已不再预加载 Cron；实际模块在随后命令派发时按需导入。
     // returned 仅表示 Server、语言和管理器同步初始化结束，不表示业务模块已就绪。
     trace('fork.initialization-returned')
