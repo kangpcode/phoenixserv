@@ -9,6 +9,21 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.3.10',
+    date: '2026-12-07',
+    title: 'PhoeniXServ 2.3.10 — Browser Certificate Trust (NSS) & Bundled certutil',
+    component: 'app',
+    summary:
+      'Chrome, Chromium, Edge and Firefox now trust the local PhoeniXServ root CA, so local HTTPS sites stop failing with net::ERR_CERT_AUTHORITY_INVALID; certutil ships with the app instead of relying on libnss3-tools.',
+    changes: [
+      'The PhoeniXServ-Root-CA is imported into every browser NSS database (Chromium shared database, Flatpak app databases, Firefox, Snap and Flatpak profiles) with C,, trust, which is what Chrome/Chromium/Edge on Linux and Firefox on Linux/macOS actually read.',
+      'The import runs automatically on application start, so existing installs are repaired without editing a site; an up-to-date entry is skipped and a regenerated CA replaces the stale one.',
+      'Mozilla NSS certutil (x64 and arm64) is bundled in static/bin and copied to the data directory on first use; a system certutil is still preferred when installed.',
+      'Site certificates now include extendedKeyUsage=serverAuth and subjectKeyIdentifier=hash so strict validators accept them for TLS server authentication.',
+      'Windows installers can be Authenticode-signed through SignPath and macOS builds signed and notarized with a Developer ID certificate; builds stay unsigned by default when the credentials are not configured.'
+    ]
+  },
+  {
     version: '2.3.9',
     date: '2026-12-07',
     title: 'PhoeniXServ 2.3.9 — License Decryption Fix & First Complete Multi-Platform Release',

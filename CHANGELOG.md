@@ -6,6 +6,7 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 
 | Sequence | Version | Date | Milestone | Source State |
 | :--- | :--- | :--- | :--- | :--- |
+| 16 | **2.3.10** | 2026-12-07 | Browser Certificate Trust (NSS) & Bundled `certutil` | Tag `v2.3.10` |
 | 15 | **2.3.9** | 2026-12-07 | License Decryption Fix & First Complete Multi-Platform Release | Tag `v2.3.9` (`db6e6a671`) |
 | 14 | **2.3.6** | 2026-12-03 | Linux Blank-Window Fix, OAuth Defaults & Public Roadmap | Current `phoenixserv` tree |
 | — | **cloud 1.1.3** | 2026-12-03 | Cloud Panel: Release Sync, Roadmap & Changelog | Current `phxserv-cloud` tree (independent version line) |
@@ -25,6 +26,19 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 | 1 | **1.1.0** | 2026-11-30 | Initial PhoeniXServ Release | Commit `112bbf13f` |
 
 ---
+
+## [2.3.10] — 2026-12-07
+
+### PhoeniXServ 2.3.10 — Browser Certificate Trust (NSS) & Bundled `certutil`
+
+- **Root CA trusted in browsers (`src/fork/module/Host/SSL.ts`)**:
+  - Chrome/Chromium/Edge on Linux and Firefox on Linux/macOS read their own NSS database instead of the OS trust store, so a CA installed with `update-ca-certificates` or the macOS keychain still produced `net::ERR_CERT_AUTHORITY_INVALID` on sites such as `phpmyadmin.local`.
+  - Every browser NSS database found in the home directory (Chromium shared DB, per-app Flatpak DBs, Firefox/Snap/Flatpak profiles) now receives the `PhoeniXServ-Root-CA` entry with `C,,` trust.
+  - The root CA is re-imported on application start, so existing installations are fixed without editing a site first; a matching entry is skipped, a regenerated CA replaces the stale one.
+- **Bundled `certutil` (`static/bin/linux-*`, `configs/plugs.build.ts`)**:
+  - The importer no longer depends on the distro `libnss3-tools` package: x64 and arm64 builds of Mozilla NSS `certutil` are shipped, copied into the data directory on first use, and used only when no system `certutil` exists.
+- **Leaf certificate profile**: site certificates now carry `extendedKeyUsage=serverAuth` and `subjectKeyIdentifier=hash` so strict browser validators accept them for TLS server authentication.
+- **Release signing**: Windows installers can be Authenticode-signed through SignPath and macOS builds signed + notarized with a Developer ID certificate; unsigned builds remain the default when credentials are not configured.
 
 ## [2.3.9] — 2026-12-07
 
