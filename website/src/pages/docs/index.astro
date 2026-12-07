@@ -1,6 +1,6 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro'
-import { withBase } from '../../consts'
+import { SITE, withBase } from '../../consts'
 ---
 
 <DocsLayout
@@ -15,7 +15,7 @@ import { withBase } from '../../consts'
   </p>
 
   <blockquote>
-    <strong>Version 2.3.7</strong> — maintained by kangpcode (Indonesia). Native licensing and
+    <strong>Version {SITE.appVersion}</strong> — maintained by kangpcode (Indonesia). Native licensing and
     change notes are listed in NOTICE.
   </blockquote>
 

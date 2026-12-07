@@ -9,6 +9,21 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.3.9',
+    date: '2026-12-07',
+    title: 'PhoeniXServ 2.3.9 — License Decryption Fix & First Complete Multi-Platform Release',
+    component: 'app',
+    summary:
+      'Fixes the RSA license decryption crash in the Host, Image and Ollama modules, repairs the release pipeline so binaries are actually published, and ships every platform artifact in one release.',
+    changes: [
+      'License import no longer crashes with error:04000070:RSA routines:OPENSSL_internal:DATA_LEN_NOT_EQUAL_TO_MOD_LEN; Host, Image and Ollama now decrypt through the shared safe helper in src/shared/license.ts and treat an unusable key as “no license” instead of throwing.',
+      'Removed the duplicate RSA key helper from the three fork modules; PHX-LIC- codes keep validating against the portal.',
+      'Release workflow fixed: the stale yarn.lock made every job fail at yarn install --frozen-lockfile, and the unused rpm@0.0.0 dependency (engine node ~0.4.12) was dropped.',
+      'First release with the full artifact set: .deb / .rpm / AppImage for Linux x64 & arm64, Setup & Portable .exe for Windows x64, .dmg & .zip for macOS arm64 & x64, plus SHA256SUMS.txt.',
+      'Release workflow can now sign Windows installers through SignPath and sign + notarize macOS builds with a Developer ID certificate and notarytool; unsigned builds remain the default when credentials are not configured.'
+    ]
+  },
+  {
     version: '1.1.3',
     date: '2026-12-03',
     title: 'PhoeniXServ Cloud Panel 1.1.3 — Release Sync, Roadmap & Changelog',

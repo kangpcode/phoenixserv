@@ -6,6 +6,7 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 
 | Sequence | Version | Date | Milestone | Source State |
 | :--- | :--- | :--- | :--- | :--- |
+| 15 | **2.3.9** | 2026-12-07 | License Decryption Fix & First Complete Multi-Platform Release | Tag `v2.3.9` (`db6e6a671`) |
 | 14 | **2.3.6** | 2026-12-03 | Linux Blank-Window Fix, OAuth Defaults & Public Roadmap | Current `phoenixserv` tree |
 | — | **cloud 1.1.3** | 2026-12-03 | Cloud Panel: Release Sync, Roadmap & Changelog | Current `phxserv-cloud` tree (independent version line) |
 | 13 | **2.3.5** | 2026-12-02 | Dual-Endpoint API, Native Licensing & Cloud 1.1.2 | Current `phoenixserv` tree |
@@ -22,6 +23,24 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 | 3 | **1.2.1** | 2026-11-30 | Native Profile & Storage Layout | Changelog / retro reconstruction |
 | 2 | **1.2.0** | 2026-11-30 | Liquid Glass Theme Layer | Changelog / retro reconstruction |
 | 1 | **1.1.0** | 2026-11-30 | Initial PhoeniXServ Release | Commit `112bbf13f` |
+
+---
+
+## [2.3.9] — 2026-12-07
+
+### PhoeniXServ 2.3.9 — License Decryption Fix & First Complete Multi-Platform Release
+
+- **License decryption fix (`src/fork/module/Host/index.ts`, `Image/index.ts`, `Ollama/index.ts`)**:
+  - Raw `crypto.publicDecrypt()` calls crashed activation with `error:04000070:RSA routines:OPENSSL_internal:DATA_LEN_NOT_EQUAL_TO_MOD_LEN` when a stored key did not match the bundled RSA modulus (for example an old or third-party `PHX-LIC-` code).
+  - The three modules now decrypt through the shared `decryptLicenseUUID()` helper in `src/shared/license.ts`, which returns `undefined` for unusable keys instead of throwing, and the duplicated local `getRSAKey()` copies were removed.
+- **Release pipeline (`package.json`, `yarn.lock`, `.github/workflows/release.yml`)**:
+  - Every previous `Release` run failed at `yarn install --frozen-lockfile` because the lockfile was out of date, so the publish job never ran; the lockfile is now in sync.
+  - Removed the unused `rpm@0.0.0` dependency (“Rika Package Manager”), whose `engines` range (`node ~0.4.12`) rejects current Node versions.
+- **Release signing**:
+  - Windows installers can be Authenticode-signed through SignPath (`signpath/github-action-submit-signing-request`) and verified with `Get-AuthenticodeSignature` before publishing.
+  - macOS builds are signed with a Developer ID certificate and notarized/stabled through `build/notarize.ts` (`notarytool`); both paths stay optional and fall back to unsigned artifacts when the secrets are not configured.
+- **Artifacts**:
+  - First release with the complete set: `.deb` / `.rpm` / `.AppImage` (Linux x64 & arm64), `PhoeniXServ-Setup-*.exe` / `PhoeniXServ-Portable-*.exe` (Windows x64), `.dmg` / `.zip` (macOS arm64 & x64) and `SHA256SUMS.txt`.
 
 ---
 

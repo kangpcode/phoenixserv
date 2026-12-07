@@ -15,6 +15,60 @@ import { SITE } from '../../consts'
     <li>No Docker, no external control panel and no account.</li>
   </ul>
 
+  <h2>Downloads (v{SITE.appVersion})</h2>
+  <p>
+    Each GitHub release publishes the full binary set for <strong>v{SITE.appVersion}</strong>,
+    plus a <code>SHA256SUMS.txt</code> file. Installers are signed when the release
+    credentials are configured (Windows via SignPath, macOS with a Developer ID certificate and
+    notarization); unsigned builds may show a SmartScreen or Gatekeeper warning.
+  </p>
+  <table>
+    <thead>
+      <tr><th>Platform</th><th>Files</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Windows x64</td>
+        <td>
+          <code>PhoeniXServ-Setup-{SITE.appVersion}.exe</code> (installer),
+          <code>PhoeniXServ-Portable-{SITE.appVersion}.exe</code> (portable)
+        </td>
+      </tr>
+      <tr>
+        <td>Linux x64</td>
+        <td>
+          <code>PhoeniXServ-{SITE.appVersion}-x64.deb</code>,
+          <code>PhoeniXServ-{SITE.appVersion}-x64.rpm</code>,
+          <code>PhoeniXServ-{SITE.appVersion}-x64.AppImage</code>
+        </td>
+      </tr>
+      <tr>
+        <td>Linux arm64</td>
+        <td>
+          <code>PhoeniXServ-{SITE.appVersion}-arm64.deb</code>,
+          <code>PhoeniXServ-{SITE.appVersion}-arm64.rpm</code>,
+          <code>PhoeniXServ-{SITE.appVersion}-arm64.AppImage</code>
+        </td>
+      </tr>
+      <tr>
+        <td>macOS Apple Silicon</td>
+        <td>
+          <code>PhoeniXServ-{SITE.appVersion}-mac-arm64.dmg</code>,
+          <code>PhoeniXServ-{SITE.appVersion}-mac-arm64.zip</code>
+        </td>
+      </tr>
+      <tr>
+        <td>macOS Intel</td>
+        <td>
+          <code>PhoeniXServ-{SITE.appVersion}-mac-x64.dmg</code>,
+          <code>PhoeniXServ-{SITE.appVersion}-mac-x64.zip</code>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <pre><code># verify a downloaded file
+sha256sum --ignore-missing -c SHA256SUMS.txt</code></pre>
+
   <h2>One command (Debian / Ubuntu)</h2>
   <pre><code>curl -fsSL https://raw.githubusercontent.com/kangpcode/phoenixserv/phoenixserv/scripts/install.sh | sudo bash</code></pre>
   <p>
