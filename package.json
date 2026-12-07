@@ -1,6 +1,6 @@
 {
   "name": "PhoenixServ",
-  "version": "2.3.8",
+  "version": "2.3.9",
   "desktopName": "phoenixserv.desktop",
   "description": "PhoeniXServ - All-In-One Full-Stack Environment Management Tool, powered from Indonesia by kangpcode",
   "author": {
@@ -114,7 +114,6 @@
     "original-fs": "^1.2.0",
     "pathe": "^2.0.3",
     "randexp": "^0.5.3",
-    "rpm": "^0.0.0",
     "serve": "^14.2.4",
     "sharp": "^0.35.5",
     "shell-env": "^4.0.2",
