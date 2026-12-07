@@ -1,6 +1,7 @@
 import type { ForkManager } from './ForkManager'
 import type MCPConfigManager from './MCPConfigManager'
 import type { GetManagedFileMapInput } from '@shared/mcpContext'
+import { resolveWebserverPorts } from '@shared/webserverPorts'
 import MCPContextResolver from './MCPContextResolver'
 import ServiceProcessManager from './ServiceProcess'
 import ServiceVersionManager from './ServiceVersionManager'
@@ -145,7 +146,8 @@ function textResult(data: any, isError = false): MCPToolResult {
 }
 
 /** Default AppHost skeleton for a new site */
-function defaultHost(): Record<string, any> {
+function defaultHost(ports?: any): Record<string, any> {
+  const webserverPorts = resolveWebserverPorts(ports)
   return {
     id: new Date().getTime(),
     type: 'php',
@@ -158,15 +160,7 @@ function defaultHost(): Record<string, any> {
       key: ''
     },
     port: {
-      // Distinct defaults keep every web server able to run at the same time.
-      nginx: 80,
-      nginx_ssl: 443,
-      apache: 8080,
-      apache_ssl: 8443,
-      caddy: 8081,
-      caddy_ssl: 8444,
-      frankenphp: 8082,
-      frankenphp_ssl: 8445,
+      ...webserverPorts,
       tomcat: 80,
       tomcat_ssl: 443
     },
@@ -196,8 +190,8 @@ function normalizeSiteName(name: string): string {
 }
 
 /** Build an AppHost that can be written to host.json from the input */
-function buildHostFromInput(input: Record<string, any>): Record<string, any> {
-  const host = defaultHost()
+function buildHostFromInput(input: Record<string, any>, ports?: any): Record<string, any> {
+  const host = defaultHost(ports)
   if (!input?.name || !input?.root) {
     throw new Error('create_site requires "name" and "root"')
   }
@@ -479,7 +473,10 @@ export class MCPTools {
 
   /** create_site: add a local site */
   async createSite(input: Record<string, any>): Promise<any> {
-    const host = buildHostFromInput(input)
+    const host = buildHostFromInput(
+      input,
+      this.appConfig?.getConfig('setup.webserverPorts')
+    )
     const data = await callFork(this.forkManager, 'host', 'handleHost', host, 'add')
     const list = data?.host ?? []
     if (Array.isArray(list)) {

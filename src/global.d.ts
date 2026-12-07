@@ -50,6 +50,7 @@ export interface ServerType {
   WindowsHostsFile?: string
   Licenses?: string
   UserUUID?: string
+  WebserverPorts?: { [key: string]: number }
   ApiUrl?: string
   ApiKey?: string
   LangCustomer?: any

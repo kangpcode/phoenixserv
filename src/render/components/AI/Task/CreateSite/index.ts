@@ -2,6 +2,8 @@ import BaseTask from '@/components/AI/Task/BaseTask'
 import { BrewStore } from '@/store/brew'
 import { AIStore } from '@/components/AI/store'
 import { handleHost } from '@/util/Host'
+import { AppStore } from '@/store/app'
+import { resolveWebserverPorts } from '@shared/webserverPorts'
 import { openSiteBaseService } from '@/components/AI/Fn/Host'
 import { I18nT } from '@lang/index'
 import { fs } from '@/util/NodeFn'
@@ -16,12 +18,7 @@ export class CreateSite extends BaseTask {
       cert: '',
       key: ''
     },
-    port: {
-      nginx: 80,
-      apache: 8080,
-      nginx_ssl: 443,
-      apache_ssl: 8443
-    },
+    port: resolveWebserverPorts(AppStore().config?.setup?.webserverPorts),
     nginx: {
       rewrite: ''
     },

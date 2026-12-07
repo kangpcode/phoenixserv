@@ -80,6 +80,7 @@ interface ConfigOptions {
     hosts: {
       write: boolean
     }
+    webserverPorts?: Partial<Record<string, number>>
     proxy: {
       on: boolean
       fastProxy: string

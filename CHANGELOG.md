@@ -6,6 +6,7 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 
 | Sequence | Version | Date | Milestone | Source State |
 | :-- | :-- | :-- | :-- | :-- |
+| 18 | **2.4.1** | 2026-12-07 | Global Webserver Port Settings & Portal Nginx Prebuilt Catalog | Tag `v2.4.1` |
 | 17 | **2.4.0** | 2026-12-07 | Multi-Webserver Runtime & One-Click Nginx Binaries | Tag `v2.4.0` |
 | 16 | **2.3.10** | 2026-12-07 | Browser Certificate Trust (NSS) & Bundled `certutil` | Tag `v2.3.10` |
 | 15 | **2.3.9** | 2026-12-07 | License Decryption Fix & First Complete Multi-Platform Release | Tag `v2.3.9` (`db6e6a671`) |
@@ -27,6 +28,17 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 | 1 | **1.1.0** | 2026-11-30 | Initial PhoeniXServ Release | Commit `112bbf13f` |
 
 ---
+
+## [2.4.1] — 2026-12-07
+
+### PhoeniXServ 2.4.1 — Global Webserver Port Settings & Portal Nginx Prebuilt Catalog
+
+- **Global webserver port settings (`src/render/components/Setup/WebserverPorts`)**:
+  - Added a Settings → Web Server Ports screen to change the coexistence defaults (Nginx/Apache/Caddy/FrankenPHP HTTP & HTTPS) globally.
+  - New site creation in the app, AI site creation, forked random/PhpMyAdmin site tasks, and MCP `create_site` now read these saved defaults instead of hardcoded ports.
+- **Portal catalog (`portal/src/upstreamSync.ts`, `portal/src/seed.ts`)**:
+  - Nginx entries now serve prebuilt standalone binaries from the `nginx-binaries` index instead of `nginx.org` source tarballs.
+  - Upstream sync fetches the latest prebuilt binary per platform.
 
 ## [2.4.0] — 2026-12-07
 

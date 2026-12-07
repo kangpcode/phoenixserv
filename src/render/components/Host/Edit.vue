@@ -342,6 +342,7 @@
   import { dialog, fs } from '@/util/NodeFn'
   import { uuid } from '@/util/Index'
   import { ensureDataDirectoryReady } from '@/core/DataDirectoryStartup'
+  import { resolveWebserverPorts } from '@shared/webserverPorts'
 
   const { show, onClosed, onSubmit, closedFn } = AsyncComponentSetup()
 
@@ -374,16 +375,8 @@
       key: ''
     },
     port: {
-      // Every web server gets its own default ports so they can run together:
-      // nginx 80/443, Apache 8080/8443, Caddy 8081/8444, FrankenPHP 8082/8445
-      nginx: 80,
-      nginx_ssl: 443,
-      apache: 8080,
-      apache_ssl: 8443,
-      caddy: 8081,
-      caddy_ssl: 8444,
-      frankenphp: 8082,
-      frankenphp_ssl: 8445,
+      // Coexistence defaults come from global webserver port settings.
+      ...resolveWebserverPorts(AppStore().config?.setup?.webserverPorts),
       tomcat: 80,
       tomcat_ssl: 443
     },

@@ -8,6 +8,7 @@ import ConfigManager from './ConfigManager'
 import { DetermineRunPath } from '../utils/RunPath'
 import { SetupGlobalPaths } from '../utils/ServerPath'
 import { resolveWindowsElevationMethod } from '@shared/WindowsHelperState'
+import { resolveWebserverPorts } from '@shared/webserverPorts'
 import { launchWindowsDnsRefresh } from '@shared/WindowsDnsRefresh'
 import { logServiceStopBoundary, timeServiceStopBoundary } from '@shared/ServiceStopDiagnostics'
 
@@ -148,5 +149,10 @@ export default class ServerManager {
     global.Server.WindowsElevationChoiceVersion = this.configManager.getConfig(
       'setup.windowsElevationChoiceVersion'
     )
+    // Forked host tasks create sites without renderer state; publish the same
+    // coexistence defaults they must use when no per-site ports are supplied.
+    global.Server.WebserverPorts = resolveWebserverPorts(
+      this.configManager.getConfig('setup.webserverPorts')
+    ) as any
   }
 }

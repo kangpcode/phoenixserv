@@ -18,6 +18,7 @@ import {
 } from '../../Fn'
 import { fetchHostList } from './HostFile'
 import { isWindows } from '@shared/utils'
+import { resolveWebserverPorts } from '@shared/webserverPorts'
 import { randomBytes } from 'crypto'
 
 export function TaskAddRandomSite(this: any, version?: SoftInstalled, write = true, ipv6 = true) {
@@ -41,17 +42,8 @@ export function TaskAddRandomSite(this: any, version?: SoftInstalled, write = tr
         cert: '',
         key: ''
       },
-      port: {
-        // Distinct defaults let all web servers run simultaneously.
-        nginx: 80,
-        apache: 8080,
-        caddy: 8081,
-        frankenphp: 8082,
-        nginx_ssl: 443,
-        apache_ssl: 8443,
-        caddy_ssl: 8444,
-        frankenphp_ssl: 8445
-      },
+      // Distinct defaults let all web servers run simultaneously.
+      port: resolveWebserverPorts(global.Server.WebserverPorts),
       nginx: {
         rewrite: ''
       },
@@ -216,16 +208,7 @@ $cfg['VersionCheck'] = false;
           cert: '',
           key: ''
         },
-        port: {
-          nginx: 80,
-          apache: 8080,
-          caddy: 8081,
-          frankenphp: 8082,
-          nginx_ssl: 443,
-          apache_ssl: 8443,
-          caddy_ssl: 8444,
-          frankenphp_ssl: 8445
-        },
+        port: resolveWebserverPorts(global.Server.WebserverPorts),
         nginx: {
           rewrite: ''
         },

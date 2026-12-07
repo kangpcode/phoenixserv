@@ -146,5 +146,7 @@
     "detailsMore": "{count} operasi tambahan tidak ditampilkan secara terperinci."
   },
   "linuxHelperScope": "Berikan otorisasi saat pemasangan: penyuntingan penuh hosts, pengikatan port rendah untuk server web bawaan dengan akun pengguna Anda, menjalankan Pure-Ftpd sebagai root, dan perbaikan direktori PID PhoeniXServ. Operasi harian pembantu tidak meminta kata sandi; sudo di terminal tetap menggunakan autentikasi sistem.",
-  "pluginsUpdatePhoeniXServ": "Perbarui PhoeniXServ"
+  "pluginsUpdatePhoeniXServ": "Perbarui PhoeniXServ",
+  "webserverPorts": "Port Server Web",
+  "webserverPortsTips": "Port default global yang digunakan saat membuat site baru agar beberapa web server bisa berjalan bersamaan."
 }

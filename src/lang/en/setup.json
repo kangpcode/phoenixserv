@@ -146,5 +146,7 @@
     },
     "detailsTitle": "Operations requiring authorization",
     "detailsMore": "{count} additional operations are not expanded."
-  }
+  },
+  "webserverPorts": "Web Server Ports",
+  "webserverPortsTips": "Global default listening ports used when creating new sites so multiple web servers can run together."
 }

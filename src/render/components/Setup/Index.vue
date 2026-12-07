@@ -27,6 +27,7 @@
       <ModuleVM v-else-if="store.tab === 'module'" />
       <Plugins v-else-if="store.tab === 'plugins'" />
       <UIConfig v-else-if="store.tab === 'editor'"></UIConfig>
+      <WebserverPorts v-else-if="store.tab === 'webserverPorts'" />
       <Licenses v-else-if="store.tab === 'licenses'" />
       <Creator v-else-if="store.tab === 'creator'" />
       <About v-else-if="store.tab === 'about'" />
@@ -45,6 +46,7 @@
   import About from './About/index.vue'
   import ModuleVM from './Module/index.vue'
   import Plugins from './Plugins/index.vue'
+  import WebserverPorts from './WebserverPorts/index.vue'
 
   const store = SetupStore()
 
@@ -81,6 +83,10 @@
       {
         value: 'plugins',
         label: I18nT('setup.pluginsTitle')
+      },
+      {
+        value: 'webserverPorts',
+        label: I18nT('setup.webserverPorts')
       }
     ]
   })
