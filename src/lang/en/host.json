@@ -92,5 +92,12 @@
   "tomcatContexts": "Application mappings",
   "tomcatContextPath": "Context path",
   "tomcatDocBase": "Application path (docBase)",
-  "tomcatRewrite": "Tomcat rewrite"
+  "tomcatRewrite": "Tomcat rewrite",
+  "sslProvider": "SSL Provider",
+  "sslLetsEncrypt": "Let's Encrypt (Default Valid CA)",
+  "sslMkcert": "mkcert (Local Trusted CA)",
+  "sslPhoenixCA": "PhoeniXServ Root CA (Local Self-Signed)",
+  "acmeEmail": "ACME Email (Optional)",
+  "acmeStaging": "Let's Encrypt Staging Mode",
+  "sslLetsEncryptHint": "Defaults to genuine ACMEv2 Let's Encrypt certificates for public domains reachable on port 80. Use mkcert for local .test/.localhost domains."
 }

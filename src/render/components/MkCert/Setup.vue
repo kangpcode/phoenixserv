@@ -48,8 +48,16 @@
         </div>
       </div>
 
-      <div class="flex gap-3 flex-wrap">
-        <el-button type="primary" size="small" @click="doInstallCA">
+      <div class="flex gap-3 flex-wrap items-center">
+        <el-tag size="small" :type="caInstalled ? 'success' : 'warning'" effect="light">
+          {{ caInstalled ? I18nT('mkcert.caInstalled') : I18nT('mkcert.caNotInstalled') }}
+        </el-tag>
+        <el-button
+          type="primary"
+          size="small"
+          :loading="MkCertStore.installing"
+          @click="doInstallCA"
+        >
           {{ I18nT('mkcert.installCA') }}
         </el-button>
         <el-button size="small" @click="checkInstall">{{ I18nT('mkcert.recheck') }}</el-button>
@@ -101,6 +109,7 @@
 
   const checking = ref(true)
   const installed = ref(false)
+  const caInstalled = ref(false)
   const mkcertVersion = ref('')
   const binPath = ref('')
   const caroot = ref('')
@@ -118,7 +127,9 @@
         IPC.off(key)
         if (res?.code === 0) {
           caroot.value = res.data?.caroot ?? ''
+          caInstalled.value = Boolean(res.data?.installed)
           MkCertStore.caroot = res.data?.caroot ?? ''
+          MkCertStore.caInstalled = Boolean(res.data?.installed)
         }
       }
     )
@@ -127,6 +138,7 @@
   const checkInstall = () => {
     checking.value = true
     installed.value = false
+    caInstalled.value = false
     mkcertVersion.value = ''
     binPath.value = ''
     caroot.value = ''
@@ -139,10 +151,16 @@
         installed.value = true
         mkcertVersion.value = res.data.version ?? ''
         binPath.value = res.data.bin ?? MkCertStore.mkcertBin
+        caroot.value = res.data.caroot ?? ''
+        caInstalled.value = Boolean(res.data.caInstalled)
         MkCertStore.mkcertVersion = res.data.version ?? ''
         MkCertStore.mkcertBin = res.data.bin ?? MkCertStore.mkcertBin
+        MkCertStore.caroot = res.data.caroot ?? ''
+        MkCertStore.caInstalled = Boolean(res.data.caInstalled)
         MkCertStore.save()
-        fetchCAROOT()
+        if (!caroot.value) {
+          fetchCAROOT()
+        }
       } else {
         installed.value = false
       }
@@ -156,8 +174,11 @@
     emits('toVersionTab')
   }
 
-  const doInstallCA = () => {
-    MkCertStore.installCA(xtermDom as any, binPath.value)
+  const doInstallCA = async () => {
+    const ok = await MkCertStore.installCA(binPath.value)
+    if (ok) {
+      checkInstall()
+    }
   }
 
   const taskConfirm = () => {

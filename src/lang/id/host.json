@@ -92,5 +92,12 @@
   "projectPortsHint": "Menambahkan port tidak menjalankan layanan atau menjamin bahwa port tersebut menyediakan layanan HTTP.",
   "projectPortsInvalid": "Masukkan bilangan bulat desimal dari 1 hingga 65535. Port tambahan tidak boleh duplikat atau sama dengan port utama.",
   "projectPortsStoredInvalid": "Proyek ini memiliki port tersimpan yang tidak valid. Tautannya disembunyikan; edit port untuk memperbaikinya.",
-  "projectPortUnavailable": "Port tidak valid"
+  "projectPortUnavailable": "Port tidak valid",
+  "sslProvider": "Penyedia SSL",
+  "sslLetsEncrypt": "Let's Encrypt (CA Valid Default)",
+  "sslMkcert": "mkcert (CA Tepercaya Lokal)",
+  "sslPhoenixCA": "PhoeniXServ Root CA (Self-Signed Lokal)",
+  "acmeEmail": "Email ACME (Opsional)",
+  "acmeStaging": "Mode Staging Let's Encrypt",
+  "sslLetsEncryptHint": "Default menggunakan ACMEv2 Let's Encrypt asli untuk domain publik yang dapat dijangkau pada port 80. Gunakan mkcert untuk domain lokal .test/.localhost."
 }

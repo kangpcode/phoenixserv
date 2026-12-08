@@ -8,5 +8,12 @@
   "installCA": "Install CA",
   "carootLabel": "CA Root Path",
   "certificates": "Certificates",
-  "noSSLHosts": "No hosts with SSL enabled. Enable SSL on a host first."
+  "noSSLHosts": "No hosts with SSL enabled. Enable SSL on a host first.",
+  "inspect": "Certificate Details",
+  "issuer": "Issuer",
+  "expiresAt": "Valid Until",
+  "issueLetsEncrypt": "Issue Let's Encrypt",
+  "generateMkcert": "Generate mkcert",
+  "caInstalled": "CA Trusted",
+  "caNotInstalled": "CA Not Installed"
 }

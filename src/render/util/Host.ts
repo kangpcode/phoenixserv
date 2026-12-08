@@ -86,7 +86,22 @@ export const hostAlias = (item: AppHost) => {
   return Array.from(new Set([item.name, ...alias])).sort()
 }
 
-export const hostDefaultSSLCert = (item: AppHost) => {
+export type HostSSLProvider = 'letsencrypt' | 'mkcert' | 'phoenixserv-ca'
+
+export const hostDefaultSSLCert = (item: AppHost, provider?: HostSSLProvider) => {
+  const activeProvider = provider ?? item.sslProvider ?? 'letsencrypt'
+  if (activeProvider === 'letsencrypt') {
+    return {
+      cert: join(window.Server.BaseDir!, 'CA', 'letsencrypt', `${item.id}`, 'fullchain.pem'),
+      key: join(window.Server.BaseDir!, 'CA', 'letsencrypt', `${item.id}`, 'privkey.pem')
+    }
+  }
+  if (activeProvider === 'mkcert') {
+    return {
+      cert: join(window.Server.BaseDir!, 'CA', 'mkcert', `${item.id}`, 'cert.pem'),
+      key: join(window.Server.BaseDir!, 'CA', 'mkcert', `${item.id}`, 'key.pem')
+    }
+  }
   return {
     cert: join(window.Server.BaseDir!, 'CA', `${item.id}`, `CA-${item.id}.crt`),
     key: join(window.Server.BaseDir!, 'CA', `${item.id}`, `CA-${item.id}.key`)

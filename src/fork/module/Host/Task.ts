@@ -191,10 +191,18 @@ $cfg['VersionCheck'] = false;
 
       let useSSL = false
       let autoSSL = false
+      let sslProvider: 'mkcert' | 'phoenixserv-ca' | undefined
+      const { resolveMkCertBinaryPath } = await import('../MkCert')
+      const hasMkCert = Boolean(resolveMkCertBinaryPath())
       const CARoot = join(global.Server.BaseDir!, 'CA/PhoeniXServ-Root-CA.crt')
-      if (existsSync(CARoot)) {
+      if (hasMkCert) {
         useSSL = true
         autoSSL = true
+        sslProvider = 'mkcert'
+      } else if (existsSync(CARoot)) {
+        useSSL = true
+        autoSSL = true
+        sslProvider = 'phoenixserv-ca'
       }
 
       const hostItem: any = {
@@ -204,6 +212,7 @@ $cfg['VersionCheck'] = false;
         alias: '',
         useSSL: useSSL,
         autoSSL: autoSSL,
+        sslProvider,
         ssl: {
           cert: '',
           key: ''

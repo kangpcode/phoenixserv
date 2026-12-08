@@ -6,6 +6,7 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 
 | Sequence | Version | Date | Milestone | Source State |
 | :-- | :-- | :-- | :-- | :-- |
+| 19 | **2.5.0** | 2026-12-09 | Default Let's Encrypt ACMEv2 SSL, Perfected mkcert & X.509 Inspector | Tag `v2.5.0` |
 | 18 | **2.4.1** | 2026-12-07 | Global Webserver Port Settings & Portal Nginx Prebuilt Catalog | Tag `v2.4.1` |
 | 17 | **2.4.0** | 2026-12-07 | Multi-Webserver Runtime & One-Click Nginx Binaries | Tag `v2.4.0` |
 | 16 | **2.3.10** | 2026-12-07 | Browser Certificate Trust (NSS) & Bundled `certutil` | Tag `v2.3.10` |
@@ -28,6 +29,20 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 | 1 | **1.1.0** | 2026-11-30 | Initial PhoeniXServ Release | Commit `112bbf13f` |
 
 ---
+
+## [2.5.0] — 2026-12-09
+
+### PhoeniXServ 2.5.0 — Genuine Let's Encrypt Default SSL, Perfected mkcert & X.509 Certificate Inspector
+
+- **Let's Encrypt is now the default SSL provider (`src/fork/module/Host/LetsEncrypt.ts`, `Host/SSL.ts`)**:
+  - New SSL-enabled sites default `sslProvider` to `'letsencrypt'` and issue genuine RFC-8555 ACMEv2 certificates (`fullchain.pem` & `privkey.pem`, supporting both Production and Staging environments, ECDSA P-256 JWK account registration, HTTP-01 `.well-known/acme-challenge/` webroot + opportunistic ephemeral `:80` responder, pure-DER PKCS#10 CSRs, and 30-day renewal reuse).
+  - Strictly rejects `.test` / `.localhost` / `.local` / private/wildcard domains with an actionable prompt to use `mkcert` instead of silently substituting self-signed `PhoeniXServ-Root-CA.crt`.
+- **Perfected `mkcert` workflow & browser trust (`src/fork/module/MkCert/index.ts`, `MkCertStore.ts`, `Setup.vue`, `Certs.vue`)**:
+  - Added backend `checkBin`, `installCA`, `issueHostCert`, `issueLetsEncrypt`, and `inspectHostCerts` handlers with parameterized `execFile` execution and automatic browser NSS database import (`mkcert development CA`).
+  - Redesigned the `mkcert` Setup and Certificates screens with CA trust status tags, one-click **Issue Let's Encrypt** & **Generate mkcert** buttons, and real `node:crypto.X509Certificate` inspection showing issuer CN, provider badge, and expiry countdown.
+- **Host UI & Cloud Panel alignment (`Host/Edit.vue`, `Host/Tomcat/Edit.vue`, `phxserv-cloud/src/core/executor.ts`)**:
+  - Enabling SSL automatically enables Auto SSL with provider selector (`Let's Encrypt`, `mkcert`, `PhoeniXServ Root CA`), optional ACME email, and Staging toggle.
+  - `phxserv-cloud` gains X.509 certificate inspection (`inspectCloudCertificate`), `certbot` (systemd) + `mkcert` issuance support, and aligned `'letsencrypt'` defaults.
 
 ## [2.4.1] — 2026-12-07
 

@@ -9,6 +9,46 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.5.0',
+    date: '2026-12-09',
+    title: "PhoeniXServ 2.5.0 — Genuine Let's Encrypt Default SSL, Perfected mkcert & X.509 Inspector",
+    component: 'app',
+    summary:
+      "Automatic SSL now defaults to genuine ACMEv2 Let's Encrypt certificates for public domains and perfected mkcert local CAs for .test/.localhost sites, with full X.509 issuer verification and never falling back to fake self-signed certs.",
+    changes: [
+      "Added full RFC-8555 ACMEv2 client (ECDSA P-256 JWK, HTTP-01 webroot + ephemeral :80 responder, pure-DER PKCS#10 CSR, Production & Staging) issuing verified fullchain.pem & privkey.pem certificates.",
+      'Strict domain validation rejects .test/.localhost/.local/wildcard domains when Let\'s Encrypt is selected and guides users to mkcert without substituting PhoeniXServ-Root-CA.crt.',
+      'Upgraded mkcert module with backend installCA, issueHostCert, checkBin, issueLetsEncrypt, inspectHostCerts, and automatic Chrome/Firefox NSS browser trust import.',
+      'Redesigned Site SSL controls (Host/Edit.vue & Tomcat) and MkCert Certificates view with real X.509 issuer badges, expiry countdowns, and one-click certificate issuance.',
+      'Aligned phxserv-cloud executor with X.509 inspection plus systemd certbot & mkcert issuance.'
+    ]
+  },
+  {
+    version: '2.4.1',
+    date: '2026-12-07',
+    title: 'PhoeniXServ 2.4.1 — Global Webserver Port Settings & Portal Nginx Prebuilt Catalog',
+    component: 'app',
+    summary:
+      'Adds global webserver port preferences across Settings, UI site creation, MCP tools and AI tasks, plus prebuilt standalone Nginx binary resolution in the Portal.',
+    changes: [
+      'Global webserver port coexistence defaults configurable in Settings → Web Server Ports.',
+      'Prebuilt standalone Nginx binary URLs and automated upstream version sync in the Portal.'
+    ]
+  },
+  {
+    version: '2.4.0',
+    date: '2026-12-07',
+    title: 'PhoeniXServ 2.4.0 — Multi-Webserver Runtime & One-Click Nginx Binaries',
+    component: 'app',
+    summary:
+      'Enables Nginx, Apache, Caddy and FrankenPHP to run concurrently with distinct default ports and one-click prebuilt Nginx binaries on Linux, macOS and Windows.',
+    changes: [
+      'Prebuilt Nginx binary installer for Linux x64/arm64, macOS arm64/x64, and Windows x64.',
+      'Coexistence default ports: Nginx 80/443, Apache 8080/8443, Caddy 8081/8444, FrankenPHP 8082/8445.',
+      'Cleaned deprecated PHP 8.4 session.sid_* ini directives.'
+    ]
+  },
+  {
     version: '2.3.10',
     date: '2026-12-07',
     title: 'PhoeniXServ 2.3.10 — Browser Certificate Trust (NSS) & Bundled certutil',

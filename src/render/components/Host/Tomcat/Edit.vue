@@ -133,6 +133,29 @@
               ><span>{{ I18nT('host.autoSSL') }}</span
               ><el-switch v-model="item.autoSSL"
             /></div>
+            <template v-if="item.useSSL && item.autoSSL">
+              <div class="ssl-switch mt-3">
+                <span>{{ I18nT('host.sslProvider') }}</span>
+                <el-select v-model="item.sslProvider" size="small" class="w-60">
+                  <el-option value="letsencrypt" :label="I18nT('host.sslLetsEncrypt')" />
+                  <el-option value="mkcert" :label="I18nT('host.sslMkcert')" />
+                  <el-option value="phoenixserv-ca" :label="I18nT('host.sslPhoenixCA')" />
+                </el-select>
+              </div>
+              <template v-if="!item.sslProvider || item.sslProvider === 'letsencrypt'">
+                <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 items-center">
+                  <el-input
+                    v-model.trim="item.acmeEmail"
+                    size="small"
+                    :placeholder="I18nT('host.acmeEmail')"
+                  />
+                  <div class="ssl-switch justify-end gap-2">
+                    <span class="text-xs text-gray-500">{{ I18nT('host.acmeStaging') }}</span>
+                    <el-switch v-model="item.acmeStaging" size="small" />
+                  </div>
+                </div>
+              </template>
+            </template>
             <template v-if="item.useSSL && !item.autoSSL">
               <div class="path-choose mt-5"
                 ><input
@@ -199,6 +222,20 @@
   const props = defineProps<{ isEdit: boolean; edit: any }>()
   const appStore = AppStore()
   const item = ref(cloneTomcatSiteHost(props.edit ?? { tomcat: createTomcatSiteConfig() }))
+  if (!item.value.sslProvider) {
+    item.value.sslProvider = 'letsencrypt'
+  }
+  watch(
+    () => item.value.useSSL,
+    (enabled) => {
+      if (enabled && !item.value.ssl?.cert && !item.value.ssl?.key) {
+        item.value.autoSSL = true
+        if (!item.value.sslProvider) {
+          item.value.sslProvider = 'letsencrypt'
+        }
+      }
+    }
+  )
   const errs = ref({
     name: false,
     root: false,

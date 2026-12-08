@@ -95,9 +95,14 @@ export const vhostTmpl = async () => {
 export const updateAutoSSL = async (host: AppHost, old: AppHost) => {
   const oldAliasArr = hostAlias(old)
   const newAliasArr = hostAlias(host)
+  const oldProvider = old?.sslProvider ?? 'letsencrypt'
+  const newProvider = host?.sslProvider ?? 'letsencrypt'
   if (host?.useSSL && host?.autoSSL) {
     if (
       host?.autoSSL !== old?.autoSSL ||
+      oldProvider !== newProvider ||
+      (host?.acmeEmail ?? '') !== (old?.acmeEmail ?? '') ||
+      Boolean(host?.acmeStaging) !== Boolean(old?.acmeStaging) ||
       !isEqual(oldAliasArr, newAliasArr) ||
       !host.ssl?.cert ||
       !host.ssl?.key ||

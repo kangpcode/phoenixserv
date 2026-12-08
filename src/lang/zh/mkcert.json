@@ -8,5 +8,12 @@
   "installCA": "安装 CA",
   "carootLabel": "CA 根目录",
   "certificates": "证书",
-  "noSSLHosts": "没有启用 SSL 的主机，请先为主机启用 SSL。"
+  "noSSLHosts": "没有启用 SSL 的主机，请先为主机启用 SSL。",
+  "inspect": "证书详情",
+  "issuer": "颁发者",
+  "expiresAt": "有效期至",
+  "issueLetsEncrypt": "签发 Let's Encrypt",
+  "generateMkcert": "生成 mkcert 证书",
+  "caInstalled": "CA 已受信任",
+  "caNotInstalled": "CA 尚未安装"
 }

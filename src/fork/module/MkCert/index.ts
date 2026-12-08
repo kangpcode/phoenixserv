@@ -1,14 +1,55 @@
 import { Base } from '../Base'
 import { ForkPromise } from '@shared/ForkPromise'
-import { join } from 'path'
-import { existsSync } from 'fs'
+import { delimiter, dirname, join } from 'path'
+import { existsSync, readdirSync } from 'fs'
+import { execFile } from 'child_process'
+import { promisify } from 'util'
 import { chmod, copyFile, mkdirp, remove } from '@shared/fs-extra'
 import { binXattrFix, brewInfoJson, versionFilterSame, versionLocalFetch } from '../../Fn'
 import { versionBinVersion, versionFixed, versionSort } from '../../util/Version'
 import TaskQueue from '../../TaskQueue'
-import type { OnlineVersionItem, SoftInstalled } from '@shared/app'
+import type { AppHost, OnlineVersionItem, SoftInstalled } from '@shared/app'
 import { isMacOS, isWindows } from '@shared/utils'
-import { execPromiseWithEnv } from '@shared/child-process'
+import { trustBrowserCertificates } from '../Host/SSL'
+import { inspectCertificateFile, type InspectedCertificate } from '../Host/CertInspector'
+import { issueLetsEncryptCert } from '../Host/LetsEncrypt'
+
+const execFileAsync = promisify(execFile)
+
+export const buildMkCertArgs = (domains: string[], certFile: string, keyFile: string): string[] => {
+  const uniqueDomains = Array.from(new Set(domains.map((d) => d.trim()).filter(Boolean)))
+  if (uniqueDomains.length === 0) {
+    throw new Error('At least one domain is required to issue an mkcert certificate')
+  }
+  return ['-cert-file', certFile, '-key-file', keyFile, ...uniqueDomains]
+}
+
+export const resolveMkCertBinaryPath = (preferredBin?: string): string | null => {
+  if (preferredBin && existsSync(preferredBin)) {
+    return preferredBin
+  }
+  const exe = isWindows() ? 'mkcert.exe' : 'mkcert'
+  const appMkcertDir = global.Server?.AppDir ? join(global.Server.AppDir, 'mkcert') : ''
+  if (appMkcertDir && existsSync(appMkcertDir)) {
+    try {
+      const dirs = readdirSync(appMkcertDir, { withFileTypes: true })
+        .filter((d) => d.isDirectory())
+        .map((d) => join(appMkcertDir, d.name, exe))
+        .filter((f) => existsSync(f))
+        .sort()
+        .reverse()
+      if (dirs[0]) return dirs[0]
+    } catch {}
+  }
+  const sysCandidates = isWindows()
+    ? ['C:\\ProgramData\\chocolatey\\bin\\mkcert.exe', 'C:\\Program Files\\mkcert\\mkcert.exe']
+    : ['/usr/bin/mkcert', '/usr/local/bin/mkcert', '/opt/homebrew/bin/mkcert']
+  const fromPath = (process.env.PATH ?? '')
+    .split(delimiter)
+    .filter(Boolean)
+    .map((dir) => join(dir, exe))
+  return [...sysCandidates, ...fromPath].find((f) => existsSync(f)) ?? null
+}
 
 class MkCertBase extends Base {
   constructor() {
@@ -122,17 +163,174 @@ class MkCertBase extends Base {
   }
 
   /**
+   * Checks whether mkcert binary is available and returns its version/path/CAROOT.
+   */
+  checkBin(item?: { mkcertBin?: string }) {
+    return new ForkPromise(async (resolve) => {
+      const bin = resolveMkCertBinaryPath(item?.mkcertBin)
+      if (!bin) {
+        resolve({ found: false, bin: '', version: '', caroot: '', caInstalled: false })
+        return
+      }
+      try {
+        const [verRes, carootRes] = await Promise.all([
+          execFileAsync(bin, ['--version']),
+          execFileAsync(bin, ['-CAROOT'])
+        ])
+        const caroot = carootRes.stdout?.trim() ?? ''
+        const rootCA = caroot ? join(caroot, 'rootCA.pem') : ''
+        resolve({
+          found: true,
+          bin,
+          version: (verRes.stdout || verRes.stderr || '').trim(),
+          caroot,
+          caInstalled: Boolean(rootCA && existsSync(rootCA))
+        })
+      } catch {
+        resolve({ found: false, bin, version: '', caroot: '', caInstalled: false })
+      }
+    })
+  }
+
+  /**
    * Returns the path where mkcert stores the root CA files.
    */
-  getCAROOT(item: { mkcertBin: string }) {
+  getCAROOT(item?: { mkcertBin?: string }) {
     return new ForkPromise(async (resolve) => {
-      const bin = item.mkcertBin || 'mkcert'
+      const bin = resolveMkCertBinaryPath(item?.mkcertBin) || 'mkcert'
       try {
-        const result = await execPromiseWithEnv(`"${bin}" -CAROOT`)
-        resolve({ caroot: result.stdout?.trim() ?? '' })
+        const result = await execFileAsync(bin, ['-CAROOT'])
+        const caroot = result.stdout?.trim() ?? ''
+        const rootCA = caroot ? join(caroot, 'rootCA.pem') : ''
+        resolve({
+          caroot,
+          rootCA,
+          installed: Boolean(rootCA && existsSync(rootCA)),
+          bin: resolveMkCertBinaryPath(item?.mkcertBin) ?? ''
+        })
       } catch {
-        resolve({ caroot: '' })
+        resolve({
+          caroot: '',
+          rootCA: '',
+          installed: false,
+          bin: resolveMkCertBinaryPath(item?.mkcertBin) ?? ''
+        })
       }
+    })
+  }
+
+  /**
+   * Installs the mkcert local CA into OS trust stores and browser NSS databases.
+   */
+  installCA(item?: { mkcertBin?: string }) {
+    return new ForkPromise(async (resolve, reject) => {
+      try {
+        const bin = resolveMkCertBinaryPath(item?.mkcertBin)
+        if (!bin) {
+          throw new Error(
+            'mkcert binary is not installed. Please install mkcert from Software Management -> mkcert first.'
+          )
+        }
+        await execFileAsync(bin, ['-install'])
+        const carootRes = await execFileAsync(bin, ['-CAROOT'])
+        const caroot = carootRes.stdout?.trim() ?? ''
+        const rootCA = caroot ? join(caroot, 'rootCA.pem') : ''
+        if (rootCA && existsSync(rootCA)) {
+          await trustBrowserCertificates(rootCA, 'mkcert development CA')
+        }
+        resolve({
+          caroot,
+          rootCA,
+          installed: Boolean(rootCA && existsSync(rootCA)),
+          bin
+        })
+      } catch (err: any) {
+        reject(new Error(err?.stderr || err?.message || String(err)))
+      }
+    })
+  }
+
+  /**
+   * Issues a locally-trusted TLS certificate via mkcert for one or more domains.
+   */
+  issueHostCert(item: {
+    domains: string[]
+    certFile: string
+    keyFile: string
+    mkcertBin?: string
+  }) {
+    return new ForkPromise(async (resolve, reject) => {
+      try {
+        const bin = resolveMkCertBinaryPath(item?.mkcertBin)
+        if (!bin) {
+          throw new Error(
+            "mkcert binary is not installed. Please install mkcert from Software Management -> mkcert, or use Let's Encrypt for public domains."
+          )
+        }
+        const carootRes = await execFileAsync(bin, ['-CAROOT'])
+        const caroot = carootRes.stdout?.trim() ?? ''
+        const rootCA = caroot ? join(caroot, 'rootCA.pem') : ''
+        if (!rootCA || !existsSync(rootCA)) {
+          await execFileAsync(bin, ['-install'])
+        }
+        if (rootCA && existsSync(rootCA)) {
+          await trustBrowserCertificates(rootCA, 'mkcert development CA')
+        }
+
+        await mkdirp(dirname(item.certFile))
+        await mkdirp(dirname(item.keyFile))
+        const args = buildMkCertArgs(item.domains, item.certFile, item.keyFile)
+        await execFileAsync(bin, args)
+
+        if (!existsSync(item.certFile) || !existsSync(item.keyFile)) {
+          throw new Error('mkcert completed without producing certificate files')
+        }
+        const inspected = inspectCertificateFile(item.certFile)
+        if (!inspected.isMkcert && inspected.provider !== 'mkcert') {
+          throw new Error(`Certificate was not issued by mkcert CA (issuer: ${inspected.issuer})`)
+        }
+        resolve({
+          cert: item.certFile,
+          key: item.keyFile,
+          inspected
+        })
+      } catch (err: any) {
+        reject(new Error(err?.stderr || err?.message || String(err)))
+      }
+    })
+  }
+
+  /**
+   * Issues a genuine ACMEv2 Let's Encrypt certificate for a host directly from the SSL manager UI.
+   */
+  issueLetsEncrypt(item: { host: AppHost }) {
+    return new ForkPromise(async (resolve, reject) => {
+      try {
+        const res = await issueLetsEncryptCert(item.host)
+        const inspected = inspectCertificateFile(res.crt)
+        resolve({
+          cert: res.crt,
+          key: res.key,
+          reused: res.reused,
+          staging: res.staging,
+          inspected
+        })
+      } catch (err: any) {
+        reject(new Error(err?.message || String(err)))
+      }
+    })
+  }
+
+  /**
+   * Inspects X.509 certificate metadata (issuer provider, SANs, expiry, serial).
+   */
+  inspectHostCerts(item: { paths: Array<{ id: string | number; cert: string }> }) {
+    return new ForkPromise(async (resolve) => {
+      const results: Record<string, InspectedCertificate> = {}
+      for (const entry of item?.paths ?? []) {
+        results[String(entry.id)] = inspectCertificateFile(entry.cert)
+      }
+      resolve(results)
     })
   }
 

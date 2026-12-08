@@ -91,5 +91,12 @@
   "tomcatContexts": "应用映射",
   "tomcatContextPath": "Context 路径",
   "tomcatDocBase": "应用路径（docBase）",
-  "tomcatRewrite": "Tomcat 重写规则"
+  "tomcatRewrite": "Tomcat 重写规则",
+  "sslProvider": "SSL 颁发机构",
+  "sslLetsEncrypt": "Let's Encrypt（默认有效 CA）",
+  "sslMkcert": "mkcert（本地受信任 CA）",
+  "sslPhoenixCA": "PhoeniXServ Root CA（本地自签名）",
+  "acmeEmail": "ACME 通知邮箱（可选）",
+  "acmeStaging": "Let's Encrypt 测试环境（Staging）",
+  "sslLetsEncryptHint": "默认使用真实 ACMEv2 向 Let's Encrypt 申请有效证书（需公网域名与 80 端口可达）；.test/.localhost 等本地域名请选择 mkcert。"
 }

@@ -8,5 +8,12 @@
   "installCA": "Instal CA",
   "carootLabel": "Path Root CA",
   "certificates": "Sertifikat",
-  "noSSLHosts": "Tidak ada host dengan SSL yang diaktifkan. Aktifkan SSL pada host terlebih dahulu."
+  "noSSLHosts": "Tidak ada host dengan SSL yang diaktifkan. Aktifkan SSL pada host terlebih dahulu.",
+  "inspect": "Detail Sertifikat",
+  "issuer": "Penerbit",
+  "expiresAt": "Berlaku Hingga",
+  "issueLetsEncrypt": "Terbitkan Let's Encrypt",
+  "generateMkcert": "Buat Sertifikat mkcert",
+  "caInstalled": "CA Tepercaya",
+  "caNotInstalled": "CA Belum Terpasang"
 }

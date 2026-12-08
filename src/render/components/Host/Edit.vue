@@ -194,6 +194,37 @@
               <el-switch v-model="item.autoSSL"></el-switch>
             </div>
 
+            <template v-if="item.useSSL && item.autoSSL">
+              <div class="ssl-switch mt-4">
+                <span>{{ I18nT('host.sslProvider') }}</span>
+                <el-select v-model="item.sslProvider" size="small" class="w-60">
+                  <el-option value="letsencrypt" :label="I18nT('host.sslLetsEncrypt')" />
+                  <el-option value="mkcert" :label="I18nT('host.sslMkcert')" />
+                  <el-option value="phoenixserv-ca" :label="I18nT('host.sslPhoenixCA')" />
+                </el-select>
+              </div>
+              <template v-if="!item.sslProvider || item.sslProvider === 'letsencrypt'">
+                <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 items-center">
+                  <el-input
+                    v-model.trim="item.acmeEmail"
+                    size="small"
+                    :placeholder="I18nT('host.acmeEmail')"
+                  />
+                  <div class="ssl-switch justify-end gap-2">
+                    <span class="text-xs text-gray-500">{{ I18nT('host.acmeStaging') }}</span>
+                    <el-switch v-model="item.acmeStaging" size="small"></el-switch>
+                  </div>
+                </div>
+                <el-alert
+                  type="info"
+                  :closable="false"
+                  show-icon
+                  class="mt-3"
+                  :title="I18nT('host.sslLetsEncryptHint')"
+                />
+              </template>
+            </template>
+
             <template v-if="item.useSSL && !item.autoSSL">
               <div class="path-choose mt-5">
                 <input
@@ -370,6 +401,9 @@
     alias: '',
     useSSL: false,
     autoSSL: false,
+    sslProvider: 'letsencrypt',
+    acmeEmail: '',
+    acmeStaging: false,
     ssl: {
       cert: '',
       key: ''
@@ -406,6 +440,20 @@
     port_tomcat_ssl: false
   })
   merge(item.value, props.edit)
+  if (!item.value.sslProvider) {
+    item.value.sslProvider = 'letsencrypt'
+  }
+  watch(
+    () => item.value.useSSL,
+    (enabled) => {
+      if (enabled && !item.value.ssl?.cert && !item.value.ssl?.key) {
+        item.value.autoSSL = true
+        if (!item.value.sslProvider) {
+          item.value.sslProvider = 'letsencrypt'
+        }
+      }
+    }
+  )
   const appStore = AppStore()
   const brewStore = BrewStore()
   const hosts = computed(() => {

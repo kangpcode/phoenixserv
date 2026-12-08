@@ -10,6 +10,9 @@
     </template>
     <template #default>
       <div>
+        <div class="mb-2 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+          {{ I18nT('host.sslLetsEncryptHint') }}
+        </div>
         <pre class="break-words whitespace-pre-wrap" v-html="I18nT('host.sslTips')"></pre>
         <pre
           class="mt-2 break-words whitespace-pre-wrap"

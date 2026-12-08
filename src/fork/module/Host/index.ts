@@ -286,11 +286,16 @@ export class Host extends Base {
       await delApacheVhost(host)
       await delCaddyVhost(host)
       await delFrankenPHPVhost(host)
-      const autoCA = join(global.Server.BaseDir!, `CA/${host.id}`)
-      if (existsSync(autoCA)) {
-        try {
-          await removeByRoot(autoCA)
-        } catch {}
+      for (const caSubdir of [
+        join(global.Server.BaseDir!, `CA/${host.id}`),
+        join(global.Server.BaseDir!, `CA/letsencrypt/${host.id}`),
+        join(global.Server.BaseDir!, `CA/mkcert/${host.id}`)
+      ]) {
+        if (existsSync(caSubdir)) {
+          try {
+            await removeByRoot(caSubdir)
+          } catch {}
+        }
       }
       resolve(true)
     })
@@ -335,14 +340,19 @@ export class Host extends Base {
    * @private
    */
   _editVhost(host: AppHost, old: AppHost) {
-    return new ForkPromise(async (resolve) => {
-      await updateRootRule(host, old)
-      await updateAutoSSL(host, old)
-      await updateApacheConf(host, old)
-      await updateNginxConf(host, old)
-      await updateCaddyConf(host, old)
-      await updateFrankenPHPConf(host, old)
-      resolve(true)
+    return new ForkPromise(async (resolve, reject) => {
+      try {
+        await updateRootRule(host, old)
+        await updateAutoSSL(host, old)
+        await updateApacheConf(host, old)
+        await updateNginxConf(host, old)
+        await updateCaddyConf(host, old)
+        await updateFrankenPHPConf(host, old)
+        resolve(true)
+      } catch (e) {
+        console.log('_editVhost: ', e)
+        reject(e)
+      }
     })
   }
 

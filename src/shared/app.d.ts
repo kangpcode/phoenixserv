@@ -105,6 +105,9 @@ export interface AppHost {
   alias: string
   useSSL: boolean
   autoSSL: boolean
+  sslProvider?: 'letsencrypt' | 'mkcert' | 'phoenixserv-ca'
+  acmeEmail?: string
+  acmeStaging?: boolean
   ssl: {
     cert: string
     key: string

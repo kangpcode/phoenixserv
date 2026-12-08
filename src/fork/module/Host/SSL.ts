@@ -7,8 +7,7 @@ import {
   mkdirp,
   readFile,
   remove,
-  writeFile,
-  zipUnpack
+  writeFile
 } from '../../Fn'
 import { delimiter, dirname, join } from 'path'
 import { existsSync, readdirSync } from 'fs'
@@ -19,6 +18,8 @@ import type { AppHost } from '@shared/app'
 import Helper from '../../Helper'
 import { appDebugLog, isWindows } from '@shared/utils'
 import { isAppHelperError } from '@shared/WindowsHelperState'
+import { issueLetsEncryptCert } from './LetsEncrypt'
+import { inspectCertificateFile, resolveOpenSslBin } from './CertInspector'
 
 // Mutex tail for certificate issuance — see makeAutoSSL. (#700)
 let sslQueue: Promise<unknown> = Promise.resolve()
@@ -83,17 +84,11 @@ const pemBody = (pem: string): string =>
 const isRootCAInstalled = async (
   certutil: string,
   database: string,
-  expected: string
+  expected: string,
+  caName = ROOT_CA_NAME
 ): Promise<boolean> => {
   try {
-    const { stdout } = await execFileAsync(certutil, [
-      '-d',
-      database,
-      '-L',
-      '-n',
-      ROOT_CA_NAME,
-      '-a'
-    ])
+    const { stdout } = await execFileAsync(certutil, ['-d', database, '-L', '-n', caName, '-a'])
     const body = pemBody(String(stdout))
     return body.length > 0 && body.includes(expected)
   } catch {
@@ -141,10 +136,14 @@ const nssDatabases = (home: string): { dir: string; init: boolean }[] => {
   return databases
 }
 
-let browserTrustedCA: string | null = null
+const browserTrustedCAs = new Set<string>()
 
-const trustBrowserCertificates = async (caFile: string): Promise<void> => {
-  if (isWindows() || browserTrustedCA === caFile) return
+export const trustBrowserCertificates = async (
+  caFile: string,
+  caName = ROOT_CA_NAME
+): Promise<void> => {
+  const cacheKey = `${caName}::${caFile}`
+  if (isWindows() || browserTrustedCAs.has(cacheKey)) return
   const certutil = await resolveCertutil()
   if (!certutil) {
     // Nothing to import with; keep the system trust result and record why the
@@ -169,30 +168,19 @@ const trustBrowserCertificates = async (caFile: string): Promise<void> => {
       }
       // Skip databases that already hold this exact root CA (startup runs on
       // every launch); otherwise drop a stale entry with the same nickname.
-      if (expected && (await isRootCAInstalled(certutil, database, expected))) continue
-      await execFileAsync(certutil, ['-d', database, '-D', '-n', ROOT_CA_NAME]).catch(() => {})
-      await execFileAsync(certutil, [
-        '-d',
-        database,
-        '-A',
-        '-t',
-        'C,,',
-        '-n',
-        ROOT_CA_NAME,
-        '-i',
-        caFile
-      ])
-      await appDebugLog(
-        '[makeAutoSSL][browser-trust]',
-        `trusted ${ROOT_CA_NAME} in ${db.dir}`
-      ).catch(() => {})
+      if (expected && (await isRootCAInstalled(certutil, database, expected, caName))) continue
+      await execFileAsync(certutil, ['-d', database, '-D', '-n', caName]).catch(() => {})
+      await execFileAsync(certutil, ['-d', database, '-A', '-t', 'C,,', '-n', caName, '-i', caFile])
+      await appDebugLog('[makeAutoSSL][browser-trust]', `trusted ${caName} in ${db.dir}`).catch(
+        () => {}
+      )
     } catch (e) {
       await appDebugLog('[makeAutoSSL][browser-trust]', `failed for ${db.dir}: ${e}`).catch(
         () => {}
       )
     }
   }
-  browserTrustedCA = caFile
+  browserTrustedCAs.add(cacheKey)
 }
 
 // Re-import the root CA that already exists on disk into the browser NSS
@@ -234,6 +222,35 @@ export const makeAutoSSL = (host: AppHost): ForkPromise<{ crt: string; key: stri
 const _makeAutoSSL = (host: AppHost): ForkPromise<{ crt: string; key: string } | false> => {
   return new ForkPromise(async (resolve, reject) => {
     try {
+      const provider = host.sslProvider ?? 'letsencrypt'
+      if (provider === 'letsencrypt') {
+        const leResult = await issueLetsEncryptCert(host)
+        resolve({
+          crt: leResult.crt,
+          key: leResult.key
+        })
+        return
+      }
+
+      if (provider === 'mkcert') {
+        const alias = hostAlias(host)
+        const baseDir = global.Server.BaseDir!
+        const mkcertDir = join(baseDir, 'CA', 'mkcert', `${host.id}`)
+        const certFile = join(mkcertDir, 'cert.pem')
+        const keyFile = join(mkcertDir, 'key.pem')
+        const { default: mkcertModule } = await import('../MkCert')
+        const mkRes: any = await mkcertModule.issueHostCert({
+          domains: alias,
+          certFile,
+          keyFile
+        })
+        resolve({
+          crt: mkRes.cert,
+          key: mkRes.key
+        })
+        return
+      }
+
       const alias = hostAlias(host)
       const CARoot = join(global.Server.BaseDir!, 'CA/PhoeniXServ-Root-CA.crt')
       const CADir = dirname(CARoot)
@@ -242,14 +259,8 @@ const _makeAutoSSL = (host: AppHost): ForkPromise<{ crt: string; key: string } |
       const caFileName = 'PhoeniXServ-Root-CA'
 
       if (isWindows()) {
-        const openssl = join(global.Server.AppDir!, 'openssl/bin/openssl.exe')
-        if (!existsSync(openssl)) {
-          await zipUnpack(join(global.Server.Static!, `zip/openssl.7z`), global.Server.AppDir!)
-        }
-        const opensslCnf = join(global.Server.AppDir!, 'openssl/openssl.cnf')
-        if (!existsSync(opensslCnf)) {
-          await copyFile(join(global.Server.Static!, 'tmpl/openssl.cnf'), opensslCnf)
-        }
+        const { bin: openssl, config: resolvedCnf } = await resolveOpenSslBin()
+        const opensslCnf = resolvedCnf ?? join(global.Server.AppDir!, 'openssl/openssl.cnf')
 
         if (!existsSync(CARoot)) {
           await mkdirp(CADir)
@@ -379,8 +390,13 @@ subjectAltName=@alt_names
     } catch (e) {
       void appDebugLog('[makeAutoSSL][error]', `${e}`).catch(() => {})
       console.log('makeAutoSSL error: ', e)
-      // 类型化授权错误交给调用方展示/恢复；原有证书工具错误仍按 false 返回。
-      if (!isWindows() || isAppHelperError(e)) {
+      const provider = host.sslProvider ?? 'letsencrypt'
+      if (
+        provider === 'letsencrypt' ||
+        provider === 'mkcert' ||
+        !isWindows() ||
+        isAppHelperError(e)
+      ) {
         reject(e)
         return
       }
@@ -388,3 +404,5 @@ subjectAltName=@alt_names
     }
   })
 }
+
+export { inspectCertificateFile }

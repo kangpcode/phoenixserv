@@ -18,6 +18,15 @@
             @click.stop="shell.openPath(MkCertStore.caroot)"
             >{{ MkCertStore.caroot }}</span
           >
+          <el-tag
+            size="small"
+            :type="MkCertStore.caInstalled ? 'success' : 'warning'"
+            effect="light"
+          >
+            {{
+              MkCertStore.caInstalled ? I18nT('mkcert.caInstalled') : I18nT('mkcert.caNotInstalled')
+            }}
+          </el-tag>
           <el-button
             :loading="MkCertStore.installing"
             :disabled="!currentVersion"
@@ -36,7 +45,7 @@
           <div ref="xtermDom" class="w-full h-full overflow-hidden"></div>
         </div>
       </template>
-      <template v-else-if="currentVersion">
+      <template v-else>
         <el-scrollbar>
           <!-- No SSL hosts -->
           <el-empty v-if="sslHosts.length === 0" :description="I18nT('mkcert.noSSLHosts')" />
@@ -45,33 +54,74 @@
           <template v-else>
             <div
               v-for="host in sslHosts"
-              :key="host.name"
-              class="mb-6 border rounded-lg p-4 dark:border-gray-600"
+              :key="host.id"
+              class="mb-4 border rounded-lg p-4 dark:border-gray-600"
             >
-              <div class="flex items-center justify-between mb-3">
-                <span class="font-semibold text-base">{{ host.name }}</span>
-                <el-button type="primary" size="small" @click="doGenerate(host)">
-                  {{ I18nT('common.action.generate') }}
-                </el-button>
+              <div class="flex items-center justify-between mb-3 gap-2 flex-wrap">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="font-semibold text-base truncate">{{ host.name }}</span>
+                  <el-tag size="small" :type="certProviderTagType(host)">
+                    {{ certProviderLabel(host) }}
+                  </el-tag>
+                  <el-tag
+                    v-if="inspectedFor(host)?.exists && inspectedFor(host)?.expired"
+                    size="small"
+                    type="danger"
+                  >
+                    Expired
+                  </el-tag>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <el-button
+                    type="success"
+                    size="small"
+                    :loading="MkCertStore.issuingHostId === host.id"
+                    @click="doIssueLetsEncrypt(host)"
+                  >
+                    {{ I18nT('mkcert.issueLetsEncrypt') }}
+                  </el-button>
+                  <el-button
+                    type="primary"
+                    size="small"
+                    :disabled="!currentVersion"
+                    :loading="MkCertStore.issuingHostId === host.id"
+                    @click="doGenerate(host)"
+                  >
+                    {{ I18nT('mkcert.generateMkcert') }}
+                  </el-button>
+                </div>
               </div>
 
-              <!-- Cert/Key paths -->
-              <div class="text-xs text-gray-500 space-y-1 mb-3">
+              <!-- Cert/Key paths & X.509 Issuer details -->
+              <div class="text-xs text-gray-500 space-y-1">
                 <div class="flex items-center">
-                  <div class="font-bold w-[40px]">cert: </div>
+                  <div class="font-bold w-[56px]">cert: </div>
                   <span
                     class="font-mono truncate cursor-pointer hover:text-yellow-500"
-                    @click.stop="shell.showItemInFolder(host.ssl?.cert)"
+                    @click.stop="shell.showItemInFolder(host.ssl?.cert || certDefault(host))"
                     >{{ host.ssl?.cert || certDefault(host) }}</span
                   >
                 </div>
                 <div class="flex items-center">
-                  <div class="font-bold w-[40px]">key: </div>
+                  <div class="font-bold w-[56px]">key: </div>
                   <span
                     class="font-mono truncate cursor-pointer hover:text-yellow-500"
-                    @click.stop="shell.showItemInFolder(host.ssl?.key)"
+                    @click.stop="shell.showItemInFolder(host.ssl?.key || keyDefault(host))"
                     >{{ host.ssl?.key || keyDefault(host) }}</span
                   >
+                </div>
+                <div
+                  v-if="inspectedFor(host)?.exists"
+                  class="flex items-center gap-4 pt-1 flex-wrap"
+                >
+                  <span>
+                    <strong class="font-bold">{{ I18nT('mkcert.issuer') }}:</strong>
+                    {{ inspectedFor(host)?.issuer }}
+                  </span>
+                  <span>
+                    <strong class="font-bold">{{ I18nT('mkcert.expiresAt') }}:</strong>
+                    {{ inspectedFor(host)?.validTo }} ({{ inspectedFor(host)?.daysRemaining }}d)
+                  </span>
                 </div>
               </div>
             </div>
@@ -102,7 +152,7 @@
   import { BrewStore } from '@/store/brew'
   import { ServiceActionStore } from '@/components/ServiceManager/EXT/store'
   import { shell } from '@/util/NodeFn'
-  import { join } from '@/util/path-browserify'
+  import { hostDefaultSSLCert } from '@/util/Host'
 
   ServiceActionStore.fetchPath()
 
@@ -143,6 +193,8 @@
       if (v) {
         MkCertStore.fetchCARoot(v)
         bin.value = v.bin
+      } else {
+        MkCertStore.fetchCARoot()
       }
     },
     {
@@ -150,23 +202,57 @@
     }
   )
 
-  const doInstallCA = () => {
-    MkCertStore.installCA(xtermDom as any, currentVersion.value.bin)
-  }
-
   const sslHosts = computed(() => {
     return appStore.hosts as AppHost[]
   })
 
-  const certDefault = (host: AppHost) => {
-    return join(window.Server.BaseDir!, 'CA', `${host.id}`, `CA-${host.id}.crt`)
+  watch(
+    () => sslHosts.value.map((h) => `${h.id}:${h.ssl?.cert ?? ''}`).join('|'),
+    () => {
+      MkCertStore.inspectHosts(sslHosts.value)
+    },
+    { immediate: true }
+  )
+
+  const inspectedFor = (host: AppHost) => MkCertStore.inspectedCerts[String(host.id)]
+
+  const certProviderLabel = (host: AppHost) => {
+    const info = inspectedFor(host)
+    if (info?.exists) {
+      if (info.provider === 'letsencrypt') {
+        return info.isStaging ? "Let's Encrypt (Staging)" : "Let's Encrypt"
+      }
+      if (info.provider === 'mkcert') return 'mkcert CA'
+      if (info.provider === 'phoenixserv-ca') return 'PhoeniXServ CA (Self-Signed)'
+      return 'Custom Cert'
+    }
+    if (host.sslProvider === 'mkcert') return 'mkcert (Pending)'
+    if (host.sslProvider === 'phoenixserv-ca') return 'PhoeniXServ CA (Pending)'
+    return "Let's Encrypt (Default)"
   }
 
-  const keyDefault = (host: AppHost) => {
-    return join(window.Server.BaseDir!, 'CA', `${host.id}`, `CA-${host.id}.key`)
+  const certProviderTagType = (host: AppHost) => {
+    const info = inspectedFor(host)
+    if (!info?.exists) return 'info'
+    if (info.provider === 'letsencrypt') return 'success'
+    if (info.provider === 'mkcert') return 'primary'
+    if (info.provider === 'phoenixserv-ca') return 'warning'
+    return 'info'
   }
+
+  const doInstallCA = async () => {
+    await MkCertStore.installCA(currentVersion.value?.bin || bin.value)
+  }
+
+  const certDefault = (host: AppHost) => hostDefaultSSLCert(host).cert
+
+  const keyDefault = (host: AppHost) => hostDefaultSSLCert(host).key
 
   const doGenerate = (host: AppHost) => {
-    MkCertStore.generateCert(host, xtermDom as any, currentVersion.value.bin)
+    MkCertStore.issueMkCertHost(host, currentVersion.value?.bin || bin.value)
+  }
+
+  const doIssueLetsEncrypt = (host: AppHost) => {
+    MkCertStore.issueLetsEncryptHost(host)
   }
 </script>
