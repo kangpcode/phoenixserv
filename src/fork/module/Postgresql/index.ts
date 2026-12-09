@@ -40,6 +40,8 @@ import {
 import { StopProcessListFetch, fetchStopProcessListLocal } from '@shared/StopProcessList'
 import { isReadableServiceStopRoot } from '@shared/ProcessSnapshot'
 import { webPanelInstallNotice } from '@shared/WebPanelInstallNotice'
+import { canBindLoopback, findLoopbackPort } from '@shared/LoopbackPort'
+import { createServer } from 'node:net'
 import {
   assertPgAdminRegistrationPort,
   assertPgAdminPythonVersion,
@@ -69,6 +71,7 @@ import {
   pgAdminUrl,
   PgAdminSingleFlight,
   postgresqlPortFromConfig,
+  withPostgresqlPort,
   startPgAdminWithPortRetry,
   type PgAdminServerIdentity,
   verifyPgAdminPidPersistence,
@@ -137,6 +140,32 @@ export const planPostgresStop = (evidence: PostgresInstanceEvidence): PostgresSt
       ? []
       : evidence.livePids.filter((pid) => pid !== evidence.recordedPid)
   }
+}
+
+const isIpv6LoopbackPortFree = (port: number): Promise<boolean> => {
+  return new Promise((resolve) => {
+    const server = createServer()
+    let settled = false
+    const finish = (available: boolean) => {
+      if (settled) return
+      settled = true
+      server.removeAllListeners()
+      try {
+        server.close()
+      } catch {}
+      resolve(available)
+    }
+    server.once('error', (err: NodeJS.ErrnoException) => {
+      // Hosts without IPv6 loopback don't conflict on ::1; only treat EADDRINUSE as occupied.
+      finish(err?.code !== 'EADDRINUSE' && err?.code !== 'EACCES')
+    })
+    server.listen({ host: '::1', port }, () => finish(true))
+  })
+}
+
+export const isPostgresqlPortAvailable = async (port: number): Promise<boolean> => {
+  if (!(await canBindLoopback(port))) return false
+  return isIpv6LoopbackPortFree(port)
 }
 
 class Manager extends Base {
@@ -802,6 +831,32 @@ class Manager extends Base {
     })
   }
 
+  private async ensureAvailablePort(
+    confFile: string,
+    on: (...args: any[]) => void
+  ): Promise<number> {
+    const confContent = await readFile(confFile, 'utf-8')
+    const configuredPort = postgresqlPortFromConfig(confContent)
+    if (await isPostgresqlPortAvailable(configuredPort)) {
+      return configuredPort
+    }
+    const nextPort = await findLoopbackPort(
+      configuredPort + 1,
+      100,
+      65535,
+      [],
+      isPostgresqlPortAvailable
+    )
+    await writeFile(confFile, withPostgresqlPort(confContent, nextPort))
+    on({
+      'APP-On-Log': AppLog(
+        'warning',
+        `Port ${configuredPort} is already in use; switched PostgreSQL port to ${nextPort}`
+      )
+    })
+    return nextPort
+  }
+
   _startServer(version: SoftInstalled, DATA_DIR?: string) {
     return new ForkPromise(async (resolve, reject, on) => {
       on({
@@ -821,6 +876,30 @@ class Manager extends Base {
 
       const doRun = async () => {
         const baseDir = global.Server.PostgreSqlDir!
+        if (!isWindows()) {
+          const postmasterPidFile = join(dbPath, 'postmaster.pid')
+          if (existsSync(postmasterPidFile)) {
+            const recordedPid = await this.readPidFromFile(postmasterPidFile)
+            const processList = await fetchStopProcessListLocal()
+            const runningMatch = processList.find(
+              (proc) =>
+                proc.PID === recordedPid && postgresCommandUsesDataDirectory(proc.COMMAND, dbPath)
+            )
+            if (runningMatch) {
+              reject(
+                new Error(`PostgreSQL is already running for ${dbPath} (PID ${runningMatch.PID})`)
+              )
+              return
+            }
+            await remove(postmasterPidFile).catch(() => {})
+          }
+        }
+        try {
+          await this.ensureAvailablePort(confFile, on)
+        } catch (err) {
+          reject(err)
+          return
+        }
         if (isWindows()) {
           const execArgs = `-D "${dbPath}" -l "${logFile}" start`
           const appPidFile = this.appPidFile()

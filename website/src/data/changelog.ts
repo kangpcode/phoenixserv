@@ -9,6 +9,18 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.5.7',
+    date: '2026-12-09',
+    title: 'PhoeniXServ 2.5.7 — PostgreSQL Auto-Port Fallback & Active Port Indicator',
+    component: 'app',
+    summary:
+      'Prevents PostgreSQL startup failures when port 5432 is already in use by system PostgreSQL or another process by automatically switching postgresql.conf to the next free loopback port and displaying the active port in the PostgreSQL UI.',
+    changes: [
+      'Checks IPv4 and IPv6 loopback availability before launching PostgreSQL, reassigning postgresql.conf to the next free port (e.g. 5433) when 5432 is occupied and clearing stale unowned postmaster.pid locks.',
+      'Fixes AppModuleSetup("postgresql") in PostgreSql/Index.vue and displays the live Port badge next to the data directory.'
+    ]
+  },
+  {
     version: '2.5.6',
     date: '2026-12-09',
     title: "PhoeniXServ 2.5.6 — Complete Add-Site Fork & UI '.length' Crash Fix",

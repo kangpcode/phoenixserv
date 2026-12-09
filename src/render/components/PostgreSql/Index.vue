@@ -43,6 +43,9 @@
               :icon="Edit"
               @click.stop="chooseDir"
             ></el-button>
+            <el-tag v-if="pgPort" size="small" effect="plain" class="ml-1 flex-shrink-0">
+              Port: {{ pgPort }}
+            </el-tag>
           </div>
         </template>
       </Service>
@@ -71,10 +74,10 @@
   import { PostgreSqlSetup } from './setup'
   import { chooseFolder } from '@/util/File'
   import { Edit, Loading } from '@element-plus/icons-vue'
-  import { shell } from '@/util/NodeFn'
+  import { shell, fs } from '@/util/NodeFn'
   import pgAdminPanel from './PgAdminPanel'
 
-  const { tab, checkVersion } = AppModuleSetup('nginx')
+  const { tab, checkVersion } = AppModuleSetup('postgresql')
   const tabs = [
     I18nT('base.service'),
     I18nT('base.versionManager'),
@@ -111,6 +114,35 @@
       refreshRunningDataDir()
     })
     .catch()
+
+  const pgPort = ref<number | undefined>(undefined)
+  const refreshPgPort = async () => {
+    const dir = runningDataDir.value || (currentVersion?.value?.bin ? DATA_DIR.value : '')
+    if (!dir || dir === I18nT('base.needSelectVersion')) {
+      pgPort.value = undefined
+      return
+    }
+    const confFile = join(dir, 'postgresql.conf')
+    try {
+      if (!(await fs.existsSync(confFile))) {
+        pgPort.value = undefined
+        return
+      }
+      const content = await fs.readFile(confFile)
+      const match = /^\s*port\s*=\s*(?:"(\d+)"|'(\d+)'|(\d+))\s*(?:#.*)?$/im.exec(content)
+      const port = Number(match?.[1] ?? match?.[2] ?? match?.[3])
+      pgPort.value = Number.isInteger(port) && port > 0 && port <= 65535 ? port : 5432
+    } catch {
+      pgPort.value = undefined
+    }
+  }
+  watch(
+    [runningVersion, currentVersion, () => PostgreSqlSetup.dir],
+    () => {
+      refreshPgPort().catch(() => {})
+    },
+    { immediate: true, deep: true }
+  )
 
   const DATA_DIR = computed({
     get() {

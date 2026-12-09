@@ -6,6 +6,7 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 
 | Sequence | Version | Date | Milestone | Source State |
 | :-- | :-- | :-- | :-- | :-- |
+| 26 | **2.5.7** | 2026-12-09 | PostgreSQL Auto-Port Fallback (`5432` Conflict) & Active Port Indicator | Tag `v2.5.7` |
 | 25 | **2.5.6** | 2026-12-09 | Fix `buildSiteHostnames` & `hostAlias` `.length` Crash in Add Site Fork | Tag `v2.5.6` |
 | 24 | **2.5.5** | 2026-12-09 | Add-Site Undefined `.length` Fixes & Real-Time License Enforcement Sync | Tag `v2.5.5` |
 | 23 | **2.5.4** | 2026-12-09 | SSL SAN/Port Diagnostics, 1-Click 80/443 Binding & Single-Server Defaults | Tag `v2.5.4` |
@@ -35,6 +36,15 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 | 1 | **1.1.0** | 2026-11-30 | Initial PhoeniXServ Release | Commit `112bbf13f` |
 
 ---
+
+## [2.5.7] — 2026-12-09
+
+### PhoeniXServ 2.5.7 — PostgreSQL Port Conflict Resolution & UI Sync
+
+- **Automatic PostgreSQL Port Conflict Recovery (`src/fork/module/Postgresql/index.ts`, `pgAdmin.ts`)**:
+  - Probes both `127.0.0.1` and `::1` before launching PostgreSQL; when port `5432` (or another configured port) is occupied by an existing postmaster/system PostgreSQL service, automatically selects the next available loopback port (e.g. `5433`), updates `postgresql.conf`, logs the port switch cleanly, and cleans stale unowned `postmaster.pid` lock files.
+- **PostgreSQL Module Tab & Active Port UI (`src/render/components/PostgreSql/Index.vue`)**:
+  - Fixed `AppModuleSetup('postgresql')` (previously bound to `'nginx'`) and displays the active/configured PostgreSQL `Port` badge beside the Data Directory toolbar so reassigned ports remain immediately visible.
 
 ## [2.5.6] — 2026-12-09
 

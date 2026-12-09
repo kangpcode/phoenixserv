@@ -689,6 +689,23 @@ export function postgresqlPortFromConfig(content: string): number {
   return Number.isInteger(port) && port > 0 && port <= 65535 ? port : 5432
 }
 
+export function withPostgresqlPort(content: string, port: number): string {
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error(`Invalid PostgreSQL port: ${port}`)
+  }
+  const line = `port = ${port}`
+  const activePattern = /^([ \t]*)port\s*=\s*(?:"\d+"|'\d+'|\d+)([ \t]*(?:#.*)?)$/im
+  if (activePattern.test(content)) {
+    return content.replace(activePattern, `$1${line}$2`)
+  }
+  const commentedPattern = /^[ \t]*#[ \t]*port\s*=\s*(?:"\d+"|'\d+'|\d+)([ \t]*(?:#.*)?)$/im
+  if (commentedPattern.test(content)) {
+    return content.replace(commentedPattern, `${line}$1`)
+  }
+  const trimmed = content.trimEnd()
+  return trimmed ? `${trimmed}\n${line}\n` : `${line}\n`
+}
+
 export function validPgAdminRegistrationPort(port: number): boolean {
   return Number.isInteger(port) && port > 0 && port <= PGADMIN4_MAX_SERVER_PORT
 }
