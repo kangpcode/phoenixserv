@@ -74,7 +74,8 @@ export const HostNginxRewriteSetup: {
         .then(async (ready) => {
           if (!ready) return
           await fs.mkdirp(dir)
-          const files = (await fs.readdir(dir, false)).sort()
+          const rawFiles = await fs.readdir(dir, false)
+          const files = Array.isArray(rawFiles) ? rawFiles.sort() : []
           for (const file of files) {
             const k = join(dir, file)
             const exists = await fs.existsSync(k)

@@ -93,10 +93,13 @@ export const vhostTmpl = async () => {
   return _tmpl
 }
 
-export const updateAutoSSL = async (host: AppHost, old: AppHost) => {
-  const oldAliasArr = hostAlias(old)
+export const updateAutoSSL = async (host: AppHost, old?: Partial<AppHost>) => {
+  if (!host.ssl || typeof host.ssl !== 'object') {
+    host.ssl = { cert: '', key: '' }
+  }
+  const oldAliasArr = old?.name ? hostAlias(old) : []
   const newAliasArr = hostAlias(host)
-  const oldProvider = old?.sslProvider ?? defaultSSLProviderForHost(old ?? host)
+  const oldProvider = old?.sslProvider ?? (old?.name ? defaultSSLProviderForHost(old) : undefined)
   const newProvider = host?.sslProvider ?? defaultSSLProviderForHost(host)
   if (host?.useSSL && host?.autoSSL) {
     if (

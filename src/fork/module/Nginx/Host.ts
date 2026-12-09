@@ -44,6 +44,9 @@ const handleReverseProxy = (host: AppHost, content: string) => {
 }
 
 export const autoFillNginxRewrite = (host: AppHost, chmod: boolean) => {
+  if (!host.nginx || typeof host.nginx !== 'object') {
+    host.nginx = { rewrite: '' }
+  }
   if (host.nginx.rewrite && host.nginx.rewrite.trim()) {
     return
   }
@@ -108,7 +111,7 @@ export const makeNginxConf = async (host: AppHost) => {
   const tmpl = await vhostTmpl()
 
   let ntmpl = tmpl.nginx
-  if (host.useSSL && host.ssl.cert && host.ssl.key) {
+  if (host.useSSL && host?.ssl?.cert && host?.ssl?.key) {
     ntmpl = tmpl.nginxSSL
   }
 
@@ -123,10 +126,10 @@ export const makeNginxConf = async (host: AppHost) => {
     .replace(/#Rewrite_Path#/g, pathFixedToUnix(rewritepath))
     .replace(/#Server_Name#/g, fileBase)
     .replace(/#Log_Path#/g, pathFixedToUnix(logpath))
-    .replace(/#Server_Cert#/g, pathFixedToUnix(host.ssl.cert))
-    .replace(/#Server_CertKey#/g, pathFixedToUnix(host.ssl.key))
-    .replace(/#Port_Nginx#/g, `${host.port.nginx}`)
-    .replace(/#Port_Nginx_SSL#/g, `${host.port.nginx_ssl}`)
+    .replace(/#Server_Cert#/g, pathFixedToUnix(host?.ssl?.cert ?? ''))
+    .replace(/#Server_CertKey#/g, pathFixedToUnix(host?.ssl?.key ?? ''))
+    .replace(/#Port_Nginx#/g, `${host?.port?.nginx ?? 80}`)
+    .replace(/#Port_Nginx_SSL#/g, `${host?.port?.nginx_ssl ?? 443}`)
 
   if (host.phpVersion) {
     ntmpl = ntmpl.replace(

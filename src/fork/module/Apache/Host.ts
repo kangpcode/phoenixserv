@@ -50,7 +50,7 @@ export const makeApacheConf = async (host: AppHost) => {
 
   let atmpl = tmpl.apache
 
-  if (host.useSSL && host.ssl.cert && host.ssl.key) {
+  if (host.useSSL && host?.ssl?.cert && host?.ssl?.key) {
     atmpl = tmpl.apacheSSL
   }
 
@@ -66,10 +66,10 @@ export const makeApacheConf = async (host: AppHost) => {
     .replace(/#Server_ID#/g, fileBase)
     .replace(/#Server_Name#/g, hostname)
     .replace(/#Log_Path#/g, pathFixedToUnix(logpath))
-    .replace(/#Server_Cert#/g, pathFixedToUnix(host.ssl.cert))
-    .replace(/#Server_CertKey#/g, pathFixedToUnix(host.ssl.key))
-    .replace(/#Port_Apache#/g, `${host.port.apache}`)
-    .replace(/#Port_Apache_SSL#/g, `${host.port.apache_ssl}`)
+    .replace(/#Server_Cert#/g, pathFixedToUnix(host?.ssl?.cert ?? ''))
+    .replace(/#Server_CertKey#/g, pathFixedToUnix(host?.ssl?.key ?? ''))
+    .replace(/#Port_Apache#/g, `${host?.port?.apache ?? 80}`)
+    .replace(/#Port_Apache_SSL#/g, `${host?.port?.apache_ssl ?? 443}`)
   if (host.phpVersion) {
     if (isWindows()) {
       atmpl = atmpl.replace(

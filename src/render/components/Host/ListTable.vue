@@ -427,37 +427,34 @@
   }
 
   let EditVM: any
-  import('./Edit.vue').then((res) => {
-    EditVM = res.default
-  })
+  const loadEditVM = async () => (EditVM ??= (await import('./Edit.vue')).default)
+  loadEditVM().catch(() => {})
   let LogVM: any
-  import('./Logs.vue').then((res) => {
-    LogVM = res.default
-  })
+  const loadLogVM = async () => (LogVM ??= (await import('./Logs.vue')).default)
+  loadLogVM().catch(() => {})
   let ConfigVM: any
-  import('./Vhost.vue').then((res) => {
-    ConfigVM = res.default
-  })
+  const loadConfigVM = async () => (ConfigVM ??= (await import('./Vhost.vue')).default)
+  loadConfigVM().catch(() => {})
   let LinkVM: any
-  import('./Link.vue').then((res) => {
-    LinkVM = res.default
-  })
-  const action = (item: any, index: number, flag: string) => {
+  const loadLinkVM = async () => (LinkVM ??= (await import('./Link.vue')).default)
+  loadLinkVM().catch(() => {})
+  const action = async (item: any, index: number, flag: string) => {
     console.log('item: ', item)
     item = appStore.hosts.find((h) => h.id === item.id)
+    if (!item) return
     task_index.value = index
     switch (flag) {
       case 'open':
         shell.showItemInFolder(item.root)
         break
       case 'edit':
-        AsyncComponentShow(EditVM, {
+        AsyncComponentShow(await loadEditVM(), {
           edit: item,
           isEdit: true
         }).then()
         break
       case 'log':
-        AsyncComponentShow(LogVM, {
+        AsyncComponentShow(await loadLogVM(), {
           name: item.name,
           id: item.id
         }).then()
@@ -475,7 +472,7 @@
         break
       case 'link':
         console.log('item: ', item)
-        AsyncComponentShow(LinkVM, {
+        AsyncComponentShow(await loadLinkVM(), {
           host: item
         }).then()
         break
@@ -508,24 +505,23 @@
   }
 
   let SortVM: any
-  import('./Sort/index.vue').then((res) => {
-    SortVM = res.default
-  })
+  const loadSortVM = async () => (SortVM ??= (await import('./Sort/index.vue')).default)
+  loadSortVM().catch(() => {})
 
-  const showSort = (event: MouseEvent, id: string) => {
+  const showSort = async (event: MouseEvent, id: string) => {
     let dom: HTMLElement = event.target as any
     while (dom.tagName.toUpperCase() !== 'LI' && dom.parentElement && dom.parentElement !== dom) {
       dom = dom.parentElement
     }
     const rect = dom.getBoundingClientRect()
-    AsyncComponentShow(SortVM, {
+    AsyncComponentShow(await loadSortVM(), {
       hostId: id,
       rect
     }).then()
   }
 
-  const showConfig = (item: any) => {
-    AsyncComponentShow(ConfigVM, {
+  const showConfig = async (item: any) => {
+    AsyncComponentShow(await loadConfigVM(), {
       item
     }).then()
   }

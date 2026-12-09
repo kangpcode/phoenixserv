@@ -3,6 +3,11 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { canAddHostsWithLicense, verifyLicenseCode } from '../src/shared/license'
+import {
+  buildSiteHostnames,
+  defaultSSLProviderForHost,
+  normalizeHostLabel
+} from '../src/shared/siteRuntime'
 
 const repoRoot = join(import.meta.dirname, '..')
 
@@ -76,6 +81,19 @@ async function run() {
 
   const apacheFork = read('src/fork/module/Apache/index.ts')
   assert.ok(apacheFork.includes('!Array.isArray(host) || host.length === 0'))
+
+  // 5. Partial/empty host objects passed to siteRuntime (e.g. updateAutoSSL(host, {})) must never throw .length TypeError
+  assert.deepEqual(buildSiteHostnames({}), [])
+  assert.deepEqual(buildSiteHostnames(undefined), [])
+  assert.deepEqual(buildSiteHostnames({ name: undefined as any, alias: undefined as any }), [])
+  assert.deepEqual(
+    buildSiteHostnames({ name: 'site.local', alias: 'www.site.local\nsite.local' }),
+    ['site.local', 'www.site.local']
+  )
+  assert.equal(defaultSSLProviderForHost({}), 'letsencrypt')
+  assert.equal(defaultSSLProviderForHost(null), 'letsencrypt')
+  assert.equal(defaultSSLProviderForHost({ name: 'kelana.digitechuniversity.local' }), 'mkcert')
+  assert.equal(normalizeHostLabel(undefined), '')
 
   console.log('[addsite-license-test] ALL PASS')
 }

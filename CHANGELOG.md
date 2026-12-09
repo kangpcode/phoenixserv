@@ -6,6 +6,7 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 
 | Sequence | Version | Date | Milestone | Source State |
 | :-- | :-- | :-- | :-- | :-- |
+| 25 | **2.5.6** | 2026-12-09 | Fix `buildSiteHostnames` & `hostAlias` `.length` Crash in Add Site Fork | Tag `v2.5.6` |
 | 24 | **2.5.5** | 2026-12-09 | Add-Site Undefined `.length` Fixes & Real-Time License Enforcement Sync | Tag `v2.5.5` |
 | 23 | **2.5.4** | 2026-12-09 | SSL SAN/Port Diagnostics, 1-Click 80/443 Binding & Single-Server Defaults | Tag `v2.5.4` |
 | 22 | **2.5.3** | 2026-12-09 | Full MkCert UI Routing (`issueLetsEncrypt`) & Expanded NSS/Startup Trust | Tag `v2.5.3` |
@@ -34,6 +35,16 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 | 1 | **1.1.0** | 2026-11-30 | Initial PhoeniXServ Release | Commit `112bbf13f` |
 
 ---
+
+## [2.5.6] — 2026-12-09
+
+### PhoeniXServ 2.5.6 — Complete Add-Site Fork & UI `.length` Crash Fix
+
+- **Fixed Root Cause of `TypeError: Cannot read properties of undefined (reading 'length')` During Add Site (`src/shared/siteRuntime.ts`, `src/fork/Fn.ts`, `src/fork/module/Host/Host.ts`)**:
+  - Adding a new site passes `old = {}` into `updateAutoSSL(host, old)` -> `defaultSSLProviderForHost(old)` -> `buildSiteHostnames(old)`, where `old.name` was `undefined` and `.filter((item) => item.length > 0)` threw inside the Host fork process.
+  - Guarded `buildSiteHostnames`, `defaultSSLProviderForHost`, `normalizeHostLabel`, `hostAlias`, `updateAutoSSL`, `Nginx/Host.ts`, and `Apache/Host.ts` cleanly against partial or empty `host`/`old` objects.
+- **Additional Renderer Safety Guards (`Host/ListTable.vue`, `Host/VhostTmpl/index.vue`, `Host/Edit/rewrite.ts`, `Setup/Licenses/index.vue`)**:
+  - Awaited lazy chunk loaders before opening Edit/Log/Config/Link/Sort/VhostTemplate drawers and added `Array.isArray` guards for license payment plans/accounts and custom Nginx rewrite reads.
 
 ## [2.5.5] — 2026-12-09
 

@@ -95,7 +95,10 @@
               "
             />
 
-            <div v-if="paymentInfo.plans.length" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div
+              v-if="Array.isArray(paymentInfo.plans) && paymentInfo.plans.length"
+              class="grid grid-cols-1 md:grid-cols-3 gap-3"
+            >
               <div
                 v-for="plan in paymentInfo.plans"
                 :key="plan.id"
@@ -124,7 +127,10 @@
               </div>
             </div>
 
-            <div v-if="paymentInfo.accounts.length" class="flex flex-col gap-2">
+            <div
+              v-if="Array.isArray(paymentInfo.accounts) && paymentInfo.accounts.length"
+              class="flex flex-col gap-2"
+            >
               <span class="text-xs font-medium opacity-80">Tujuan Pembayaran Manual:</span>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
                 <div
@@ -460,8 +466,8 @@
           <div class="text-xs leading-6">
             <div>
               PhoeniXServ — Copyright © 2026
-              <strong>Dhafa Nazula Permadi (kangpcode)</strong>. Distributed under the BSD
-              3-Clause License; full copyright notice and attribution are shipped in
+              <strong>Dhafa Nazula Permadi (kangpcode)</strong>. Distributed under the BSD 3-Clause
+              License; full copyright notice and attribution are shipped in
               <code>resources/LICENSE</code> and <code>resources/NOTICE</code>.
             </div>
             <div class="mt-2 opacity-75">

@@ -9,6 +9,18 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.5.6',
+    date: '2026-12-09',
+    title: "PhoeniXServ 2.5.6 — Complete Add-Site Fork & UI '.length' Crash Fix",
+    component: 'app',
+    summary:
+      "Fixes the exact root cause of TypeError: Cannot read properties of undefined (reading 'length') inside buildSiteHostnames/hostAlias during Add Site (updateAutoSSL with empty prior host), plus extra lazy-modal and payment-list guards.",
+    changes: [
+      'Guards buildSiteHostnames, defaultSSLProviderForHost, normalizeHostLabel, hostAlias, updateAutoSSL, and Nginx/Apache template builders against missing/undefined host or old fields.',
+      'Awaits lazy component imports in ListTable and VhostTmpl and guards payment plans/accounts arrays on the License screen.'
+    ]
+  },
+  {
     version: '2.5.5',
     date: '2026-12-09',
     title: 'PhoeniXServ 2.5.5 — Add-Site Crash Fix & License Enforcement Sync',

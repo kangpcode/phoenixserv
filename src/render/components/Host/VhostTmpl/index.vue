@@ -47,15 +47,16 @@
   }
 
   let EditVM: any
-  import('./edit.vue').then((res) => {
-    EditVM = res.default
-  })
+  const loadEditVM = async () => (EditVM ??= (await import('./edit.vue')).default)
+  loadEditVM().catch(() => {})
 
-  const edit = (flag: 'apache' | 'apacheSSL' | 'nginx' | 'nginxSSL' | 'caddy' | 'caddySSL') => {
+  const edit = async (
+    flag: 'apache' | 'apacheSSL' | 'nginx' | 'nginxSSL' | 'caddy' | 'caddySSL'
+  ) => {
     visible.value = false
     console.log('edit: ', flag)
 
-    AsyncComponentShow(EditVM, {
+    AsyncComponentShow(await loadEditVM(), {
       flag
     }).then()
   }

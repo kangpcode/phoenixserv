@@ -15,8 +15,11 @@ export const splitHostAliases = (alias?: string): string[] => {
     .filter((item) => item.length > 0)
 }
 
-export const buildSiteHostnames = (site: Pick<AppHost, 'name' | 'alias'>): string[] => {
-  return [site.name, ...splitHostAliases(site.alias)].filter(
+export const buildSiteHostnames = (
+  site?: Partial<Pick<AppHost, 'name' | 'alias'>> | null
+): string[] => {
+  const primary = `${site?.name ?? ''}`.trim()
+  return [primary, ...splitHostAliases(site?.alias)].filter(
     (item, index, list) => item.length > 0 && list.indexOf(item) === index
   )
 }
@@ -34,8 +37,8 @@ export const LOCAL_DEV_TLDS = new Set([
   'localdomain'
 ])
 
-export const normalizeHostLabel = (raw: string): string => {
-  const trimmed = raw.trim().toLowerCase()
+export const normalizeHostLabel = (raw?: string): string => {
+  const trimmed = `${raw ?? ''}`.trim().toLowerCase()
   if (!trimmed) return ''
   try {
     if (trimmed.includes('://')) {
@@ -69,7 +72,7 @@ export const isPublicAcmeHostname = (rawDomain: string): boolean => {
 }
 
 export const defaultSSLProviderForHost = (
-  site: Pick<AppHost, 'name' | 'alias'>
+  site?: Partial<Pick<AppHost, 'name' | 'alias'>> | null
 ): 'letsencrypt' | 'mkcert' => {
   const names = buildSiteHostnames(site)
   if (names.length === 0) return 'letsencrypt'

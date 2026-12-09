@@ -8,13 +8,13 @@
   <p><strong>PhoeniXServ</strong> is a native all-in-one local development environment for Windows, macOS, and Linux, wrapped in a Liquid Glass interface with a centralized Portal, native licensing, and Cloud Panel integration.</p>
 
   <p>
-    <img src="https://img.shields.io/badge/version-2.5.5-blue" alt="Version 2.5.5">
+    <img src="https://img.shields.io/badge/version-2.5.6-blue" alt="Version 2.5.6">
     <img src="https://img.shields.io/badge/cloud-1.1.3-0ea5e9" alt="Cloud Panel 1.1.3">
     <img src="https://img.shields.io/badge/license-BSD--3--Clause-blue" alt="BSD 3-Clause">
     <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey" alt="Platforms">
   </p>
 
-  <p><sub>Desktop App <strong>v2.5.5</strong> · Cloud Panel <strong>v1.1.3</strong> · Maintainer <strong>kangpcode</strong> (Indonesia)</sub></p>
+  <p><sub>Desktop App <strong>v2.5.6</strong> · Cloud Panel <strong>v1.1.3</strong> · Maintainer <strong>kangpcode</strong> (Indonesia)</sub></p>
 </div>
 
 ![PhoeniXServ startup groups](docs/screenshots/startup-groups.png)

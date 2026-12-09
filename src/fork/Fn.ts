@@ -230,9 +230,11 @@ export function downloadFile(url: string, savepath: string) {
   })
 }
 
-export const hostAlias = (item: AppHost) => {
-  const alias = splitHostAliases(item.alias)
-  return Array.from(new Set([item.name, ...alias])).sort()
+export const hostAlias = (item?: Partial<AppHost> | null) => {
+  const alias = splitHostAliases(item?.alias)
+  const primary = `${item?.name ?? ''}`.trim()
+  const list = primary ? [primary, ...alias] : alias
+  return Array.from(new Set(list)).sort()
 }
 
 export const systemProxyGet = async () => {
