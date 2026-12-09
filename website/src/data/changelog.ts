@@ -9,6 +9,18 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.5.3',
+    date: '2026-12-09',
+    title: "PhoeniXServ 2.5.3 — Zero-Error MkCert Page Issuance & Complete Browser NSS Trust",
+    component: 'app',
+    summary:
+      "Routes direct Issue Let's Encrypt actions on the MkCert page cleanly to mkcert for local domains and expands startup & browser NSS trust to cover all Chromium, Snap, Flatpak and Firefox databases.",
+    changes: [
+      "MkCert.issueLetsEncrypt now automatically delegates .local, .test, and .localhost domains to mkcert without throwing public HTTP-01 validation errors.",
+      "trustRootCAAtStartup and nssDatabases trust mkcert rootCA.pem across all Chromium, Snap Chromium, Flatpak, and Firefox profiles."
+    ]
+  },
+  {
     version: '2.5.2',
     date: '2026-12-09',
     title: "PhoeniXServ 2.5.2 — Perfected MkCert Page (Let's Encrypt Default) & Add-Site SSL Sync",

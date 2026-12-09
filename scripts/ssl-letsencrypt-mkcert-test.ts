@@ -18,7 +18,7 @@ import {
 } from '../src/fork/module/Host/CertInspector'
 import { defaultSSLProviderForHost } from '../src/shared/siteRuntime'
 import { makeAutoSSL } from '../src/fork/module/Host/SSL'
-import { buildMkCertArgs } from '../src/fork/module/MkCert'
+import mkcertModule, { buildMkCertArgs } from '../src/fork/module/MkCert'
 import { generateSslCertificateArtifacts, inspectCloudCertificate } from '../phxserv-cloud/src/core/executor'
 
 const repoRoot = join(import.meta.dirname, '..')
@@ -213,6 +213,25 @@ rm -f "$EXT" "$CSR"
     assert.equal(localInspected.isSelfSigned, false)
     assert.equal(existsSync(join(tempDir, 'CA', 'PhoeniXServ-Root-CA.crt')), false)
     assert.equal(existsSync(join(tempDir, 'CA', '9003', 'CA-9003.crt')), false)
+
+    // 6d. MkCert UI issueLetsEncrypt() button on local domain also routes cleanly to mkcert without throwing
+    const mkLeRes: any = await mkcertModule.issueLetsEncrypt({
+      host: {
+        id: 9004,
+        name: 'kelana.digitechuniversity.local',
+        alias: '',
+        useSSL: true,
+        autoSSL: true,
+        sslProvider: 'letsencrypt',
+        ssl: { cert: '', key: '' },
+        root: hostRoot
+      } as any
+    })
+    assert.equal(mkLeRes.effectiveProvider, 'mkcert')
+    assert.equal(mkLeRes.routedToMkcert, true)
+    assert.equal(mkLeRes.inspected?.isMkcert, true)
+    assert.ok(existsSync(mkLeRes.cert))
+    assert.ok(existsSync(mkLeRes.key))
 
     // 7. Full ACMEv2 RFC-8555 integration test against mock Let's Encrypt server
     const leCaKey = join(caDir, 'le-prod-ca.key')

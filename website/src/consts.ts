@@ -11,9 +11,9 @@ export const SITE = {
   licenseDocs: 'https://kangpcode.github.io/phoenixserv/docs/license/',
   portal: 'https://portal-phxserv.vercel.app',
   portalFallback: 'https://api-phxserv.pcode.my.id',
-  appVersion: '2.5.2',
+  appVersion: '2.5.3',
   cloudVersion: '1.1.3',
-  version: '2.5.2',
+  version: '2.5.3',
   ogImage: '/og.png',
   themeColor: '#0a0f1c'
 } as const

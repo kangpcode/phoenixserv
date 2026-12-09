@@ -103,11 +103,18 @@ const nssDatabases = (home: string): { dir: string; init: boolean }[] => {
   // exists, while M146+ creates the XDG data directory on a fresh install.
   // macOS Chrome reads the keychain instead, so only Linux has a shared NSS DB.
   if (process.platform === 'linux') {
-    const chromiumDbs = [join(home, '.pki', 'nssdb'), join(home, '.local', 'share', 'pki', 'nssdb')]
-    const chromiumDb = chromiumDbs.find((dir) => existsSync(join(dir, 'cert9.db')))
-    databases.push(
-      chromiumDb ? { dir: chromiumDb, init: false } : { dir: chromiumDbs[0], init: true }
-    )
+    const chromiumDbs = [
+      join(home, '.pki', 'nssdb'),
+      join(home, '.local', 'share', 'pki', 'nssdb'),
+      join(home, 'snap', 'chromium', 'common', '.pki', 'nssdb'),
+      join(home, 'snap', 'chromium', 'current', '.pki', 'nssdb')
+    ]
+    const existingDbs = chromiumDbs.filter((dir) => existsSync(join(dir, 'cert9.db')))
+    if (existingDbs.length > 0) {
+      existingDbs.forEach((dir) => databases.push({ dir, init: false }))
+    } else {
+      databases.push({ dir: chromiumDbs[0], init: true })
+    }
     // Flatpak Chromium-family browsers keep a private database per app id.
     const flatpakRoot = join(home, '.var', 'app')
     if (existsSync(flatpakRoot)) {
@@ -190,10 +197,21 @@ export const trustBrowserCertificates = async (
 export const trustRootCAAtStartup = async (): Promise<void> => {
   if (isWindows()) return
   const baseDir = global.Server?.BaseDir
-  if (!baseDir) return
-  const CARoot = join(baseDir, 'CA/PhoeniXServ-Root-CA.crt')
-  if (!existsSync(CARoot)) return
-  await trustBrowserCertificates(CARoot)
+  if (baseDir) {
+    const CARoot = join(baseDir, 'CA/PhoeniXServ-Root-CA.crt')
+    if (existsSync(CARoot)) {
+      await trustBrowserCertificates(CARoot)
+    }
+  }
+  const mkcertRoots = [
+    join(homedir(), '.local', 'share', 'mkcert', 'rootCA.pem'),
+    join(homedir(), 'Library', 'Application Support', 'mkcert', 'rootCA.pem')
+  ]
+  for (const mkRoot of mkcertRoots) {
+    if (existsSync(mkRoot)) {
+      await trustBrowserCertificates(mkRoot, 'mkcert development CA')
+    }
+  }
 }
 
 // 生成证书文件和加入系统信任是两个步骤；Windows 信任取消必须向外传递。

@@ -193,11 +193,14 @@ class MkCertStore {
         const old = JSON.parse(JSON.stringify(find))
         find.useSSL = true
         find.autoSSL = true
-        find.sslProvider = 'letsencrypt'
+        find.sslProvider = res.data?.effectiveProvider || 'letsencrypt'
         find.acmeEmail = payloadHost.acmeEmail
         find.acmeStaging = payloadHost.acmeStaging
         find.ssl = { cert: res.data.cert, key: res.data.key }
         await handleHost(JSON.parse(JSON.stringify(find)), 'edit', old)
+      }
+      if (res.data?.effectiveProvider === 'mkcert') {
+        this.fetchCARoot()
       }
       if (res.data?.inspected) {
         this.inspectedCerts[String(host.id)] = res.data.inspected

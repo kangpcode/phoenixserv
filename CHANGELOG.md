@@ -6,6 +6,7 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 
 | Sequence | Version | Date | Milestone | Source State |
 | :-- | :-- | :-- | :-- | :-- |
+| 22 | **2.5.3** | 2026-12-09 | Full MkCert UI Routing (`issueLetsEncrypt`) & Expanded NSS/Startup Trust | Tag `v2.5.3` |
 | 21 | **2.5.2** | 2026-12-09 | Perfected MkCert Page (`Let's Encrypt` Default) & Add-Site SSL Sync | Tag `v2.5.2` |
 | 20 | **2.5.1** | 2026-12-09 | Smart Local `.local`/`.test` -> `mkcert` Auto-Routing & Auto-Download | Tag `v2.5.1` |
 | 19 | **2.5.0** | 2026-12-09 | Default Let's Encrypt ACMEv2 SSL, Perfected mkcert & X.509 Inspector | Tag `v2.5.0` |
@@ -31,6 +32,15 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 | 1 | **1.1.0** | 2026-11-30 | Initial PhoeniXServ Release | Commit `112bbf13f` |
 
 ---
+
+## [2.5.3] — 2026-12-09
+
+### PhoeniXServ 2.5.3 — Zero-Error MkCert Page Issuance & Complete Browser NSS Trust
+
+- **MkCert Page `Issue Let's Encrypt` Local Routing (`src/fork/module/MkCert/index.ts`, `MkCertStore.ts`)**:
+  - Clicking **Issue Let's Encrypt** on the MkCert page for any `.local`/`.test`/`.localhost` host now seamlessly delegates to `issueHostCert` (`mkcert`) with `effectiveProvider: 'mkcert'`, eliminating the last HTTP-01 validation error path.
+- **Expanded NSS & Startup CA Trust (`src/fork/module/Host/SSL.ts`)**:
+  - `trustRootCAAtStartup` now trusts both `PhoeniXServ-Root-CA` and `mkcert`'s `rootCA.pem` on launch, and `nssDatabases` imports across all existing Chromium/XDG/Snap Chromium/Flatpak/Firefox NSS databases.
 
 ## [2.5.2] — 2026-12-09
 

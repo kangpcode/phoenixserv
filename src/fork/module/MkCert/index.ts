@@ -5,7 +5,14 @@ import { createWriteStream, existsSync, readdirSync } from 'fs'
 import { execFile } from 'child_process'
 import { promisify } from 'util'
 import { chmod, copyFile, mkdirp, remove, rename } from '@shared/fs-extra'
-import { binXattrFix, brewInfoJson, versionFilterSame, versionLocalFetch } from '../../Fn'
+import {
+  binXattrFix,
+  brewInfoJson,
+  hostAlias,
+  versionFilterSame,
+  versionLocalFetch
+} from '../../Fn'
+import { isLocalDevHostname } from '@shared/siteRuntime'
 import { versionBinVersion, versionFixed, versionSort } from '../../util/Version'
 import TaskQueue from '../../TaskQueue'
 import type { AppHost, OnlineVersionItem, SoftInstalled } from '@shared/app'
@@ -366,11 +373,35 @@ class MkCertBase extends Base {
   }
 
   /**
-   * Issues a genuine ACMEv2 Let's Encrypt certificate for a host directly from the SSL manager UI.
+   * Issues an ACMEv2 Let's Encrypt certificate for public domains, or seamlessly
+   * delegates local development domains (.local, .test, .localhost) to mkcert.
    */
   issueLetsEncrypt(item: { host: AppHost }) {
     return new ForkPromise(async (resolve, reject) => {
       try {
+        const domains = hostAlias(item.host)
+        const hasLocalDomain = domains.some((d) => isLocalDevHostname(d))
+        const hasWildcard = domains.some((d) => d.includes('*'))
+        if (hasLocalDomain && !hasWildcard) {
+          const baseDir = global.Server.BaseDir!
+          const mkcertDir = join(baseDir, 'CA', 'mkcert', `${item.host.id}`)
+          const mkRes: any = await this.issueHostCert({
+            domains,
+            certFile: join(mkcertDir, 'cert.pem'),
+            keyFile: join(mkcertDir, 'key.pem')
+          })
+          resolve({
+            cert: mkRes.cert,
+            key: mkRes.key,
+            reused: false,
+            staging: false,
+            effectiveProvider: 'mkcert',
+            routedToMkcert: true,
+            inspected: mkRes.inspected
+          })
+          return
+        }
+
         const res = await issueLetsEncryptCert(item.host)
         const inspected = inspectCertificateFile(res.crt)
         resolve({
@@ -378,6 +409,8 @@ class MkCertBase extends Base {
           key: res.key,
           reused: res.reused,
           staging: res.staging,
+          effectiveProvider: 'letsencrypt',
+          routedToMkcert: false,
           inspected
         })
       } catch (err: any) {
