@@ -386,9 +386,13 @@ rm -f "$EXT" "$CSR"
       await new Promise<void>((res) => acmeServer.close(() => res()))
     }
 
-    // 8. Check UI Host/Edit.vue defaults sslProvider to letsencrypt & phxserv-cloud inspector
+    // 8. Check UI Host/Edit.vue, MkCertStore & MkCert/Index.vue default to letsencrypt & phxserv-cloud inspector
     const hostEditSrc = readFileSync(join(repoRoot, 'src/render/components/Host/Edit.vue'), 'utf8')
-    assert.ok(hostEditSrc.includes("sslProvider: 'letsencrypt'"))
+    assert.ok(hostEditSrc.includes("MkCertStore.defaultSSLProvider || 'letsencrypt'"))
+    const mkcertStoreSrc = readFileSync(join(repoRoot, 'src/render/components/MkCert/MkCertStore.ts'), 'utf8')
+    assert.ok(mkcertStoreSrc.includes("defaultSSLProvider: HostSSLProvider = 'letsencrypt'"))
+    const mkcertIndexSrc = readFileSync(join(repoRoot, 'src/render/components/MkCert/Index.vue'), 'utf8')
+    assert.ok(mkcertIndexSrc.includes('Certs v-if="tab === 0"'))
     const cloudWs = join(tempDir, 'cloud-ws')
     const cloudCert = generateSslCertificateArtifacts(cloudWs, 'cloud.example.org', 'letsencrypt')
     assert.ok(existsSync(cloudCert.certPath))

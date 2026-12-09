@@ -9,6 +9,18 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.5.2',
+    date: '2026-12-09',
+    title: "PhoeniXServ 2.5.2 — Perfected MkCert Page (Let's Encrypt Default) & Add-Site SSL Sync",
+    component: 'app',
+    summary:
+      "The MkCert & SSL module now opens directly on Certificates & SSL with a persistent Default SSL Settings panel defaulting to Let's Encrypt, synced across PHP/Web and Tomcat Add Site flows.",
+    changes: [
+      'MkCert module opens directly on Certificates & SSL alongside Setup & CA and Version Manager, exposing Default SSL Provider (Let\'s Encrypt default), Default ACME Email, and Staging mode.',
+      'Add Site & Tomcat Edit inherit MkCertStore defaults, preserve all SSL/ACME fields across edits, and keep the editor open on issuance errors instead of closing silently.'
+    ]
+  },
+  {
     version: '2.5.1',
     date: '2026-12-09',
     title: "PhoeniXServ 2.5.1 — Smart Local-Domain mkcert Routing & Auto-Bootstrap",

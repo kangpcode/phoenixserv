@@ -6,6 +6,7 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 
 | Sequence | Version | Date | Milestone | Source State |
 | :-- | :-- | :-- | :-- | :-- |
+| 21 | **2.5.2** | 2026-12-09 | Perfected MkCert Page (`Let's Encrypt` Default) & Add-Site SSL Sync | Tag `v2.5.2` |
 | 20 | **2.5.1** | 2026-12-09 | Smart Local `.local`/`.test` -> `mkcert` Auto-Routing & Auto-Download | Tag `v2.5.1` |
 | 19 | **2.5.0** | 2026-12-09 | Default Let's Encrypt ACMEv2 SSL, Perfected mkcert & X.509 Inspector | Tag `v2.5.0` |
 | 18 | **2.4.1** | 2026-12-07 | Global Webserver Port Settings & Portal Nginx Prebuilt Catalog | Tag `v2.4.1` |
@@ -30,6 +31,16 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 | 1 | **1.1.0** | 2026-11-30 | Initial PhoeniXServ Release | Commit `112bbf13f` |
 
 ---
+
+## [2.5.2] — 2026-12-09
+
+### PhoeniXServ 2.5.2 — Perfected MkCert Page (`Let's Encrypt` Default) & Add-Site SSL Integration
+
+- **MkCert Page Redesigned (`src/render/components/MkCert/Index.vue`, `Certs.vue`, `MkCertStore.ts`)**:
+  - Opening the MkCert module now lands directly on **Certificates & SSL** (`Certs.vue`) instead of an empty daemon tab or Version Manager, alongside **Setup & CA** (`Setup.vue`) and **Version Manager**.
+  - Added a persistent **Default SSL Settings** control card inside `Certs.vue` defaulting to **Let's Encrypt** (`defaultSSLProvider: 'letsencrypt'`, with default ACME Email & Staging mode persisted cleanly in `MkCertStore`).
+- **Consistent Add-Site SSL Behavior (`Host/Edit.vue`, `Host/Tomcat/Edit.vue`, `Host/Tomcat/site.ts`)**:
+  - Adding/editing sites inherits `MkCertStore.defaultSSLProvider` (`'letsencrypt'` default), keeps **Let's Encrypt** selected in UI while seamlessly routing `.local`/`.test`/`.localhost` to `mkcert` on save, keeps the drawer open on validation/issuance errors, and preserves `sslProvider`/`acmeEmail`/`acmeStaging` on Tomcat edits.
 
 ## [2.5.1] — 2026-12-09
 

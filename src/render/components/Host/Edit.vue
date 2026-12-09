@@ -197,12 +197,7 @@
             <template v-if="item.useSSL && item.autoSSL">
               <div class="ssl-switch mt-4">
                 <span>{{ I18nT('host.sslProvider') }}</span>
-                <el-select
-                  v-model="item.sslProvider"
-                  size="small"
-                  class="w-60"
-                  @change="sslProviderManuallyPicked = true"
-                >
+                <el-select v-model="item.sslProvider" size="small" class="w-60">
                   <el-option value="letsencrypt" :label="I18nT('host.sslLetsEncrypt')" />
                   <el-option value="mkcert" :label="I18nT('host.sslMkcert')" />
                   <el-option value="phoenixserv-ca" :label="I18nT('host.sslPhoenixCA')" />
@@ -377,7 +372,7 @@
   import { join } from '@/util/path-browserify'
   import { dialog, fs } from '@/util/NodeFn'
   import { uuid } from '@/util/Index'
-  import { defaultSSLProviderForHost } from '@shared/siteRuntime'
+  import MkCertStore from '@/components/MkCert/MkCertStore'
   import { ensureDataDirectoryReady } from '@/core/DataDirectoryStartup'
   import { resolveWebserverPorts } from '@shared/webserverPorts'
 
@@ -407,9 +402,9 @@
     alias: '',
     useSSL: false,
     autoSSL: false,
-    sslProvider: 'letsencrypt',
-    acmeEmail: '',
-    acmeStaging: false,
+    sslProvider: MkCertStore.defaultSSLProvider || 'letsencrypt',
+    acmeEmail: MkCertStore.defaultAcmeEmail || '',
+    acmeStaging: Boolean(MkCertStore.defaultAcmeStaging),
     ssl: {
       cert: '',
       key: ''
@@ -446,25 +441,19 @@
     port_tomcat_ssl: false
   })
   merge(item.value, props.edit)
-  const sslProviderManuallyPicked = ref(Boolean(props?.isEdit && props?.edit?.sslProvider))
   if (!props?.edit?.sslProvider) {
-    item.value.sslProvider = defaultSSLProviderForHost(item.value)
+    item.value.sslProvider = MkCertStore.defaultSSLProvider || 'letsencrypt'
   }
-  watch(
-    () => [item.value.name, item.value.alias],
-    () => {
-      if (!sslProviderManuallyPicked.value) {
-        item.value.sslProvider = defaultSSLProviderForHost(item.value)
-      }
-    }
-  )
+  if (!props?.edit?.acmeEmail && MkCertStore.defaultAcmeEmail) {
+    item.value.acmeEmail = MkCertStore.defaultAcmeEmail
+  }
   watch(
     () => item.value.useSSL,
     (enabled) => {
       if (enabled && !item.value.ssl?.cert && !item.value.ssl?.key) {
         item.value.autoSSL = true
-        if (!sslProviderManuallyPicked.value || !item.value.sslProvider) {
-          item.value.sslProvider = defaultSSLProviderForHost(item.value)
+        if (!item.value.sslProvider) {
+          item.value.sslProvider = MkCertStore.defaultSSLProvider || 'letsencrypt'
         }
       }
     }
@@ -819,7 +808,7 @@
       data.name = new URL(data.name.includes('http') ? data.name : `https://${data.name}`).hostname
       handleHost(data, flag, props.edit as AppHost, park.value).then((result) => {
         running.value = false
-        if (result !== false) show.value = false
+        if (result === true) show.value = false
       })
     }
     if (!item.value.phpVersion && !props.isEdit) {

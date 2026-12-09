@@ -4,7 +4,7 @@ import XTerm from '@/util/XTerm'
 import IPC from '@/util/IPC'
 import { AppHost, AppStore } from '@/store/app'
 import type { SoftInstalled } from '@shared/app'
-import { handleHost, hostAlias, hostDefaultSSLCert } from '@/util/Host'
+import { handleHost, hostAlias, hostDefaultSSLCert, type HostSSLProvider } from '@/util/Host'
 import { MessageError, MessageSuccess } from '@/util/Element'
 import { I18nT } from '@lang/index'
 import localForage from 'localforage'
@@ -37,6 +37,9 @@ class MkCertStore {
   mkcertVersion: string = ''
   caroot: string = ''
   caInstalled: boolean = false
+  defaultSSLProvider: HostSSLProvider = 'letsencrypt'
+  defaultAcmeEmail: string = ''
+  defaultAcmeStaging: boolean = false
   inited: boolean = false
   installing: boolean = false
   installEnd: boolean = false
@@ -44,6 +47,38 @@ class MkCertStore {
   xterm: XTerm | undefined
   editHost?: AppHost | null
   inspectedCerts: Record<string, InspectedHostCert> = {}
+
+  async load() {
+    if (this.inited) return
+    try {
+      const saved: any = await localForage.getItem(MKCERT_STORE_KEY)
+      if (saved && typeof saved === 'object') {
+        if (saved.mkcertBin) this.mkcertBin = saved.mkcertBin
+        if (saved.mkcertVersion) this.mkcertVersion = saved.mkcertVersion
+        if (saved.caroot) this.caroot = saved.caroot
+        if (typeof saved.caInstalled === 'boolean') this.caInstalled = saved.caInstalled
+        if (
+          saved.defaultSSLProvider === 'letsencrypt' ||
+          saved.defaultSSLProvider === 'mkcert' ||
+          saved.defaultSSLProvider === 'phoenixserv-ca'
+        ) {
+          this.defaultSSLProvider = saved.defaultSSLProvider
+        } else {
+          this.defaultSSLProvider = 'letsencrypt'
+        }
+        if (typeof saved.defaultAcmeEmail === 'string') {
+          this.defaultAcmeEmail = saved.defaultAcmeEmail
+        }
+        if (typeof saved.defaultAcmeStaging === 'boolean') {
+          this.defaultAcmeStaging = saved.defaultAcmeStaging
+        }
+      }
+    } catch {
+      // ignore storage read error and retain defaults
+    } finally {
+      this.inited = true
+    }
+  }
 
   async installCA(domRefOrBin?: Ref<HTMLElement> | string, binPath?: string) {
     if (this.installing) return false
@@ -121,6 +156,7 @@ class MkCertStore {
       } else {
         await this.inspectHosts(appStore.hosts)
       }
+      this.fetchCARoot()
       return true
     } finally {
       this.issuingHostId = null
@@ -133,6 +169,12 @@ class MkCertStore {
     try {
       const payloadHost = JSON.parse(JSON.stringify(host)) as AppHost
       payloadHost.sslProvider = 'letsencrypt'
+      if (!payloadHost.acmeEmail && this.defaultAcmeEmail) {
+        payloadHost.acmeEmail = this.defaultAcmeEmail
+      }
+      if (payloadHost.acmeStaging === undefined) {
+        payloadHost.acmeStaging = this.defaultAcmeStaging
+      }
       const res: any = await new Promise((resolve) => {
         IPC.send('app-fork:mkcert', 'issueLetsEncrypt', { host: payloadHost }).then(
           (key: string, data: any) => {
@@ -152,6 +194,8 @@ class MkCertStore {
         find.useSSL = true
         find.autoSSL = true
         find.sslProvider = 'letsencrypt'
+        find.acmeEmail = payloadHost.acmeEmail
+        find.acmeStaging = payloadHost.acmeStaging
         find.ssl = { cert: res.data.cert, key: res.data.key }
         await handleHost(JSON.parse(JSON.stringify(find)), 'edit', old)
       }
@@ -230,7 +274,10 @@ class MkCertStore {
           mkcertBin: this.mkcertBin,
           mkcertVersion: this.mkcertVersion,
           caroot: this.caroot,
-          caInstalled: this.caInstalled
+          caInstalled: this.caInstalled,
+          defaultSSLProvider: this.defaultSSLProvider,
+          defaultAcmeEmail: this.defaultAcmeEmail,
+          defaultAcmeStaging: this.defaultAcmeStaging
         })
       )
     )
@@ -252,4 +299,7 @@ class MkCertStore {
   }
 }
 
-export default reactiveBind(new MkCertStore())
+const mkCertStore = reactiveBind(new MkCertStore())
+void mkCertStore.load()
+
+export default mkCertStore

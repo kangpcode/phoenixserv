@@ -15,5 +15,8 @@
   "issueLetsEncrypt": "Terbitkan Let's Encrypt",
   "generateMkcert": "Buat Sertifikat mkcert",
   "caInstalled": "CA Tepercaya",
-  "caNotInstalled": "CA Belum Terpasang"
+  "caNotInstalled": "CA Belum Terpasang",
+  "setupTab": "Setup & CA",
+  "defaultSslTitle": "Pengaturan SSL Default",
+  "defaultSslDesc": "Situs SSL baru secara default menggunakan Let's Encrypt (sertifikat ACMEv2 asli untuk domain publik; domain lokal .local/.test/.localhost otomatis menggunakan mkcert tepercaya)."
 }

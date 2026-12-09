@@ -6,30 +6,38 @@
       </template>
     </el-radio-group>
     <div class="main-block">
-      <Service v-if="tab === 0" type-flag="mkcert" title="mkcert"></Service>
+      <Certs v-if="tab === 0" />
+      <Setup v-else-if="tab === 1" @to-version-tab="tab = 2" />
       <Manager
-        v-else-if="tab === 1"
+        v-else-if="tab === 2"
         type-flag="mkcert"
         title="mkcert"
         :has-static="true"
         :show-port-lib="false"
         :show-brew-lib="true"
         url="https://github.com/FiloSottile/mkcert/releases"
-      >
-      </Manager>
-      <Certs v-else-if="tab === 2"></Certs>
+      />
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
+  import { onMounted, ref } from 'vue'
   import Certs from './Certs.vue'
+  import Setup from './Setup.vue'
+  import MkCertStore from './MkCertStore'
   import { I18nT } from '@lang/index'
-  import Service from '@/components/ServiceManager/base.vue'
   import Manager from '@/components/VersionManager/index.vue'
-  import { AppModuleSetup } from '@/core/Module'
 
-  const { tab, checkVersion } = AppModuleSetup('mkcert')
-  const tabs = [I18nT('base.service'), I18nT('base.versionManager'), I18nT('mkcert.certificates')]
-  checkVersion()
+  const tab = ref(0)
+  const tabs = [
+    I18nT('mkcert.certificates'),
+    I18nT('mkcert.setupTab'),
+    I18nT('base.versionManager')
+  ]
+
+  onMounted(() => {
+    void MkCertStore.load()
+    MkCertStore.fetchCARoot()
+  })
 </script>

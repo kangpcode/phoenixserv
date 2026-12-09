@@ -46,6 +46,57 @@
       </template>
       <template v-else>
         <el-scrollbar>
+          <!-- Default SSL Configuration Card (Let's Encrypt default) -->
+          <div
+            class="mb-5 border rounded-lg p-4 dark:border-gray-600 bg-gray-50/70 dark:bg-[#232636]"
+          >
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-sm">{{ I18nT('mkcert.defaultSslTitle') }}</span>
+                <el-tag
+                  size="small"
+                  :type="MkCertStore.defaultSSLProvider === 'letsencrypt' ? 'success' : 'primary'"
+                >
+                  {{
+                    MkCertStore.defaultSSLProvider === 'letsencrypt'
+                      ? I18nT('host.sslLetsEncrypt')
+                      : MkCertStore.defaultSSLProvider === 'mkcert'
+                        ? I18nT('host.sslMkcert')
+                        : I18nT('host.sslPhoenixCA')
+                  }}
+                </el-tag>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center mb-3">
+              <el-select
+                v-model="MkCertStore.defaultSSLProvider"
+                size="small"
+                @change="onDefaultSslChanged"
+              >
+                <el-option value="letsencrypt" :label="I18nT('host.sslLetsEncrypt')" />
+                <el-option value="mkcert" :label="I18nT('host.sslMkcert')" />
+                <el-option value="phoenixserv-ca" :label="I18nT('host.sslPhoenixCA')" />
+              </el-select>
+              <el-input
+                v-model.trim="MkCertStore.defaultAcmeEmail"
+                size="small"
+                :placeholder="I18nT('host.acmeEmail')"
+                @change="onDefaultSslChanged"
+              />
+              <div class="flex items-center justify-between md:justify-end gap-2">
+                <span class="text-xs text-gray-500">{{ I18nT('host.acmeStaging') }}</span>
+                <el-switch
+                  v-model="MkCertStore.defaultAcmeStaging"
+                  size="small"
+                  @change="onDefaultSslChanged"
+                />
+              </div>
+            </div>
+            <p class="text-xs text-gray-500 leading-relaxed">
+              {{ I18nT('mkcert.defaultSslDesc') }}
+            </p>
+          </div>
+
           <!-- No SSL hosts -->
           <el-empty v-if="sslHosts.length === 0" :description="I18nT('mkcert.noSSLHosts')" />
 
@@ -59,6 +110,9 @@
               <div class="flex items-center justify-between mb-3 gap-2 flex-wrap">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="font-semibold text-base truncate">{{ host.name }}</span>
+                  <el-tag size="small" :type="host.useSSL ? 'success' : 'info'" effect="plain">
+                    {{ host.useSSL ? 'HTTPS' : 'HTTP' }}
+                  </el-tag>
                   <el-tag size="small" :type="certProviderTagType(host)">
                     {{ certProviderLabel(host) }}
                   </el-tag>
@@ -151,7 +205,7 @@
   import { ServiceActionStore } from '@/components/ServiceManager/EXT/store'
   import { shell } from '@/util/NodeFn'
   import { hostDefaultSSLCert } from '@/util/Host'
-  import { defaultSSLProviderForHost } from '@shared/siteRuntime'
+  import { isLocalDevHostname } from '@shared/siteRuntime'
 
   ServiceActionStore.fetchPath()
 
@@ -225,9 +279,13 @@
       if (info.provider === 'phoenixserv-ca') return 'PhoeniXServ CA (Self-Signed)'
       return 'Custom Cert'
     }
-    const targetProvider = host.sslProvider ?? defaultSSLProviderForHost(host)
-    if (targetProvider === 'mkcert') return 'mkcert (Pending)'
+    const targetProvider = host.sslProvider ?? MkCertStore.defaultSSLProvider ?? 'letsencrypt'
+    const isLocal = isLocalDevHostname(host.name)
+    if (targetProvider === 'mkcert') {
+      return 'mkcert (Pending)'
+    }
     if (targetProvider === 'phoenixserv-ca') return 'PhoeniXServ CA (Pending)'
+    if (isLocal) return "Let's Encrypt (Auto -> mkcert)"
     return "Let's Encrypt (Default)"
   }
 
@@ -242,6 +300,10 @@
 
   const doInstallCA = async () => {
     await MkCertStore.installCA(currentVersion.value?.bin || bin.value)
+  }
+
+  const onDefaultSslChanged = () => {
+    void MkCertStore.save()
   }
 
   const certDefault = (host: AppHost) => hostDefaultSSLCert(host).cert
