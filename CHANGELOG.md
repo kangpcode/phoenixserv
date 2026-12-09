@@ -6,6 +6,7 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 
 | Sequence | Version | Date | Milestone | Source State |
 | :-- | :-- | :-- | :-- | :-- |
+| 24 | **2.5.5** | 2026-12-09 | Add-Site Undefined `.length` Fixes & Real-Time License Enforcement Sync | Tag `v2.5.5` |
 | 23 | **2.5.4** | 2026-12-09 | SSL SAN/Port Diagnostics, 1-Click 80/443 Binding & Single-Server Defaults | Tag `v2.5.4` |
 | 22 | **2.5.3** | 2026-12-09 | Full MkCert UI Routing (`issueLetsEncrypt`) & Expanded NSS/Startup Trust | Tag `v2.5.3` |
 | 21 | **2.5.2** | 2026-12-09 | Perfected MkCert Page (`Let's Encrypt` Default) & Add-Site SSL Sync | Tag `v2.5.2` |
@@ -33,6 +34,17 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 | 1 | **1.1.0** | 2026-11-30 | Initial PhoeniXServ Release | Commit `112bbf13f` |
 
 ---
+
+## [2.5.5] — 2026-12-09
+
+### PhoeniXServ 2.5.5 — Add-Site Crash Fix & License Enforcement Sync
+
+- **Fixed `TypeError: Cannot read properties of undefined (reading 'length')` on Add Site (`Host/Index.vue`, `Host/Edit.vue`, `Host/ListTable.vue`, `Host/Tomcat/*`, `Host/Edit/rewrite.ts`, `Host/Edit/nginxRewrite.vue`)**:
+  - Awaited dynamic `Edit.vue` chunk loading before opening the Add Site / Create Project drawer (`loadPhpEditVM`) so fast clicks never pass `undefined`.
+  - Normalized `reverseProxy`, `ssl`, `nginx`, `name`, `root`, `filePaths`, `hosts`, `rewrites`, and `fetchHostList()` arrays/strings across PHP, Tomcat, Apache, and Host fork flows.
+- **Instant Multi-Process License Synchronization & Gating (`IPCHandler.ts`, `Application.ts`, `shared/license.ts`, `Host/index.ts`)**:
+  - Broadcasts `global.Server` to all active fork workers and updates `window.Server` immediately on `APP-Licenses-Code` and `application:save-preference` changes, preventing stale fork license state after activation and avoiding duplicate `licensesInit` feedback loops.
+  - Enforces the 3-site free tier and unlimited Pro/Portal (`PHX-LIC-...` or RSA-UUID) licensing consistently across both Add Site UI and fork `handleHost` (including parked subdomains).
 
 ## [2.5.4] — 2026-12-09
 

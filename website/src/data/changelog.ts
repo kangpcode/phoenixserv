@@ -9,6 +9,18 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.5.5',
+    date: '2026-12-09',
+    title: 'PhoeniXServ 2.5.5 — Add-Site Crash Fix & License Enforcement Sync',
+    component: 'app',
+    summary:
+      "Resolves TypeError: Cannot read properties of undefined (reading 'length') during Add Site and synchronizes license activation immediately across Main, Fork workers, and Renderer.",
+    changes: [
+      'Awaits Edit.vue chunk loading cleanly and guards reverseProxy, ssl, name, root, filePaths, and host list sorting against undefined values.',
+      'Broadcasts global.Server.Licenses immediately to active fork workers and renderer on activation or settings save while enforcing the 3-site free tier and unlimited Portal/RSA licenses.'
+    ]
+  },
+  {
     version: '2.5.4',
     date: '2026-12-09',
     title: "PhoeniXServ 2.5.4 — SSL SAN/Port Diagnostics & 1-Click 80/443 Binding",

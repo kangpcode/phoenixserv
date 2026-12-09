@@ -260,7 +260,7 @@ class AcmeHttpClient {
       method: 'POST',
       headers: {
         'Content-Type': 'application/jose+json',
-        'User-Agent': `PhoeniXServ/${global.Server?.APPVersion || '2.5.4'} ACMEv2`
+        'User-Agent': `PhoeniXServ/${global.Server?.APPVersion || '2.5.5'} ACMEv2`
       },
       body
     })
