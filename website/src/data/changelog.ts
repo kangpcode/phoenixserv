@@ -9,6 +9,18 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.5.1',
+    date: '2026-12-09',
+    title: "PhoeniXServ 2.5.1 — Smart Local-Domain mkcert Routing & Auto-Bootstrap",
+    component: 'app',
+    summary:
+      "Local development domains (.local, .test, .localhost) now automatically select and route to mkcert—with automatic mkcert v1.4.4 binary download & Chrome/Firefox NSS browser trust—while public domains continue defaulting to genuine ACMEv2 Let's Encrypt.",
+    changes: [
+      'Added shared domain classification so .local, .test, and .localhost hosts auto-select mkcert in Host & Tomcat editors and route cleanly in makeAutoSSL without failing on public HTTP-01 validation.',
+      'Added automatic official mkcert v1.4.4 binary bootstrap when mkcert is missing on the machine, plus non-TTY Linux sudo resilience during CA initialization.'
+    ]
+  },
+  {
     version: '2.5.0',
     date: '2026-12-09',
     title: "PhoeniXServ 2.5.0 — Genuine Let's Encrypt Default SSL, Perfected mkcert & X.509 Inspector",

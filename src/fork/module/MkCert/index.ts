@@ -1,10 +1,10 @@
 import { Base } from '../Base'
 import { ForkPromise } from '@shared/ForkPromise'
 import { delimiter, dirname, join } from 'path'
-import { existsSync, readdirSync } from 'fs'
+import { createWriteStream, existsSync, readdirSync } from 'fs'
 import { execFile } from 'child_process'
 import { promisify } from 'util'
-import { chmod, copyFile, mkdirp, remove } from '@shared/fs-extra'
+import { chmod, copyFile, mkdirp, remove, rename } from '@shared/fs-extra'
 import { binXattrFix, brewInfoJson, versionFilterSame, versionLocalFetch } from '../../Fn'
 import { versionBinVersion, versionFixed, versionSort } from '../../util/Version'
 import TaskQueue from '../../TaskQueue'
@@ -15,6 +15,19 @@ import { inspectCertificateFile, type InspectedCertificate } from '../Host/CertI
 import { issueLetsEncryptCert } from '../Host/LetsEncrypt'
 
 const execFileAsync = promisify(execFile)
+
+const MKCERT_FALLBACK_VERSION = 'v1.4.4'
+
+export const getMkCertDownloadUrl = (): string => {
+  const arch = process.arch === 'arm64' ? 'arm64' : 'amd64'
+  if (isWindows()) {
+    return `https://github.com/FiloSottile/mkcert/releases/download/${MKCERT_FALLBACK_VERSION}/mkcert-${MKCERT_FALLBACK_VERSION}-windows-${arch}.exe`
+  }
+  if (isMacOS()) {
+    return `https://github.com/FiloSottile/mkcert/releases/download/${MKCERT_FALLBACK_VERSION}/mkcert-${MKCERT_FALLBACK_VERSION}-darwin-${arch}`
+  }
+  return `https://github.com/FiloSottile/mkcert/releases/download/${MKCERT_FALLBACK_VERSION}/mkcert-${MKCERT_FALLBACK_VERSION}-linux-${arch}`
+}
 
 export const buildMkCertArgs = (domains: string[], certFile: string, keyFile: string): string[] => {
   const uniqueDomains = Array.from(new Set(domains.map((d) => d.trim()).filter(Boolean)))
@@ -49,6 +62,58 @@ export const resolveMkCertBinaryPath = (preferredBin?: string): string | null =>
     .filter(Boolean)
     .map((dir) => join(dir, exe))
   return [...sysCandidates, ...fromPath].find((f) => existsSync(f)) ?? null
+}
+
+export const ensureMkCertBinary = async (preferredBin?: string): Promise<string> => {
+  const existing = resolveMkCertBinaryPath(preferredBin)
+  if (existing) return existing
+
+  const baseAppDir = global.Server?.AppDir || global.Server?.BaseDir
+  if (!baseAppDir) {
+    throw new Error('mkcert binary not found and PhoeniXServ AppDir is not initialized')
+  }
+  const exe = isWindows() ? 'mkcert.exe' : 'mkcert'
+  const installDir = join(baseAppDir, 'mkcert', MKCERT_FALLBACK_VERSION)
+  const targetBin = join(installDir, exe)
+  if (existsSync(targetBin)) return targetBin
+
+  const url = getMkCertDownloadUrl()
+  const tmpFile = `${targetBin}.download`
+  await mkdirp(installDir)
+  try {
+    const res = await fetch(url, { redirect: 'follow' })
+    if (!res.ok || !res.body) {
+      throw new Error(`HTTP ${res.status} downloading mkcert from ${url}`)
+    }
+    const writer = createWriteStream(tmpFile)
+    const reader = res.body.getReader()
+    try {
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        if (value) {
+          await new Promise<void>((resolve, reject) => {
+            writer.write(Buffer.from(value), (err) => (err ? reject(err) : resolve()))
+          })
+        }
+      }
+    } finally {
+      await new Promise<void>((resolve) => writer.end(() => resolve()))
+    }
+    await rename(tmpFile, targetBin)
+    if (isMacOS()) {
+      await binXattrFix(targetBin).catch(() => {})
+    }
+    if (!isWindows()) {
+      await chmod(targetBin, '0755')
+    }
+    return targetBin
+  } catch (err: any) {
+    await remove(tmpFile).catch(() => {})
+    throw new Error(
+      `mkcert is required for local SSL domains but auto-download failed (${err?.message || err}). Install mkcert manually or via Software Management -> mkcert.`
+    )
+  }
 }
 
 class MkCertBase extends Base {
@@ -225,23 +290,26 @@ class MkCertBase extends Base {
   installCA(item?: { mkcertBin?: string }) {
     return new ForkPromise(async (resolve, reject) => {
       try {
-        const bin = resolveMkCertBinaryPath(item?.mkcertBin)
-        if (!bin) {
-          throw new Error(
-            'mkcert binary is not installed. Please install mkcert from Software Management -> mkcert first.'
-          )
+        const bin = await ensureMkCertBinary(item?.mkcertBin)
+        let installErr: any = null
+        try {
+          await execFileAsync(bin, ['-install'])
+        } catch (err) {
+          // On Linux desktop without a TTY, `mkcert -install` creates rootCA.pem and updates
+          // user NSS DBs before failing on `sudo update-ca-certificates`. Proceed if rootCA.pem exists.
+          installErr = err
         }
-        await execFileAsync(bin, ['-install'])
         const carootRes = await execFileAsync(bin, ['-CAROOT'])
         const caroot = carootRes.stdout?.trim() ?? ''
         const rootCA = caroot ? join(caroot, 'rootCA.pem') : ''
-        if (rootCA && existsSync(rootCA)) {
-          await trustBrowserCertificates(rootCA, 'mkcert development CA')
+        if (!rootCA || !existsSync(rootCA)) {
+          throw installErr || new Error('mkcert -install failed to generate rootCA.pem')
         }
+        await trustBrowserCertificates(rootCA, 'mkcert development CA')
         resolve({
           caroot,
           rootCA,
-          installed: Boolean(rootCA && existsSync(rootCA)),
+          installed: true,
           bin
         })
       } catch (err: any) {
@@ -261,21 +329,18 @@ class MkCertBase extends Base {
   }) {
     return new ForkPromise(async (resolve, reject) => {
       try {
-        const bin = resolveMkCertBinaryPath(item?.mkcertBin)
-        if (!bin) {
-          throw new Error(
-            "mkcert binary is not installed. Please install mkcert from Software Management -> mkcert, or use Let's Encrypt for public domains."
-          )
-        }
+        const bin = await ensureMkCertBinary(item?.mkcertBin)
         const carootRes = await execFileAsync(bin, ['-CAROOT'])
         const caroot = carootRes.stdout?.trim() ?? ''
         const rootCA = caroot ? join(caroot, 'rootCA.pem') : ''
         if (!rootCA || !existsSync(rootCA)) {
-          await execFileAsync(bin, ['-install'])
+          // -install creates rootCA.pem first; catch sudo exit on Linux GUI and verify file below
+          await execFileAsync(bin, ['-install']).catch(() => {})
         }
-        if (rootCA && existsSync(rootCA)) {
-          await trustBrowserCertificates(rootCA, 'mkcert development CA')
+        if (!rootCA || !existsSync(rootCA)) {
+          throw new Error('mkcert could not initialize rootCA.pem in ' + (caroot || 'CAROOT'))
         }
+        await trustBrowserCertificates(rootCA, 'mkcert development CA')
 
         await mkdirp(dirname(item.certFile))
         await mkdirp(dirname(item.keyFile))

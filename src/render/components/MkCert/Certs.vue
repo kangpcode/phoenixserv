@@ -29,7 +29,6 @@
           </el-tag>
           <el-button
             :loading="MkCertStore.installing"
-            :disabled="!currentVersion"
             type="primary"
             size="small"
             @click="doInstallCA"
@@ -83,7 +82,6 @@
                   <el-button
                     type="primary"
                     size="small"
-                    :disabled="!currentVersion"
                     :loading="MkCertStore.issuingHostId === host.id"
                     @click="doGenerate(host)"
                   >
@@ -153,6 +151,7 @@
   import { ServiceActionStore } from '@/components/ServiceManager/EXT/store'
   import { shell } from '@/util/NodeFn'
   import { hostDefaultSSLCert } from '@/util/Host'
+  import { defaultSSLProviderForHost } from '@shared/siteRuntime'
 
   ServiceActionStore.fetchPath()
 
@@ -226,8 +225,9 @@
       if (info.provider === 'phoenixserv-ca') return 'PhoeniXServ CA (Self-Signed)'
       return 'Custom Cert'
     }
-    if (host.sslProvider === 'mkcert') return 'mkcert (Pending)'
-    if (host.sslProvider === 'phoenixserv-ca') return 'PhoeniXServ CA (Pending)'
+    const targetProvider = host.sslProvider ?? defaultSSLProviderForHost(host)
+    if (targetProvider === 'mkcert') return 'mkcert (Pending)'
+    if (targetProvider === 'phoenixserv-ca') return 'PhoeniXServ CA (Pending)'
     return "Let's Encrypt (Default)"
   }
 

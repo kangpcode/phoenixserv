@@ -4,25 +4,13 @@ import { createHash, createPrivateKey, generateKeyPairSync, sign, type KeyObject
 import { existsSync } from 'fs'
 import { join, dirname } from 'path'
 import type { AppHost } from '@shared/app'
+import { isPublicAcmeHostname } from '@shared/siteRuntime'
 import { chmod, hostAlias, mkdirp, readFile, remove, writeFile } from '../../Fn'
 import { inspectCertificateFile, inspectCertificatePem } from './CertInspector'
 
 export const LETSENCRYPT_PROD_DIRECTORY = 'https://acme-v02.api.letsencrypt.org/directory'
 export const LETSENCRYPT_STAGING_DIRECTORY =
   'https://acme-staging-v02.api.letsencrypt.org/directory'
-
-const LOCAL_ONLY_TLDS = new Set([
-  'test',
-  'localhost',
-  'local',
-  'internal',
-  'lan',
-  'home',
-  'arpa',
-  'example',
-  'invalid',
-  'localdomain'
-])
 
 export interface AcmeDomainCheckResult {
   valid: boolean
@@ -33,14 +21,8 @@ export interface AcmeDomainCheckResult {
 
 export const isPublicAcmeDomain = (rawDomain: string): boolean => {
   const domain = rawDomain.trim().toLowerCase().replace(/\.$/, '')
-  if (!domain) return false
-  if (domain.includes('*')) return false
-  if (domain === 'localhost' || isIP(domain) !== 0) return false
-  const labels = domain.split('.').filter(Boolean)
-  if (labels.length < 2) return false
-  const tld = labels[labels.length - 1]
-  if (LOCAL_ONLY_TLDS.has(tld)) return false
-  return labels.every((label) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))
+  if (!domain || isIP(domain) !== 0) return false
+  return isPublicAcmeHostname(domain)
 }
 
 export const validateAcmeDomains = (rawDomains: string[]): AcmeDomainCheckResult => {
@@ -278,7 +260,7 @@ class AcmeHttpClient {
       method: 'POST',
       headers: {
         'Content-Type': 'application/jose+json',
-        'User-Agent': 'PhoeniXServ/2.5.0 ACMEv2'
+        'User-Agent': `PhoeniXServ/${global.Server?.APPVersion || '2.5.1'} ACMEv2`
       },
       body
     })

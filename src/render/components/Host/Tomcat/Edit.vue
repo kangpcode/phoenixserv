@@ -136,7 +136,12 @@
             <template v-if="item.useSSL && item.autoSSL">
               <div class="ssl-switch mt-3">
                 <span>{{ I18nT('host.sslProvider') }}</span>
-                <el-select v-model="item.sslProvider" size="small" class="w-60">
+                <el-select
+                  v-model="item.sslProvider"
+                  size="small"
+                  class="w-60"
+                  @change="sslProviderManuallyPicked = true"
+                >
                   <el-option value="letsencrypt" :label="I18nT('host.sslLetsEncrypt')" />
                   <el-option value="mkcert" :label="I18nT('host.sslMkcert')" />
                   <el-option value="phoenixserv-ca" :label="I18nT('host.sslPhoenixCA')" />
@@ -205,6 +210,7 @@
   import { Plus, Delete } from '@element-plus/icons-vue'
   import { dialog, fs } from '@/util/NodeFn'
   import { uuid } from '@/util/Index'
+  import { defaultSSLProviderForHost } from '@shared/siteRuntime'
   import RewriteEditor from './RewriteEditor.vue'
   import tomcatSiteController from './TomcatSiteController'
   import {
@@ -222,16 +228,25 @@
   const props = defineProps<{ isEdit: boolean; edit: any }>()
   const appStore = AppStore()
   const item = ref(cloneTomcatSiteHost(props.edit ?? { tomcat: createTomcatSiteConfig() }))
-  if (!item.value.sslProvider) {
-    item.value.sslProvider = 'letsencrypt'
+  const sslProviderManuallyPicked = ref(Boolean(props?.isEdit && props?.edit?.sslProvider))
+  if (!props?.edit?.sslProvider) {
+    item.value.sslProvider = defaultSSLProviderForHost(item.value)
   }
+  watch(
+    () => [item.value.name, item.value.alias],
+    () => {
+      if (!sslProviderManuallyPicked.value) {
+        item.value.sslProvider = defaultSSLProviderForHost(item.value)
+      }
+    }
+  )
   watch(
     () => item.value.useSSL,
     (enabled) => {
       if (enabled && !item.value.ssl?.cert && !item.value.ssl?.key) {
         item.value.autoSSL = true
-        if (!item.value.sslProvider) {
-          item.value.sslProvider = 'letsencrypt'
+        if (!sslProviderManuallyPicked.value || !item.value.sslProvider) {
+          item.value.sslProvider = defaultSSLProviderForHost(item.value)
         }
       }
     }

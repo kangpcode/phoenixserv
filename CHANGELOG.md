@@ -6,6 +6,7 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 
 | Sequence | Version | Date | Milestone | Source State |
 | :-- | :-- | :-- | :-- | :-- |
+| 20 | **2.5.1** | 2026-12-09 | Smart Local `.local`/`.test` -> `mkcert` Auto-Routing & Auto-Download | Tag `v2.5.1` |
 | 19 | **2.5.0** | 2026-12-09 | Default Let's Encrypt ACMEv2 SSL, Perfected mkcert & X.509 Inspector | Tag `v2.5.0` |
 | 18 | **2.4.1** | 2026-12-07 | Global Webserver Port Settings & Portal Nginx Prebuilt Catalog | Tag `v2.4.1` |
 | 17 | **2.4.0** | 2026-12-07 | Multi-Webserver Runtime & One-Click Nginx Binaries | Tag `v2.4.0` |
@@ -29,6 +30,16 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 | 1 | **1.1.0** | 2026-11-30 | Initial PhoeniXServ Release | Commit `112bbf13f` |
 
 ---
+
+## [2.5.1] — 2026-12-09
+
+### PhoeniXServ 2.5.1 — Smart Local-Domain `mkcert` Routing & Automatic `mkcert` Binary Bootstrap
+
+- **Zero-error SSL for `.local`, `.test`, and `.localhost` domains (`src/shared/siteRuntime.ts`, `Host/SSL.ts`, `Host/Edit.vue`, `Host/Tomcat/Edit.vue`)**:
+  - Added shared domain classification (`isLocalDevHostname`, `defaultSSLProviderForHost`) so local domains (e.g. `kelana.digitechuniversity.local`, `*.test`, `localhost`) automatically select `mkcert`, while public domains remain on genuine Let's Encrypt ACMEv2 (`sslProvider: 'letsencrypt'`).
+  - Even if a site is saved with `'letsencrypt'` on a `.local`/`.test`/`.localhost` hostname, `makeAutoSSL` automatically routes it to `mkcert` and updates `host.sslProvider = 'mkcert'` cleanly instead of throwing a public HTTP-01 error.
+- **Automatic `mkcert` binary & browser NSS bootstrap (`src/fork/module/MkCert/index.ts`, `MkCert/Certs.vue`)**:
+  - Automatically downloads official `mkcert v1.4.4` into the app data directory if missing on the system, gracefully handles non-TTY `sudo` exit during `mkcert -install` on Linux desktops, and trusts `rootCA.pem` directly into Chrome/Chromium/Firefox NSS databases.
 
 ## [2.5.0] — 2026-12-09
 

@@ -21,6 +21,61 @@ export const buildSiteHostnames = (site: Pick<AppHost, 'name' | 'alias'>): strin
   )
 }
 
+export const LOCAL_DEV_TLDS = new Set([
+  'test',
+  'localhost',
+  'local',
+  'internal',
+  'lan',
+  'home',
+  'arpa',
+  'example',
+  'invalid',
+  'localdomain'
+])
+
+export const normalizeHostLabel = (raw: string): string => {
+  const trimmed = raw.trim().toLowerCase()
+  if (!trimmed) return ''
+  try {
+    if (trimmed.includes('://')) {
+      return new URL(trimmed).hostname.replace(/\.$/, '').toLowerCase()
+    }
+  } catch {}
+  return trimmed.split(':')[0].replace(/\.$/, '')
+}
+
+export const isLocalDevHostname = (rawDomain: string): boolean => {
+  const domain = normalizeHostLabel(rawDomain)
+  if (!domain) return true
+  if (domain === 'localhost') return true
+  // IPv4 / IPv6 literals are non-public local/IP addresses
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(domain) || domain.includes(':')) return true
+  const bare = domain.startsWith('*.') ? domain.slice(2) : domain
+  const labels = bare.split('.').filter(Boolean)
+  if (labels.length < 2) return true
+  return LOCAL_DEV_TLDS.has(labels[labels.length - 1])
+}
+
+export const isPublicAcmeHostname = (rawDomain: string): boolean => {
+  const domain = normalizeHostLabel(rawDomain)
+  if (!domain || domain.includes('*')) return false
+  if (isLocalDevHostname(domain)) return false
+  const labels = domain.split('.').filter(Boolean)
+  return (
+    labels.length >= 2 &&
+    labels.every((label) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))
+  )
+}
+
+export const defaultSSLProviderForHost = (
+  site: Pick<AppHost, 'name' | 'alias'>
+): 'letsencrypt' | 'mkcert' => {
+  const names = buildSiteHostnames(site)
+  if (names.length === 0) return 'letsencrypt'
+  return names.some((n) => isLocalDevHostname(n)) ? 'mkcert' : 'letsencrypt'
+}
+
 export const resolveSitePhpVersion = (
   site: Pick<AppHost, 'phpVersion'>,
   phpVersions: SoftInstalled[]

@@ -8,7 +8,7 @@ import { HostStore } from '@/components/Host/store'
 import { shell } from '@/util/NodeFn'
 import { join } from '@/util/path-browserify'
 import { ensureDataDirectoryReady } from '@/core/DataDirectoryStartup'
-import { splitHostAliases } from '@shared/siteRuntime'
+import { defaultSSLProviderForHost, splitHostAliases } from '@shared/siteRuntime'
 
 const handleHostEnd = (arr: Array<AppHost>, isAdd?: boolean) => {
   const appStore = AppStore()
@@ -89,7 +89,7 @@ export const hostAlias = (item: AppHost) => {
 export type HostSSLProvider = 'letsencrypt' | 'mkcert' | 'phoenixserv-ca'
 
 export const hostDefaultSSLCert = (item: AppHost, provider?: HostSSLProvider) => {
-  const activeProvider = provider ?? item.sslProvider ?? 'letsencrypt'
+  const activeProvider = provider ?? item.sslProvider ?? defaultSSLProviderForHost(item)
   if (activeProvider === 'letsencrypt') {
     return {
       cert: join(window.Server.BaseDir!, 'CA', 'letsencrypt', `${item.id}`, 'fullchain.pem'),

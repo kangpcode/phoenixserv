@@ -610,7 +610,7 @@ class App extends Base {
           responseType: 'stream',
           timeout: 60000,
           headers: {
-            'User-Agent': `PhoeniXServ/${global.Server?.APPVersion || '2.5.0'}`
+            'User-Agent': `PhoeniXServ/${global.Server?.APPVersion || '2.5.1'}`
           }
         })
         const contentType = String(response.headers?.['content-type'] || '').toLowerCase()

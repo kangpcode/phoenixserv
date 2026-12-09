@@ -15,6 +15,7 @@ import { EOL, homedir } from 'os'
 import { execFile } from 'child_process'
 import { promisify } from 'util'
 import type { AppHost } from '@shared/app'
+import { defaultSSLProviderForHost, isLocalDevHostname } from '@shared/siteRuntime'
 import Helper from '../../Helper'
 import { appDebugLog, isWindows } from '@shared/utils'
 import { isAppHelperError } from '@shared/WindowsHelperState'
@@ -222,9 +223,21 @@ export const makeAutoSSL = (host: AppHost): ForkPromise<{ crt: string; key: stri
 const _makeAutoSSL = (host: AppHost): ForkPromise<{ crt: string; key: string } | false> => {
   return new ForkPromise(async (resolve, reject) => {
     try {
-      const provider = host.sslProvider ?? 'letsencrypt'
+      const alias = hostAlias(host)
+      let provider = host.sslProvider ?? defaultSSLProviderForHost(host)
+      const hasLocalDomain = alias.some((d) => isLocalDevHostname(d))
+      const hasWildcardDomain = alias.some((d) => d.includes('*'))
+
+      // Local development domains (.local, .test, .localhost, localhost, IPs) cannot be validated
+      // by Let's Encrypt HTTP-01 over the public internet; route seamlessly to mkcert instead.
+      if (provider === 'letsencrypt' && hasLocalDomain && !hasWildcardDomain) {
+        provider = 'mkcert'
+        host.sslProvider = 'mkcert'
+      }
+
       if (provider === 'letsencrypt') {
         const leResult = await issueLetsEncryptCert(host)
+        host.sslProvider = 'letsencrypt'
         resolve({
           crt: leResult.crt,
           key: leResult.key
@@ -233,7 +246,6 @@ const _makeAutoSSL = (host: AppHost): ForkPromise<{ crt: string; key: string } |
       }
 
       if (provider === 'mkcert') {
-        const alias = hostAlias(host)
         const baseDir = global.Server.BaseDir!
         const mkcertDir = join(baseDir, 'CA', 'mkcert', `${host.id}`)
         const certFile = join(mkcertDir, 'cert.pem')
@@ -244,6 +256,7 @@ const _makeAutoSSL = (host: AppHost): ForkPromise<{ crt: string; key: string } |
           certFile,
           keyFile
         })
+        host.sslProvider = 'mkcert'
         resolve({
           crt: mkRes.cert,
           key: mkRes.key
@@ -251,7 +264,6 @@ const _makeAutoSSL = (host: AppHost): ForkPromise<{ crt: string; key: string } |
         return
       }
 
-      const alias = hostAlias(host)
       const CARoot = join(global.Server.BaseDir!, 'CA/PhoeniXServ-Root-CA.crt')
       const CADir = dirname(CARoot)
       const hostCADir = join(CADir, `${host.id}`)
@@ -390,10 +402,12 @@ subjectAltName=@alt_names
     } catch (e) {
       void appDebugLog('[makeAutoSSL][error]', `${e}`).catch(() => {})
       console.log('makeAutoSSL error: ', e)
-      const provider = host.sslProvider ?? 'letsencrypt'
+      const alias = hostAlias(host)
+      const provider = host.sslProvider ?? defaultSSLProviderForHost(host)
       if (
         provider === 'letsencrypt' ||
         provider === 'mkcert' ||
+        (alias.some((d) => isLocalDevHostname(d)) && provider !== 'phoenixserv-ca') ||
         !isWindows() ||
         isAppHelperError(e)
       ) {

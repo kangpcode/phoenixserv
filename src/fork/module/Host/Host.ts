@@ -1,6 +1,7 @@
 import { dirname, join } from 'path'
 import { isEqual } from 'lodash-es'
 import type { AppHost } from '@shared/app'
+import { defaultSSLProviderForHost } from '@shared/siteRuntime'
 import { hostAlias, chmod, readFile } from '../../Fn'
 import { makeAutoSSL } from './SSL'
 import { existsSync } from 'fs'
@@ -95,8 +96,8 @@ export const vhostTmpl = async () => {
 export const updateAutoSSL = async (host: AppHost, old: AppHost) => {
   const oldAliasArr = hostAlias(old)
   const newAliasArr = hostAlias(host)
-  const oldProvider = old?.sslProvider ?? 'letsencrypt'
-  const newProvider = host?.sslProvider ?? 'letsencrypt'
+  const oldProvider = old?.sslProvider ?? defaultSSLProviderForHost(old ?? host)
+  const newProvider = host?.sslProvider ?? defaultSSLProviderForHost(host)
   if (host?.useSSL && host?.autoSSL) {
     if (
       host?.autoSSL !== old?.autoSSL ||

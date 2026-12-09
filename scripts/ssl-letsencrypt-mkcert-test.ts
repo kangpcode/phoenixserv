@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import http from 'node:http'
 import { execFileSync } from 'node:child_process'
 import { createHash, createPublicKey, generateKeyPairSync, verify } from 'node:crypto'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -14,9 +14,9 @@ import {
   validateAcmeDomains
 } from '../src/fork/module/Host/LetsEncrypt'
 import {
-  inspectCertificateFile,
-  inspectCertificatePem
+  inspectCertificateFile
 } from '../src/fork/module/Host/CertInspector'
+import { defaultSSLProviderForHost } from '../src/shared/siteRuntime'
 import { makeAutoSSL } from '../src/fork/module/Host/SSL'
 import { buildMkCertArgs } from '../src/fork/module/MkCert'
 import { generateSslCertificateArtifacts, inspectCloudCertificate } from '../phxserv-cloud/src/core/executor'
@@ -113,13 +113,19 @@ const run = async () => {
     const args = buildMkCertArgs(['app.test', 'www.app.test', 'app.test'], '/tmp/cert.pem', '/tmp/key.pem')
     assert.deepEqual(args, ['-cert-file', '/tmp/cert.pem', '-key-file', '/tmp/key.pem', 'app.test', 'www.app.test'])
 
-    // 6. makeAutoSSL default ('letsencrypt') MUST fail loudly on .test domain without falling back to PhoeniXServ Root CA
+    // 6a. Smart provider defaults: local domains select mkcert, public domains select letsencrypt
+    assert.equal(defaultSSLProviderForHost({ name: 'kelana.digitechuniversity.local', alias: '' }), 'mkcert')
+    assert.equal(defaultSSLProviderForHost({ name: 'site1.test', alias: '' }), 'mkcert')
+    assert.equal(defaultSSLProviderForHost({ name: 'localhost', alias: '' }), 'mkcert')
+    assert.equal(defaultSSLProviderForHost({ name: 'api.example.com', alias: '' }), 'letsencrypt')
+
+    // 6b. Direct issueLetsEncryptCert & public wildcard MUST reject explicitly without fallback
     ;(globalThis as any).Server = { BaseDir: tempDir, AppDir: tempDir, Static: tempDir }
     const hostRoot = join(tempDir, 'www', 'site1')
     mkdirSync(hostRoot, { recursive: true })
     await assert.rejects(
       () =>
-        makeAutoSSL({
+        issueLetsEncryptCert({
           id: 9001,
           name: 'site1.test',
           alias: '',
@@ -130,8 +136,83 @@ const run = async () => {
         } as any),
       /mkcert/i
     )
+    await assert.rejects(
+      () =>
+        makeAutoSSL({
+          id: 9002,
+          name: '*.example.com',
+          alias: '',
+          useSSL: true,
+          autoSSL: true,
+          sslProvider: 'letsencrypt',
+          ssl: { cert: '', key: '' },
+          root: hostRoot
+        } as any),
+      /wildcard/i
+    )
+
+    // 6c. makeAutoSSL on kelana.digitechuniversity.local seamlessly routes to mkcert (even if sslProvider was 'letsencrypt')
+    const fakeMkcertDir = join(tempDir, 'mkcert', 'v1.4.4')
+    const fakeCaroot = join(tempDir, 'mkcert-caroot')
+    mkdirSync(fakeMkcertDir, { recursive: true })
+    mkdirSync(fakeCaroot, { recursive: true })
+    const mkCaKey = join(caDir, 'mk-sim-ca.key')
+    const mkCaCrt = join(fakeCaroot, 'rootCA.pem')
+    execFileSync('openssl', [
+      'req', '-x509', '-newkey', 'rsa:2048', '-nodes',
+      '-keyout', mkCaKey, '-out', mkCaCrt, '-days', '365',
+      '-subj', '/CN=mkcert devuser@localhost/O=mkcert development CA'
+    ], { stdio: 'ignore' })
+    const fakeMkcertBin = join(fakeMkcertDir, 'mkcert')
+    writeFileSync(
+      fakeMkcertBin,
+      `#!/usr/bin/env bash
+set -e
+if [ "$1" = "-CAROOT" ]; then echo "${fakeCaroot}"; exit 0; fi
+if [ "$1" = "-install" ]; then exit 0; fi
+CERT_FILE=""
+KEY_FILE=""
+DOMAIN=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -cert-file) CERT_FILE="$2"; shift 2 ;;
+    -key-file) KEY_FILE="$2"; shift 2 ;;
+    *) DOMAIN="$1"; shift ;;
+  esac
+done
+EXT=$(mktemp)
+cat > "$EXT" <<EOF
+basicConstraints=CA:FALSE
+keyUsage=digitalSignature,keyEncipherment
+extendedKeyUsage=serverAuth
+subjectAltName=DNS:$DOMAIN
+EOF
+CSR=$(mktemp)
+openssl req -new -newkey rsa:2048 -nodes -keyout "$KEY_FILE" -out "$CSR" -subj "/CN=$DOMAIN" >/dev/null 2>&1
+openssl x509 -req -in "$CSR" -CA "${mkCaCrt}" -CAkey "${mkCaKey}" -CAcreateserial -out "$CERT_FILE" -days 90 -extfile "$EXT" >/dev/null 2>&1
+rm -f "$EXT" "$CSR"
+`
+    )
+    chmodSync(fakeMkcertBin, 0o755)
+    const localSiteHost: any = {
+      id: 9003,
+      name: 'kelana.digitechuniversity.local',
+      alias: '',
+      useSSL: true,
+      autoSSL: true,
+      sslProvider: 'letsencrypt',
+      ssl: { cert: '', key: '' },
+      root: hostRoot
+    }
+    const localSslRes = await makeAutoSSL(localSiteHost)
+    assert.ok(localSslRes && localSslRes.crt && localSslRes.key)
+    assert.equal(localSiteHost.sslProvider, 'mkcert')
+    const localInspected = inspectCertificateFile(localSslRes.crt)
+    assert.equal(localInspected.provider, 'mkcert')
+    assert.equal(localInspected.isMkcert, true)
+    assert.equal(localInspected.isSelfSigned, false)
     assert.equal(existsSync(join(tempDir, 'CA', 'PhoeniXServ-Root-CA.crt')), false)
-    assert.equal(existsSync(join(tempDir, 'CA', '9001', 'CA-9001.crt')), false)
+    assert.equal(existsSync(join(tempDir, 'CA', '9003', 'CA-9003.crt')), false)
 
     // 7. Full ACMEv2 RFC-8555 integration test against mock Let's Encrypt server
     const leCaKey = join(caDir, 'le-prod-ca.key')
