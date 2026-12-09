@@ -129,7 +129,7 @@
   const setupStore = SetupStore()
 
   const isLock = computed(() => {
-    return !setupStore.isActive && appStore.hosts.length > 2
+    return !setupStore.isActive && (appStore?.hosts?.length ?? 0) > 2
   })
 
   const tabs = computed(() => {
@@ -164,7 +164,7 @@
     return appStore.hosts
   })
   const canExport = computed(() => {
-    return hosts?.value?.length > 0
+    return (hosts?.value?.length ?? 0) > 0
   })
   const ipv6 = computed(() => hostsSet.value.ipv6 !== false)
   const hostAlias = (item: AppHost) => {
@@ -261,7 +261,7 @@
         ]
       })
       .then(async ({ canceled, filePaths }: any) => {
-        if (canceled || filePaths.length === 0) {
+        if (canceled || !Array.isArray(filePaths) || filePaths.length === 0) {
           return
         }
         const file = filePaths[0]
@@ -279,10 +279,15 @@
             return
           }
           const keys = ['id', 'name', 'alias', 'useSSL', 'ssl', 'port', 'nginx', 'root']
-          const check = arr.every((a: any) => {
-            const aKeys = Object.keys(a)
-            return keys.every((k) => aKeys.includes(k))
-          })
+          const check =
+            Array.isArray(arr) &&
+            arr.every((a: any) => {
+              if (!a || typeof a !== 'object') {
+                return false
+              }
+              const aKeys = Object.keys(a)
+              return keys.every((k) => aKeys.includes(k))
+            })
           if (!check) {
             MessageError(I18nT('base.fail'))
             return
@@ -321,12 +326,22 @@
     })
   }
   let EditVM: any
-  import('./Edit.vue').then((res) => {
-    EditVM = res.default
-  })
-  const toAdd = () => {
+  const loadPhpEditVM = async () => {
+    if (!EditVM) {
+      const res = await import('./Edit.vue')
+      EditVM = res.default
+    }
+    return EditVM
+  }
+  loadPhpEditVM().catch(() => {})
+  const toAdd = async () => {
+    if (isLock.value) {
+      toLicense()
+      return
+    }
     if (HostStore.tab === 'php') {
-      AsyncComponentShow(EditVM).then()
+      const vm = await loadPhpEditVM()
+      AsyncComponentShow(vm).then()
     } else if (HostStore.tab === 'tomcat') {
       import('./Tomcat/Edit.vue').then((res) => {
         AsyncComponentShow(res.default).then()
@@ -344,13 +359,14 @@
   }
   const openCreateProject = () => {
     import('./CreateProject/new.vue').then((res) => {
-      AsyncComponentShow(res.default).then(({ dir, rewrite }: any) => {
+      AsyncComponentShow(res.default).then(async ({ dir, rewrite }: any) => {
         console.log('openCreateProject dir: ', dir)
-        AsyncComponentShow(EditVM, {
+        const vm = await loadPhpEditVM()
+        AsyncComponentShow(vm, {
           edit: {
-            root: dir,
+            root: dir ?? '',
             nginx: {
-              rewrite: rewrite
+              rewrite: rewrite ?? ''
             }
           }
         }).then()
@@ -359,7 +375,7 @@
   }
 
   onMounted(() => {
-    if (appStore.hosts.length === 0) {
+    if (!Array.isArray(appStore.hosts) || appStore.hosts.length === 0) {
       appStore.initHost()
     }
   })

@@ -105,7 +105,7 @@
   })
 
   const isEmptyCustomerRewrites = computed(() => {
-    return Object.keys(rewriteCustom).length === 0
+    return Object.keys(rewriteCustom.value ?? {}).length === 0
   })
 
   const rewriteKey = ref('')
@@ -168,7 +168,7 @@
       if (!input?.value?.style) {
         return
       }
-      const config = await EditorConfigMake(props.modelValue, false, 'off')
+      const config = await EditorConfigMake(props.modelValue ?? '', false, 'off')
       Object.assign(config, {
         minimap: {
           enabled: false
@@ -192,7 +192,7 @@
         }
       })
     } else {
-      monacoInstance?.setValue(props.modelValue)
+      monacoInstance?.setValue(props.modelValue ?? '')
     }
   }
 

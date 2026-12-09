@@ -175,7 +175,7 @@
         properties: ['openDirectory', 'createDirectory', 'showHiddenFiles']
       })
       .then(({ canceled, filePaths }: any) => {
-        if (canceled || filePaths.length === 0) {
+        if (canceled || !Array.isArray(filePaths) || filePaths.length === 0) {
           return
         }
         const [path] = filePaths

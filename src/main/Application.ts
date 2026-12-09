@@ -930,6 +930,7 @@ export default class Application extends EventEmitter {
       )
       this.serverManager.setProxy()
       this.serverManager.updateGlobalConfig()
+      this.forkManager?.broadcastServer(global.Server)
     })
 
     this.ipcHandler.on('application:relaunch', () => {

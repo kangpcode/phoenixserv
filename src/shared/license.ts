@@ -38,13 +38,27 @@ export function decryptLicenseUUID(code: string): string | undefined {
  * check only proves the stored code belongs to this machine.
  */
 export async function verifyLicenseCode(code?: string): Promise<boolean> {
-  if (!code) return false
-  if (code.startsWith('PHX-LIC-')) return true
-  const uid = decryptLicenseUUID(code)
+  const normalized = `${code ?? ''}`.trim()
+  if (!normalized) return false
+  if (normalized.startsWith('PHX-LIC-')) return true
+  const uid = decryptLicenseUUID(normalized)
   if (!uid) return false
   try {
     return uid === (await machineId())
   } catch {
     return false
   }
+}
+
+export async function canAddHostsWithLicense(
+  existingCount: number,
+  addCount = 1,
+  code?: string
+): Promise<boolean> {
+  const safeExisting = Number.isFinite(existingCount) && existingCount > 0 ? existingCount : 0
+  const safeAdd = Number.isFinite(addCount) && addCount > 0 ? addCount : 0
+  if (safeExisting + safeAdd <= 3) {
+    return true
+  }
+  return verifyLicenseCode(code)
 }

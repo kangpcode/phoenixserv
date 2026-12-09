@@ -395,15 +395,27 @@ export default class IPCHandler extends EventEmitter {
 
     // Handle license codes
     if (info?.data && 'APP-Licenses-Code' in info.data) {
-      const code: string = info.data['APP-Licenses-Code'] ?? ''
+      const prevCode = `${global.Server.Licenses ?? ''}`.trim()
+      const code = `${info.data['APP-Licenses-Code'] ?? ''}`.trim()
       this.deps.configManager?.setConfig('setup.license', code)
       global.Server.Licenses = code
-      this.deps.windowManager.sendCommandTo(
-        this.deps.mainWindow!,
-        'APP-License-Need-Update',
-        'APP-License-Need-Update',
-        true
-      )
+      this.deps.forkManager?.broadcastServer(global.Server)
+      if (this.deps.mainWindow) {
+        this.deps.windowManager.sendCommandTo(
+          this.deps.mainWindow,
+          'APP-Update-Global-Server',
+          'APP-Update-Global-Server',
+          global.Server
+        )
+        if (code !== prevCode) {
+          this.deps.windowManager.sendCommandTo(
+            this.deps.mainWindow,
+            'APP-License-Need-Update',
+            'APP-License-Need-Update',
+            true
+          )
+        }
+      }
     }
 
     // Handle logs

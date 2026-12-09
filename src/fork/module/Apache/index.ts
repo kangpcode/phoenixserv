@@ -243,9 +243,10 @@ IncludeOptional "${vhost}"`
   async #handleListenPort(version: SoftInstalled) {
     let host: Array<AppHost> = []
     try {
-      host = await fetchHostList()
+      const fetched = await fetchHostList()
+      host = Array.isArray(fetched) ? fetched : []
     } catch {}
-    if (host.length === 0) {
+    if (!Array.isArray(host) || host.length === 0) {
       return
     }
     host = host.filter((h) => !h.type || h.type === 'php')

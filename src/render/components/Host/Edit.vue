@@ -336,7 +336,7 @@
             <el-button link :icon="Plus" @click.stop="addReverseProxy"></el-button>
           </div>
           <div class="main p-5 flex flex-col gap-3">
-            <template v-if="item.reverseProxy.length === 0">
+            <template v-if="!Array.isArray(item.reverseProxy) || item.reverseProxy.length === 0">
               <div class="flex justify-center">{{ I18nT('common.value.none') }}</div>
             </template>
             <template v-else>
@@ -441,6 +441,23 @@
     port_tomcat_ssl: false
   })
   merge(item.value, props.edit)
+  if (!Array.isArray(item.value.reverseProxy)) {
+    item.value.reverseProxy = []
+  }
+  if (!item.value.ssl || typeof item.value.ssl !== 'object') {
+    item.value.ssl = { cert: '', key: '' }
+  } else {
+    item.value.ssl.cert = item.value.ssl.cert ?? ''
+    item.value.ssl.key = item.value.ssl.key ?? ''
+  }
+  if (!item.value.nginx || typeof item.value.nginx !== 'object') {
+    item.value.nginx = { rewrite: '' }
+  } else {
+    item.value.nginx.rewrite = item.value.nginx.rewrite ?? ''
+  }
+  item.value.name = item.value.name ?? ''
+  item.value.root = item.value.root ?? ''
+  item.value.alias = item.value.alias ?? ''
   if (!props?.edit?.sslProvider) {
     item.value.sslProvider = MkCertStore.defaultSSLProvider || 'letsencrypt'
   }
@@ -461,10 +478,10 @@
   const appStore = AppStore()
   const brewStore = BrewStore()
   if (!props?.isEdit && !appStore.config?.setup?.webserverPorts) {
-    const nginxRunning = brewStore.module('nginx').installed.some((i) => i.run)
-    const apacheRunning = brewStore.module('apache').installed.some((i) => i.run)
-    const caddyRunning = brewStore.module('caddy').installed.some((i) => i.run)
-    const frankenRunning = brewStore.module('frankenphp').installed.some((i) => i.run)
+    const nginxRunning = brewStore.module('nginx')?.installed?.some((i) => i.run) ?? false
+    const apacheRunning = brewStore.module('apache')?.installed?.some((i) => i.run) ?? false
+    const caddyRunning = brewStore.module('caddy')?.installed?.some((i) => i.run) ?? false
+    const frankenRunning = brewStore.module('frankenphp')?.installed?.some((i) => i.run) ?? false
     if (!nginxRunning) {
       if (apacheRunning && !caddyRunning && !frankenRunning) {
         item.value.port.apache = 80
@@ -479,7 +496,7 @@
     }
   }
   const hosts = computed(() => {
-    return appStore.hosts.filter((h) => !h.type || h.type === 'php')
+    return (appStore.hosts ?? []).filter((h) => !h.type || h.type === 'php')
   })
   // #700: same domain is allowed as long as the listening port differs.
   // Two sites conflict only when they share a name AND any same-protocol
@@ -696,11 +713,17 @@
       path: '/',
       url: 'http://127.0.0.1:3000'
     })
+    if (!Array.isArray(item.value.reverseProxy)) {
+      item.value.reverseProxy = []
+    }
     const arr: any[] = item.value.reverseProxy as any
     arr.unshift(d)
   }
 
   const delReverseProxy = (index: number) => {
+    if (!Array.isArray(item.value.reverseProxy)) {
+      return
+    }
     const arr: any[] = item.value.reverseProxy as any
     arr.splice(index, 1)
   }
@@ -732,7 +755,7 @@
       options.defaultPath = item.value.ssl.key
     }
     dialog.showOpenDialog(options).then(({ canceled, filePaths }: any) => {
-      if (canceled || filePaths.length === 0) {
+      if (canceled || !Array.isArray(filePaths) || filePaths.length === 0) {
         return
       }
       const [path] = filePaths
@@ -785,15 +808,17 @@
       }
     }
 
-    errs.value['name'] = item.value.name.length === 0
-    errs.value['root'] = item.value.root.length === 0
+    const siteName = `${item.value.name ?? ''}`
+    const siteRoot = `${item.value.root ?? ''}`
+    errs.value['name'] = siteName.length === 0
+    errs.value['root'] = siteRoot.length === 0
     if (item.value.useSSL && !item.value.autoSSL) {
-      errs.value['cert'] = item.value.ssl.cert.length === 0
-      errs.value['certkey'] = item.value.ssl.key.length === 0
+      errs.value['cert'] = `${item.value.ssl?.cert ?? ''}`.length === 0
+      errs.value['certkey'] = `${item.value.ssl?.key ?? ''}`.length === 0
     }
     let u: URL | undefined
     try {
-      u = new URL(item.value.name.includes('http') ? item.value.name : `https://${item.value.name}`)
+      u = new URL(siteName.includes('http') ? siteName : `https://${siteName}`)
     } catch {}
     if (!u) {
       errs.value['name'] = true

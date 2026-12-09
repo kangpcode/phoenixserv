@@ -7,7 +7,6 @@ import {
   hostAlias,
   uuid,
   writeFile,
-  machineId,
   readdir,
   remove,
   removeByRoot,
@@ -30,7 +29,7 @@ import {
 } from '../Nginx/Host'
 import { setDirRole, updateAutoSSL, updateRootRule } from './Host'
 import { TaskAddPhpMyAdminSite, TaskAddRandomSite } from './Task'
-import { decryptLicenseUUID } from '@shared/license'
+import { canAddHostsWithLicense } from '@shared/license'
 import { fetchHostList, saveHostList } from './HostFile'
 import { validateTomcatSite, type TomcatSiteHost } from '../Tomcat/Site'
 import { appDebugLog, isMacOS, isWindows } from '@shared/utils'
@@ -73,7 +72,8 @@ export class Host extends Base {
     return new ForkPromise(async (resolve, reject) => {
       let hostList: Array<AppHost> = []
       try {
-        hostList = await fetchHostList()
+        const fetched = await fetchHostList()
+        hostList = Array.isArray(fetched) ? fetched : []
       } catch (e) {
         reject(e)
         return
@@ -105,7 +105,7 @@ export class Host extends Base {
           }
           const root = host.root
           const subDir = await readdir(root)
-          if (subDir.length === 0) {
+          if (!Array.isArray(subDir) || subDir.length === 0) {
             resolve(0)
             return
           }
@@ -153,18 +153,29 @@ export class Host extends Base {
         })
       }
 
-      let isLock = false
-      if (!global.Server.Licenses) {
-        isLock = hostList.length > 2
-      } else {
-        const uuid = await machineId()
-        const uid = decryptLicenseUUID(global.Server.Licenses!)
-        // Non-RSA codes (e.g. PHX-LIC-xxx) are validated server-side; don't treat them as locked.
-        isLock = uid ? uid !== uuid : !global.Server.Licenses!.startsWith('PHX-LIC-')
-      }
-      if (flag === 'add' && isLock) {
-        reject(new Error(I18nT('host.licenseTips')))
-        return
+      if (flag === 'add') {
+        let addCount = 1
+        if (park && isMakeConf() && host?.root && host?.name) {
+          try {
+            const subDir = await readdir(host.root)
+            if (Array.isArray(subDir)) {
+              const extraCount = subDir.filter((d) => {
+                const candidateName = [d, ...host.name.split('.')].join('.')
+                return !hostList.some((h) => h.name === candidateName)
+              }).length
+              addCount += extraCount
+            }
+          } catch {}
+        }
+        const allowed = await canAddHostsWithLicense(
+          hostList.length,
+          addCount,
+          global.Server.Licenses
+        )
+        if (!allowed) {
+          reject(new Error(I18nT('host.licenseTips')))
+          return
+        }
       }
 
       // #700: backend symmetric check — reject add/edit when another site shares

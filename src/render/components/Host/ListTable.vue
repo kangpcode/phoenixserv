@@ -298,10 +298,10 @@
   })
 
   const hosts = computed(() => {
-    if (appStore.hosts.length === 0 || HostStore.index === 0) {
+    if (!Array.isArray(appStore.hosts) || appStore.hosts.length === 0 || HostStore.index === 0) {
       return []
     }
-    let hosts: Array<any> = JSON.parse(JSON.stringify(HostStore.tabList('php')))
+    let hosts: Array<any> = JSON.parse(JSON.stringify(HostStore.tabList('php') ?? []))
     if (search.value) {
       hosts = hosts.filter((h) => {
         const name = h?.name ?? ''
@@ -313,11 +313,11 @@
       .map((h) => {
         return {
           id: h.id,
-          name: h.name
+          name: h?.name ?? ''
         }
       })
       .sort((a, b) => {
-        return b.name.length - a.name.length
+        return `${b.name ?? ''}`.length - `${a.name ?? ''}`.length
       })
     const arr: Array<any> = []
     const findChild = (item: any) => {

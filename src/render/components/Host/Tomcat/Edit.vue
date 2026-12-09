@@ -297,7 +297,7 @@
         ? ['openFile', 'showHiddenFiles']
         : ['openDirectory', 'createDirectory', 'showHiddenFiles']
     })
-    if (canceled || filePaths.length === 0) return
+    if (canceled || !Array.isArray(filePaths) || filePaths.length === 0) return
     const [path] = filePaths
     if (field === 'root') {
       item.value.root = path
@@ -314,7 +314,8 @@
         defaultPath: context.docBase || item.value.root
       })
       .then(({ canceled, filePaths }: any) => {
-        if (!canceled && filePaths.length > 0) context.docBase = filePaths[0]
+        if (!canceled && Array.isArray(filePaths) && filePaths.length > 0)
+          context.docBase = filePaths[0]
       })
   }
 
