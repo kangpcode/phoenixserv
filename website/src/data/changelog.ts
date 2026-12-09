@@ -9,6 +9,18 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.5.4',
+    date: '2026-12-09',
+    title: "PhoeniXServ 2.5.4 — SSL SAN/Port Diagnostics & 1-Click 80/443 Binding",
+    component: 'app',
+    summary:
+      "Prevents multi-vhost :443 vs :8443 SSL mismatches by showing verified SAN domains and active HTTPS URLs on every MkCert card, adding a 1-click Use Port 80/443 fix, and defaulting single running web servers (Apache/Caddy/FrankenPHP) to 80/443 on new sites.",
+    changes: [
+      'MkCert Certificates card displays inspected SAN domains, exact active HTTPS URL, non-443 port warning, and 1-click Use Port 80/443 binding.',
+      'New sites created when a single non-Nginx web server is running default cleanly to 80/443 instead of 8080/8443, and reloadWebServer now reloads FrankenPHP alongside Nginx/Apache/Caddy.'
+    ]
+  },
+  {
     version: '2.5.3',
     date: '2026-12-09',
     title: "PhoeniXServ 2.5.3 — Zero-Error MkCert Page Issuance & Complete Browser NSS Trust",

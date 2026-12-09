@@ -123,8 +123,33 @@
                   >
                     Expired
                   </el-tag>
+                  <el-tag
+                    v-if="host.useSSL && activeSslPort(host).port !== 443"
+                    size="small"
+                    type="warning"
+                    effect="plain"
+                  >
+                    Port :{{ activeSslPort(host).port }}
+                  </el-tag>
                 </div>
                 <div class="flex items-center gap-2 flex-shrink-0">
+                  <el-button
+                    v-if="host.useSSL && activeSslPort(host).port !== 443 && canUsePort443(host)"
+                    type="warning"
+                    size="small"
+                    plain
+                    :loading="MkCertStore.issuingHostId === host.id"
+                    @click="doUseStandardPort(host)"
+                  >
+                    {{ I18nT('mkcert.usePort443') }}
+                  </el-button>
+                  <el-button
+                    v-if="host.useSSL && host.ssl?.cert"
+                    size="small"
+                    @click="openHostHttps(host)"
+                  >
+                    {{ I18nT('mkcert.openHttps') }}
+                  </el-button>
                   <el-button
                     type="success"
                     size="small"
@@ -166,6 +191,10 @@
                   v-if="inspectedFor(host)?.exists"
                   class="flex items-center gap-4 pt-1 flex-wrap"
                 >
+                  <span v-if="inspectedFor(host)?.sans?.length">
+                    <strong class="font-bold">{{ I18nT('mkcert.sanDomains') }}:</strong>
+                    {{ inspectedFor(host)?.sans?.join(', ') }}
+                  </span>
                   <span>
                     <strong class="font-bold">{{ I18nT('mkcert.issuer') }}:</strong>
                     {{ inspectedFor(host)?.issuer }}
@@ -173,6 +202,15 @@
                   <span>
                     <strong class="font-bold">{{ I18nT('mkcert.expiresAt') }}:</strong>
                     {{ inspectedFor(host)?.validTo }} ({{ inspectedFor(host)?.daysRemaining }}d)
+                  </span>
+                </div>
+                <div v-if="host.useSSL" class="flex items-center gap-2 pt-0.5">
+                  <span class="font-bold">URL:</span>
+                  <span
+                    class="font-mono text-primary cursor-pointer hover:underline"
+                    @click.stop="openHostHttps(host)"
+                  >
+                    {{ hostHttpsUrl(host) }}
                   </span>
                 </div>
               </div>
@@ -300,6 +338,41 @@
 
   const doInstallCA = async () => {
     await MkCertStore.installCA(currentVersion.value?.bin || bin.value)
+  }
+
+  const activeSslPort = (
+    host: AppHost
+  ): { server: 'nginx' | 'apache' | 'caddy' | 'frankenphp'; port: number } => {
+    const nginxRun = brewStore.module('nginx').installed.some((i) => i.run)
+    const apacheRun = brewStore.module('apache').installed.some((i) => i.run)
+    const caddyRun = brewStore.module('caddy').installed.some((i) => i.run)
+    const frankenRun = brewStore.module('frankenphp').installed.some((i) => i.run)
+    if (nginxRun) return { server: 'nginx', port: host.port?.nginx_ssl ?? 443 }
+    if (apacheRun) return { server: 'apache', port: host.port?.apache_ssl ?? 8443 }
+    if (caddyRun) return { server: 'caddy', port: host.port?.caddy_ssl ?? 8444 }
+    if (frankenRun) return { server: 'frankenphp', port: host.port?.frankenphp_ssl ?? 8445 }
+    return { server: 'nginx', port: host.port?.nginx_ssl ?? 443 }
+  }
+
+  const canUsePort443 = (host: AppHost) => {
+    const { server } = activeSslPort(host)
+    if (server === 'nginx') return false
+    const nginxRun = brewStore.module('nginx').installed.some((i) => i.run)
+    return !nginxRun
+  }
+
+  const hostHttpsUrl = (host: AppHost) => {
+    const { port } = activeSslPort(host)
+    return port === 443 ? `https://${host.name}` : `https://${host.name}:${port}`
+  }
+
+  const openHostHttps = (host: AppHost) => {
+    shell.openExternal(hostHttpsUrl(host))
+  }
+
+  const doUseStandardPort = (host: AppHost) => {
+    const { server } = activeSslPort(host)
+    MkCertStore.bindStandardPorts(host, server)
   }
 
   const onDefaultSslChanged = () => {

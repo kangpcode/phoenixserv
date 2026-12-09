@@ -18,5 +18,8 @@
   "caNotInstalled": "CA Not Installed",
   "setupTab": "Setup & CA",
   "defaultSslTitle": "Default SSL Settings",
-  "defaultSslDesc": "New SSL sites default to Let's Encrypt (genuine ACMEv2 certificates for public domains; .local/.test/.localhost local domains automatically use mkcert trusted CA)."
+  "defaultSslDesc": "New SSL sites default to Let's Encrypt (genuine ACMEv2 certificates for public domains; .local/.test/.localhost local domains automatically use mkcert trusted CA).",
+  "sanDomains": "Certificate Domains (SAN)",
+  "usePort443": "Use Port 80/443",
+  "openHttps": "Open HTTPS"
 }

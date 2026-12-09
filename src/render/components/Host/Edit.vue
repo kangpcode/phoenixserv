@@ -460,6 +460,24 @@
   )
   const appStore = AppStore()
   const brewStore = BrewStore()
+  if (!props?.isEdit && !appStore.config?.setup?.webserverPorts) {
+    const nginxRunning = brewStore.module('nginx').installed.some((i) => i.run)
+    const apacheRunning = brewStore.module('apache').installed.some((i) => i.run)
+    const caddyRunning = brewStore.module('caddy').installed.some((i) => i.run)
+    const frankenRunning = brewStore.module('frankenphp').installed.some((i) => i.run)
+    if (!nginxRunning) {
+      if (apacheRunning && !caddyRunning && !frankenRunning) {
+        item.value.port.apache = 80
+        item.value.port.apache_ssl = 443
+      } else if (caddyRunning && !apacheRunning && !frankenRunning) {
+        item.value.port.caddy = 80
+        item.value.port.caddy_ssl = 443
+      } else if (frankenRunning && !apacheRunning && !caddyRunning) {
+        item.value.port.frankenphp = 80
+        item.value.port.frankenphp_ssl = 443
+      }
+    }
+  }
   const hosts = computed(() => {
     return appStore.hosts.filter((h) => !h.type || h.type === 'php')
   })

@@ -232,6 +232,23 @@ class MkCertStore {
     })
   }
 
+  async bindStandardPorts(host: AppHost, serverFlag: 'nginx' | 'apache' | 'caddy' | 'frankenphp') {
+    if (this.issuingHostId !== null) return false
+    this.issuingHostId = host.id
+    try {
+      const appStore = AppStore()
+      const find = appStore.hosts.find((h) => h.id === host.id)
+      if (!find) return false
+      const old = JSON.parse(JSON.stringify(find))
+      find.port[serverFlag] = 80
+      find.port[`${serverFlag}_ssl`] = 443
+      await handleHost(JSON.parse(JSON.stringify(find)), 'edit', old)
+      return true
+    } finally {
+      this.issuingHostId = null
+    }
+  }
+
   async generateCert(host: AppHost, domRef: Ref<HTMLElement>, binPath: string) {
     if (domRef?.value) {
       return this.issueMkCertHost(host, binPath)

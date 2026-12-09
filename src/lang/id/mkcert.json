@@ -18,5 +18,8 @@
   "caNotInstalled": "CA Belum Terpasang",
   "setupTab": "Setup & CA",
   "defaultSslTitle": "Pengaturan SSL Default",
-  "defaultSslDesc": "Situs SSL baru secara default menggunakan Let's Encrypt (sertifikat ACMEv2 asli untuk domain publik; domain lokal .local/.test/.localhost otomatis menggunakan mkcert tepercaya)."
+  "defaultSslDesc": "Situs SSL baru secara default menggunakan Let's Encrypt (sertifikat ACMEv2 asli untuk domain publik; domain lokal .local/.test/.localhost otomatis menggunakan mkcert tepercaya).",
+  "sanDomains": "Domain Sertifikat (SAN)",
+  "usePort443": "Gunakan Port 80/443",
+  "openHttps": "Buka HTTPS"
 }

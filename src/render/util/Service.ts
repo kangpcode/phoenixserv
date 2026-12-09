@@ -26,6 +26,13 @@ export const reloadWebServer = (hosts?: Array<AppHost>) => {
     useSeted = true
   }
 
+  const frankenphpRunning = brewStore.module('frankenphp').installed.find((a) => a.run)
+  const frankenphpTaskRunning = brewStore.module('frankenphp').installed.some((a) => a.running)
+  if (frankenphpRunning && !frankenphpTaskRunning) {
+    brewStore.currentVersion('frankenphp')?.restart?.()?.catch?.()
+    useSeted = true
+  }
+
   const tomcatRunning = brewStore.module('tomcat').installed.find((a) => a.run)
   const tomcatTaskRunning = brewStore.module('tomcat').installed.some((a) => a.running)
   if (tomcatRunning && !tomcatTaskRunning) {

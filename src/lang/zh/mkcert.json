@@ -18,5 +18,8 @@
   "caNotInstalled": "CA 尚未安装",
   "setupTab": "安装与 CA",
   "defaultSslTitle": "默认 SSL 颁发设置",
-  "defaultSslDesc": "新建或启用站点 SSL 时默认使用 Let's Encrypt（公网域名签发真实 ACMEv2 证书；.local/.test/.localhost 本地域名自动使用 mkcert 本地受信任证书）。"
+  "defaultSslDesc": "新建或启用站点 SSL 时默认使用 Let's Encrypt（公网域名签发真实 ACMEv2 证书；.local/.test/.localhost 本地域名自动使用 mkcert 本地受信任证书）。",
+  "sanDomains": "证书域名 (SAN)",
+  "usePort443": "设为 80/443 端口",
+  "openHttps": "打开 HTTPS"
 }

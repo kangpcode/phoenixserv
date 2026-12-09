@@ -6,6 +6,7 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 
 | Sequence | Version | Date | Milestone | Source State |
 | :-- | :-- | :-- | :-- | :-- |
+| 23 | **2.5.4** | 2026-12-09 | SSL SAN/Port Diagnostics, 1-Click 80/443 Binding & Single-Server Defaults | Tag `v2.5.4` |
 | 22 | **2.5.3** | 2026-12-09 | Full MkCert UI Routing (`issueLetsEncrypt`) & Expanded NSS/Startup Trust | Tag `v2.5.3` |
 | 21 | **2.5.2** | 2026-12-09 | Perfected MkCert Page (`Let's Encrypt` Default) & Add-Site SSL Sync | Tag `v2.5.2` |
 | 20 | **2.5.1** | 2026-12-09 | Smart Local `.local`/`.test` -> `mkcert` Auto-Routing & Auto-Download | Tag `v2.5.1` |
@@ -32,6 +33,15 @@ All notable releases of **PhoeniXServ** (maintained by `kangpcode`), listed in c
 | 1 | **1.1.0** | 2026-11-30 | Initial PhoeniXServ Release | Commit `112bbf13f` |
 
 ---
+
+## [2.5.4] — 2026-12-09
+
+### PhoeniXServ 2.5.4 — SSL SAN/Port Inspection, 1-Click `:80/:443` Fix & Single-Server Defaults
+
+- **Eliminated Multi-VHost `:443` vs `:8443` Certificate Mismatches (`MkCert/Certs.vue`, `MkCertStore.ts`, `Host/Edit.vue`, `Service.ts`)**:
+  - Displayed verified SAN domains and exact active HTTPS URLs (`https://<domain>:<port>`) on every certificate card in MkCert → Certificates.
+  - Added a port warning badge and 1-click **Use Port 80/443** action whenever the running Apache/Caddy/FrankenPHP server listens on non-443 (`8443`/`8444`/`8445`) so sites stop falling back to another vhost's `:443` certificate in browsers.
+  - When adding a new site with only Apache (or Caddy/FrankenPHP) running and no custom global port override, defaults the active web server to `80 / 443`, and includes FrankenPHP in `reloadWebServer`.
 
 ## [2.5.3] — 2026-12-09
 
